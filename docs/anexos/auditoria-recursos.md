@@ -88,11 +88,20 @@ Verificados el 9 de diciembre de 2026.
 | R31 | TLSCC | https://github.com/CoriHe/TLSCC | Verificado (4★, 2020) | **CC0-1.0** | Uso y adaptación libres | 11.3 |
 | R32 | Artículo PMC9965571 | https://pmc.ncbi.nlm.nih.gov/articles/PMC9965571/ | Verificado | **CC BY** (verificar versión en la ficha) | Cita y adaptación con atribución | 11.3 |
 | R33 | Wikimedia Commons: Fig.ex.1.png, Sysmod3.png | https://commons.wikimedia.org/wiki/File:Fig.ex.1.png | Verificado | **CC BY-SA 4.0** | Solo enlace; **no incrustar** en repo BY-NC-SA | 11.3 |
+| R34 | pwn.college | https://pwn.college/ | Verificado (HTTP 200) | Plataforma educativa (términos propios) | Solo enlace y práctica; no se copian materiales | 07, T0, P2 |
+| R35 | pwnable.kr | https://pwnable.kr/ | Verificado (HTTP 200) | Plataforma (términos propios) | Solo enlace; no se redistribuyen retos ni flags | 07, T0 |
+| R36 | pwnable.tw | https://pwnable.tw/ | Verificado (HTTP 200) | Plataforma (términos propios) | Solo enlace | P2 |
+| R37 | CTF Sites | https://ctfsites.github.io/ | Verificado (HTTP 200) | Directorio; **sin licencia declarada** | Solo enlace | 07, práctica |
+| R38 | CTF Field Guide (pwnlab.org) | https://pwnlab.org/ctfguide.html | Verificado (HTTP 200) | Directorio; **sin licencia declarada** | Solo enlace | 07, práctica |
 
 ### Advertencias específicas de estos recursos
 - **R26 y R27 contienen código malicioso real.** Se usan únicamente con fines de análisis y siempre en VM aislada. El repositorio del curso **no** aloja muestras ni enlaces directos de descarga de malware: solo cita el hash o la fuente académica.
 - **R21**: OST2 publica materiales bajo licencias CC distintas según el curso; hay que comprobar la ficha de cada uno antes de traducir.
 - **R23**: AGPL-3.0 impide incorporar su código a un proyecto MIT; se usa como herramienta externa.
+
+### Descartado: pwn.ai
+
+`https://pwn.ai/` **no es una plataforma de práctica**: es un producto comercial de pentesting autónomo ("Start a Pentest", "Book a Demo"). No tiene retos ni flags y no sirve para entrenar reversing. Se deja fuera de la página de plataformas para no confundir al alumno.
 
 ### Aclaración importante sobre "ost2.com"
 
