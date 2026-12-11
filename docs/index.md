@@ -40,7 +40,7 @@ Tres principios lo ordenan todo:
 | Inventario y licencias | ✅ auditado (27 recursos) |
 | Diseño curricular | ✅ completo (núcleo + pistas) |
 | Sitio y repositorio | ✅ funcional |
-| Contenido de los módulos | 🚧 00–08 publicados; resto en redacción |
+| Contenido de los módulos | ✅ núcleo 00–13 + T0 + capstone completos |
 | Traducciones | 🚧 2 páginas publicadas; Nivel 1 en curso |
 
 ## Licencia y ética
