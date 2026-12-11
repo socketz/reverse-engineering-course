@@ -16,7 +16,7 @@ El curso se escribe por fases publicables: cada una deja el sitio coherente y ve
 | F0 | Herramientas: `sync_nav.py`, `check_docs.py`, reglas editoriales | — | Hecho |
 | F1 | Piloto: artefacto `calc` y 02/01 registros y flags | 2 | Hecho |
 | F2 | Módulo 02: datos, control, ABI SysV, ABI Win64 | 3 | Hecho |
-| F3 | Módulo 02: marcos de pila, C→asm, 32 bits, ejercicios | 4 | Pendiente |
+| F3 | Módulo 02: marcos de pila, C→asm, 32 bits, ejercicios | 4 | Hecho |
 | F4 | Talleres T1–T4 (YARA/Sigma, Ghidra, informe, payloads) | 7 | Hecho |
 | F5 | Módulo 01: memoria, tipos, stack, heap, ELF, PE, compilación | 8 | Pendiente |
 | F6 | Módulo 04: procesos, hilos, memoria virtual, syscalls, kernel, carga, observabilidad, protecciones | 8 | Pendiente |
