@@ -41,6 +41,9 @@ La versión usada para escribir el curso es **GCC 14.2.0** y **binutils 2.44** s
 | `suma.S` | dos implementaciones de la suma en ensamblador: una en 64 bits y otra en 32 |
 | `probe.c` | programa de instrumentación: imprime registros y flags |
 | `insn.c` | variables de varios tipos y funciones de una línea, para estudiar `mov`, `lea` y extensiones |
+| `control.c` | `if`, `for`, `switch` y tabla de saltos |
+| `args.c` | funciones de 6 y 8 argumentos, hoja y con muchas locales, para la ABI |
+| `media.c` | dos `double` para ver los registros `xmm` |
 | `Makefile` | compila los tres binarios con las flags fijadas |
 
 ## Recorrido por el curso
