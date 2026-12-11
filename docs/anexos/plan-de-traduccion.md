@@ -27,6 +27,7 @@ Lo que el alumno necesita **leer en castellano** para seguir el núcleo sin fric
 | **OST2** (curso con licencia BY/BY-SA/NC) | por curso | Un curso completo, previa verificación de su ficha | 12–15 k | 20–25 |
 | **R07** 0xAX/asm | CC BY-NC-SA 4.0 | Curso completo: ensamblador x86-64 para Linux | 18–22 k | 28–34 |
 | **R02** ghidra-101 | BSD-3 no comercial | Tutoriales y guías de laboratorio | 8–10 k | 12–16 |
+| **R06** Jorgensen, x86-64 Assembly | CC BY-NC-SA 4.0 | Capítulos de registros, instrucciones y convenciones | 25–30 k | 40–50 |
 
 ## Nivel 3 — opcional
 

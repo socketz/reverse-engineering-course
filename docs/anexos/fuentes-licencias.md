@@ -22,7 +22,7 @@ Cada recurso conserva **su** licencia. La columna «¿Traducir?» indica si el c
 | R03 | [Mandiant FLARE Learning Hub](https://github.com/mandiant/flare-learning-hub) | Apache-2.0 | Sí | 07, 11, 13 |
 | R04 | [dsasmblr/game-hacking](https://github.com/dsasmblr/game-hacking) | Unlicense | Sí | 09 |
 | R05 | [AlSch092/UltimateAntiCheat](https://github.com/AlSch092/UltimateAntiCheat) | AGPL-3.0 | Texto sí; **código no** (se usa como herramienta) | 09, 10 |
-| R06 | [Jorgensen, x86-64 Assembly (LibreTexts)](https://eng.libretexts.org/Bookshelves/Computer_Science/Programming_Languages/x86-64_Assembly_Language_Programming_with_Ubuntu_(Jorgensen)) | **PENDIENTE DE VERIFICAR** | No hasta confirmar | 02 |
+| R06 | [Jorgensen, x86-64 Assembly (LibreTexts)](https://eng.libretexts.org/Bookshelves/Computer_Science/Programming_Languages/x86-64_Assembly_Language_Programming_with_Ubuntu_(Jorgensen)) | CC BY-NC-SA 4.0 (verificado) | Sí, con atribución a Ed Jorgensen y ShareAlike | 02 |
 | R07 | [0xAX/asm](https://github.com/0xAX/asm) | CC BY-NC-SA 4.0 | Sí, con atribución y ShareAlike | 02 |
 | R08 | [freeCodeCamp: ARM assembly](https://www.freecodecamp.org/news/learn-assembly-language-programming-with-arm/) | **PENDIENTE DE VERIFICAR** | No hasta confirmar | 03 |
 | R09 | [Cisco NetAcad: OS Basics](https://www.netacad.com/courses/os-it/ndg-os-basics) | Propietaria | **No** | 04 |

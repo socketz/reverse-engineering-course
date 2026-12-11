@@ -10,6 +10,7 @@
 * [Índice y estado](traducciones/index.md)
 * [RISC-V: registros y ABI](traducciones/r24-riscv/registros.md)
 * [ARM: inmediatos y movimiento](traducciones/rp2350-arm/cap-08.md)
+* [R06 · Qué es el ensamblador](traducciones/r06-x86-64/que-es-el-ensamblador.md)
 
 ## Núcleo
 
