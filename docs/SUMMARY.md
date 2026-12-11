@@ -17,6 +17,8 @@
 * [R06 · Cadena de herramientas](traducciones/r06-x86-64/cadena-de-herramientas.md)
 * [R06 · Instrucciones y movimiento](traducciones/r06-x86-64/instrucciones-y-movimiento.md)
 * [R06 · Aritmética y control](traducciones/r06-x86-64/aritmetica-y-control.md)
+* [R06 · Representación de datos](traducciones/r06-x86-64/representacion-de-datos.md)
+* [R06 · Formato de programa](traducciones/r06-x86-64/formato-de-programa.md)
 
 ## Núcleo
 
