@@ -14,6 +14,9 @@
 * [R06 · Tamaños de datos y C](traducciones/r06-x86-64/tamanos-de-datos.md)
 * [R06 · CPU y registros](traducciones/r06-x86-64/registros-y-cpu.md)
 * [R06 · La pila del proceso](traducciones/r06-x86-64/pila-de-proceso.md)
+* [R06 · Cadena de herramientas](traducciones/r06-x86-64/cadena-de-herramientas.md)
+* [R06 · Instrucciones y movimiento](traducciones/r06-x86-64/instrucciones-y-movimiento.md)
+* [R06 · Aritmética y control](traducciones/r06-x86-64/aritmetica-y-control.md)
 
 ## Núcleo
 
