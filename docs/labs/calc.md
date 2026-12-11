@@ -45,6 +45,7 @@ La versión usada para escribir el curso es **GCC 14.2.0** y **binutils 2.44** s
 | `args.c` | funciones de 6 y 8 argumentos, hoja y con muchas locales, para la ABI |
 | `media.c` | dos `double` para ver los registros `xmm` |
 | `frame.c` | ocho argumentos y cuatro locales, para dibujar el marco de pila |
+| `patterns.c` | `if`, bucle, `struct` y puntero a función |
 | `Makefile` | compila los tres binarios con las flags fijadas |
 
 ## Recorrido por el curso
