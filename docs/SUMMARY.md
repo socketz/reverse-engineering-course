@@ -59,6 +59,10 @@
   * [T2 — Laboratorio](talleres/t2-ghidra-scripting/laboratorio.md)
 * [T3 — El informe técnico](talleres/t3-informe-tecnico/index.md)
   * [T3 — Laboratorio](talleres/t3-informe-tecnico/laboratorio.md)
+* [T4 — Cargar un payload: de bytes a ejecución](talleres/t4-cargar-payload/index.md)
+  * [01 · T4 — El payload](talleres/t4-cargar-payload/01-shellcode.md)
+  * [02 · T4 — El cargador](talleres/t4-cargar-payload/02-cargador.md)
+  * [03 · T4 — Los cuatro fallos clásicos del cargador](talleres/t4-cargar-payload/03-errores.md)
 ## Anexos
 
 * [Auditoría del inventario de recursos (Fase 1)](anexos/auditoria-recursos.md)

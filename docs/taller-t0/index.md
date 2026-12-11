@@ -88,3 +88,7 @@ No se entiende un parche, un crash o una mitigación sin haber explotado algo pr
 
 - ROP Emporium, `shellphish/how2heap` (MIT), pwn.college, `pwntools` (MIT).
 - Contenido original bajo CC BY-NC-SA 4.0.
+
+## Continuación
+
+Cuando el control de flujo ya se desvía, el paso siguiente es ejecutar un bloque de bytes propio: [T4 — Cargar un payload](../talleres/t4-cargar-payload/index.md).
