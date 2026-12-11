@@ -108,11 +108,20 @@ Verificados el 9 de diciembre de 2026.
 | R51 | Reversing.kr | http://reversing.kr/ | Verificado | Plataforma (términos propios) | Solo enlace | 07 |
 | R52 | pwnable.xyz | https://pwnable.xyz/ | Verificado | Plataforma (términos propios) | Solo enlace | 07, T0 |
 | R53 | HackSysExtremeVulnerableDriver | https://github.com/hacksysteam/HackSysExtremeVulnerableDriver | Verificado (3,1k★) | **GPL-3.0** | Binario de práctica en VM; no copiar código | 12 |
+| R54 | Windows Internals CTF (S. Bowne) | https://samsclass.info/126/WI2021.htm | Verificado | Material docente (términos propios) | Solo enlace | 04, 10, 12 |
+| R55 | WinPwn (leesh3288) | https://github.com/leesh3288/WinPwn | Verificado | Repo de referencias (**licencia a verificar**) | Solo enlace | 12, P2 |
+| R56 | HFSAntiCheat (Midnight Sun 2023) | https://bitbucket.org/ptr-yudai/writeups-2023/src/master/Midnight_Sun_CTF_Finals/hfsanticheat/ | Verificado | Writeup público (términos del autor) | Solo enlace; resolver antes de leer | 10, 12 |
+| R57 | ProcessFlipper (SekaiCTF 2024) | https://github.com/project-sekai-ctf/sekaictf-2024/tree/main/pwn/process-flipper | Verificado | Repo del CTF | Solo enlace | 12, P2 |
+| R58 | pe_analysis / MichaelStorage / Lucifer / BitmapManager | https://github.com/j00ru/ctf-tasks | Verificado | Repos de retos | Solo enlace | 01, 06, 12, P2 |
 
 ### Advertencias específicas de estos recursos
 - **R26 y R27 contienen código malicioso real.** Se usan únicamente con fines de análisis y siempre en VM aislada. El repositorio del curso **no** aloja muestras ni enlaces directos de descarga de malware: solo cita el hash o la fuente académica.
 - **R21**: OST2 publica materiales bajo licencias CC distintas según el curso; hay que comprobar la ficha de cada uno antes de traducir.
 - **R23**: AGPL-3.0 impide incorporar su código a un proyecto MIT; se usa como herramienta externa.
+
+### Descartado: vx-underground
+
+`https://www.vx-underground.org/windows.html` no se pudo verificar de forma fiable (respuesta de error/JS). Se deja fuera hasta poder comprobarlo; si vuelve a estar accesible, entra como archivo de documentación de Windows.
 
 ### Descartado: pwn.ai
 
