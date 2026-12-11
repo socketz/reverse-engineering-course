@@ -12,63 +12,126 @@ Un binario empaquetado no es un binario imposible: es un binario con una capa de
 4. Entender los protectores con VM y por qué no se desvirtualizan a mano.
 5. Documentar anti-debug y anti-VM como características del binario.
 
-## 1. Tres cosas distintas
+## 1. Taxonomía
 
-| Técnica | Qué hace | Huella |
+| Tipo | Qué hace | Ejemplo |
 |---|---|---|
-| **Empaquetado** | comprime/cifra el original y añade un stub que lo reconstruye | entropía alta, imports mínimos, sección de stub |
-| **Ofuscación** | reescribe el código sin cambiar su semántica | código enrevesado, cadenas cifradas |
-| **Cifrado** | protege datos o secciones con una clave | rutina de descifrado y clave embebida |
+| **Compresor** | comprime y añade stub | UPX, MPRESS |
+| **Protector** | cifra + anti-debug + integridad | Themida, VMProtect |
+| **Crypter** | cifra para evadir AV, stub polimórfico | malware |
+| **Dropper** | escribe/ejecuta un payload | malware |
+| **Ofuscador de código** | reescribe sin cambiar semántica | OLLVM, Tigress |
 
-UPX es empaquetado. Themida es empaquetado + ofuscación + VM. Un crypter de malware es empaquetado con stub polimórfico.
+La diferencia práctica: un compresor se deshace; un protector se **rodea**; un crypter se analiza por comportamiento.
 
-## 2. UPX y el OEP
+## 2. UPX por dentro
 
 ```bash
-upx -9 binario            # empaquetar
-upx -d binario            # desempaquetar (si no está modificado)
+upx -9 binario
+readelf -S binario | head -20
 ```
 
-En el empaquetado aparecen secciones `UPX0`/`UPX1`, el entrypoint cae en el stub y la IAT queda reducida a `LoadLibrary`/`GetProcAddress`.
+Aparecen `UPX0` (destino, sin datos en disco) y `UPX1` (stub comprimido). El entrypoint cae en `UPX1`; la IAT queda reducida a `LoadLibraryA` y `GetProcAddress`.
 
-**Desempaquetado manual** (sobre binarios propios):
+Flujo del stub:
 
-1. Breakpoint en `VirtualProtect` o en el salto final del stub.
-2. Llegar al **OEP**: la primera instrucción del código original.
-3. Volcar el proceso con Scylla.
-4. Reconstruir imports y validar que el volcado ejecuta.
+```
+push registros → descomprimir UPX0 → reconstruir IAT → saltar al OEP
+```
 
-Señales de que el OEP es correcto: prólogo coherente, sección `.text` con código real, imports que tienen sentido.
+## 3. Encontrar el OEP
 
-## 3. Ofuscación de flujo
+Tres técnicas, de menos a más fina:
 
-- **Flattening**: el flujo se convierte en un `switch` gigante con un estado; el grafo se vuelve una estrella.
-- **Predicados opacos**: condiciones siempre verdaderas o falsas (`x*(x+1) % 2 == 0`).
-- **Código basura**: bloques que nunca se ejecutan pero complican el grafo.
-- **Cifrado de cadenas**: una rutina descifra cada cadena al usarla; se localiza por la llamada repetida.
+1. **Breakpoint en `VirtualProtect`**: el stub marca `.text` como ejecutable justo antes de saltar.
+2. **Salto final**: seguir el flujo hasta el `jmp` que sale de `UPX1` hacia `UPX0`.
+3. **ESP trick**: breakpoint de hardware en `rsp`; al retornar el stub, cae en el OEP.
 
-Antídotos: ejecutar y comparar con el estático, simplificar el grafo, y romper el predicado con un valor concreto en el depurador.
+Comprobación de que el OEP es correcto: prólogo coherente, código real en `.text`, imports con sentido.
 
-## 4. Protectores con VM
+## 4. Reconstruir la IAT
 
-Themida/VMProtect traducen el código a un bytecode propio interpretado por una VM embebida. Desvirtualizar a mano es un proyecto de semanas. La estrategia rentable:
+1. Volcar el proceso con Scylla (o `dump` de x64dbg) cuando ya está en el OEP.
+2. Scylla → *IAT Autosearch* → *Get Imports*.
+3. Revisar entradas inválidas (`?`), corregirlas a mano si hace falta.
+4. *Fix Dump* sobre el volcado.
+5. Ejecutar el binario reconstruido: si arranca, la IAT está bien.
 
-- analizar **comportamiento** (qué APIs llama, qué archivos toca);
-- buscar **huellas** de versión y configuración;
-- atacar los puntos donde el bytecode sale a código nativo (transiciones).
+Errores típicos: volcar antes del OEP (código aún comprimido), no arreglar la sección, o dejar el entrypoint apuntando al stub.
 
-## 5. Anti-debug y anti-VM
+## 5. Ofuscación de flujo
 
-`IsDebuggerPresent`, `NtQueryInformationProcess`, `ptrace`, `rdtsc`, detección de artefactos de VM (`VBoxGuest`, `vmware`). Se documentan; no se derrotan en este curso.
+### Flattening
+
+```c
+// original
+a(); b(); c();
+
+// flattening
+int estado = 0;
+while (1) {
+  switch (estado) {
+    case 0: a(); estado = 1; break;
+    case 1: b(); estado = 2; break;
+    case 2: c(); estado = 3; break;
+    case 3: return;
+  }
+}
+```
+
+El grafo pasa de cadena a estrella. Antídoto: identificar el dispatcher, reconstruir la variable de estado y volver a ordenar los bloques.
+
+### Predicados opacos
+
+- `(x*x + x) % 2 == 0` siempre cierto.
+- `(x | 1) != 0` siempre cierto.
+- `x*(x+1)*(x+2) % 6 == 0` siempre cierto.
+
+Se rompen evaluando con un valor concreto en el depurador y observando qué rama se toma siempre.
+
+### Código basura
+
+Bloques inalcanzables, llamadas a funciones vacías, saltos redundantes. Antídoto: ejecución y comparación con el estático; lo que nunca se ejecuta, se ignora.
+
+## 6. Protectores con VM
+
+Themida/VMProtect traducen el código a un bytecode propio con una VM embebida. Desvirtualizar a mano es un proyecto de semanas. Estrategia rentable:
+
+- **comportamiento**: APIs, archivos, red;
+- **huellas**: versión, secciones, cadenas del protector;
+- **transiciones**: puntos donde el bytecode llama a código nativo (ahí se pone el breakpoint).
+
+## 7. Anti-debug y anti-VM
+
+| Técnica | Señal |
+|---|---|
+| `IsDebuggerPresent` | PEB→BeingDebugged |
+| `NtQueryInformationProcess` | `ProcessDebugPort`, `DebugFlags` |
+| `ptrace(PTRACE_TRACEME)` | fallo si ya está trazado |
+| `rdtsc` | saltos de tiempo |
+| Artefactos VM | `VBoxGuest`, `vmware`, MAC de VM |
+
+Se documentan; no se derrotan en este curso.
+
+## 8. Entropía y detección
+
+- Entropía por sección: >7,2 bits/byte sugiere compresión o cifrado.
+- Secciones con nombre raro o tamaño desproporcionado.
+- Imports mínimos (solo `LoadLibrary`/`GetProcAddress`).
+- `strings` con muy poco texto legible.
+
+Ninguna señal basta sola; juntas describen un empaquetado con alta probabilidad.
 
 ## Laboratorio guiado
 
-1. Empaqueta tu propio binario con `upx -9` y compara secciones, entropía y tamaño.
-2. Desempaquétalo a mano en x64dbg: breakpoint, OEP, dump con Scylla, rebuild de IAT, verificación.
-3. Escribe un binario propio con flattening simple (dispatcher + switch) y otro con 20 cadenas cifradas; reconstruye la lógica.
-4. Añade un predicado opaco y explica cómo lo romperías.
-5. Ejecuta `upx -d` sobre el mismo binario y compara el resultado con tu volcado manual.
-6. Tabla final: técnica → huella → herramienta → coste de análisis.
+1. Empaqueta tu binario con `upx -9`; compara secciones, entropía y tamaño.
+2. Localiza `UPX0`/`UPX1` y explica qué contiene cada una.
+3. Desempaqueta a mano: breakpoint en `VirtualProtect`, OEP, dump con Scylla, rebuild, verificación.
+4. Repite con el **ESP trick** y compara cuál es más rápido.
+5. `upx -d` sobre el mismo binario: compara el resultado con tu volcado manual (diff de secciones).
+6. Escribe un binario con flattening simple y otro con 20 cadenas cifradas; reconstruye la lógica.
+7. Añade un predicado opaco y demuestra con gdb qué rama se toma siempre.
+8. Tabla final: técnica → huella → herramienta → coste de análisis.
 
 ## Ejercicios
 
@@ -77,23 +140,25 @@ Themida/VMProtect traducen el código a un bytecode propio interpretado por una 
 3. Diseña un predicado opaco y su antídoto.
 4. ¿Cuándo merece la pena desvirtualizar y cuándo no?
 5. ¿Qué aporta el OEP al informe?
+6. ¿Por qué `upx -d` puede fallar en un binario empaquetado con UPX?
 
 ### Soluciones
 
-1. Comprime el código: entropía alta y cadenas del stub en lugar de las originales.
-2. El código del stub se ejecuta antes de `main`; hay que poner el breakpoint ahí.
-3. `(x*x + x) % 2 == 0` siempre cierto; antídoto: evaluar con un valor concreto.
-4. Solo si el objetivo está dentro de la VM y no hay otra vía; casi nunca.
-5. Es la prueba de que el volcado es el binario real, no el stub.
+1. El código comprimido eleva la entropía y oculta las cadenas originales.
+2. El stub se ejecuta antes de `main`; el breakpoint debe ir en el callback.
+3. `(x*x + x) % 2 == 0`; antídoto: evaluar con un valor concreto.
+4. Solo si el objetivo está dentro de la VM y no hay otra vía.
+5. Prueba de que el volcado es el binario real, no el stub.
+6. Porque el stub fue modificado (protección o cabecera alterada).
 
 ## Autoevaluación
 
 1. **¿Qué es el stub?** → Código que descomprime y salta al original.
 2. **¿Qué es flattening?** → Convertir el flujo en máquina de estados con dispatcher.
-3. **¿Por qué la VM de un protector es cara?** → Hay que interpretar su ISA; el retorno es bajo frente al análisis de comportamiento.
-4. **¿Qué revela la entropía?** → Compresión o cifrado, no necesariamente malware.
-5. **¿Qué se documenta de un anti-debug?** → Su presencia, su técnica y su efecto, no su bypass.
-6. **¿Qué valida un volcado correcto?** → Que el binario reconstruido ejecuta y conserva imports coherentes.
+3. **¿Por qué la VM de un protector es cara?** → Hay que interpretar su ISA.
+4. **¿Qué revela la entropía?** → Compresión o cifrado.
+5. **¿Qué se documenta de un anti-debug?** → Presencia, técnica y efecto.
+6. **¿Qué valida un volcado correcto?** → Que ejecuta y conserva imports coherentes.
 
 ## Checklist de dominio
 
@@ -107,13 +172,13 @@ Themida/VMProtect traducen el código a un bytecode propio interpretado por una 
 
 | Tarea | Horas |
 |---|---|
-| Teoría de empaquetado y ofuscación | 2 |
-| UPX y desempaquetado manual | 4 |
-| Flattening y cadenas cifradas | 2 |
+| Taxonomía y UPX | 2 |
+| OEP e IAT | 4 |
+| Flattening y predicados | 2 |
 | Tabla e informe | 1 |
 
 ## Fuentes
 
 - UPX (GPL), Scylla, Detect It Easy, Ghidra (Apache-2.0).
-- Literatura primaria de ofuscación (Collberg & Thomborson): **PENDIENTE DE VERIFICAR** disponibilidad y licencia.
+- Literatura primaria de ofuscación (Collberg & Thomborson): **PENDIENTE DE VERIFICAR**.
 - Contenido original bajo CC BY-NC-SA 4.0.
