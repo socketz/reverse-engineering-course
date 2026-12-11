@@ -1,0 +1,49 @@
+# Plan de implementación por fases
+
+El curso se escribe por fases publicables: cada una deja el sitio coherente y verificable. Esta página es el estado real, no una promesa: lo marcado como hecho está en `master` y desplegado.
+
+## Criterio de una fase terminada
+
+- Todas sus páginas pasan `python3 scripts/check_docs.py`.
+- `python3 scripts/check_nav.py` sin errores.
+- Build de GitHub Actions en verde.
+- Cada comando publicado se ha ejecutado y su salida está pegada.
+
+## Estado
+
+| Fase | Contenido | Páginas | Estado |
+|---|---|---|---|
+| F0 | Herramientas: `sync_nav.py`, `check_docs.py`, reglas editoriales | — | Hecho |
+| F1 | Piloto: artefacto `calc` y 02/01 registros y flags | 2 | Hecho |
+| F2 | Módulo 02: datos, control, ABI SysV, ABI Win64 | 3 | Hecho |
+| F3 | Módulo 02: marcos de pila, C→asm, 32 bits, ejercicios | 4 | Pendiente |
+| F4 | Talleres T1–T4 (YARA/Sigma, Ghidra, informe, payloads) | 7 | Hecho |
+| F5 | Módulo 01: memoria, tipos, stack, heap, ELF, PE, compilación | 8 | Pendiente |
+| F6 | Módulo 04: procesos, hilos, memoria virtual, syscalls, kernel, carga, observabilidad, protecciones | 8 | Pendiente |
+| F7 | Módulo 00: laboratorio, shell, legalidad, método | 4 | Pendiente |
+| F8 | Módulos 06 y 07: herramientas y reversing guiado | 14 | Pendiente |
+| F9 | Módulos 03 y 05: ARM y lenguajes | 13 | Pendiente |
+| F10 | Módulos 08.1, 08.2, 09, 10 | 23 | Pendiente |
+| F11 | Módulos 11.1–11.3, 12, 13 | 28 | Pendiente |
+| F12 | Capstone, pistas, anexos, glosario, QA final | 15 | Pendiente |
+
+## Orden y dependencias
+
+F3 cierra el módulo 02 y desbloquea F5 y F6, que son la base de todo lo demás. F7 (nivelación) puede escribirse en paralelo porque no depende de contenido técnico, solo del entorno. A partir de F8 el orden importa menos: cada módulo usa lo anterior, pero las páginas son independientes entre sí.
+
+Las fases de contenido grande (F9–F11) se dividen por módulo, no por número de páginas: un módulo terminado vale más que diez empezados.
+
+## Qué falta en cada módulo
+
+Los módulos con una sola página muestran solo «Portada» en el menú. Eso no es un fallo de navegación: es contenido que aún no existe. La jerarquía ya está preparada para cuando llegue.
+
+## Estimación
+
+Cada página cuesta entre 3 y 6 horas reales: escribir, ejecutar los comandos, pegar la salida, corregir el texto y validar. Las 110 páginas del plan completo son 400–600 horas. Las fases 0–4 (lo hecho) son unas 70.
+
+## Cómo se revisa una fase
+
+1. `python3 scripts/check_docs.py docs/<módulo>`
+2. `python3 scripts/check_nav.py`
+3. `git push` y comprobar el run de Actions.
+4. Leer una página en frío y seguirla solo con los comandos.
