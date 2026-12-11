@@ -307,7 +307,7 @@ Toma 6 secuencias de bytes de un binario propio (`objdump -s`), decodifícalas c
 
 ## Fuentes
 
-- [R06 Jorgensen, *x86-64 Assembly Language Programming with Ubuntu*](https://eng.libretexts.org/Bookshelves/Computer_Science/Programming_Languages/x86-64_Assembly_Language_Programming_with_Ubuntu_(Jorgensen)) — licencia **PENDIENTE DE VERIFICAR**; se enlaza y se resume, no se traduce.
+- [R06 Jorgensen, *x86-64 Assembly Language Programming with Ubuntu*](https://eng.libretexts.org/Bookshelves/Computer_Science/Programming_Languages/x86-64_Assembly_Language_Programming_with_Ubuntu_(Jorgensen)) — **CC BY-NC-SA 4.0** (verificado); traducible con atribución a Ed Jorgensen y ShareAlike.
 - [R07 0xAX/asm](https://github.com/0xAX/asm) (CC BY-NC-SA 4.0) — ampliación opcional; su traducción va en el Nivel 2.
 - Manuales de Intel y AMD: referencia de semántica de flags (**verificar licencia de redistribución**).
 - [R01 mytechnotalent/Reverse-Engineering](https://github.com/mytechnotalent/Reverse-Engineering) (Apache-2.0) — recorrido práctico.

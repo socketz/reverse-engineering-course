@@ -18,11 +18,12 @@ Solo se traduce lo que la licencia autoriza, y cada página lo dice al principio
 |---|---|---|---|
 | [R24 · RISC-V Assembly Manual](r24-riscv/registros.md) | CC BY 4.0 | Apartado de registros y ABI | ✅ publicado |
 | [R01 · RP2350 ARM ASM](rp2350-arm/cap-08.md) | Apache-2.0 | Capítulo 8: inmediatos y movimiento | ✅ publicado |
+| [R06 · Jorgensen, x86-64 Assembly](r06-x86-64/que-es-el-ensamblador.md) | CC BY-NC-SA 4.0 | Introducción: qué es y por qué aprenderlo | ✅ publicado |
 | R01 · Reverse-Engineering (resto) | Apache-2.0 | Lecciones de x86-64 y ARM64 | 🚧 siguiente |
 | Microsoft Learn · PE format | CC BY 4.0 | Cabeceras, secciones e imports | 🚧 |
 | Microsoft Learn · WinDbg | CC BY 4.0 | Inicio, símbolos, `!analyze` | 🚧 |
 | R04 · game-hacking | Unlicense | Anotaciones propias del repo | 🚧 |
-| R06 · Jorgensen (LibreTexts) | **PENDIENTE DE VERIFICAR** | Nada hasta confirmar licencia | ⛔ |
+| R06 · Jorgensen (LibreTexts) | CC BY-NC-SA 4.0 (verificado) | Capítulos de registros e instrucciones | 🚧 en curso |
 | R07 · 0xAX/asm | CC BY-NC-SA 4.0 | Curso completo | 🚧 (Nivel 2) |
 | R02 · ghidra-101 | BSD-3 no comercial | Tutoriales | 🚧 (Nivel 2) |
 | R16 · covert channels | **Sin licencia** | Nada: solo enlace | ⛔ |
@@ -40,7 +41,7 @@ Solo se traduce lo que la licencia autoriza, y cada página lo dice al principio
 
 - **R16 (covert channels)**: sin licencia declarada. Todos los derechos reservados. Se enlaza y se explica con palabras propias en el módulo 11.3.
 - **NetAcad, Stallings, JavaRush, Cybrary**: obras propietarias. Solo resumen y cita.
-- **R06 (Jorgensen)**: la licencia de LibreTexts no está confirmada; hasta verificarla, no se adapta.
+- **R06 (Jorgensen)**: verificada CC BY-NC-SA 4.0 el 11/12/2026; ya es traducible con atribución a Ed Jorgensen.
 
 ## Aviso sobre calidad
 
