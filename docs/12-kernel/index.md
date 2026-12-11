@@ -155,19 +155,105 @@ for f in fm.getFunctions(True):
 
 Se ejecuta con `analyzeHeadless <proj> <name> -import driver.sys -postScript ioctls.py` y deja la lista de handlers para el informe.
 
-## Laboratorio guiado
+## Laboratorio guiado (cuatro prácticas)
 
-1. Configura las dos VMs y verifica con `break` en `nt!DbgBreakPoint`.
-2. Carga un driver de ejemplo y localiza `DriverEntry` con `!drvobj Nombre 3`.
-3. Breakpoint en `IRP_MJ_DEVICE_CONTROL`, envía un IOCTL desde un programa propio, inspecciona `!irp` y el buffer.
-4. Desensambla el driver en Ghidra: switch de IOCTL y `CTL_CODE` de cada uno.
-5. Comprueba si valida `SystemBuffer` y qué implica si no (sin explotarlo).
-6. Script headless que liste handlers y constantes; ejecútalo en lote.
-7. Emula una función de descifrado en Unicorn con entradas controladas.
-8. **Linux**: `hola.ko`, carga y descarga; luego un LKM con `ioctl` vulnerable propio.
-9. Depura ese LKM con QEMU `-s -S` y gdb: breakpoint en el `ioctl`, inspección del buffer.
-10. `bpftool prog list` y explicación de qué podría ocultar cada programa.
-11. Informe de 4–6 páginas con la rúbrica del capstone.
+> Todo sobre VMs propias, drivers de ejemplo o drivers escritos por ti. Nada de drivers de terceros ni de sistemas en producción.
+
+### 12.A — Montar y verificar la depuración (3 h)
+
+1. Snapshot de la VM objetivo antes de tocar el arranque.
+2. En la VM (PowerShell como administrador):
+
+   ```text
+   bcdedit /debug on
+   bcdedit /dbgsettings net hostip:192.168.56.1 port:50000 key:1.2.3.4
+   bcdedit /set testsigning on
+   shutdown /r /t 0
+   ```
+
+3. En el host, WinDbg → *File → Attach to kernel → Net*, mismos puerto y clave.
+4. Verifica la conexión:
+
+   ```text
+   break
+   lm
+   !drvobj \Driver\Null 3
+   ```
+
+   Debes ver la pausa y la lista de módulos. Si no conecta: firewall del host, clave distinta, o la VM arrancó sin `debug on`.
+5. Documenta en `labs/12/12A.md`: versiones, clave usada (sin secretos reales), salida de `lm` y tiempo de conexión.
+
+**Entregable:** captura de `lm` con el break activo y la tabla de troubleshooting.
+
+| Síntoma | Causa probable |
+|---|---|
+| «Waiting to reconnect…» | firewall o IP del host |
+| Conecta y no rompe | `debug on` no aplicado |
+| Error de firma al cargar driver | `testsigning` off o Secure Boot activo |
+
+### 12.B — Analizar un driver de ejemplo (6 h)
+
+1. Compila el driver de ejemplo `Echo` (WDK) para x64 en modo test.
+2. Cópialo a la VM, cárgalo con `sc create`/`sc start` o `devcon`.
+3. Localiza su objeto:
+
+   ```text
+   !drvobj Echo 3
+   !devobj <dirección>
+   ```
+
+4. Anota la tabla de dispatch: qué `IRP_MJ_*` implementa y cuáles son `NULL`.
+5. Breakpoint en el handler de `IRP_MJ_DEVICE_CONTROL`:
+
+   ```text
+   bp <driver>!DispatchIoctl
+   g
+   ```
+
+6. Desde un programa propio en C, envía un IOCTL con `DeviceIoControl`. En el breakpoint:
+
+   ```text
+   !irp @rcx
+   dt nt!_IRP @rcx Parameters.DeviceIoControl
+   db poi(@rcx+0x...)
+   ```
+
+7. Repite con tres IOCTL distintos y completa la tabla:
+
+   | IOCTL | Function | Method | Buffer in | Buffer out | ¿Valida? |
+   |---|---|---|---|---|---|
+
+8. Abre el `.sys` en Ghidra, localiza el `switch` y contrasta con la tabla.
+9. **No explotes nada**: si el driver no valida, documéntalo y explica el impacto.
+
+**Entregable:** tabla de IOCTL + informe de 2 páginas con la comparación estático/dinámico.
+
+### 12.C — Driver vulnerable propio y su parche (10 h)
+
+1. Escribe un LKM (o un driver WDM) con un `ioctl` que copie datos de usuario a un buffer de 64 bytes **sin comprobar la longitud**.
+2. Cárgalo en la VM desechable y envía 32, 64 y 256 bytes. Observa qué pasa con 256 (corrupción, `oops`, caída).
+3. Depura con QEMU `-s -S` + gdb (Linux) o WinDbg (Windows): breakpoint en el handler, inspección del buffer y de la pila.
+4. **Parchea**: `if (len > sizeof(buf)) return -EINVAL;` (o el equivalente en WDM con `ProbeForWrite`).
+5. Recompila, recarga y demuestra que la entrada de 256 bytes ahora devuelve error y el sistema sigue vivo.
+6. Documenta el diff y explica qué primitiva había (escritura fuera de límites en pila/pool).
+
+**Entregable:** código vulnerable, parche, diff y evidencia de antes/después.
+
+### 12.D — Detección: módulos y eBPF (5 h)
+
+1. `lsmod`, `/proc/modules`, `sysfs` y `bpftool prog list`: anota qué ves en cada vista.
+2. Escribe un script que compare las tres listas y marque discrepancias (módulo en una y no en otra).
+3. Carga un módulo propio con nombre inocuo y comprueba que aparece en las tres.
+4. Carga un programa eBPF de trazabilidad (`bpftrace -e 'tracepoint:syscalls:sys_enter_openat { printf("%s\n", comm); }'`) y explica por qué no deja módulo.
+5. Redacta 5 formas de ocultar un módulo y **cómo se detectaría cada una** (sin implementarlas).
+
+**Entregable:** script de comparación + tabla ocultación/detección.
+
+### 12.E — Automatización e informe (4 h)
+
+1. Ejecuta el script headless sobre el driver del 12.B y guarda la salida.
+2. Compara la lista de handlers con la obtenida a mano: ¿coinciden?
+3. Informe final de 4–6 páginas con: entorno, método, hallazgos, tabla de IOCTL, parche, limitaciones y declaración ética.
 
 ## Ejercicios
 

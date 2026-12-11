@@ -157,6 +157,16 @@ Se construye **detección**, no evasión. Publicar cómo se detecta algo es leg�
 7. Lee el código de R05 (AGPL): identifica tres técnicas y su propósito; cita licencia.
 8. Informe de 3 páginas: matriz de amenazas, métricas y privacidad.
 
+## Laboratorio 2 — Medir falsos positivos
+
+1. Ejecuta tu `detector.exe` sobre 20 binarios legítimos del sistema (notepad, explorer, tu navegador, tu IDE, `dotnet`, `python`).
+2. Registra: cuántos generan eventos, cuántos serían bloqueados y por qué.
+3. Calcula la tasa: `FP / 1000 ejecuciones` y compárala con el umbral práctico (2 por 1000).
+4. Ajusta una regla que dispare en exceso y vuelve a medir. Documenta el antes/después.
+5. **Variante Linux**: comprueba `cat /proc/sys/kernel/yama/ptrace_scope`, intenta `ptrace` sobre un proceso ajeno y explica el resultado; luego añade `seccomp` a un programa propio y verifica qué syscall se bloquea.
+
+**Entregable:** tabla de 20 binarios con eventos y FP, más el ajuste de una regla y la evidencia de Yama/seccomp.
+
 ## Ejercicios
 
 1. ¿Por qué `IsDebuggerPresent` es trivial de evadir y aun así se usa?

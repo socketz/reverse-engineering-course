@@ -115,6 +115,19 @@ Gran parte del catálogo corre en Linux vía **Proton**, que traduce Win32 a sys
 
 > Todo el laboratorio es single-player y offline sobre un juego libre. No se conecta a servidores, no se distribuye nada y no se modifica el cliente de nadie.
 
+## Laboratorio 2 — Del hallazgo a la detección
+
+1. Coge la cadena de punteros del laboratorio anterior y responde: ¿qué **señal** produce esa manipulación?
+2. Propón tres detecciones, una por familia:
+   - integridad (hash de `.text` antes/después);
+   - servidor (validación de un valor que el cliente no debería decidir);
+   - estadística (distribución de valores imposibles).
+3. Implementa la más barata: un script que compare el hash de la sección `.text` con el esperado y registre el resultado.
+4. Evalúa su coste: tiempo de ejecución y falsos positivos sobre el juego recién instalado.
+5. Escribe la conclusión: ¿qué detección aporta más por euro invertido?
+
+**Entregable:** tabla de tres detecciones con coste, cobertura y FP estimados, y el script de integridad funcionando.
+
 ## Ejercicios
 
 1. ¿Por qué una dirección encontrada cambia tras reiniciar, pero la cadena de offsets no?
