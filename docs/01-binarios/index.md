@@ -210,4 +210,6 @@ En Ghidra la base es la que fijes al importar; en x64dbg, la que veas en *Symbol
 - Especificación ELF (Linux Foundation / `refspecs`) — **URL exacta PENDIENTE DE VERIFICAR**.
 - [R01 mytechnotalent/Reverse-Engineering](https://github.com/mytechnotalent/Reverse-Engineering) (Apache-2.0), lecciones de introducción a binarios: resumen propio, sin traducción literal en esta página.
 - [R06 · Tamaños de datos y su equivalente en C](../traducciones/r06-x86-64/tamanos-de-datos.md) — traducción de la sección 2.2 de Jorgensen.
+- [R06 · Representación de datos](../traducciones/r06-x86-64/representacion-de-datos.md) — enteros, complemento a dos, IEEE 754 y ASCII (cap. 3).
+- [R06 · Formato de programa](../traducciones/r06-x86-64/formato-de-programa.md) — `.data`, `.bss`, `.text` y `equ` (cap. 4).
 - Contenido original del curso bajo CC BY-NC-SA 4.0.
