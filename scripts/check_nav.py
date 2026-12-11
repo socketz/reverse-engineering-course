@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
-"""Comprueba coherencia entre mkdocs.yml y docs/SUMMARY.md, y que los enlaces
-internos existan. Sin dependencias externas: se ejecuta en CI antes del build.
+"""Comprueba la coherencia de la navegación y los enlaces internos.
+
+- `mkdocs.yml` y `docs/SUMMARY.md` los genera `scripts/sync_nav.py` a partir del
+  árbol; aquí se verifica que cubren las mismas páginas, en el mismo orden, y
+  que ningún Markdown se queda fuera.
+- Comprueba también que los enlaces relativos existen y que los ficheros de
+  configuración de GitBook están donde deben.
 
 Uso: python scripts/check_nav.py
 Sale con código 1 si hay cualquier problema.
@@ -16,16 +21,25 @@ DOCS = ROOT / "docs"
 MKDOCS = ROOT / "mkdocs.yml"
 SUMMARY = DOCS / "SUMMARY.md"
 
-NAV_ITEM = re.compile(r'^(\s*)- "(.*)":\s*(\S*)\s*$')
+NAV_ITEM = re.compile(r'^\s*- "(.*)":\s*(\S*)\s*$')
 SUMMARY_ITEM = re.compile(r"^\s*\*\s*\[(.*?)\]\((.*?)\)\s*$")
 MD_LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 
 errors: list[str] = []
-warnings: list[str] = []
 
 
-def parse_nav() -> list[tuple[str, str]]:
-    items: list[tuple[str, str]] = []
+def dedupe(items: list[str]) -> list[str]:
+    seen: set[str] = set()
+    out: list[str] = []
+    for x in items:
+        if x not in seen:
+            seen.add(x)
+            out.append(x)
+    return out
+
+
+def parse_nav() -> list[str]:
+    paths: list[str] = []
     in_nav = False
     for raw in MKDOCS.read_text(encoding="utf-8").splitlines():
         if raw.strip() == "nav:":
@@ -33,41 +47,25 @@ def parse_nav() -> list[tuple[str, str]]:
             continue
         if in_nav:
             if raw and not raw.startswith(" "):
-                break  # siguiente clave de primer nivel
+                break
             m = NAV_ITEM.match(raw)
-            if m:
-                if m.group(3):
-                    items.append((m.group(2), m.group(3)))
-                else:
-                    items.append((m.group(2), ""))  # sección
-    return items
+            if m and m.group(2):
+                paths.append(m.group(2))
+    return dedupe(paths)
 
 
-def parse_summary() -> list[tuple[str, str]]:
-    items: list[tuple[str, str]] = []
+def parse_summary() -> list[str]:
+    paths: list[str] = []
     for raw in SUMMARY.read_text(encoding="utf-8").splitlines():
-        if raw.startswith("## "):
-            items.append((raw[3:].strip(), ""))
-            continue
         m = SUMMARY_ITEM.match(raw)
         if m:
-            items.append((m.group(1).strip(), m.group(2).strip()))
-    return items
-
-
-def check_nav_files(items: list[tuple[str, str]]) -> None:
-    for title, path in items:
-        if not path:
-            continue
-        target = DOCS / path
-        if not target.exists():
-            errors.append(f"nav/SUMMARY apunta a un archivo inexistente: {path} ({title})")
+            paths.append(m.group(2).strip())
+    return dedupe(paths)
 
 
 def check_links() -> None:
     for md in sorted(DOCS.rglob("*.md")):
-        text = md.read_text(encoding="utf-8")
-        for link in MD_LINK.findall(text):
+        for link in MD_LINK.findall(md.read_text(encoding="utf-8")):
             if link.startswith(("http://", "https://", "mailto:", "#", "tel:")):
                 continue
             target = link.split("#", 1)[0]
@@ -77,8 +75,7 @@ def check_links() -> None:
             if target.endswith("/"):
                 resolved = resolved / "index.md"
             if not resolved.exists():
-                rel = md.relative_to(DOCS)
-                errors.append(f"enlace roto en {rel}: {link}")
+                errors.append(f"enlace roto en {md.relative_to(DOCS)}: {link}")
 
 
 def main() -> int:
@@ -90,18 +87,26 @@ def main() -> int:
     summary = parse_summary()
 
     if nav != summary:
-        errors.append("mkdocs.yml (nav) y docs/SUMMARY.md no coinciden")
-        max_len = max(len(nav), len(summary))
-        for i in range(max_len):
-            a = nav[i] if i < len(nav) else None
-            b = summary[i] if i < len(summary) else None
+        errors.append("nav y SUMMARY cubren páginas distintas o en distinto orden")
+        for i, (a, b) in enumerate(zip(nav, summary)):
             if a != b:
                 errors.append(f"  posición {i}: nav={a} summary={b}")
+                break
+        if len(nav) != len(summary):
+            errors.append(f"  nav tiene {len(nav)} páginas y SUMMARY {len(summary)}")
 
-    check_nav_files(nav)
+    listed = set(nav)
+    on_disk = {
+        p.relative_to(DOCS).as_posix()
+        for p in DOCS.rglob("*.md") if p.name != "SUMMARY.md"
+    }
+    for missing in sorted(on_disk - listed):
+        errors.append(f"página fuera de la navegación: {missing}")
+    for extra in sorted(listed - on_disk):
+        errors.append(f"la navegación apunta a un fichero inexistente: {extra}")
+
     check_links()
 
-    # comprobación de .gitbook.yaml: vive en el directorio del espacio (docs/)
     gb = DOCS / ".gitbook.yaml"
     if not gb.exists():
         errors.append("no existe docs/.gitbook.yaml")
@@ -113,22 +118,16 @@ def main() -> int:
             if key not in gb_text:
                 errors.append(f"docs/.gitbook.yaml no contiene {key}")
 
-    # coherencia con el mapeo de sitio de GitBook
     site_cfg = ROOT / "gitbook-docs.yaml"
     if not site_cfg.exists():
         errors.append("no existe gitbook-docs.yaml")
-    else:
-        sc = site_cfg.read_text(encoding="utf-8")
-        if "directory: ./docs" not in sc:
-            errors.append("gitbook-docs.yaml no mapea ./docs")
+    elif "directory: ./docs" not in site_cfg.read_text(encoding="utf-8"):
+        errors.append("gitbook-docs.yaml no mapea ./docs")
 
-    for w in warnings:
-        print(f"AVISO: {w}")
     for e in errors:
         print(f"ERROR: {e}")
 
-    total = sum(1 for _, p in nav if p)
-    print(f"nav: {total} páginas · enlaces comprobados en {len(list(DOCS.rglob('*.md')))} archivos")
+    print(f"nav: {len(nav)} páginas · {len(on_disk)} ficheros Markdown")
     if errors:
         print(f"FALLO: {len(errors)} problema(s)")
         return 1
