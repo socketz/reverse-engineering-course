@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -O0 -g -no-pie -fno-pie -Wall
 
-all: calc probe calc_long insn control
+all: calc probe calc_long insn control args
 
 calc: calc.c
 	$(CC) $(CFLAGS) calc.c -o calc
@@ -18,5 +18,8 @@ insn: insn.c
 control: control.c
 	$(CC) $(CFLAGS) control.c -o control
 
+args: args.c
+	$(CC) $(CFLAGS) args.c -o args
+
 clean:
-	rm -f calc probe calc_long insn control control_o2
+	rm -f calc probe calc_long insn control control_o2 args args_o2

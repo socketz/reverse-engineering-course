@@ -33,3 +33,5 @@ labs/calc/insn
 labs/calc/insn_o2
 labs/calc/control
 labs/calc/control_o2
+labs/calc/args
+labs/calc/args_o2
