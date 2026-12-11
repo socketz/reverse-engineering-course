@@ -47,7 +47,8 @@ def check(path: Path) -> list[str]:
     errs: list[str] = []
 
     if "<!-- stub -->" in text:
-        if not text.startswith("# ") or "](" not in text:
+        has_h1 = any(l.startswith("# ") for l in text.splitlines())
+        if not has_h1 or "](" not in text:
             errs.append("stub sin H1 o sin enlace")
         return errs
 
@@ -115,7 +116,12 @@ def check(path: Path) -> list[str]:
 
 
 def main() -> int:
-    targets = [Path(a) for a in sys.argv[1:]] or sorted(DOCS.rglob("*.md"))
+    targets: list[Path] = []
+    for a in sys.argv[1:]:
+        pa = Path(a)
+        targets.extend(sorted(pa.rglob("*.md")) if pa.is_dir() else [pa])
+    if not targets:
+        targets = sorted(DOCS.rglob("*.md"))
     targets = [p for p in targets if p.name != "SUMMARY.md"]
     bad = 0
     for p in targets:
