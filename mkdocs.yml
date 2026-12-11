@@ -70,7 +70,7 @@ nav:
       - "02 · Arquitectura x86/x64": 02-x86-64/index.md
       - "02 · Registros y flags: cómo viajan los datos dentro de un binario": 02-x86-64/01-registros-y-flags.md
       - "02 · Instrucciones de datos: `mov`, `lea` y corchetes": 02-x86-64/02-instrucciones-datos.md
-      - "02 · Instrucciones de control": 02-x86-64/03-instrucciones-control.md
+      - "02 · Instrucciones de control: `cmp`, saltos, bucles y `switch`": 02-x86-64/03-instrucciones-control.md
       - "02 · ABI SysV": 02-x86-64/04-abi-sysv.md
       - "02 · ABI Win64": 02-x86-64/05-abi-win64.md
       - "02 · Marcos de pila": 02-x86-64/06-marcos-de-pila.md
