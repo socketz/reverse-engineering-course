@@ -25,6 +25,7 @@ Solo se ataca **lo que la plataforma pone a tu disposición**. Nunca sistemas re
 |---|---|---|
 | [pwnable.kr](https://pwnable.kr/) | Retos clásicos por dificultad, acceso por SSH | Principiante → intermedio |
 | [pwnable.tw](https://pwnable.tw/) | Explotación real: heap, format strings, mitigaciones | Intermedio → avanzado |
+| [pwnable.xyz](https://pwnable.xyz/) | Pwnables para principiantes, con binarios pequeños | Principiante |
 | [pwn.college](https://pwn.college/) (módulos de memoria) | Explotación con verificación automática | Avanzado |
 
 Estos son los que encajan con el **taller T0** y con la **pista P2**. Los retos de pwnable.kr son antiguos: si algo no compila en tu VM, documenta el entorno en vez de pelearte con él.
@@ -35,6 +36,8 @@ Estos son los que encajan con el **taller T0** y con la **pista P2**. Los retos 
 |---|---|---|
 | [crackmes.one](https://crackmes.one/) | Crackmes de dificultad variable, con licencia por autor | Principiante → avanzado |
 | [Flare-On](https://flare-on.com/) | Reto anual de reversing de Mandiant/Google, con retos de malware y ofuscación | Avanzado |
+| [Challenges.re](https://challenges.re/) | Retos de reversing de Dennis Yurichev, de triviales a muy duros | Intermedio → avanzado |
+| [Reversing.kr](http://reversing.kr/) | Cracking y reversing clásico, por entornos | Intermedio |
 | [Hack The Box Academy](https://academy.hackthebox.com/) | Rutas guiadas con módulos de reversing y análisis | Intermedio → avanzado |
 | [pwn.college](https://pwn.college/) (módulos de RE) | Retos de desensamblado y análisis | Intermedio |
 
