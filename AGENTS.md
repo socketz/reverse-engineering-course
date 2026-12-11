@@ -115,3 +115,16 @@ Antes de cada commit: `check_nav.py` en verde. Si hay PyPI disponible, además `
 - Pendientes de verificar: licencia de R08 (freeCodeCamp), licencia por curso de OST2 y precios orientativos de la pista P7.
 - R06 (Jorgensen) confirmada como CC BY-NC-SA 4.0: traducible con atribución.
 - El sitio **no se ha construido con `mkdocs build --strict`** en el contenedor de desarrollo (sin acceso a PyPI); sí se valida con `check_nav.py`. El workflow de GitHub Actions ejecuta el build real.
+
+## Reglas de escritura (v2, walkthrough)
+
+Toda página de concepto es un **walkthrough** sobre un binario que el lector ejecuta:
+
+- Estructura obligatoria: `## Paso N — …` consecutivos (mínimo 5), cada uno con un bloque de comandos, `**Qué deberías ver.**` con la salida real en bloque `text`, lectura de esa salida, experimento y `**Checkpoint.**`.
+- Secciones obligatorias: `## Ejercicios`, `## Respuestas a los checkpoints`, `## Para profundizar`, `## Fuentes`.
+- Prohibido escribir «se explica en el módulo X», «como vimos», «en resumen» o equivalentes: si un término aparece, se define ahí mismo.
+- Párrafos de 4 frases como máximo; una idea por párrafo; máximo 2 tablas y 2 avisos por página.
+- Longitud: 1.800–3.500 palabras por página de concepto; 450–800 por portada de módulo.
+- Las traducciones no viven en `docs/traducciones/`: se integran en la página del módulo con un bloque `> **Procedencia.**` al pie.
+- Antes de cada commit de contenido: `python3 scripts/check_docs.py <páginas>` → `N OK · 0 con fallos`.
+- Navegación: nunca editar `nav:` ni `SUMMARY.md` a mano; ejecutar `python3 scripts/sync_nav.py`.
