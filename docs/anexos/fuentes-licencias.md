@@ -54,6 +54,7 @@ Cada recurso conserva **su** licencia. La columna «¿Traducir?» indica si el c
 | R36 | [pwnable.tw](https://pwnable.tw/) | Plataforma (términos propios) | Solo enlace | P2 |
 | R37 | [CTF Sites](https://ctfsites.github.io/) | Sin licencia declarada | Solo enlace | práctica |
 | R38 | [CTF Field Guide](https://pwnlab.org/ctfguide.html) | Sin licencia declarada | Solo enlace | práctica |
+| R39–R49 | [Plataformas de práctica](plataformas-practica.md): ROP Emporium, Microcorruption, OverTheWire, Root-Me, picoCTF, CTFtime, Google CTF, Flare-On, HTB Academy, CyberDefenders, TryHackMe | Términos propios de cada plataforma | Solo enlace y práctica; no se copian retos ni se redistribuyen flags | 07, T0, 13, P2, P6 |
 
 > `ost2.com` **no** es OpenSecurityTraining2: es otro proveedor, con licencias de pago. La fuente correcta es `ost2.fyi`.
 
