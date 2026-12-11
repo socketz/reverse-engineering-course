@@ -1,0 +1,43 @@
+CC = gcc
+CFLAGS = -O0 -g -no-pie -fno-pie -Wall
+
+all: calc probe calc_long insn control args frame patterns ejercicios
+
+calc: calc.c
+	$(CC) $(CFLAGS) calc.c -o calc
+
+probe: probe.c suma.S
+	$(CC) $(CFLAGS) probe.c suma.S -o probe
+
+calc_long: calc_long.c
+	$(CC) $(CFLAGS) calc_long.c -o calc_long
+
+insn: insn.c
+	$(CC) $(CFLAGS) insn.c -o insn
+
+control: control.c
+	$(CC) $(CFLAGS) control.c -o control
+
+args: args.c
+	$(CC) $(CFLAGS) args.c -o args
+
+frame: frame.c
+	$(CC) $(CFLAGS) frame.c -o frame
+
+patterns: patterns.c
+	$(CC) $(CFLAGS) patterns.c -o patterns
+
+conv32: conv.c
+	$(CC) -m32 $(CFLAGS) conv.c -o conv32
+
+conv_win.exe: conv_win.c
+	i686-w64-mingw32-gcc $(CFLAGS) conv_win.c -o conv_win.exe
+
+conv_this.exe: conv_thiscall.cpp
+	i686-w64-mingw32-g++ $(CFLAGS) conv_thiscall.cpp -o conv_this.exe
+
+ejercicios: ejercicios.c
+	$(CC) $(CFLAGS) ejercicios.c -o ejercicios
+
+clean:
+	rm -f calc probe calc_long insn control control_o2 args args_o2 frame patterns patterns_o2 ejercicios conv32 conv_win.exe conv_this.exe
