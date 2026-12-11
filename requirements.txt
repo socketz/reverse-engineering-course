@@ -1,2 +1,4 @@
-# Versión fijada y comprobada en PyPI el 10 de diciembre de 2026.
-mkdocs-material==9.8.2
+# Sin pin exacto a propósito: si una versión concreta desaparece o el entorno
+# tiene otra disponible, el despliegue no debe romperse. El build real corre en
+# GitHub Actions, que instala la última 9.x.
+mkdocs-material>=9.5,<10

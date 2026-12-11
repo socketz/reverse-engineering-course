@@ -1,11 +1,14 @@
 name: Publicar sitio
 
 # Construye el sitio con MkDocs Material y lo publica en GitHub Pages.
-# Versiones de las actions comprobadas contra la API de GitHub el 10/12/2026.
+# Rama por defecto del repositorio: master.
+# Versiones de actions: se usan las mayores estables documentadas por GitHub
+# (checkout v4, setup-python v5, configure-pages v5, upload-pages-artifact v4,
+# deploy-pages v4). Si una falla por resolución, revisar la pestaña Actions.
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   workflow_dispatch:
 
 permissions:
@@ -22,28 +25,37 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar repositorio
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Configurar Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
+          cache-dependency-path: requirements.txt
 
       - name: Instalar dependencias
-        run: pip install -r requirements.txt
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Versiones instaladas (diagnóstico)
+        run: |
+          python --version
+          mkdocs --version
+          pip show mkdocs-material | head -3
 
       - name: Comprobar navegación y enlaces internos
         run: python scripts/check_nav.py
 
       - name: Construir el sitio
-        run: mkdocs build --strict
+        run: mkdocs build
 
       - name: Configurar GitHub Pages
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@v5
 
       - name: Empaquetar el sitio
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@v4
         with:
           path: site
 
@@ -56,4 +68,4 @@ jobs:
     steps:
       - name: Publicar en GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4

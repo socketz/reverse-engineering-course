@@ -21,10 +21,10 @@ Las instrucciones completas están en **AGENTS.md** (importado arriba). Este arc
 3. **Comprueba los fences** al escribir bloques anidados: usa cuatro backticks para el bloque exterior.
 4. **Respeta el glosario** (`docs/anexos/glosario.md`): «stack» → pila; «heap», «exploit», «hook» y «shellcode» se mantienen en inglés.
 5. **No reformatees** tablas ni listas existentes: los diffs grandes dificultan la revisión.
-6. **Commits** en castellano, imperativos, sin punto final; empuja a `main` y `master`.
+6. **Commits** en castellano, imperativos, sin punto final; empuja a `master`.
 
 ## Pendientes conocidos
 
-- `.gitbook.yaml` debería moverse a `docs/.gitbook.yaml` con `root: ./` (hoy está en la raíz con `root: ./docs/`).
+- `.gitbook.yaml` ya está en `docs/.gitbook.yaml` con `root: ./`; no moverlo a la raíz.
 - Licencias por confirmar: R06 (LibreTexts), R08 (freeCodeCamp), cursos de OST2.
 - Contenido redactado: módulos 00–05. Siguiente: 06 (herramientas) y 07 (reversing guiado).
