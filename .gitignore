@@ -35,3 +35,9 @@ labs/calc/control
 labs/calc/control_o2
 labs/calc/args
 labs/calc/args_o2
+
+# Laboratorio de payloads
+labs/payload/hello
+labs/payload/loader
+labs/payload/payload.bin
+labs/payload/payload_blob.h
