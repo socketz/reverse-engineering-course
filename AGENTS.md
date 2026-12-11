@@ -86,6 +86,8 @@ Antes de cada commit: `check_nav.py` en verde. Si hay PyPI disponible, además `
 - Rama única: **`master`** (es la rama por defecto y la que GitBook sincroniza). No crear `main`.
 - Mensajes de commit en castellano, imperativos y sin punto final: `Contenido: módulos 06 y 07`, `Fix: enlace roto en anexos`.
 - No se commitean `site/`, `.venv/` ni secretos. El `.gitignore` ya los cubre.
+- **GitBook empuja commits propios** a `master` (`GITBOOK-SITE: Changes to …`). Antes de empujar, `git pull --rebase`; no reescribir ni revertir esos commits.
+- `gitbook-docs.yaml` lo mantiene GitBook: puede quitar comentarios y reordenar claves. No pelearse con él.
 - No reescribir historia ni forzar push sin permiso.
 
 ## 8. Seguridad y ética (bloqueante)
