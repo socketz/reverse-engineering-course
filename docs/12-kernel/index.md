@@ -306,6 +306,7 @@ Se ejecuta con `analyzeHeadless <proj> <name> -import driver.sys -postScript ioc
 - Microsoft Learn: WDK, depuración de kernel, `CTL_CODE` (CC BY 4.0).
 - `microsoft/Windows-driver-samples` — **licencia PENDIENTE DE VERIFICAR**.
 - [HackSysExtremeVulnerableDriver](https://github.com/hacksysteam/HackSysExtremeVulnerableDriver) — **GPL-3.0**; se usa como binario de práctica en VM, no se copia código.
+- [Plataformas de práctica: sección Windows](../anexos/plataformas-practica.md) — Windows Internals CTF y retos de kernel.
 - OpenSecurityTraining2 — **licencia por curso PENDIENTE DE VERIFICAR**.
 - Documentación del kernel de Linux: ftrace, kprobes, eBPF.
 - Contenido original bajo CC BY-NC-SA 4.0.

@@ -218,4 +218,5 @@ Se construye **detección**, no evasión. Publicar cómo se detecta algo es leg�
 - [R05 UltimateAntiCheat](https://github.com/AlSch092/UltimateAntiCheat) (AGPL-3.0): lectura; el código no se incorpora.
 - Microsoft Learn: `ObRegisterCallbacks`, protección de proceso, ETW (CC BY 4.0; **verificar página**).
 - Documentación del kernel de Linux: seccomp, Yama, IMA, eBPF LSM.
+- [Plataformas de práctica: sección Windows](../anexos/plataformas-practica.md) — incluido un reto de anti-cheat en kernel.
 - Contenido original bajo CC BY-NC-SA 4.0.

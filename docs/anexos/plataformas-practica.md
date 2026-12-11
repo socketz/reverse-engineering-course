@@ -62,6 +62,30 @@ El curso también cubre análisis de malware y DFIR, así que dos plataformas de
 | [CyberDefenders](https://cyberdefenders.org/) | Retos de análisis forense y triaje de incidentes | Intermedio |
 | [TryHackMe](https://tryhackme.com/) | Rutas guiadas de fundamentos, malware y SOC | Principiante → intermedio |
 
+## Windows: internals y explotación
+
+El curso es Windows-first en varios módulos, así que conviene practicar ahí también. Estos recursos son específicos de Windows y encajan en 04, 10, 12 y P2.
+
+### Para aprender
+
+| Recurso | Qué aporta | Nivel |
+|---|---|---|
+| [Windows Internals CTF](https://samsclass.info/126/WI2021.htm) | Laboratorios y retos de internals de Windows (procesos, memoria, objetos), con material docente | Intermedio |
+| [WinPwn](https://github.com/leesh3288/WinPwn) | Seminario y referencias de explotación en Windows: heap, kernel, mitigaciones | Avanzado |
+
+### Retos concretos (repos públicos)
+
+| Reto | Tema | Dónde encaja |
+|---|---|---|
+| [HFSAntiCheat](https://bitbucket.org/ptr-yudai/writeups-2023/src/master/Midnight_Sun_CTF_Finals/hfsanticheat/) | Kernel + anti-cheat: el caso más cercano a este curso | 10, 12 |
+| [ProcessFlipper](https://github.com/project-sekai-ctf/sekaictf-2024/tree/main/pwn/process-flipper) | Kernel, manipulación de procesos | 12, P2 |
+| [pe_analysis](https://github.com/epicleet/write-ups/tree/master/2021/Pwn2Win/pwn-pe_analysis/deploy) | Formato PE, análisis de binario | 01, 06 |
+| [MichaelStorage](https://github.com/scwuaptx/CTF/tree/master/2020-writeup/hitcon/MichaelStorage) | Segment heap en modo usuario | P2 |
+| [Lucifer](https://github.com/scwuaptx/CTF/tree/master/2020-writeup/hitcon/lucifer) | Segment heap en kernel | 12, P2 |
+| [BitmapManager](https://github.com/j00ru/ctf-tasks/tree/master/Dragon%20CTF%202020/BitmapManager) | Kernel, gestión de objetos | 12 |
+
+**Cómo usarlos**: clona el reto, lee el enunciado y intenta resolverlo **antes** de abrir el writeup. Los writeups enlazados están para después, no para empezar. Todo en VM con snapshot: son binarios y drivers reales, no juguetes.
+
 ## Qué usar en cada momento
 
 | Momento del curso | Plataforma | Objetivo |
@@ -69,6 +93,7 @@ El curso también cubre análisis de malware y DFIR, así que dos plataformas de
 | Después del módulo 07 | pwn.college + picoCTF | soltarse con retos sin guion |
 | Taller T0 | ROP Emporium + pwnable.kr | offsets, ROP y lectura de ensamblador |
 | Pista P2 | pwnable.tw + pwn.college (memoria/kernel) | heap, mitigaciones, explotación real |
+| Módulos 10 y 12 | Windows Internals CTF + HFSAntiCheat | telemetría, kernel y anti-cheat en Windows |
 | Módulo 13 | crackmes.one + Flare-On | reversing puro y ofuscación |
 | Pista P6 | CyberDefenders | forense y respuesta |
 | Cuando ya hay nivel | CTFtime + Google CTF | competir y medirse |
