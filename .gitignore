@@ -38,6 +38,9 @@ labs/calc/args_o2
 labs/calc/frame
 labs/calc/patterns
 labs/calc/patterns_o2
+labs/calc/conv32
+labs/calc/conv_win.exe
+labs/calc/conv_this.exe
 
 # Laboratorio de payloads
 labs/payload/hello
