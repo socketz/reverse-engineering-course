@@ -49,6 +49,11 @@ Cada recurso conserva **su** licencia. La columna «¿Traducir?» indica si el c
 | R31 | [TLSCC](https://github.com/CoriHe/TLSCC) | CC0-1.0 | Uso y adaptación libres | 11.3 |
 | R32 | [PMC9965571](https://pmc.ncbi.nlm.nih.gov/articles/PMC9965571/) | CC BY (verificar versión) | Cita y adaptación con atribución | 11.3 |
 | R33 | [Commons: Fig.ex.1.png](https://commons.wikimedia.org/wiki/File:Fig.ex.1.png) | CC BY-SA 4.0 | Solo enlace | 11.3 |
+| R34 | [pwn.college](https://pwn.college/) | Plataforma (términos propios) | Solo enlace | 07, T0, P2 |
+| R35 | [pwnable.kr](https://pwnable.kr/) | Plataforma (términos propios) | Solo enlace | 07, T0 |
+| R36 | [pwnable.tw](https://pwnable.tw/) | Plataforma (términos propios) | Solo enlace | P2 |
+| R37 | [CTF Sites](https://ctfsites.github.io/) | Sin licencia declarada | Solo enlace | práctica |
+| R38 | [CTF Field Guide](https://pwnlab.org/ctfguide.html) | Sin licencia declarada | Solo enlace | práctica |
 
 > `ost2.com` **no** es OpenSecurityTraining2: es otro proveedor, con licencias de pago. La fuente correcta es `ost2.fyi`.
 

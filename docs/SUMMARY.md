@@ -68,5 +68,6 @@
 * [Auditoría de recursos](anexos/auditoria-recursos.md)
 * [Propuesta de temario](anexos/propuesta-temario.md)
 * [Preguntas frecuentes](anexos/faq.md)
+* [Plataformas de práctica](anexos/plataformas-practica.md)
 * [Plantilla de nota](anexos/plantillas/nota-estudio.md)
 * [Plantilla de writeup](anexos/plantillas/writeup.md)

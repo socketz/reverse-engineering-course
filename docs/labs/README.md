@@ -10,3 +10,5 @@ Convenciones para todos los laboratorios del curso:
 - **Cada lab deja**: comandos exactos, capturas y una nota de qué falló.
 
 Plantillas: [nota de estudio](../anexos/plantillas/nota-estudio.md) y [writeup](../anexos/plantillas/writeup.md).
+
+Cuando un laboratorio se te quede corto: [plataformas de práctica](../anexos/plataformas-practica.md).
