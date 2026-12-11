@@ -20,68 +20,100 @@ Todo protocolo empieza igual:
 [magic][versión][tipo][longitud][payload][checksum]
 ```
 
-Sin framing no hay parser. Preguntas que hay que responder antes de tocar el payload:
+Preguntas antes de tocar el payload:
 
 - ¿La longitud incluye la cabecera o solo el payload?
-- ¿Es little-endian o big-endian?
-- ¿Hay mensajes sin longitud (delimitados por `\0`)?
-- ¿Se agrupan varios mensajes en un mismo paquete TCP?
+- ¿Little-endian o big-endian?
+- ¿Hay mensajes delimitados por `\0`?
+- ¿Se agrupan varios mensajes en un mismo TCP segment?
+- ¿Hay compresión o cifrado por mensaje?
+
+Variantes frecuentes:
+
+| Estilo | Cómo se reconoce |
+|---|---|
+| Longitud fija | primer campo de 2/4 bytes que cuadra con el tamaño |
+| Delimitado | terminador `\0` o `\r\n` |
+| TLV | tipo + longitud + valor, repetido |
+| Prefijo de longitud | `varint` al inicio (protobuf) |
 
 ## 2. protobuf
 
-Los campos se codifican como `(field_number << 3) | wire_type`:
+Cada campo: `(field_number << 3) | wire_type`.
 
-| wire_type | Tipo |
-|---|---|
-| 0 | varint |
-| 1 | 64 bits |
-| 2 | length-delimited (string, bytes, mensaje) |
-| 5 | 32 bits |
+| wire_type | Tipo | Ejemplo |
+|---|---|---|
+| 0 | varint | `08 96 01` → campo 1 = 150 |
+| 1 | 64 bits | `09` + 8 bytes |
+| 2 | length-delimited | `12 03 61 62 63` → campo 2 = "abc" |
+| 5 | 32 bits | `0d` + 4 bytes |
 
-`protoc --decode_raw` muestra la estructura sin `.proto`. Con el esquema, `--decode` da nombres.
+```bash
+protoc --decode_raw < mensaje.bin
+```
+
+Sin `.proto` se ven números y tipos; con él, nombres y enums. Un mensaje protobuf no tiene magic: se reconoce por la coherencia de los tags.
 
 ## 3. FlatBuffers
 
-Acceso por offset, sin parseo previo: el mensaje es un buffer con vtables y offsets. Ventaja: cero copias, ideal para juegos. Desventaja para el analista: menos legible a ojo y muy dependiente del esquema.
+Buffer con vtables y offsets; no hay parseo, se accede por offset. Ventaja: cero copias, ideal para juegos. Desventaja: menos legible a ojo.
+
+Reconocimiento: primer `u32` es el offset a la raíz; ahí hay un `soffset` a la vtable, que contiene tamaños y offsets de campos.
 
 ## 4. Capas
 
-Orden habitual: **datos → compresión → cifrado → transporte**. Reconocer cada capa:
+Orden habitual: **datos → compresión → cifrado → transporte**.
 
 | Capa | Huella |
 |---|---|
 | zlib | `78 9c`, `78 da` |
+| gzip | `1f 8b` |
 | LZ4 | `04 22 4d 18` |
-| TLS | `16 03 03` (handshake) |
+| TLS | `16 03 03` (handshake), `17 03 03` (datos) |
 | Protobuf | tags pequeños y longitudes coherentes |
 
-Si intentas parsear protobuf sobre zlib, obtienes basura. Separa antes de interpretar.
+Si parseas protobuf sobre zlib, obtienes basura. **Separa antes de interpretar.**
 
-## 5. Netcode y validación
+## 5. Netcode
 
-- **Tick** y snapshot: el servidor manda estado a intervalos.
-- **Predicción** en cliente: se corrige con reconciliación.
-- **Autoridad**: posición, daño y economía deben validarse en servidor.
-- Todo lo que el cliente decide sin comprobación es manipulable; ese es el puente con el módulo 09.
+- **Tick** y **snapshot**: el servidor manda estado a intervalos.
+- **Delta**: solo cambios respecto al snapshot anterior.
+- **Predicción**: el cliente simula y corrige con reconciliación.
+- **Autoridad**: posición, daño y economía se validan en servidor.
+
+Todo lo que el cliente decide sin comprobación es manipulable; ese es el puente con el módulo 09.
+
+Señales de abuso en el protocolo: posiciones que saltan, cadencias imposibles, mensajes fuera de orden, tamaño anómalo.
 
 ## 6. Canales encubiertos
 
 El dato no va en el payload, sino en:
 
-- campos no usados (IP ID, TTL, flags),
+- campos no usados (IP ID, TTL, flags TCP),
 - **temporización** (intervalos entre paquetes),
 - esteganografía LSB en imágenes o audio.
 
-Detección: distribución anómala, no firma. Un canal por TTL se ve como una serie temporal con valores imposibles.
+Ejemplo de canal temporal: 0 = 100 ms, 1 = 300 ms. Capacidad ≈ 1 bit por paquete; con 50 paquetes/s, ~6 B/s. Poco, pero suficiente para una clave.
+
+Detección: distribución anómala, no firma. Un TTL que no corresponde a la topología, o intervalos cuantizados, delatan el canal.
+
+```python
+# detectar cuantización en intervalos
+deltas = [t[i+1]-t[i] for i in range(len(t)-1)]
+clusters = {}
+for d in deltas: clusters[round(d, -1)] = clusters.get(round(d, -1), 0) + 1
+print(clusters)  # dos picos claros => posible canal binario
+```
 
 ## Laboratorio guiado
 
-1. Cliente/servidor propio en localhost con framing binario; captura con Wireshark y reconstruye el formato.
+1. Cliente/servidor propio en localhost con framing binario; captura y reconstruye el formato.
 2. Define el mismo mensaje en protobuf y FlatBuffers; compara `--decode_raw`, tamaño y legibilidad.
 3. Añade compresión y cifrado propios; identifica cada capa en la captura.
-4. Implementa un canal por temporización entre dos procesos propios y detecta la anomalía con un script.
+4. Implementa un canal por temporización entre dos procesos propios y detecta la anomalía.
 5. Esteganografía LSB en un PNG propio; mide el histograma antes y después.
-6. Informe: gramática del protocolo en texto, capas y método de detección.
+6. Añade un checksum al framing y comprueba qué mensajes se descartan.
+7. Informe: gramática del protocolo en texto, capas y método de detección.
 
 ## Ejercicios
 
@@ -90,18 +122,20 @@ Detección: distribución anómala, no firma. Un canal por TTL se ve como una se
 3. ¿Qué validaría un servidor de un shooter?
 4. ¿Qué hace detectable un canal por TTL?
 5. ¿Qué límite ético tiene este laboratorio?
+6. ¿Por qué un checksum no es autenticación?
 
 ### Soluciones
 
-1. Tags pequeños, longitudes coherentes y `--decode_raw` que no falla.
-2. El cifrado destruye la redundancia: comprimir después no gana nada.
-3. Posición, cadencia de disparo, daño, economía y tiempos.
-4. Valores de TTL que no corresponden a la topología ni al SO.
-5. Todo el tráfico es propio y en red aislada; nada de exfiltración real.
+1. Tags pequeños, longitudes coherentes, `--decode_raw` que no falla.
+2. El cifrado destruye la redundancia; comprimir después no gana nada.
+3. Posición, cadencia, daño, economía y tiempos.
+4. Valores que no corresponden a la topología ni al SO.
+5. Todo el tráfico es propio y en red aislada.
+6. Un checksum detecta errores, no falsificación: se recalcula.
 
 ## Autoevaluación
 
-1. **¿Qué es el wire type?** → El tipo de codificación del campo en protobuf.
+1. **¿Qué es el wire type?** → Tipo de codificación del campo en protobuf.
 2. **¿FlatBuffers necesita parseo?** → No; acceso directo por offset.
 3. **¿Qué capa revela `78 9c`?** → zlib.
 4. **¿Por qué el cliente no es de fiar?** → Está en manos del atacante.
