@@ -1,0 +1,16 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+
+# Configuración de sitio para GitBook (Git Sync).
+# Un único espacio, porque el repositorio tiene un solo árbol de contenido
+# con una sola navegación: docs/SUMMARY.md.
+site:
+  title: Reverse Engineering en castellano
+  structure:
+    - type: space
+      key: curso
+      title: Curso
+      path: curso
+      default: true
+      content:
+        directory: ./docs
+        language: es
