@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -O0 -g -no-pie -fno-pie -Wall
 
-all: calc probe calc_long insn control args frame
+all: calc probe calc_long insn control args frame patterns
 
 calc: calc.c
 	$(CC) $(CFLAGS) calc.c -o calc
@@ -24,5 +24,8 @@ args: args.c
 frame: frame.c
 	$(CC) $(CFLAGS) frame.c -o frame
 
+patterns: patterns.c
+	$(CC) $(CFLAGS) patterns.c -o patterns
+
 clean:
-	rm -f calc probe calc_long insn control control_o2 args args_o2 frame
+	rm -f calc probe calc_long insn control control_o2 args args_o2 frame patterns patterns_o2
