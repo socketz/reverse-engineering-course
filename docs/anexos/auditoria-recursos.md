@@ -91,8 +91,19 @@ Verificados el 9 de diciembre de 2026.
 | R34 | pwn.college | https://pwn.college/ | Verificado (HTTP 200) | Plataforma educativa (términos propios) | Solo enlace y práctica; no se copian materiales | 07, T0, P2 |
 | R35 | pwnable.kr | https://pwnable.kr/ | Verificado (HTTP 200) | Plataforma (términos propios) | Solo enlace; no se redistribuyen retos ni flags | 07, T0 |
 | R36 | pwnable.tw | https://pwnable.tw/ | Verificado (HTTP 200) | Plataforma (términos propios) | Solo enlace | P2 |
-| R37 | CTF Sites | https://ctfsites.github.io/ | Verificado (HTTP 200) | Directorio; **sin licencia declarada** | Solo enlace | 07, práctica |
-| R38 | CTF Field Guide (pwnlab.org) | https://pwnlab.org/ctfguide.html | Verificado (HTTP 200) | Directorio; **sin licencia declarada** | Solo enlace | 07, práctica |
+| R37 | CTF Sites | https://ctfsites.github.io/ | Verificado (HTTP 200) | Directorio; **sin licencia declarada** | Verificado pero **no listado** en la página (decisión editorial) | — |
+| R38 | CTF Field Guide (pwnlab.org) | https://pwnlab.org/ctfguide.html | Verificado (HTTP 200) | Directorio; **sin licencia declarada** | Verificado pero **no listado** en la página (decisión editorial) | — |
+| R39 | ROP Emporium | https://ropemporium.com/ | Verificado | Plataforma (términos propios) | Solo enlace; binarios descargables para uso personal | 07, T0 |
+| R40 | Microcorruption | https://microcorruption.com/ | Verificado | Plataforma (términos propios) | Solo enlace | 07, 13 |
+| R41 | OverTheWire | https://overthewire.org/wargames/ | Verificado | Plataforma (términos propios) | Solo enlace | 07 |
+| R42 | Root-Me | https://www.root-me.org/ | Verificado | Plataforma (términos propios) | Solo enlace | 07 |
+| R43 | picoCTF | https://picoctf.org/ | Verificado (redirige a CyLab Security Academy) | Plataforma (términos propios) | Solo enlace | 07 |
+| R44 | CTFtime | https://ctftime.org/ | Verificado | Directorio/calendario (términos propios) | Solo enlace | práctica |
+| R45 | Google CTF | https://capturetheflag.withgoogle.com/ | Verificado | Plataforma (términos propios) | Solo enlace | práctica |
+| R46 | Flare-On | https://flare-on.com/ | Verificado | Reto anual (términos propios) | Solo enlace; writeups propios citando | 13 |
+| R47 | Hack The Box Academy | https://academy.hackthebox.com/ | Verificado | Comercial con nivel gratuito | Solo enlace | 07, P2 |
+| R48 | CyberDefenders | https://cyberdefenders.org/ | Verificado | Comercial con nivel gratuito | Solo enlace | P6 |
+| R49 | TryHackMe | https://tryhackme.com/ | Verificado | Comercial con nivel gratuito | Solo enlace | 07, P6 |
 
 ### Advertencias específicas de estos recursos
 - **R26 y R27 contienen código malicioso real.** Se usan únicamente con fines de análisis y siempre en VM aislada. El repositorio del curso **no** aloja muestras ni enlaces directos de descarga de malware: solo cita el hash o la fuente académica.

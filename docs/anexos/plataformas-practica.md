@@ -1,60 +1,87 @@
 # Plataformas de práctica
 
-El curso da laboratorios guiados, pero ningún laboratorio enseña a **improvisar**. Eso se aprende resolviendo retos que nadie ha preparado para ti, con un flag al final y sin pistas. Estas son las plataformas que merecen la pena, en el orden en que conviene usarlas.
+El curso da laboratorios guiados, pero ningún laboratorio enseña a **improvisar**. Eso se aprende resolviendo retos que nadie ha preparado para ti, con un flag al final y sin pistas. Esta es la selección que de verdad aporta a un curso de reversing: no todo lo que existe, sino lo que encaja con cada fase.
 
 ## Regla común
 
-Solo se ataca **lo que la plataforma pone a tu disposición**. Nunca sistemas reales, nunca infraestructura de la propia plataforma, nunca retos de otros resueltos por ti sin citarlos. Y se respetan las normas de cada sitio: algunas prohíben el escaneo automatizado o el DoS, aunque sea "para probar".
+Solo se ataca **lo que la plataforma pone a tu disposición**. Nunca sistemas reales, nunca la infraestructura del sitio, nunca retos resueltos por otro sin citarlo. Cada plataforma tiene sus normas: algunas prohíben el escaneo automatizado o el DoS, aunque sea "para probar".
 
-## Las que importan
+## Para empezar: retos guiados
 
-| Plataforma | Qué es | Nivel | Coste | Cuándo |
-|---|---|---|---|---|
-| [pwn.college](https://pwn.college/) | "Dojo" interactivo con cinturones: de Linux y ensamblador a explotación de kernel | Principiante → avanzado | Gratis, con cuenta | Desde el módulo 07; base para T0 |
-| [pwnable.kr](https://pwnable.kr/) | Wargame clásico de binarios, con retos por dificultad ("toddler", "rookie"…) | Principiante → intermedio | Gratis | Tras el módulo 07, en paralelo a T0 |
-| [pwnable.tw](https://pwnable.tw/) | Wargame de explotación de binarios, más duro; servicios en Docker antiguos | Intermedio → avanzado | Gratis | En la pista P2 |
-| [ctfsites.github.io](https://ctfsites.github.io/) | Directorio de plataformas y CTFs, con categorías | — | Gratis | Para buscar CTF cuando ya sabes lo básico |
-| [CTF Field Guide (pwnlab.org)](https://pwnlab.org/ctfguide.html) | Lista curada de sitios de CTF y entrenamiento | — | Gratis | Como índice alternativo al anterior |
+| Plataforma | Qué entrena | Nivel | Coste |
+|---|---|---|---|
+| [pwn.college](https://pwn.college/) | Dojo con cinturones: Linux, ensamblador, memoria, kernel | Principiante → avanzado | Gratis con cuenta |
+| [ROP Emporium](https://ropemporium.com/) | ROP desde cero, con binarios descargables y guía | Principiante → intermedio | Gratis |
+| [Microcorruption](https://microcorruption.com/) | Reversing de firmware y explotación embebida en el navegador | Principiante → intermedio | Gratis |
+| [OverTheWire](https://overthewire.org/wargames/) | Wargames de shell y binarios (Narnia, Behemoth) | Principiante | Gratis |
+| [picoCTF](https://picoctf.org/) | Retos de iniciación, con categoría de reversing | Principiante | Gratis (archivo) |
+| [Root-Me](https://www.root-me.org/) | Retos por categoría, con validación y puntuación | Principiante → avanzado | Gratis, con cuenta |
 
-### pwn.college
+**Cómo usarlas sin perder el tiempo:** pwn.college para la base y la constancia; ROP Emporium cuando el taller T0 llegue a ROP; Microcorruption si te interesa firmware y arquitecturas raras; OverTheWire para soltura con la shell y los binarios de sistema.
 
-Es la más útil para este curso porque **enseña haciendo**: cada módulo tiene lecturas y retos con verificación automática, y el progreso se mide en cinturones. Cubre desde lo más básico (shell, permisos, ensamblador) hasta explotación de kernel, que es exactamente la progresión de los módulos 02 → T0 → P2.
+## Wargames de binarios
 
-Cómo usarla: crea cuenta, empieza por el *dojo* de introducción y no saltes al kernel hasta tener claros los retos de memoria. Si un reto te bloquea más de una hora, lee la teoría del módulo correspondiente y vuelve.
-
-### pwnable.kr
-
-Wargame veterano, con acceso por SSH a los retos. Es perfecto para el taller T0 porque los primeros niveles son pequeños, están bien delimitados y obligan a leer ensamblador y a calcular offsets de verdad.
-
-Advertencia práctica: algunos retos son antiguos y dependen de binarios de 32 bits o de configuraciones concretas. Si algo no compila en tu VM, no es tu culpa: documenta el entorno.
-
-### pwnable.tw
-
-Sube el nivel: heap, format strings, protección real y menos pistas. No es para empezar. Encaja en P2, después de haber resuelto varios retos de pwnable.kr y de haber hecho el T0 completo.
-
-## Cómo encajarlas en el curso
-
-| Momento | Plataforma | Objetivo |
+| Plataforma | Qué entrena | Nivel |
 |---|---|---|
-| Después del módulo 07 | pwn.college (introducción) | soltarse con retos sin guion |
-| Durante el taller T0 | pwnable.kr (primeros niveles) | calcular offsets y leer ensamblador |
+| [pwnable.kr](https://pwnable.kr/) | Retos clásicos por dificultad, acceso por SSH | Principiante → intermedio |
+| [pwnable.tw](https://pwnable.tw/) | Explotación real: heap, format strings, mitigaciones | Intermedio → avanzado |
+| [pwn.college](https://pwn.college/) (módulos de memoria) | Explotación con verificación automática | Avanzado |
+
+Estos son los que encajan con el **taller T0** y con la **pista P2**. Los retos de pwnable.kr son antiguos: si algo no compila en tu VM, documenta el entorno en vez de pelearte con él.
+
+## Reversing puro (sin explotar)
+
+| Plataforma | Qué entrena | Nivel |
+|---|---|---|
+| [crackmes.one](https://crackmes.one/) | Crackmes de dificultad variable, con licencia por autor | Principiante → avanzado |
+| [Flare-On](https://flare-on.com/) | Reto anual de reversing de Mandiant/Google, con retos de malware y ofuscación | Avanzado |
+| [Hack The Box Academy](https://academy.hackthebox.com/) | Rutas guiadas con módulos de reversing y análisis | Intermedio → avanzado |
+| [pwn.college](https://pwn.college/) (módulos de RE) | Retos de desensamblado y análisis | Intermedio |
+
+Flare-On es el examen informal del módulo 13: retos de un mes, dificultad creciente y writeups públicos al terminar. No hace falta terminarlo; llegar al reto 5 ya dice mucho.
+
+## Competir
+
+| Recurso | Para qué |
+|---|---|
+| [CTFtime](https://ctftime.org/) | Calendario mundial de CTFs, con puntuación y archivo de retos |
+| [Google CTF](https://capturetheflag.withgoogle.com/) | CTF de alto nivel, con categoría de reversing y pwn |
+| DEF CON CTF quals | El circuito más duro; solo cuando lo anterior se quede corto |
+
+**Aviso realista**: muchos dominios de CTF caducan o cambian de dueño. Durante la preparación de esta página, un CTF universitario conocido había pasado a ser una web de apuestas y otro tenía el certificado caducado. Por eso aquí solo se listan los que responden hoy; si alguno deja de funcionar, abre un issue.
+
+## Blue team y malware
+
+El curso también cubre análisis de malware y DFIR, así que dos plataformas defensivas tienen sentido:
+
+| Plataforma | Qué entrena | Nivel |
+|---|---|---|
+| [CyberDefenders](https://cyberdefenders.org/) | Retos de análisis forense y triaje de incidentes | Intermedio |
+| [TryHackMe](https://tryhackme.com/) | Rutas guiadas de fundamentos, malware y SOC | Principiante → intermedio |
+
+## Qué usar en cada momento
+
+| Momento del curso | Plataforma | Objetivo |
+|---|---|---|
+| Después del módulo 07 | pwn.college + picoCTF | soltarse con retos sin guion |
+| Taller T0 | ROP Emporium + pwnable.kr | offsets, ROP y lectura de ensamblador |
 | Pista P2 | pwnable.tw + pwn.college (memoria/kernel) | heap, mitigaciones, explotación real |
-| Cuando ya hay nivel | ctfsites / pwnlab | elegir un CTF y competir |
-
-## Una que no está en la lista, y por qué
-
-**[pwn.ai](https://pwn.ai/)** no es una plataforma de práctica: es un **producto comercial de pentesting autónomo** ("Start a Pentest", "Book a Demo"), orientado a lanzar un agente contra una aplicación propia y recibir un informe. No tiene retos, no tiene flags y no enseña reversing. Incluirla aquí confundiría al alumno.
-
-Si en algún momento interesa el tema, su sitio es un buen ejemplo de cómo se presenta una herramienta ofensiva comercial, y nada más. Para practicar, las de arriba.
+| Módulo 13 | crackmes.one + Flare-On | reversing puro y ofuscación |
+| Pista P6 | CyberDefenders | forense y respuesta |
+| Cuando ya hay nivel | CTFtime + Google CTF | competir y medirse |
 
 ## Reglas de etiqueta
 
 1. **No publiques soluciones de retos activos** sin permiso: arruinas el ejercicio a los demás.
 2. **No compartas flags**: el flag es la prueba de que lo has hecho tú.
-3. **No ataques la infraestructura** de la plataforma (escaneos masivos, fuerza bruta, DoS). Te expulsan y, en algunos países, es delito.
+3. **No ataques la infraestructura** de la plataforma (escaneos masivos, fuerza bruta, DoS).
 4. **Cita la plataforma** cuando publiques un writeup y respeta su política.
-5. Si el reto es de un CTF con reglas propias (equipos, horarios, categorías), esas reglas mandan sobre estas.
+5. Si el reto pertenece a un CTF con reglas propias (equipos, horarios, categorías), esas reglas mandan.
 
-## Coste y cuentas
+## Una que no está, y por qué
 
-Todas las de la tabla son gratuitas. pwn.college pide cuenta; pwnable.kr y pwnable.tw dan acceso por SSH con registro. No hace falta tarjeta ni suscripción, y si un sitio empieza a pedir pago para lo básico, avísame y lo revisamos.
+**[pwn.ai](https://pwn.ai/)** no es una plataforma de práctica: es un producto comercial de pentesting autónomo ("Start a Pentest", "Book a Demo"), sin retos ni flags. No enseña reversing y no ayuda a prepararse; se queda fuera.
+
+## Coste
+
+Todas las de las tablas son gratuitas o tienen nivel gratuito suficiente. pwn.college, Root-Me y HTB Academy piden cuenta; pwnable.kr y pwnable.tw dan acceso por SSH con registro. Ninguna requiere tarjeta para lo básico.
