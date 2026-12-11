@@ -66,6 +66,8 @@
 
 ## Recursos añadidos en la v2 (malware, patch diffing, arquitecturas)
 
+> Aviso de compatibilidad: el contenido del curso es **BY-NC-SA**. Las obras **BY-SA** (Wikipedia, Commons) no pueden adaptarse aquí —su ShareAlike exige BY-SA— así que se citan y se parafrasean. Las **BY** sí admiten adaptación con atribución; las **GPL/AGPL** se usan como herramienta, nunca se copian.
+
 Verificados el 9 de diciembre de 2026.
 
 | ID | Recurso | Enlace | Estado | Licencia | Uso permitido en este repo | Módulo |
@@ -80,6 +82,12 @@ Verificados el 9 de diciembre de 2026.
 | R25 | wabt (WebAssembly Binary Toolkit) | https://github.com/WebAssembly/wabt | Verificado (8,2k★) | **Apache-2.0** | Uso como herramienta | 12 |
 | R26 | PMA Labs (binarios del libro) | https://github.com/mikesiko/PracticalMalwareAnalysis-Labs | Verificado | **Sin licencia declarada**; el libro es de No Starch (copyright) | **No redistribuir**. Solo práctica local si se confirma licencia | 12 |
 | R27 | Mirai Source Code | https://github.com/jgamblin/Mirai-Source-Code | Verificado (archivado) | **GPL-3.0** | **Solo lectura estática**. No compilar, no ejecutar, no redistribuir | 12 |
+| R28 | NIST SP 800-53 Rev. 5, SC-31 (resumen en UpGuard) | https://www.upguard.com/compliance/nist-sp-800-53/sc/sc-31 | Verificado (HTTP 200) | Norma pública; página de UpGuard propietaria | **Enlace y resumen propio**, sin reproducir | 11.3 |
+| R29 | Wikipedia: Covert channel, Timing channels, Subliminal channel, Side-channel attack | https://en.wikipedia.org/wiki/Covert_channel | Verificado | **CC BY-SA 4.0** | **Paráfrasis y cita**; SA incompatible con el repo (BY-NC-SA) | 11.3 |
+| R30 | CCEAP (Wendzel & Mazurczyk) | https://github.com/cdpxe/CCEAP | Verificado (15★, activo) | **GPL-3.0** | Herramienta de laboratorio; **no** copiar código | 11.3 |
+| R31 | TLSCC | https://github.com/CoriHe/TLSCC | Verificado (4★, 2020) | **CC0-1.0** | Uso y adaptación libres | 11.3 |
+| R32 | Artículo PMC9965571 | https://pmc.ncbi.nlm.nih.gov/articles/PMC9965571/ | Verificado | **CC BY** (verificar versión en la ficha) | Cita y adaptación con atribución | 11.3 |
+| R33 | Wikimedia Commons: Fig.ex.1.png, Sysmod3.png | https://commons.wikimedia.org/wiki/File:Fig.ex.1.png | Verificado | **CC BY-SA 4.0** | Solo enlace; **no incrustar** en repo BY-NC-SA | 11.3 |
 
 ### Advertencias específicas de estos recursos
 - **R26 y R27 contienen código malicioso real.** Se usan únicamente con fines de análisis y siempre en VM aislada. El repositorio del curso **no** aloja muestras ni enlaces directos de descarga de malware: solo cita el hash o la fuente académica.

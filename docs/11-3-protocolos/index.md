@@ -1,6 +1,6 @@
 # 11.3 — Protocolos, netcode y canales encubiertos
 
-**Nivel:** avanzado · **Duración:** 7 h · **Prerrequisitos:** 04 y 11.2
+**Nivel:** avanzado · **Duración:** 7 h (+4 h de laboratorio opcional) · **Prerrequisitos:** 04 y 11.2
 
 Un protocolo binario no se adivina: se delimita. Primero el framing, después las capas, y al final el significado. Y cuando el canal no está en el payload sino en el tiempo o en un campo que nadie mira, aparece el canal encubierto.
 
@@ -87,23 +87,126 @@ Señales de abuso en el protocolo: posiciones que saltan, cadencias imposibles, 
 
 ## 6. Canales encubiertos
 
-El dato no va en el payload, sino en:
+### 6.1 Qué es un canal encubierto
 
-- campos no usados (IP ID, TTL, flags TCP),
-- **temporización** (intervalos entre paquetes),
-- esteganografía LSB en imágenes o audio.
+Un **canal encubierto** es una vía de comunicación que usa mecanismos del sistema no previstos para transmitir datos, de forma que los controles de acceso y la monitorización normal no lo ven. La formulación clásica es de Lampson (1973) y la recoge la literatura de seguridad desde entonces: el canal existe porque un recurso compartido (un campo, un contador, un tiempo) puede modificarse y observarse.
 
-Ejemplo de canal temporal: 0 = 100 ms, 1 = 300 ms. Capacidad ≈ 1 bit por paquete; con 50 paquetes/s, ~6 B/s. Poco, pero suficiente para una clave.
+Conviene separar cuatro cosas que se confunden a menudo:
 
-Detección: distribución anómala, no firma. Un TTL que no corresponde a la topología, o intervalos cuantizados, delatan el canal.
+| Concepto | Qué oculta | Ejemplo |
+|---|---|---|
+| **Canal encubierto** | que existe comunicación | bits en el TTL o en los tiempos entre paquetes |
+| **Esteganografía** | el mensaje dentro de un objeto | LSB en una imagen |
+| **Canal lateral** | nada: es una fuga involuntaria | tiempo de respuesta según la clave |
+| **Canal subliminal** | el mensaje dentro de un objeto firmado | bits escondidos en una firma digital |
 
-```python
-# detectar cuantización en intervalos
-deltas = [t[i+1]-t[i] for i in range(len(t)-1)]
-clusters = {}
-for d in deltas: clusters[round(d, -1)] = clusters.get(round(d, -1), 0) + 1
-print(clusters)  # dos picos claros => posible canal binario
+La diferencia importa para el analista: un canal encubierto se **detecta por estadística del tráfico**; un canal lateral, por **variación de una medida física o temporal**; una esteganografía, por **análisis del contenedor**. Los tres aparecen en malware, y los tres se estudian aquí.
+
+> Referencias de contexto: [Covert channel](https://en.wikipedia.org/wiki/Covert_channel), [Subliminal channel](https://en.wikipedia.org/wiki/Subliminal_channel) y [Side-channel attack](https://en.wikipedia.org/wiki/Side-channel_attack) (Wikipedia, CC BY-SA 4.0). Se citan como fuente de los conceptos; el texto de esta página es redacción propia.
+
+### 6.2 Taxonomía operativa
+
+Dos ejes bastan para clasificar casi todo:
+
+**Por recurso**
+
+- **Almacenamiento**: se modifica un campo, un fichero, un registro o un contador.
+- **Temporización**: se modula *cuándo* ocurre algo (retardo, orden, ráfaga).
+
+**Por alcance**
+
+- **Local**: entre procesos, dentro de una máquina (ficheros temporales, memoria compartida, `ptrace`).
+- **En red**: entre hosts (cabeceras, longitudes, tiempos).
+
+El catálogo de **patrones de ocultación** de la literatura de *network steganography* (Wendzel y otros) es la referencia práctica: inter-arrival time, modulación de tamaño, campos de cabecera, relleno, secuencia, retransmisiones. CCEAP implementa varios y los documenta con ejemplos ejecutables (ver 6.6).
+
+### 6.3 Capacidad: el número que hay que dar
+
+Un canal encubierto no se describe con «existe», sino con **cuánto transmite y con qué fiabilidad**.
+
 ```
+capacidad ≈ (bits por paquete) × (paquetes por segundo)
+```
+
+Con 1 bit por paquete y 50 paquetes/s salen ~6 B/s: suficiente para una clave, insuficiente para exfiltrar una base de datos. Añade ruido y la cifra baja: la literatura suele hablar de unos pocos bits por segundo en canales robustos.
+
+En el informe hay que dar tres números:
+
+1. **Capacidad bruta** (bits/s).
+2. **Tasa de error** con el receptor real.
+3. **Detectabilidad** (qué test lo separa del tráfico normal).
+
+### 6.4 Canales de almacenamiento en red
+
+Los favoritos, por orden de facilidad:
+
+| Campo | Por qué | Fragilidad |
+|---|---|---|
+| IP ID | 16 bits por paquete | algunos middleboxes lo reescriben |
+| TTL | valor «imposible» pasa desapercibido | normalización en routers |
+| Opciones TCP | espacio reservado | firewalls que las eliminan |
+| Cabeceras HTTP | orden, mayúsculas, `X-` inventadas | proxies que normalizan |
+| DNS | subdominios y tipo de consulta | resolutores con caché |
+| TLS | padding, longitudes, extensiones | TLS 1.3 cifra más handshake |
+
+La lección: **un canal que se rompe con un proxy no es un canal, es una anécdota**. Antes de describirlo, hay que probarlo a través de un intermediario.
+
+### 6.5 Canales de temporización
+
+El más estudiado en red es el **IAT** (*inter-arrival time*): el emisor espacia los paquetes según los bits.
+
+```
+bit 0 → esperar 500 ms
+bit 1 → esperar 1000 ms
+```
+
+Problemas reales:
+
+- **Jitter**: la red añade variación; hay que usar umbrales con histéresis.
+- **Pérdidas**: un paquete perdido desalinea la secuencia; se necesitan marcadores o codificación resistente.
+- **Sincronización**: el receptor debe saber dónde empieza cada símbolo.
+- **Capacidad baja**: con dos símbolos y 1 s de media, ~1 bit/s.
+
+**Detección**: histograma de intervalos. Un tráfico normal tiene una distribución continua; un canal por umbrales produce **picos cuantizados** en dos valores. Tests útiles: chi-cuadrado sobre la distribución, Kolmogorov–Smirnov contra una línea base, autocorrelación y entropía de la serie de intervalos. Si los picos caen exactamente en 500 y 1000 ms, no hace falta un doctorado.
+
+### 6.6 TLS como canal
+
+TLS protege el **contenido**, no los metadatos. Siguen visibles: longitudes de registro, patrón de handshake, tiempos y, en TLS 1.2, buena parte de las extensiones.
+
+- **Longitudes**: el tamaño del registro se puede modular (padding legítimo o inventado).
+- **Padding**: TLS permite relleno; su cantidad es un canal evidente si no es constante.
+- **Handshake**: orden de extensiones, `ALPN`, session tickets, `GREASE`.
+- **Tiempos**: igual que en 6.5, pero dentro de una conexión cifrada.
+
+La herramienta **TLSCC** (tesis de máster, 2020, licencia **CC0-1.0**) implementa un canal sobre TLS y su extractor: sirve para ver en la práctica qué se puede meter y qué se detecta mirando solo longitudes y tiempos. Es material de laboratorio, no un producto.
+
+### 6.7 SC-31: el marco que pide el análisis
+
+NIST SP 800-53, control **SC-31 (Covert Channel Analysis)**, pide exactamente lo que este apartado propone:
+
+1. **Identificar** canales de almacenamiento y de temporización en el sistema.
+2. **Estimar la capacidad** máxima de cada uno.
+3. **Documentar** el análisis y las medidas.
+4. **Mitigar** o aceptar el riesgo con justificación.
+
+Traducido al trabajo diario: no basta con decir «hay un canal por TTL»; hay que decir cuántos bits por segundo, con qué supuestos, y qué lo detecta. Ese es el estándar de un informe serio.
+
+> Referencia: resumen del control SC-31 en [UpGuard](https://www.upguard.com/compliance/nist-sp-800-53/sc/sc-31) (contenido propietario; se cita el enlace, no se reproduce). El texto normativo es público: NIST SP 800-53 Rev. 5.
+
+### 6.8 Detección y mitigación
+
+| Familia | Qué mira | Ejemplo |
+|---|---|---|
+| Estadística | distribución de una magnitud | IAT, longitudes, entropía |
+| Estructural | valores imposibles | TTL fuera de rango, IP ID repetido |
+| Comparativa | desviación frente a línea base | mismo servicio, otra red |
+| Semántica | coherencia del protocolo | extensión TLS que no debería estar |
+
+Mitigaciones habituales: **normalización** (reescribir campos), **padding constante**, **jitter** añadido, **rate limiting**, **batching** de mensajes y monitorización con línea base. Ninguna elimina el canal; todas suben su coste o su tasa de error hasta hacerlo inútil.
+
+### 6.9 Ética
+
+Todo el laboratorio es local: dos procesos o dos VMs propias, tráfico generado por ti, sin salida a internet. No se implementa un canal para exfiltrar datos de terceros ni se publican herramientas operativas contra servicios ajenos. Se estudia para **detectar**, que es el trabajo del defensor.
 
 ## Laboratorio guiado
 
@@ -115,6 +218,73 @@ print(clusters)  # dos picos claros => posible canal binario
 6. Añade un checksum al framing y comprueba qué mensajes se descartan.
 7. Informe: gramática del protocolo en texto, capas y método de detección.
 
+## Laboratorio 2 — CCEAP: construir, medir y detectar (4 h)
+
+**Preparación (VM-A, red local):**
+
+```bash
+git clone https://github.com/cdpxe/CCEAP
+cd CCEAP && make          # requiere gcc y make
+```
+
+**1. Tráfico normal**
+
+```bash
+./server -P 9999 &
+./client -D 127.0.0.1 -P 9999
+```
+
+Captura con `tcpdump -i lo -w normal.pcap 'tcp port 9999'` y anota: paquetes/s, tamaños e intervalos.
+
+**2. Canal por temporización**
+
+```bash
+./client -D 127.0.0.1 -P 9999 -t './iat_encode /etc/hosts 500 1000'
+```
+
+El cliente espacia los paquetes 500 ms para un bit y 1000 ms para el otro. Captura en `canal.pcap`.
+
+**3. Medir la capacidad**
+
+```python
+import statistics
+# extrae los timestamps del pcap (tshark -r canal.pcap -T fields -e frame.time_epoch)
+t = [float(x) for x in open('ts.txt')]
+d = [t[i+1]-t[i] for i in range(len(t)-1)]
+print("intervalos:", len(d), "media:", statistics.mean(d))
+print("capacidad aprox (bits/s):", 1/statistics.mean(d))
+```
+
+Compara con el tráfico normal. La diferencia de capacidad entre ambos **es** el resultado del laboratorio.
+
+**4. Detectar**
+
+```python
+import collections
+h = collections.Counter(round(x, 1) for x in d)
+print(sorted(h.items())[:10])   # dos picos => canal por umbrales
+```
+
+Un canal por dos umbrales produce dos picos; el tráfico normal, una distribución continua. Añade chi-cuadrado o KS si quieres nota alta.
+
+**5. Romperlo (mitigación)**
+
+Añade jitter artificial (`tc qdisc` o un proxy con retardo aleatorio) y repite la detección: el canal sigue existiendo, pero la tasa de error sube. Documenta el punto en que deja de ser utilizable.
+
+**6. TLS (opcional, con TLSCC)**
+
+```bash
+git clone https://github.com/CoriHe/TLSCC && cd TLSCC && make
+```
+
+Ejecuta cliente y servidor en local, captura con `tshark` y compara las **longitudes de registro TLS** entre una conexión normal y una con canal:
+
+```bash
+tshark -r tls.pcap -Y "tls.record" -T fields -e tls.record.length
+```
+
+**Entregable:** dos capturas, tabla de capacidad y detección (normal vs canal), y un párrafo sobre qué mitigación lo haría inútil y a qué coste.
+
 ## Ejercicios
 
 1. ¿Cómo reconoces un mensaje protobuf sin `.proto`?
@@ -123,6 +293,10 @@ print(clusters)  # dos picos claros => posible canal binario
 4. ¿Qué hace detectable un canal por TTL?
 5. ¿Qué límite ético tiene este laboratorio?
 6. ¿Por qué un checksum no es autenticación?
+7. Un canal usa 3 bits por paquete a 40 paquetes/s con 10 % de pérdida. Estima la capacidad útil.
+8. ¿Por qué el padding de TLS es un canal aunque el contenido esté cifrado?
+9. ¿Qué test estadístico usarías para distinguir un canal por IAT del tráfico normal?
+10. ¿Por qué SC-31 pide estimar capacidad y no solo enumerar canales?
 
 ### Soluciones
 
@@ -132,6 +306,10 @@ print(clusters)  # dos picos claros => posible canal binario
 4. Valores que no corresponden a la topología ni al SO.
 5. Todo el tráfico es propio y en red aislada.
 6. Un checksum detecta errores, no falsificación: se recalcula.
+7. 3 × 40 = 120 bits/s brutos; con 10 % de pérdida y reedición, ~100 bits/s útiles como orden de magnitud.
+8. Porque la longitud del registro y la cantidad de relleno viajan en claro y son observables.
+9. Chi-cuadrado o Kolmogorov–Smirnov sobre la distribución de intervalos, frente a una línea base.
+10. Porque «existe» no permite priorizar: la capacidad y la fiabilidad dicen si merece la pena mitigarlo.
 
 ## Autoevaluación
 
@@ -156,11 +334,21 @@ print(clusters)  # dos picos claros => posible canal binario
 |---|---|
 | Framing y protobuf | 2 |
 | Capas y netcode | 2 |
-| Laboratorio | 2 |
+| Laboratorio de protocolo | 2 |
 | Informe | 1 |
+| Laboratorio CCEAP (opcional) | 4 |
 
 ## Fuentes
 
-- protobuf (BSD-3), FlatBuffers (Apache-2.0), Wireshark (GPL-2.0).
-- [R16 covert channels](https://github.com/cdpxe/Network-Covert-Channels-A-University-level-Course) — **sin licencia**; solo enlace y resumen.
-- Contenido original bajo CC BY-NC-SA 4.0.
+| Fuente | Licencia | Uso en esta página |
+|---|---|---|
+| [NIST SP 800-53 Rev. 5, SC-31](https://www.upguard.com/compliance/nist-sp-800-53/sc/sc-31) (resumen de UpGuard) | Norma pública; la página de UpGuard es propietaria | Concepto y requisitos del control; enlace, sin reproducción |
+| [Covert channel](https://en.wikipedia.org/wiki/Covert_channel) y [Timing channels](https://en.wikipedia.org/wiki/Covert_channel#Timing_channels) (Wikipedia) | CC BY-SA 4.0 | Contexto histórico y definiciones; **paráfrasis, no copia** (SA incompatible con este repo) |
+| [Subliminal channel](https://en.wikipedia.org/wiki/Subliminal_channel) y [Side-channel attack](https://en.wikipedia.org/wiki/Side-channel_attack) | CC BY-SA 4.0 | Distinción de conceptos; paráfrasis |
+| [CCEAP](https://github.com/cdpxe/CCEAP) — Wendzel & Mazurczyk, CCS 2016 | **GPL-3.0** | Herramienta de laboratorio; no se copia código al repo |
+| [TLSCC](https://github.com/CoriHe/TLSCC) — tesis de máster, 2020 | **CC0-1.0** | Ejercicio opcional sobre TLS |
+| [Artículo PMC9965571](https://pmc.ncbi.nlm.nih.gov/articles/PMC9965571/) | **CC BY** (verificar versión en la ficha) | Contexto de canales laterales; cita |
+| [Fig.ex.1.png](https://commons.wikimedia.org/wiki/File:Fig.ex.1.png) y [Sysmod3.png](https://commons.wikimedia.org/wiki/File:Sysmod3.png) | CC BY-SA 4.0 | Referencia visual externa; **no se incrustan** (SA incompatible con BY-NC-SA) |
+| protobuf (BSD-3), FlatBuffers (Apache-2.0), Wireshark (GPL-2.0) | — | Herramientas |
+
+> Las fuentes con **SA** (Wikipedia, Commons) se citan y se parafrasean, no se adaptan: su ShareAlike exige la misma licencia y este repositorio es BY-NC-SA. Las de **CC BY** sí permiten adaptación con atribución.
