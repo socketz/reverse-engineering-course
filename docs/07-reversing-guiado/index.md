@@ -178,5 +178,6 @@ Aprueba con 80. Un writeup que no se puede reproducir no aprueba aunque la soluc
 - [R03 Mandiant FLARE Learning Hub](https://github.com/mandiant/flare-learning-hub) (Apache-2.0) — método de análisis.
 - [crackmes.one](https://crackmes.one/) y [picoCTF](https://picoctf.org/) — retos; cada uno con su licencia y reglas.
 - [Plataformas de práctica](../anexos/plataformas-practica.md) — pwn.college, pwnable.kr, pwnable.tw y directorios de CTF, con el orden recomendado.
+- [R06 · Instrucciones y movimiento](../traducciones/r06-x86-64/instrucciones-y-movimiento.md) — repaso rápido de `mov`, corchetes y `lea` antes de leer listados.
 - [pwn.college](https://pwn.college/) — práctica adicional.
 - Contenido original del curso bajo CC BY-NC-SA 4.0.
