@@ -19,6 +19,9 @@ Solo se traduce lo que la licencia autoriza, y cada página lo dice al principio
 | [R24 · RISC-V Assembly Manual](r24-riscv/registros.md) | CC BY 4.0 | Apartado de registros y ABI | ✅ publicado |
 | [R01 · RP2350 ARM ASM](rp2350-arm/cap-08.md) | Apache-2.0 | Capítulo 8: inmediatos y movimiento | ✅ publicado |
 | [R06 · Jorgensen, x86-64 Assembly](r06-x86-64/que-es-el-ensamblador.md) | CC BY-NC-SA 4.0 | Introducción: qué es y por qué aprenderlo | ✅ publicado |
+| [R06 · Tamaños de datos](r06-x86-64/tamanos-de-datos.md) | CC BY-NC-SA 4.0 | Sección 2.2 y su equivalente en C | ✅ publicado |
+| [R06 · CPU y registros](r06-x86-64/registros-y-cpu.md) | CC BY-NC-SA 4.0 | Sección 2.3: GPR, XMM y caché | ✅ publicado |
+| [R06 · La pila del proceso](r06-x86-64/pila-de-proceso.md) | CC BY-NC-SA 4.0 | Secciones 9.2 y 9.3: push/pop e implementación | ✅ publicado |
 | R01 · Reverse-Engineering (resto) | Apache-2.0 | Lecciones de x86-64 y ARM64 | 🚧 siguiente |
 | Microsoft Learn · PE format | CC BY 4.0 | Cabeceras, secciones e imports | 🚧 |
 | Microsoft Learn · WinDbg | CC BY 4.0 | Inicio, símbolos, `!analyze` | 🚧 |

@@ -11,6 +11,9 @@
 * [RISC-V: registros y ABI](traducciones/r24-riscv/registros.md)
 * [ARM: inmediatos y movimiento](traducciones/rp2350-arm/cap-08.md)
 * [R06 · Qué es el ensamblador](traducciones/r06-x86-64/que-es-el-ensamblador.md)
+* [R06 · Tamaños de datos y C](traducciones/r06-x86-64/tamanos-de-datos.md)
+* [R06 · CPU y registros](traducciones/r06-x86-64/registros-y-cpu.md)
+* [R06 · La pila del proceso](traducciones/r06-x86-64/pila-de-proceso.md)
 
 ## Núcleo
 

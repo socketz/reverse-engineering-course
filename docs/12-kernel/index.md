@@ -230,7 +230,7 @@ Se ejecuta con `analyzeHeadless <proj> <name> -import driver.sys -postScript ioc
 
 ### 12.C — Driver vulnerable propio y su parche (10 h)
 
-1. Escribe un LKM (o un driver WDM) con un `ioctl` que copie datos de usuario a un buffer de 64 bytes **sin comprobar la longitud**.
+1. Escribe un LKM (o un driver WDM) con un `ioctl` que copie datos de usuario a un buffer de 64 bytes **sin comprobar la longitud**. Alternativa en Windows: usa [HackSysExtremeVulnerableDriver](https://github.com/hacksysteam/HackSysExtremeVulnerableDriver) (**GPL-3.0**, driver deliberadamente vulnerable) en tu VM, sin copiar su código al repo.
 2. Cárgalo en la VM desechable y envía 32, 64 y 256 bytes. Observa qué pasa con 256 (corrupción, `oops`, caída).
 3. Depura con QEMU `-s -S` + gdb (Linux) o WinDbg (Windows): breakpoint en el handler, inspección del buffer y de la pila.
 4. **Parchea**: `if (len > sizeof(buf)) return -EINVAL;` (o el equivalente en WDM con `ProbeForWrite`).
@@ -305,6 +305,7 @@ Se ejecuta con `analyzeHeadless <proj> <name> -import driver.sys -postScript ioc
 
 - Microsoft Learn: WDK, depuración de kernel, `CTL_CODE` (CC BY 4.0).
 - `microsoft/Windows-driver-samples` — **licencia PENDIENTE DE VERIFICAR**.
+- [HackSysExtremeVulnerableDriver](https://github.com/hacksysteam/HackSysExtremeVulnerableDriver) — **GPL-3.0**; se usa como binario de práctica en VM, no se copia código.
 - OpenSecurityTraining2 — **licencia por curso PENDIENTE DE VERIFICAR**.
 - Documentación del kernel de Linux: ftrace, kprobes, eBPF.
 - Contenido original bajo CC BY-NC-SA 4.0.

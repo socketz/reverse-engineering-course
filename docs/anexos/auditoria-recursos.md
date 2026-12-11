@@ -104,6 +104,10 @@ Verificados el 9 de diciembre de 2026.
 | R47 | Hack The Box Academy | https://academy.hackthebox.com/ | Verificado | Comercial con nivel gratuito | Solo enlace | 07, P2 |
 | R48 | CyberDefenders | https://cyberdefenders.org/ | Verificado | Comercial con nivel gratuito | Solo enlace | P6 |
 | R49 | TryHackMe | https://tryhackme.com/ | Verificado | Comercial con nivel gratuito | Solo enlace | 07, P6 |
+| R50 | Challenges.re (D. Yurichev) | https://challenges.re/ | Verificado | Retos con licencia propia del sitio | Solo enlace y resolución personal | 07 |
+| R51 | Reversing.kr | http://reversing.kr/ | Verificado | Plataforma (términos propios) | Solo enlace | 07 |
+| R52 | pwnable.xyz | https://pwnable.xyz/ | Verificado | Plataforma (términos propios) | Solo enlace | 07, T0 |
+| R53 | HackSysExtremeVulnerableDriver | https://github.com/hacksysteam/HackSysExtremeVulnerableDriver | Verificado (3,1k★) | **GPL-3.0** | Binario de práctica en VM; no copiar código | 12 |
 
 ### Advertencias específicas de estos recursos
 - **R26 y R27 contienen código malicioso real.** Se usan únicamente con fines de análisis y siempre en VM aislada. El repositorio del curso **no** aloja muestras ni enlaces directos de descarga de malware: solo cita el hash o la fuente académica.

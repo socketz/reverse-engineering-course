@@ -198,4 +198,5 @@ Un EDR y un anti-cheat viven de esto. Sin telemetría no hay detección, solo fi
 - [R10 Stallings, *Operating Systems*](https://archive.org/details/operatingsystems0007stal) — copyright; referencia de capítulos 3, 8 y 9.
 - Microsoft Learn: ETW, objetos del kernel, WOW64 (CC BY 4.0; **verificar página concreta**).
 - Documentación del kernel de Linux (`man 7 namespaces`, `man 5 proc`, `man 2 ptrace`).
+- [R06 · La pila del proceso](../traducciones/r06-x86-64/pila-de-proceso.md) — base para entender marcos de llamada e hilos.
 - Contenido original del curso bajo CC BY-NC-SA 4.0.
