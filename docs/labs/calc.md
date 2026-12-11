@@ -11,6 +11,26 @@ static long resta(long a, long b) { return a - b; }
 
 `main` lee un número por argumento, llama a las dos funciones e imprime el resultado. Dos tipos distintos a propósito: `suma` trabaja con `int` de 32 bits y `resta` con `long` de 64. Esa diferencia es la que permite ver, en el listado, cómo el compilador elige registros de 32 o de 64 bits según el tipo.
 
+## Descargar sin salir de la web
+
+Todos los ficheros del laboratorio están en el sitio, uno a uno:
+
+- [calc.c](../assets/codigo/calc.c)
+- [calc_long.c](../assets/codigo/calc_long.c)
+- [suma.S](../assets/codigo/suma.S)
+- [probe.c](../assets/codigo/probe.c)
+- [insn.c](../assets/codigo/insn.c)
+- [control.c](../assets/codigo/control.c)
+- [args.c](../assets/codigo/args.c)
+- [frame.c](../assets/codigo/frame.c)
+- [patterns.c](../assets/codigo/patterns.c)
+- [ejercicios.c](../assets/codigo/ejercicios.c)
+- [conv.c](../assets/codigo/conv.c), [conv_win.c](../assets/codigo/conv_win.c), [conv_thiscall.cpp](../assets/codigo/conv_thiscall.cpp)
+- [media.c](../assets/codigo/media.c)
+- [Makefile](../assets/codigo/Makefile)
+
+Si prefieres el repositorio completo: https://github.com/socketz/reverse-engineering-course (carpeta `labs/`).
+
 ## Cómo se compila
 
 ```bash
