@@ -2,16 +2,25 @@
 
 **Duración:** 60 h · **Requisito:** núcleo completo (00–13 + T0)
 
-> **Estado:** página en preparación. Los bloques, horas y entregables están definidos en [Propuesta de temario](../../anexos/propuesta-temario.md).
+Escalar el análisis: emulación, decompiladores, modelos y forense. Para quien quiera dejar de hacer clic y empezar a ejecutar pipelines.
 
 ## Bloques
 
-Emulación y ejecución simbólica, internals del decompilador, ML aplicado, forense.
+| Bloque | Horas | Entregable |
+|---|---|---|
+| D1 · Emulación y ejecución simbólica | 18 | Rutina de descifrado emulada en Unicorn y un caso con angr |
+| D2 · Internals del decompilador | 14 | Explicar 3 fallos de Ghidra y cómo detectarlos |
+| D3 · ML aplicado | 16 | Clasificador con métricas y sesgos |
+| D4 · Forense de memoria | 12 | Volcado analizado con Volatility 3 sobre VM propia |
 
-## Cuándo cursarla
+## Cómo se cursa
 
-Después del núcleo, nunca en paralelo. Cada bloque termina en un entregable de portafolio.
+Después del núcleo, nunca en paralelo. El orden de la tabla respeta las dependencias: la telemetría antes de la evasión, el heap antes del exploit.
 
-## Licencia
+## Ética
 
-Contenido propio bajo CC BY-NC-SA 4.0. Las fuentes externas conservan su licencia; ver [Fuentes, licencias y uso ético](../../anexos/fuentes-licencias.md).
+Todo se practica en laboratorio propio (VMs, red aislada, cuentas de prueba) y cada técnica ofensiva se entrega con su detección o su parche. Nada de sistemas de terceros.
+
+## Fuentes y licencia
+
+Contenido propio bajo CC BY-NC-SA 4.0. Fuentes externas con su licencia en [Fuentes, licencias y uso ético](../../anexos/fuentes-licencias.md).
