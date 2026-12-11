@@ -1,0 +1,2 @@
+# Versión fijada y comprobada en PyPI el 10 de diciembre de 2026.
+mkdocs-material==9.8.2

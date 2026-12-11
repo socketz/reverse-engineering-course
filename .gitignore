@@ -1,0 +1,22 @@
+# Sitio generado
+site/
+.cache/
+
+# Entornos y dependencias
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Editores y sistema
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Secretos y temporales
+.env
+*.log
+tmp/
