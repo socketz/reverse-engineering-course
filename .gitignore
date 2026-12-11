@@ -35,6 +35,7 @@ labs/calc/control
 labs/calc/control_o2
 labs/calc/args
 labs/calc/args_o2
+labs/calc/frame
 
 # Laboratorio de payloads
 labs/payload/hello
