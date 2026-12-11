@@ -23,8 +23,8 @@ Curso gratuito y en abierto para formarse como **reverse engineer**, de los fund
 | Auditoría de recursos (27) | ✅ |
 | Diseño curricular | ✅ |
 | Sitio y repositorio | ✅ |
-| Contenido de módulos | 🚧 |
-| Traducciones | 🚧 |
+| Contenido de módulos | ✅ núcleo, pistas y talleres |
+| Traducciones | 🚧 2 páginas del Nivel 1 |
 
 ## Estructura del repositorio
 

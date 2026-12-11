@@ -110,7 +110,7 @@ Antes de cada commit: `check_nav.py` en verde. Si hay PyPI disponible, además `
 
 ## 10. Estado actual y pendientes
 
-- Contenido completo: **00, 01, 02, 03, 04, 05**. Resto: esqueletos con objetivos y entregable.
-- Traducciones publicadas: R24 (registros RISC-V, CC BY 4.0) y RP2350 cap. 8 (Apache-2.0).
+- Contenido completo: **núcleo 00–13, taller T0, capstone, pistas P1–P7 y talleres T1–T3**.
+- Traducciones publicadas: R24 (registros RISC-V, CC BY 4.0) y RP2350 cap. 8 (Apache-2.0). Pendiente el resto del Nivel 1.
 - Pendientes de verificar: licencia de R06 (LibreTexts) y R08 (freeCodeCamp); licencia por curso de OST2; precios orientativos de la pista P7.
 - El sitio **no se ha construido con `mkdocs build --strict`** en el contenedor de desarrollo (sin acceso a PyPI); sí se valida con `check_nav.py`. El workflow de GitHub Actions ejecuta el build real.
