@@ -20,3 +20,12 @@ Thumbs.db
 .env
 *.log
 tmp/
+
+# Planes de trabajo
+.hermes/
+
+# Binarios compilados del laboratorio
+labs/calc/calc
+labs/calc/probe
+labs/calc/calc_long
+labs/calc/calc_o2
