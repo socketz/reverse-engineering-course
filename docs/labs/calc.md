@@ -46,6 +46,7 @@ La versión usada para escribir el curso es **GCC 14.2.0** y **binutils 2.44** s
 | `media.c` | dos `double` para ver los registros `xmm` |
 | `frame.c` | ocho argumentos y cuatro locales, para dibujar el marco de pila |
 | `patterns.c` | `if`, bucle, `struct` y puntero a función |
+| `conv.c`, `conv_win.c`, `conv_thiscall.cpp` | convenciones de 32 bits: `cdecl`, `stdcall`, `fastcall`, `thiscall` |
 | `Makefile` | compila los tres binarios con las flags fijadas |
 
 ## Recorrido por el curso

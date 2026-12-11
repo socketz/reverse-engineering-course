@@ -27,5 +27,14 @@ frame: frame.c
 patterns: patterns.c
 	$(CC) $(CFLAGS) patterns.c -o patterns
 
+conv32: conv.c
+	$(CC) -m32 $(CFLAGS) conv.c -o conv32
+
+conv_win.exe: conv_win.c
+	i686-w64-mingw32-gcc $(CFLAGS) conv_win.c -o conv_win.exe
+
+conv_this.exe: conv_thiscall.cpp
+	i686-w64-mingw32-g++ $(CFLAGS) conv_thiscall.cpp -o conv_this.exe
+
 clean:
-	rm -f calc probe calc_long insn control control_o2 args args_o2 frame patterns patterns_o2
+	rm -f calc probe calc_long insn control control_o2 args args_o2 frame patterns patterns_o2 conv32 conv_win.exe conv_this.exe
