@@ -53,9 +53,12 @@
   * [Pista P7 — Hardware, firmware y sistemas de bajo nivel (opt-](pistas/p7-hardware/detalle.md)
 ## Talleres
 
-* [T1 — YARA y Sigma](talleres/t1-yara-sigma/index.md)
-* [T2 — Ghidra scripting](talleres/t2-ghidra-scripting/index.md)
-* [T3 — Informe técnico y defensa oral](talleres/t3-informe-tecnico/index.md)
+* [T1 — Detección con YARA y Sigma](talleres/t1-yara-sigma/index.md)
+  * [T1 — Laboratorio](talleres/t1-yara-sigma/laboratorio.md)
+* [T2 — Automatizar Ghidra con scripts](talleres/t2-ghidra-scripting/index.md)
+  * [T2 — Laboratorio](talleres/t2-ghidra-scripting/laboratorio.md)
+* [T3 — El informe técnico](talleres/t3-informe-tecnico/index.md)
+  * [T3 — Laboratorio](talleres/t3-informe-tecnico/laboratorio.md)
 ## Anexos
 
 * [Auditoría del inventario de recursos (Fase 1)](anexos/auditoria-recursos.md)
