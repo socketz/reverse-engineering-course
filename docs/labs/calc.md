@@ -1,0 +1,64 @@
+# El artefacto del curso: `calc`
+
+Todo el curso analiza el mismo programa, o variantes suyas. Se llama `calc`, tiene 20 líneas y sirve para tres cosas: que el lector pueda compilarlo en su máquina, que el desensamblado sea corto y que cada módulo pueda añadirle una capa (símbolos, `strip`, parcheo, hook).
+
+## Qué hace
+
+```c
+static int suma(int a, int b) { return a + b; }
+static long resta(long a, long b) { return a - b; }
+```
+
+`main` lee un número por argumento, llama a las dos funciones e imprime el resultado. Dos tipos distintos a propósito: `suma` trabaja con `int` de 32 bits y `resta` con `long` de 64. Esa diferencia es la que permite ver, en el listado, cómo el compilador elige registros de 32 o de 64 bits según el tipo.
+
+## Cómo se compila
+
+```bash
+cd labs/calc
+make
+```
+
+Las flags están fijadas en el `Makefile` y no son negociables si se quiere reproducir el texto del curso:
+
+```text
+-O0 -g -no-pie -fno-pie -Wall
+```
+
+- `-O0`: sin optimizar. El compilador genera código directo, con prólogo y epílogo visibles; es lo que se enseña primero.
+- `-g`: información de depuración, para que `objdump` muestre nombres de función y línea.
+- `-no-pie -fno-pie`: direcciones fijas. Sin esto, un binario PIE cambia de base en cada ejecución y las direcciones del curso no coinciden.
+
+La versión usada para escribir el curso es **GCC 14.2.0** y **binutils 2.44** sobre Debian. Con otra versión cambian las direcciones y, a veces, el orden de las instrucciones: si algo no coincide, anota tu versión y sigue el razonamiento, no los offsets.
+
+## Qué hay en el directorio
+
+| Fichero | Para qué |
+|---|---|
+| `calc.c` | el programa principal |
+| `calc_long.c` | variante con `suma` devolviendo `long`, para comparar |
+| `suma.S` | dos implementaciones de la suma en ensamblador: una en 64 bits y otra en 32 |
+| `probe.c` | programa de instrumentación: imprime registros y flags |
+| `Makefile` | compila los tres binarios con las flags fijadas |
+
+## Recorrido por el curso
+
+- **01**: mapa de memoria del proceso y secciones del ELF.
+- **02**: registros, flags, ABI y marcos de pila.
+- **06**: el mismo binario sin símbolos (`strip`), dentro de Ghidra y de un depurador.
+- **07**: parcheo de una comparación.
+- **10**: un hook que intercepta `suma`.
+- **11.1**: empaquetado y desempaquetado.
+
+## Verificación
+
+```bash
+make clean all && ./calc 5
+```
+
+Salida esperada:
+
+```text
+8 -2
+```
+
+Si aparece otro número, el binario no es el del curso: revisa las flags y la versión del compilador.
