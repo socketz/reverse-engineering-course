@@ -72,6 +72,7 @@
 * [Licencia del curso](anexos/licencia-del-curso.md)
 * [Licencias y traducción](anexos/licencias-y-traduccion.md)
 * [Marco legal](anexos/marco-legal.md)
+* [Plan de implementación por fases](anexos/plan-de-implementacion.md)
 * [Plan de traducción](anexos/plan-de-traduccion.md)
 * [Plataformas de práctica](anexos/plataformas-practica.md)
 * [Política de traducción](anexos/politica-de-traduccion.md)
