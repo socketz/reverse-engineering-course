@@ -18,6 +18,8 @@ cd labs/calc
 make
 ```
 
+`make` compila `calc`, `calc_long`, `probe` e `insn`.
+
 Las flags están fijadas en el `Makefile` y no son negociables si se quiere reproducir el texto del curso:
 
 ```text
@@ -38,6 +40,7 @@ La versión usada para escribir el curso es **GCC 14.2.0** y **binutils 2.44** s
 | `calc_long.c` | variante con `suma` devolviendo `long`, para comparar |
 | `suma.S` | dos implementaciones de la suma en ensamblador: una en 64 bits y otra en 32 |
 | `probe.c` | programa de instrumentación: imprime registros y flags |
+| `insn.c` | variables de varios tipos y funciones de una línea, para estudiar `mov`, `lea` y extensiones |
 | `Makefile` | compila los tres binarios con las flags fijadas |
 
 ## Recorrido por el curso

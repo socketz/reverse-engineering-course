@@ -130,7 +130,8 @@ def build() -> list[tuple[int, str, str]]:
 def main() -> int:
     missing = [
         p for p in DOCS.rglob("*.md")
-        if p.name != "SUMMARY.md" and not p.read_text(encoding="utf-8").startswith("# ")
+        if p.name != "SUMMARY.md"
+        and not any(l.startswith("# ") for l in p.read_text(encoding="utf-8").splitlines()[:5])
     ]
     if missing:
         for p in missing:

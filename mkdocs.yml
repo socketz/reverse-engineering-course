@@ -67,8 +67,16 @@ nav:
   - "Núcleo":
       - "00 · Nivelación, laboratorio y ética": 00-nivelacion/index.md
       - "01 · Fundamentos comunes de binarios": 01-binarios/index.md
-      - "02 · Arquitectura x86/x64 básica": 02-x86-64/index.md
+      - "02 · Arquitectura x86/x64": 02-x86-64/index.md
       - "02 · Registros y flags: cómo viajan los datos dentro de un binario": 02-x86-64/01-registros-y-flags.md
+      - "02 · Instrucciones de datos: `mov`, `lea` y corchetes": 02-x86-64/02-instrucciones-datos.md
+      - "02 · Instrucciones de control": 02-x86-64/03-instrucciones-control.md
+      - "02 · ABI SysV": 02-x86-64/04-abi-sysv.md
+      - "02 · ABI Win64": 02-x86-64/05-abi-win64.md
+      - "02 · Marcos de pila": 02-x86-64/06-marcos-de-pila.md
+      - "02 · De C a ensamblador": 02-x86-64/07-c-a-asm.md
+      - "02 · Convenciones de 32 bits": 02-x86-64/08-32-bits.md
+      - "02 · Ejercicios del módulo 02": 02-x86-64/09-ejercicios.md
       - "03 · Arquitectura ARM/AArch64 básica": 03-arm-aarch64/index.md
       - "04 · Internals de sistemas operativos: Windows y Linux": 04-sistemas-operativos/index.md
       - "05 · Lenguajes para reversing": 05-lenguajes/index.md
