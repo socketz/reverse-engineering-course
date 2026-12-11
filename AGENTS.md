@@ -27,7 +27,7 @@ docs/                     contenido del sitio (única raíz de contenido)
   labs/ · assets/
 mkdocs.yml                sitio Material + nav
 gitbook-docs.yaml         sitio GitBook: un espacio → ./docs
-.gitbook.yaml             configuración del espacio (ver §6, pendiente)
+docs/.gitbook.yaml        configuración del espacio (root: ./)
 scripts/check_nav.py      valida nav ↔ SUMMARY y enlaces internos
 .github/workflows/deploy.yml
 ```
@@ -78,12 +78,12 @@ Antes de cada commit: `check_nav.py` en verde. Si hay PyPI disponible, además `
 - `docs/SUMMARY.md` debe ser **espejo exacto** del `nav` (títulos y rutas, mismo orden). `check_nav.py` lo verifica y falla si divergen.
 - `not_in_nav: /SUMMARY.md` evita el aviso de página fuera de nav con `--strict`. No quitar.
 - `gitbook-docs.yaml` declara **un** sitio con **un** espacio (`key: curso`, `content.directory: ./docs`). Los `key` son permanentes: no cambiarlos una vez sincronizado.
-- **Pendiente conocido**: `.gitbook.yaml` está en la raíz con `root: ./docs/`; según la documentación actual debería vivir en `docs/.gitbook.yaml` con `root: ./`. Si se mueve, actualizar README y este archivo.
+- `.gitbook.yaml` vive en `docs/` con `root: ./`, que es el directorio del espacio mapeado. No devolverlo a la raíz.
 - Un archivo nuevo en `docs/` **siempre** entra en `nav` **y** en `SUMMARY.md`, o no se crea.
 
 ## 7. Git
 
-- Ramas: `main` (desarrollo) y `master` (espejo publicado). Se empuja a las dos.
+- Rama única: **`master`** (es la rama por defecto y la que GitBook sincroniza). No crear `main`.
 - Mensajes de commit en castellano, imperativos y sin punto final: `Contenido: módulos 06 y 07`, `Fix: enlace roto en anexos`.
 - No se commitean `site/`, `.venv/` ni secretos. El `.gitignore` ya los cubre.
 - No reescribir historia ni forzar push sin permiso.
@@ -104,7 +104,7 @@ Antes de cada commit: `check_nav.py` en verde. Si hay PyPI disponible, además `
 - [ ] Atribución y licencia si hay material adaptado
 - [ ] Sin datos inventados; lo dudoso marcado `PENDIENTE DE VERIFICAR`
 - [ ] Laboratorio ejecutable y legal
-- [ ] Commit empujado a `main` y `master`
+- [ ] Commit empujado a `master`
 
 ## 10. Estado actual y pendientes
 

@@ -31,7 +31,9 @@ Curso gratuito y en abierto para formarse como **reverse engineer**, de los fund
 ```
 reverse-engineering-course/
 ├── .github/workflows/deploy.yml   # build + publicación en GitHub Pages
-├── .gitbook.yaml                  # configuración de GitBook (root: ./docs/)
+├── gitbook-docs.yaml              # sitio GitBook: un espacio → ./docs
+├── AGENTS.md                      # instrucciones para agentes LLM
+├── CLAUDE.md                      # puntero a AGENTS.md para Claude Code
 ├── .gitignore
 ├── LICENSE                        # CC BY-NC-SA 4.0 (contenido)
 ├── LICENSE-CODE                   # MIT (código y scripts)
@@ -39,6 +41,7 @@ reverse-engineering-course/
 ├── mkdocs.yml                     # sitio MkDocs Material + nav en castellano
 ├── requirements.txt
 ├── docs/
+│   ├── .gitbook.yaml              # configuración del espacio (root: ./)
 │   ├── SUMMARY.md                 # índice de GitBook (espejo del nav)
 │   ├── index.md                   # portada
 │   ├── como-usar.md
@@ -81,14 +84,14 @@ python scripts/check_nav.py
    git init
    git add .
    git commit -m "Curso de reverse engineering: estructura inicial"
-   git branch -M main
+   git branch -M master
    git remote add origin git@github.com:USUARIO/reverse-engineering-course.git
    git push -u origin main
    ```
 
-2. Antes de publicar, edita `mkdocs.yml` y sustituye `USUARIO` en `site_url` y `repo_url`.
+2. La rama por defecto es **`master`**; el workflow se dispara con cada push a ella (`workflow_dispatch` también permite lanzarlo a mano).
 3. En GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-4. El workflow `.github/workflows/deploy.yml` se dispara con cada push a `main`. La URL queda en `https://USUARIO.github.io/reverse-engineering-course/`.
+4. La URL queda en `https://socketz.github.io/reverse-engineering-course/`. Si cambias de cuenta, actualiza `site_url`, `repo_url` y `edit_uri` en `mkdocs.yml`.
 
 Alternativa manual, sin Actions:
 
@@ -96,7 +99,7 @@ Alternativa manual, sin Actions:
 mkdocs gh-deploy --clean        # publica en la rama gh-pages
 ```
 
-> **PENDIENTE DE VERIFICAR:** las versiones de las actions (`checkout@v7`, `setup-python@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5`) se comprobaron contra la API de GitHub el 10/12/2026. Si tu repositorio es antiguo o usas un runner con restricciones, fija versiones anteriores (`@v4`/`@v3`) y valida el primer despliegue.
+> Las actions usan las versiones mayores estables documentadas: `checkout@v4`, `setup-python@v5`, `configure-pages@v5`, `upload-pages-artifact@v4`, `deploy-pages@v4`. `requirements.txt` no fija una versión exacta de `mkdocs-material` para que el despliegue no dependa de que una versión concreta siga publicada.
 
 ## Importar en GitBook.com
 
@@ -104,7 +107,7 @@ GitBook lee el repositorio directamente, sin duplicar contenido:
 
 1. En GitBook, crea un espacio y elige **Git Sync → GitHub**.
 2. Autoriza la app y selecciona este repositorio y la rama `main`.
-3. GitBook detecta `.gitbook.yaml`, que fija `root: ./docs/` y usa `index.md` como portada y `SUMMARY.md` como índice.
+3. GitBook detecta `gitbook-docs.yaml` (un espacio, `content.directory: ./docs`) y, dentro de `docs/`, `.gitbook.yaml` con `root: ./`, `index.md` como portada y `SUMMARY.md` como índice.
 4. Comprueba que la navegación coincide: `SUMMARY.md` es espejo exacto del `nav` de `mkdocs.yml`.
 5. Revisa el render: no hay HTML embebido ni admonitions de MkDocs; los avisos son citas (`>`), que GitBook muestra como blockquote.
 

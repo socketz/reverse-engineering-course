@@ -1,0 +1,8 @@
+# Configuración del espacio de GitBook (vive en el directorio del espacio).
+# El mapeo del sitio está en gitbook-docs.yaml: content.directory: ./docs
+# Por eso root es ./ (relativo a este directorio), no ./docs/.
+root: ./
+
+structure:
+  readme: index.md
+  summary: SUMMARY.md

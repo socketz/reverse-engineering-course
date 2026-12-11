@@ -101,17 +101,26 @@ def main() -> int:
     check_nav_files(nav)
     check_links()
 
-    # comprobación de .gitbook.yaml
-    gb = ROOT / ".gitbook.yaml"
+    # comprobación de .gitbook.yaml: vive en el directorio del espacio (docs/)
+    gb = DOCS / ".gitbook.yaml"
     if not gb.exists():
-        warnings.append("no existe .gitbook.yaml")
+        errors.append("no existe docs/.gitbook.yaml")
     else:
         gb_text = gb.read_text(encoding="utf-8")
-        if "root: ./docs/" not in gb_text:
-            errors.append(".gitbook.yaml no apunta a root: ./docs/")
+        if not re.search(r"^root:\s*\./\s*$", gb_text, re.M):
+            errors.append("docs/.gitbook.yaml debe declarar root: ./")
         for key in ("readme: index.md", "summary: SUMMARY.md"):
             if key not in gb_text:
-                errors.append(f".gitbook.yaml no contiene {key}")
+                errors.append(f"docs/.gitbook.yaml no contiene {key}")
+
+    # coherencia con el mapeo de sitio de GitBook
+    site_cfg = ROOT / "gitbook-docs.yaml"
+    if not site_cfg.exists():
+        errors.append("no existe gitbook-docs.yaml")
+    else:
+        sc = site_cfg.read_text(encoding="utf-8")
+        if "directory: ./docs" not in sc:
+            errors.append("gitbook-docs.yaml no mapea ./docs")
 
     for w in warnings:
         print(f"AVISO: {w}")

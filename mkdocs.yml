@@ -1,11 +1,10 @@
 site_name: Reverse Engineering en castellano
 site_description: "Curso gratuito y en castellano de ingeniería inversa: de los fundamentos de binarios al kernel, el malware y el exploit development."
 site_author: socketz
-# Cambia USUARIO por tu cuenta de GitHub antes de publicar.
 site_url: https://socketz.github.io/reverse-engineering-course/
 repo_url: https://github.com/socketz/reverse-engineering-course
 repo_name: socketz/reverse-engineering-course
-edit_uri: edit/main/docs/
+edit_uri: edit/master/docs/
 docs_dir: docs
 copyright: "Contenido CC BY-NC-SA 4.0 · Código MIT"
 
