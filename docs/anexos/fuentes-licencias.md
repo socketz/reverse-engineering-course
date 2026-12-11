@@ -43,6 +43,12 @@ Cada recurso conserva **su** licencia. La columna «¿Traducir?» indica si el c
 | R25 | [wabt](https://github.com/WebAssembly/wabt) | Apache-2.0 | Sí (herramienta) | 13 |
 | R26 | [PMA Labs](https://github.com/mikesiko/PracticalMalwareAnalysis-Labs) | **Sin licencia declarada**; libro con copyright | **No**; solo práctica local si se confirma | 13 |
 | R27 | [Mirai source](https://github.com/jgamblin/Mirai-Source-Code) | GPL-3.0 | **No**: solo lectura estática, nunca compilar ni ejecutar | 13 |
+| R28 | [NIST SC-31 (resumen UpGuard)](https://www.upguard.com/compliance/nist-sp-800-53/sc/sc-31) | Norma pública; página propietaria | Cita y resumen propio | 11.3 |
+| R29 | [Wikipedia: covert channel](https://en.wikipedia.org/wiki/Covert_channel) y derivados | CC BY-SA 4.0 | Paráfrasis y cita (SA incompatible) | 11.3 |
+| R30 | [CCEAP](https://github.com/cdpxe/CCEAP) | GPL-3.0 | Herramienta; no copiar código | 11.3 |
+| R31 | [TLSCC](https://github.com/CoriHe/TLSCC) | CC0-1.0 | Uso y adaptación libres | 11.3 |
+| R32 | [PMC9965571](https://pmc.ncbi.nlm.nih.gov/articles/PMC9965571/) | CC BY (verificar versión) | Cita y adaptación con atribución | 11.3 |
+| R33 | [Commons: Fig.ex.1.png](https://commons.wikimedia.org/wiki/File:Fig.ex.1.png) | CC BY-SA 4.0 | Solo enlace | 11.3 |
 
 > `ost2.com` **no** es OpenSecurityTraining2: es otro proveedor, con licencias de pago. La fuente correcta es `ost2.fyi`.
 
