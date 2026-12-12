@@ -158,6 +158,7 @@ nav:
           - "03 · T4 — Los cuatro fallos clásicos del cargador": talleres/t4-cargar-payload/03-errores.md
   - "Anexos":
       - "Auditoría del inventario de recursos (Fase 1)": anexos/auditoria-recursos.md
+      - "Estructura de las lecciones": anexos/estructura-de-lecciones.md
       - "Preguntas frecuentes": anexos/faq.md
       - "Fuentes, licencias y uso ético": anexos/fuentes-licencias.md
       - "Glosario inglés → castellano": anexos/glosario.md
@@ -175,8 +176,8 @@ nav:
   - "Traducciones":
       - "Índice": traducciones/index.md
       - "R06 · Aritmética entera, lógica y control de flujo": traducciones/r06-x86-64/aritmetica-y-control.md
-      - "R06 · La cadena de herramientas": traducciones/r06-x86-64/cadena-de-herramientas.md
-      - "R06 · Formato de un programa en ensamblador": traducciones/r06-x86-64/formato-de-programa.md
+      - "Movido": traducciones/r06-x86-64/cadena-de-herramientas.md
+      - "Movido": traducciones/r06-x86-64/formato-de-programa.md
       - "R06 · Instrucciones, movimiento de datos y direccionamiento": traducciones/r06-x86-64/instrucciones-y-movimiento.md
       - "R06 · La pila del proceso": traducciones/r06-x86-64/pila-de-proceso.md
       - "R06 · Qué es el ensamblador y por qué aprenderlo": traducciones/r06-x86-64/que-es-el-ensamblador.md
