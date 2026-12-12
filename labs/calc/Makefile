@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -O0 -g -no-pie -fno-pie -Wall
 
-all: calc probe calc_long insn control args frame patterns ejercicios maps
+all: calc probe calc_long insn control args frame patterns ejercicios maps stack stack_canary
 
 calc: calc.c
 	$(CC) $(CFLAGS) calc.c -o calc
@@ -42,5 +42,11 @@ ejercicios: ejercicios.c
 maps: maps.c
 	$(CC) $(CFLAGS) maps.c -o maps
 
+stack: stack.c
+	$(CC) $(CFLAGS) -fno-stack-protector stack.c -o stack
+
+stack_canary: stack.c
+	$(CC) $(CFLAGS) -fstack-protector-strong stack.c -o stack_canary
+
 clean:
-	rm -f calc probe calc_long insn control control_o2 args args_o2 frame patterns patterns_o2 ejercicios maps maps_pie conv32 conv_win.exe conv_this.exe
+	rm -f calc probe calc_long insn control control_o2 args args_o2 frame patterns patterns_o2 ejercicios maps maps_pie stack stack_canary conv32 conv_win.exe conv_this.exe
