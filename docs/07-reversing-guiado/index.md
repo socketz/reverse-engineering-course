@@ -181,3 +181,7 @@ Aprueba con 80. Un writeup que no se puede reproducir no aprueba aunque la soluc
 - [R06 · Instrucciones y movimiento](../traducciones/r06-x86-64/instrucciones-y-movimiento.md) — repaso rápido de `mov`, corchetes y `lea` antes de leer listados.
 - [pwn.college](https://pwn.college/) — práctica adicional.
 - Contenido original del curso bajo CC BY-NC-SA 4.0.
+
+## Cuando el binario es real
+
+Los ejercicios de este módulo usan binarios propios. Para dar el salto a software real con CVE, hay un bloque de [laboratorios reales](../labs/reales/index.md): PwnKit, Vulnserver y la puerta trasera de vsftpd 2.3.4, con reglas de VM y de legalidad.

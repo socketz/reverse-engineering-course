@@ -49,6 +49,10 @@
 
 * [Índice](labs/README.md)
 * [El artefacto del curso](labs/calc.md)
+* [Laboratorios reales: versiones vulnerables con CVE](labs/reales/index.md)
+  * [01 · Lab 1 — PwnKit](labs/reales/01-pwnkit.md)
+  * [02 · Lab 2 — Vulnserver](labs/reales/02-vulnserver.md)
+  * [03 · Lab 3 — vsftpd 2.3.4](labs/reales/03-vsftpd.md)
 ## Pistas de especialización
 
 * [Índice](pistas/index.md)
