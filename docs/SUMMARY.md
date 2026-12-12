@@ -42,6 +42,7 @@
 * [11.3 · Protocolos, netcode y canales encubiertos](11-3-protocolos/index.md)
 * [12 · Avanzado: kernel en Windows y Linux](12-kernel/index.md)
 * [13 · Malware, patch diffing y arquitecturas alternativas](13-malware-diffing/index.md)
+  * [04 · Ejecución simbólica](13-malware-diffing/04-automatizacion.md)
 * [T0 · Taller T0](taller-t0/index.md)
 * [Capstone](capstone/index.md)
 ## Laboratorio
@@ -98,7 +99,7 @@
 * [R06 · La pila del proceso](traducciones/r06-x86-64/pila-de-proceso.md)
 * [R06 · Qué es el ensamblador y por qué aprenderlo](traducciones/r06-x86-64/que-es-el-ensamblador.md)
 * [R06 · La CPU y los registros de propósito general](traducciones/r06-x86-64/registros-y-cpu.md)
-* [R06 · Representación de datos](traducciones/r06-x86-64/representacion-de-datos.md)
-* [R06 · Tamaños de almacenamiento y su equivalente en C](traducciones/r06-x86-64/tamanos-de-datos.md)
+* [Movido](traducciones/r06-x86-64/representacion-de-datos.md)
+* [Movido](traducciones/r06-x86-64/tamanos-de-datos.md)
 * [RISC-V](traducciones/r24-riscv/registros.md)
 * [Capítulo 8 — Instrucciones de inmediato y movimiento en ARM](traducciones/rp2350-arm/cap-08.md)
