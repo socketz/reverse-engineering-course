@@ -28,6 +28,7 @@ Todos los ficheros del laboratorio están en el sitio, uno a uno:
 - [conv.c](../assets/codigo/conv.c), [conv_win.c](../assets/codigo/conv_win.c), [conv_thiscall.cpp](../assets/codigo/conv_thiscall.cpp)
 - [media.c](../assets/codigo/media.c)
 - [Makefile](../assets/codigo/Makefile)
+- [check.sh](../assets/codigo/check.sh) — comprueba las salidas del laboratorio
 
 Si prefieres el repositorio completo: https://github.com/socketz/reverse-engineering-course (carpeta `labs/`).
 
