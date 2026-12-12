@@ -241,6 +241,15 @@ Por último, el orden de las locales es arbitrario pero estable: el compilador l
 - Jorgensen, *x86-64 Assembly Language Programming with Ubuntu*, capítulo 9: https://commons.libretexts.org/book/eng-19854
 - Taller T0: qué pasa cuando se escribe por encima de `[rbp+8]`.
 
+## La pila crece hacia abajo, el montón hacia arriba
+
+El registro `rsp` apunta a la cima de la pila, y la pila **crece hacia direcciones menores**: un `push` resta 8 a `rsp` antes de escribir. El montón (*heap*), donde viven las reservas dinámicas, crece en sentido contrario, hacia direcciones mayores.
+
+Esa disposición no es arbitraria: permite que ambos crezcan el uno hacia el otro y aprovechen el espacio libre entre ellos. Un programa con mucha pila y poco montón funciona, y al revés también. Si llegan a encontrarse, no queda memoria y el proceso muere.
+
+Para el análisis, la consecuencia es que las variables locales están en direcciones **menores** que `rbp` y los argumentos de pila en direcciones **mayores**. Dibujar el marco con esa orientación evita la mitad de los errores de lectura.
+
+> **Procedencia.** Adaptado de Ed Jorgensen, *x86-64 Assembly Language Programming with Ubuntu*, §9.2–9.3 (CC BY-NC-SA 4.0). Traducción y cambios: curso de Reverse Engineering, 2026. https://commons.libretexts.org/book/eng-19854
 ## Fuentes
 
 - System V ABI, AMD64 Supplement, §3.4.

@@ -258,6 +258,15 @@ El ancho lo marca el tipo: `al` para un byte, `eax` para 32 bits, `movsx` o `mov
 - Jorgensen, *x86-64 Assembly Language Programming with Ubuntu*, §7.2 y §8.1: https://commons.libretexts.org/book/eng-19854
 - Los modos de direccionamiento completos, en el capítulo 8 del mismo libro.
 
+## La notación del fabricante
+
+Los manuales describen cada instrucción con una plantilla de operandos: `<dest>`, `<src>`, `<imm>`, `<mem>`, `<reg64>`. Esa notación es la que aparece en la documentación de Intel y en la de Jorgensen, y conviene reconocerla porque los listados usan la misma idea con otra sintaxis.
+
+Dos reglas se repiten en casi todas las instrucciones de datos. La primera: **destino y fuente deben tener el mismo tamaño**; si no, el ensamblador rechaza la instrucción. La segunda: **los dos operandos no pueden ser memoria**; para copiar de memoria a memoria hacen falta dos instrucciones con un registro por medio.
+
+La tercera regla es la que más se olvida: el destino **no puede ser un inmediato**. Un `mov 5, eax` no existe; el inmediato solo puede ser fuente.
+
+> **Procedencia.** Adaptado de Ed Jorgensen, *x86-64 Assembly Language Programming with Ubuntu*, §7.1–7.2 (CC BY-NC-SA 4.0). Traducción y cambios: curso de Reverse Engineering, 2026. https://commons.libretexts.org/book/eng-19854
 ## Fuentes
 
 - Ed Jorgensen, *x86-64 Assembly Language Programming with Ubuntu*, §7.2 (`mov`), §7.3 (direcciones y valores) y §8.1 (modos de direccionamiento), CC BY-NC-SA 4.0.

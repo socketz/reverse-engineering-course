@@ -242,6 +242,22 @@ Un `switch` puede resolverse con comparaciones encadenadas o con una tabla de di
 - Jorgensen, *x86-64 Assembly Language Programming with Ubuntu*, §7.7 y §8.3: https://commons.libretexts.org/book/eng-19854
 - El taller T0 usa exactamente este mecanismo para desviar el `ret`.
 
+## Las banderas, una por una
+
+`cmp` y `test` no guardan el resultado: solo dejan las banderas. Las cuatro que se usan en los saltos condicionales son:
+
+| Bandera | Nombre | Se activa cuando |
+|---|---|---|
+| ZF | cero | el resultado es 0 |
+| CF | acarreo | hubo préstamo o desbordamiento sin signo |
+| SF | signo | el bit más alto del resultado es 1 |
+| OF | desbordamiento | el resultado con signo no cabe |
+
+`jz`/`je` miran ZF; `js` mira SF; `jc`/`jb` miran CF; `jo` mira OF. Los saltos «mayor» y «menor» combinan dos banderas, y por eso `jg` no es lo mismo que `ja`: uno interpreta los números con signo y el otro sin signo.
+
+Una instrucción que casi nunca se explica: `test a, b` hace un AND y descarta el resultado, igual que `cmp` hace una resta. Se usa para comprobar bits concretos sin alterar el operando.
+
+> **Procedencia.** Adaptado de Ed Jorgensen, *x86-64 Assembly Language Programming with Ubuntu*, §7.6–7.7 (CC BY-NC-SA 4.0). Traducción y cambios: curso de Reverse Engineering, 2026. https://commons.libretexts.org/book/eng-19854
 ## Fuentes
 
 - Ed Jorgensen, *x86-64 Assembly Language Programming with Ubuntu*, §7.7 (control) y §8.3 (ejemplos con bucles), CC BY-NC-SA 4.0.

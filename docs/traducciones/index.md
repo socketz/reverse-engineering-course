@@ -20,11 +20,11 @@ Solo se traduce lo que la licencia autoriza, y cada página lo dice al principio
 | [R01 · RP2350 ARM ASM](rp2350-arm/cap-08.md) | Apache-2.0 | Capítulo 8: inmediatos y movimiento | ✅ publicado |
 | [R06 · Jorgensen, x86-64 Assembly](r06-x86-64/que-es-el-ensamblador.md) | CC BY-NC-SA 4.0 | Introducción: qué es y por qué aprenderlo | ✅ publicado |
 | R06 · Tamaños de datos | CC BY-NC-SA 4.0 | Sección 2.2 | ✅ integrado en 01/02 |
-| [R06 · CPU y registros](r06-x86-64/registros-y-cpu.md) | CC BY-NC-SA 4.0 | Sección 2.3: GPR, XMM y caché | ✅ publicado |
-| [R06 · La pila del proceso](r06-x86-64/pila-de-proceso.md) | CC BY-NC-SA 4.0 | Secciones 9.2 y 9.3: push/pop e implementación | ✅ publicado |
+| R06 · CPU y registros | CC BY-NC-SA 4.0 | Sección 2.3 | ✅ integrado en 02/01 |
+| R06 · La pila del proceso | CC BY-NC-SA 4.0 | Secciones 9.2–9.3 | ✅ integrado en 02/06 |
 | R06 · Cadena de herramientas | CC BY-NC-SA 4.0 | Secciones 5.1–5.5 | ✅ integrado en 01/07 |
-| [R06 · Instrucciones y movimiento](r06-x86-64/instrucciones-y-movimiento.md) | CC BY-NC-SA 4.0 | Secciones 7.1–7.3 y 8.1: notación, `mov`, corchetes y `lea` | ✅ publicado |
-| [R06 · Aritmética y control](r06-x86-64/aritmetica-y-control.md) | CC BY-NC-SA 4.0 | Secciones 7.5–7.7: aritmética, lógica, etiquetas y saltos | ✅ publicado |
+| R06 · Instrucciones y movimiento | CC BY-NC-SA 4.0 | Secciones 7.1–7.3 y 8.1 | ✅ integrado en 02/02 |
+| R06 · Aritmética y control | CC BY-NC-SA 4.0 | Secciones 7.5–7.7 | ✅ integrado en 02/03 |
 | R06 · Representación de datos | CC BY-NC-SA 4.0 | Capítulo 3 | ✅ integrado en 01/02 |
 | R06 · Formato de programa | CC BY-NC-SA 4.0 | Capítulo 4 | ✅ integrado en 01/07 |
 | R01 · Reverse-Engineering (resto) | Apache-2.0 | Lecciones de x86-64 y ARM64 | 🚧 siguiente |
