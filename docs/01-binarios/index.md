@@ -218,7 +218,7 @@ En Ghidra la base es la que fijes al importar; en x64dbg, la que veas en *Symbol
 
 - [01 · Mapa de memoria de un proceso](01-memoria.md) — **disponible**: regiones, permisos y ASLR.
 - [02 · Tipos, alineación y endianness](02-tipos-y-endianness.md) — en redacción.
-- [03 · La pila y los marcos](03-stack.md) — en redacción.
+- [03 · La pila y el desbordamiento](03-stack.md) — **disponible**: marco, canario y NX.
 - [04 · El montón y sus estructuras](04-heap.md) — en redacción.
 - [05 · PLT, GOT e IAT](05-elf.md) — **disponible**: secciones, relocaciones y enlace dinámico.
 - [06 · El formato PE](06-pe.md) — en redacción.
