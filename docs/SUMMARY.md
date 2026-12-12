@@ -93,13 +93,13 @@
 ## Traducciones
 
 * [Índice](traducciones/index.md)
-* [R06 · Aritmética entera, lógica y control de flujo](traducciones/r06-x86-64/aritmetica-y-control.md)
+* [Movido](traducciones/r06-x86-64/aritmetica-y-control.md)
 * [Movido](traducciones/r06-x86-64/cadena-de-herramientas.md)
 * [Movido](traducciones/r06-x86-64/formato-de-programa.md)
-* [R06 · Instrucciones, movimiento de datos y direccionamiento](traducciones/r06-x86-64/instrucciones-y-movimiento.md)
-* [R06 · La pila del proceso](traducciones/r06-x86-64/pila-de-proceso.md)
+* [Movido](traducciones/r06-x86-64/instrucciones-y-movimiento.md)
+* [Movido](traducciones/r06-x86-64/pila-de-proceso.md)
 * [R06 · Qué es el ensamblador y por qué aprenderlo](traducciones/r06-x86-64/que-es-el-ensamblador.md)
-* [R06 · La CPU y los registros de propósito general](traducciones/r06-x86-64/registros-y-cpu.md)
+* [Movido](traducciones/r06-x86-64/registros-y-cpu.md)
 * [Movido](traducciones/r06-x86-64/representacion-de-datos.md)
 * [Movido](traducciones/r06-x86-64/tamanos-de-datos.md)
 * [RISC-V](traducciones/r24-riscv/registros.md)

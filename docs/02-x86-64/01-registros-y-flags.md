@@ -318,6 +318,15 @@ Con esto ya se puede leer la mitad de un listado de `-O0`: prólogo, derrame de 
 - Jorgensen, *x86-64 Assembly Language Programming with Ubuntu*, §2.3 y §7.2: https://commons.libretexts.org/book/eng-19854
 - El módulo 06 repite este recorrido con un depurador, breakpoint a breakpoint.
 
+## Los registros que no son de propósito general
+
+Además de los dieciséis registros enteros, el procesador tiene dieciséis registros **XMM** de 128 bits para operaciones vectoriales y de coma flotante. No se usan para direcciones ni para enteros normales, pero aparecen en cualquier función que maneje `float`, `double` o código SIMD.
+
+La CPU también incluye **memoria caché** en el propio chip: L1 por núcleo, L2 compartida y, en muchos diseños, L3. Cada acceso a memoria copia el dato a la caché, y los accesos siguientes se sirven desde ahí. Un **acierto** (*hit*) evita ir a RAM; un **fallo** (*miss*) cuesta decenas de ciclos.
+
+Ese detalle parece ajeno al reversing hasta que se analiza un canal lateral por tiempos: medir cuánto tarda un acceso revela si el dato estaba en caché, y de ahí se deduce qué dirección se tocó. Es la base de los ataques de la familia Spectre y de los canales temporales del capítulo de protocolos.
+
+> **Procedencia.** Adaptado de Ed Jorgensen, *x86-64 Assembly Language Programming with Ubuntu*, §2.3 (CC BY-NC-SA 4.0). Traducción y cambios: curso de Reverse Engineering, 2026. https://commons.libretexts.org/book/eng-19854
 ## Fuentes
 
 - Ed Jorgensen, *x86-64 Assembly Language Programming with Ubuntu*, §2.3 (registros), §7.2 (`mov`) y §7.5–7.7 (aritmética y control), CC BY-NC-SA 4.0.
