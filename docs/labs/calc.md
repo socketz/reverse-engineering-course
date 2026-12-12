@@ -29,6 +29,7 @@ Todos los ficheros del laboratorio están en el sitio, uno a uno:
 - [media.c](../assets/codigo/media.c)
 - [Makefile](../assets/codigo/Makefile)
 - [check.sh](../assets/codigo/check.sh) — comprueba las salidas del laboratorio
+- [maps.c](../assets/codigo/maps.c) — imprime su propio mapa de memoria
 
 Si prefieres el repositorio completo: https://github.com/socketz/reverse-engineering-course (carpeta `labs/`).
 

@@ -10,7 +10,7 @@
 
 * [00 · Nivelación, laboratorio y ética](00-nivelacion/index.md)
 * [01 · Fundamentos comunes de binarios](01-binarios/index.md)
-  * [01 · Mapa de memoria de un proceso](01-binarios/01-memoria.md)
+  * [01 · El mapa de memoria de un proceso](01-binarios/01-memoria.md)
   * [02 · Tipos, alineación y endianness](01-binarios/02-tipos-y-endianness.md)
   * [03 · La pila y los marcos](01-binarios/03-stack.md)
   * [04 · El montón y sus estructuras](01-binarios/04-heap.md)
