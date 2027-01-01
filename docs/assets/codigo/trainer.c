@@ -54,6 +54,7 @@ int main(void) {
     if (fd < 0) { perror("mem"); return 1; }
     unsigned char buf[4096];
     int hallados = 0;
+    unsigned long hallado = 0;
     for (unsigned long a = inicio; a < fin; a += sizeof buf) {
         size_t n = fin - a < sizeof buf ? fin - a : sizeof buf;
         if (pread(fd, buf, n, a) != (ssize_t)n) break;
@@ -62,6 +63,7 @@ int main(void) {
             memcpy(&v, buf + i, 4);
             if (v == 100) {
                 printf("encontrado 100 en 0x%lx\n", a + i);
+                hallado = a + i;
                 hallados++;
             }
         }
@@ -69,8 +71,8 @@ int main(void) {
     printf("hallados=%d\n", hallados);
     if (hallados == 1) {
         int nuevo = 999;
-        pwrite(fd, &nuevo, 4, inicio + 0x38);
-        printf("escrito 999 en 0x%lx\n", inicio + 0x38);
+        if (pwrite(fd, &nuevo, 4, hallado) != 4) { perror("pwrite"); return 1; }
+        printf("escrito 999 en 0x%lx\n", hallado);
     }
     close(fd);
     leer_linea(p_padre[0], linea, sizeof linea);
