@@ -185,3 +185,14 @@ Aprueba con 80. Un writeup que no se puede reproducir no aprueba aunque la soluc
 ## Cuando el binario es real
 
 Los ejercicios de este módulo usan binarios propios. Para dar el salto a software real con CVE, hay un bloque de [laboratorios reales](../labs/reales/index.md): PwnKit, Vulnserver y la puerta trasera de vsftpd 2.3.4, con reglas de VM y de legalidad.
+
+## Mapa del módulo
+
+- [01 · Crackme propio](01-crackme-propio.md) — **disponible**: `strings`, `strcmp`, XOR y parcheo.
+- [02 · Leyendo código](02-leyendo-codigo.md) — en redacción.
+- [03 · Retos de Python](03-pyrun.md) — en redacción.
+- [04 · ROP Emporium](04-rop-emporium.md) — en redacción.
+- [05 · Microcorruption](05-microcorruption.md) — en redacción.
+- [06 · CTF](06-ctf.md) — en redacción.
+- [07 · El writeup](07-writeup.md) — en redacción.
+- [08 · Ejercicios](08-ejercicios.md) — en redacción.

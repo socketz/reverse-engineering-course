@@ -98,3 +98,6 @@ labs/payload/loader
 labs/payload/payload.bin
 labs/payload/payload_blob.h
 labs/android/build/
+labs/crackme/crackme
+labs/crackme/crackme2
+labs/crackme/crackme_patched
