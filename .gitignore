@@ -115,3 +115,4 @@ labs/gamehack/objetivo
 labs/gamehack/trainer
 labs/integridad/seccomp
 labs/integridad/win_demo.exe
+labs/integridad/memfd_evade
