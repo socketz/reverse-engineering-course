@@ -62,7 +62,7 @@ La diferencia entre un método normal y uno nativo no está en la forma de la ll
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cómo se distingue en smali un método nativo de uno normal?</summary>
 
-Por la palabra &amp;lt;code&amp;gt;native&amp;lt;/code&amp;gt; y la ausencia de cuerpo (ni &amp;lt;code&amp;gt;.registers&amp;lt;/code&amp;gt; ni &amp;lt;code&amp;gt;.locals&amp;lt;/code&amp;gt;).
+Por la palabra &amp;amp;lt;code&amp;amp;gt;native&amp;amp;lt;/code&amp;amp;gt; y la ausencia de cuerpo (ni &amp;amp;lt;code&amp;amp;gt;.registers&amp;amp;lt;/code&amp;amp;gt; ni &amp;amp;lt;code&amp;amp;gt;.locals&amp;amp;lt;/code&amp;amp;gt;).
 
 </details>
 ## Paso 2 — El símbolo exportado
@@ -187,7 +187,7 @@ Esa es la verificación posible en este contenedor: la lógica del `.so` se prue
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué la prueba en el host es válida como verificación de la fórmula?</summary>
 
-Porque es el mismo fuente C que se compiló en el &amp;lt;code&amp;gt;.so&amp;lt;/code&amp;gt;; el AArch64 del &amp;lt;code&amp;gt;.so&amp;lt;/code&amp;gt; es la traducción de esa misma lógica.
+Porque es el mismo fuente C que se compiló en el &amp;amp;lt;code&amp;amp;gt;.so&amp;amp;lt;/code&amp;amp;gt;; el AArch64 del &amp;amp;lt;code&amp;amp;gt;.so&amp;amp;lt;/code&amp;amp;gt; es la traducción de esa misma lógica.
 
 </details>
 ## Paso 6 — Lo que falta en un `.so` real

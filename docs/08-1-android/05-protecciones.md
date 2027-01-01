@@ -67,7 +67,7 @@ En un APK real, si este atributo no está, se aplica la configuración por defec
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué elemento del manifiesto está el atributo y a qué recurso apunta?</summary>
 
-En &amp;lt;code&amp;gt;&amp;amp;lt;application&amp;amp;gt;&amp;lt;/code&amp;gt;, apunta a &amp;lt;code&amp;gt;@xml/network_security_config&amp;lt;/code&amp;gt;.
+En &amp;amp;lt;code&amp;amp;gt;&amp;amp;amp;lt;application&amp;amp;amp;gt;&amp;amp;lt;/code&amp;amp;gt;, apunta a &amp;amp;lt;code&amp;amp;gt;@xml/network_security_config&amp;amp;lt;/code&amp;amp;gt;.
 
 </details>
 ## Paso 2 — El `pin-set`
@@ -127,7 +127,7 @@ Que aparezcan esas cadenas no prueba en absoluto que la app haga la comprobació
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué tres indicadores aparecen en el DEX y qué tipo de comprobación sugiere cada uno?</summary>
 
-La ruta de &amp;lt;code&amp;gt;su&amp;lt;/code&amp;gt; (root), el nombre de Frida (instrumentación) y una propiedad de depuración.
+La ruta de &amp;amp;lt;code&amp;amp;gt;su&amp;amp;lt;/code&amp;amp;gt; (root), el nombre de Frida (instrumentación) y una propiedad de depuración.
 
 </details>
 ## Paso 4 — La comprobación en smali
@@ -165,7 +165,7 @@ Ese método es también un recordatorio de que `strings` no basta: las cadenas a
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué devuelve `compruebaEntorno()` y por qué no es una comprobación real?</summary>
 
-Devuelve &amp;lt;code&amp;gt;0&amp;lt;/code&amp;gt;; no lee el sistema ni ejecuta nada, solo carga las cadenas.
+Devuelve &amp;amp;lt;code&amp;amp;gt;0&amp;amp;lt;/code&amp;amp;gt;; no lee el sistema ni ejecuta nada, solo carga las cadenas.
 
 </details>
 ## Paso 5 — Lo que dice el manifiesto sobre depuración

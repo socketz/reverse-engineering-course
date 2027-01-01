@@ -83,7 +83,7 @@ Ese fuzzer es deliberadamente tonto: no entiende el formato en absoluto, solo mu
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué condición cuenta el fuzzer como fallo y por qué la semilla es fija?</summary>
 
-Un &amp;lt;code&amp;gt;Traceback&amp;lt;/code&amp;gt; en la salida de error; la semilla fija hace reproducible el conjunto de casos.
+Un &amp;amp;lt;code&amp;amp;gt;Traceback&amp;amp;lt;/code&amp;amp;gt; en la salida de error; la semilla fija hace reproducible el conjunto de casos.
 
 </details>
 ## Paso 3 — El parser vulnerable

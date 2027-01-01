@@ -130,7 +130,7 @@ La convención de llamada de 32 bits (AAPCS32) es la de AArch64 recortada: los c
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `factorial` guarda `lr` y `suma` no?</summary>
 
-Porque llama a &amp;lt;code&amp;gt;factorial&amp;lt;/code&amp;gt; con &amp;lt;code&amp;gt;bl&amp;lt;/code&amp;gt;, que sobrescribe &amp;lt;code&amp;gt;lr&amp;lt;/code&amp;gt;; &amp;lt;code&amp;gt;suma&amp;lt;/code&amp;gt; no llama a nadie.
+Porque llama a &amp;amp;lt;code&amp;amp;gt;factorial&amp;amp;lt;/code&amp;amp;gt; con &amp;amp;lt;code&amp;amp;gt;bl&amp;amp;lt;/code&amp;amp;gt;, que sobrescribe &amp;amp;lt;code&amp;amp;gt;lr&amp;amp;lt;/code&amp;amp;gt;; &amp;amp;lt;code&amp;amp;gt;suma&amp;amp;lt;/code&amp;amp;gt; no llama a nadie.
 
 </details>
 
@@ -218,7 +218,7 @@ En Android esa convivencia se ve en la práctica: los APK con librerías nativas
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cómo se reconoce un listado A64 frente a uno ARM32 de un vistazo?</summary>
 
-Por los nombres: &amp;lt;code&amp;gt;movge&amp;lt;/code&amp;gt;/&amp;lt;code&amp;gt;push {r4, lr}&amp;lt;/code&amp;gt;/&amp;lt;code&amp;gt;bx lr&amp;lt;/code&amp;gt; son 32 bits ARM; &amp;lt;code&amp;gt;ret&amp;lt;/code&amp;gt;, &amp;lt;code&amp;gt;x0&amp;lt;/code&amp;gt; y &amp;lt;code&amp;gt;csel&amp;lt;/code&amp;gt; son A64.
+Por los nombres: &amp;amp;lt;code&amp;amp;gt;movge&amp;amp;lt;/code&amp;amp;gt;/&amp;amp;lt;code&amp;amp;gt;push {r4, lr}&amp;amp;lt;/code&amp;amp;gt;/&amp;amp;lt;code&amp;amp;gt;bx lr&amp;amp;lt;/code&amp;amp;gt; son 32 bits ARM; &amp;amp;lt;code&amp;amp;gt;ret&amp;amp;lt;/code&amp;amp;gt;, &amp;amp;lt;code&amp;amp;gt;x0&amp;amp;lt;/code&amp;amp;gt; y &amp;amp;lt;code&amp;amp;gt;csel&amp;amp;lt;/code&amp;amp;gt; son A64.
 
 </details>
 

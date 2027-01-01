@@ -63,7 +63,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `cmdline` se lee con `tr` y no directamente con `cat`?</summary>
 
-Porque los argumentos están separados por bytes nulos y &amp;lt;code&amp;gt;cat&amp;lt;/code&amp;gt; los imprimiría como caracteres invisibles; &amp;lt;code&amp;gt;tr&amp;lt;/code&amp;gt; los convierte en espacios.
+Porque los argumentos están separados por bytes nulos y &amp;amp;lt;code&amp;amp;gt;cat&amp;amp;lt;/code&amp;amp;gt; los imprimiría como caracteres invisibles; &amp;amp;lt;code&amp;amp;gt;tr&amp;amp;lt;/code&amp;amp;gt; los convierte en espacios.
 
 </details>
 
@@ -177,7 +177,7 @@ El `mmap` de 1 MB solo aparece en `Anonymous` por las páginas tocadas: una pág
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `Anonymous` es mucho menor que el `mmap` pedido?</summary>
 
-Porque solo se asignan páginas físicas de las que se tocan; el resto del &amp;lt;code&amp;gt;mmap&amp;lt;/code&amp;gt; sigue reservado sin memoria detrás.
+Porque solo se asignan páginas físicas de las que se tocan; el resto del &amp;amp;lt;code&amp;amp;gt;mmap&amp;amp;lt;/code&amp;amp;gt; sigue reservado sin memoria detrás.
 
 </details>
 

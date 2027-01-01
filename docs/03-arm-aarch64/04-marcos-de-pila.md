@@ -117,7 +117,7 @@ Para conectar con QEMU hace falta `set architecture aarch64` antes de `target re
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué contiene `[sp]` en el primer marco de una función que acaba de entrar?</summary>
 
-El &amp;lt;code&amp;gt;x29&amp;lt;/code&amp;gt; del llamador, que es el puntero al marco anterior.
+El &amp;amp;lt;code&amp;amp;gt;x29&amp;amp;lt;/code&amp;amp;gt; del llamador, que es el puntero al marco anterior.
 
 </details>
 
@@ -153,7 +153,7 @@ Fíjese en que la función no guarda `x29` ni `x30`: no llama a nadie, así que 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `suma_local` no guarda `x30`?</summary>
 
-Porque no llama a ninguna función: no hay &amp;lt;code&amp;gt;bl&amp;lt;/code&amp;gt; que sobrescriba &amp;lt;code&amp;gt;x30&amp;lt;/code&amp;gt;.
+Porque no llama a ninguna función: no hay &amp;amp;lt;code&amp;amp;gt;bl&amp;amp;lt;/code&amp;amp;gt; que sobrescriba &amp;amp;lt;code&amp;amp;gt;x30&amp;amp;lt;/code&amp;amp;gt;.
 
 </details>
 
@@ -189,7 +189,7 @@ Ese es el mismo mecanismo que en x86-64 con `push rbp`/`push rip`, pero aquí el
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué pasaría si `factorial` no guardara `x30` antes de su `bl`?</summary>
 
-La segunda llamada sobrescribiría &amp;lt;code&amp;gt;x30&amp;lt;/code&amp;gt; y al volver saltaría a la dirección de la primera, en un bucle o en un sitio incorrecto.
+La segunda llamada sobrescribiría &amp;amp;lt;code&amp;amp;gt;x30&amp;amp;lt;/code&amp;amp;gt; y al volver saltaría a la dirección de la primera, en un bucle o en un sitio incorrecto.
 
 </details>
 
@@ -228,7 +228,7 @@ El canario se lee de una variable global (`adrp` + `ldr` + `ldr`) y se guarda en
 <details class="checkpoint">
 <summary>Checkpoint: ¿Dónde se guarda el canario en ARM64 Linux y cómo se comprueba?</summary>
 
-En una variable global inicializada por el cargador; se compara con &amp;lt;code&amp;gt;subs&amp;lt;/code&amp;gt; y se llama a &amp;lt;code&amp;gt;__stack_chk_fail&amp;lt;/code&amp;gt; si difiere.
+En una variable global inicializada por el cargador; se compara con &amp;amp;lt;code&amp;amp;gt;subs&amp;amp;lt;/code&amp;amp;gt; y se llama a &amp;amp;lt;code&amp;amp;gt;__stack_chk_fail&amp;amp;lt;/code&amp;amp;gt; si difiere.
 
 </details>
 
@@ -256,7 +256,7 @@ El aviso sale por `stderr` y el proceso muere antes de volver: el atacante no ll
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el binario con canario muere con `SIGABRT` y no con `SIGSEGV`?</summary>
 
-Porque el canario se comprueba antes de &amp;lt;code&amp;gt;ret&amp;lt;/code&amp;gt; y &amp;lt;code&amp;gt;__stack_chk_fail&amp;lt;/code&amp;gt; llama a &amp;lt;code&amp;gt;abort&amp;lt;/code&amp;gt;, que envía &amp;lt;code&amp;gt;SIGABRT&amp;lt;/code&amp;gt;.
+Porque el canario se comprueba antes de &amp;amp;lt;code&amp;amp;gt;ret&amp;amp;lt;/code&amp;amp;gt; y &amp;amp;lt;code&amp;amp;gt;__stack_chk_fail&amp;amp;lt;/code&amp;amp;gt; llama a &amp;amp;lt;code&amp;amp;gt;abort&amp;amp;lt;/code&amp;amp;gt;, que envía &amp;amp;lt;code&amp;amp;gt;SIGABRT&amp;amp;lt;/code&amp;amp;gt;.
 
 </details>
 

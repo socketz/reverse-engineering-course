@@ -87,7 +87,7 @@ Ese `pgrep -x` busca por `comm` exacto; si el nombre tuviera más de 15 caracter
 <details class="checkpoint">
 <summary>Checkpoint: ¿A dónde apunta `/proc/<pid>/exe` en un proceso `memfd`?</summary>
 
-A &amp;lt;code&amp;gt;/memfd:carga&amp;lt;/code&amp;gt;.
+A &amp;amp;lt;code&amp;amp;gt;/memfd:carga&amp;amp;lt;/code&amp;amp;gt;.
 
 </details>
 ## Paso 3 — El volcado
@@ -118,7 +118,7 @@ Ese `strings -t x` da el offset en hexadecimal (`0x2004`) y la cadena; con `xxd 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué es el volcado y en qué offset está la cadena?</summary>
 
-Un ELF completo; la cadena está en el offset &amp;lt;code&amp;gt;0x2004&amp;lt;/code&amp;gt;.
+Un ELF completo; la cadena está en el offset &amp;amp;lt;code&amp;amp;gt;0x2004&amp;amp;lt;/code&amp;amp;gt;.
 
 </details>
 ## Paso 4 — La verificación
@@ -149,7 +149,7 @@ Ese `cmp` devuelve 0 si los ficheros son iguales y 1 si difieren; en un script, 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos comprobaciones confirman que el volcado es el original?</summary>
 
-El SHA-256 y &amp;lt;code&amp;gt;cmp&amp;lt;/code&amp;gt;.
+El SHA-256 y &amp;amp;lt;code&amp;amp;gt;cmp&amp;amp;lt;/code&amp;amp;gt;.
 
 </details>
 ## Paso 5 — Por qué aquí no hay OEP que buscar

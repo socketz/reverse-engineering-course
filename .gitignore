@@ -144,3 +144,5 @@ labs/kernel/*.symvers
 labs/kernel/modules.order
 labs/kernel/.*.cmd
 labs/kernel/.tmp_versions
+labs/kernel/ioctl_demo
+labs/kernel/ioctl_demo.exe

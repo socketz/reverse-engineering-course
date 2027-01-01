@@ -60,7 +60,7 @@ La regla se aplica igual a los tipos de punto flotante: una estructura de hasta 
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué registros vuelve una estructura de 16 bytes con dos `long`?</summary>
 
-En &amp;lt;code&amp;gt;x0&amp;lt;/code&amp;gt; y &amp;lt;code&amp;gt;x1&amp;lt;/code&amp;gt;.
+En &amp;amp;lt;code&amp;amp;gt;x0&amp;amp;lt;/code&amp;amp;gt; y &amp;amp;lt;code&amp;amp;gt;x1&amp;amp;lt;/code&amp;amp;gt;.
 
 </details>
 

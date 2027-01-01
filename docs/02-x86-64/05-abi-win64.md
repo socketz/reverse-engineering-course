@@ -63,7 +63,7 @@ objdump -d -M intel args.exe | sed -n '/<sum6>:/,/ret/p' | head -10
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué registro viaja el tercer argumento en Windows? ¿Y en Linux?</summary>
 
-En &amp;lt;code&amp;gt;r8d&amp;lt;/code&amp;gt; en Windows; en &amp;lt;code&amp;gt;rdx&amp;lt;/code&amp;gt; en Linux.
+En &amp;amp;lt;code&amp;amp;gt;r8d&amp;amp;lt;/code&amp;amp;gt; en Windows; en &amp;amp;lt;code&amp;amp;gt;rdx&amp;amp;lt;/code&amp;amp;gt; en Linux.
 
 </details>
 
@@ -90,7 +90,7 @@ En SysV no existe: si una función necesita guardar sus argumentos, los mete en 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos bytes reserva el llamador para el shadow space y para qué sirven exactamente?</summary>
 
-32 bytes, cuatro huecos de 8, para que la función pueda volcar &amp;lt;code&amp;gt;rcx&amp;lt;/code&amp;gt;, &amp;lt;code&amp;gt;rdx&amp;lt;/code&amp;gt;, &amp;lt;code&amp;gt;r8&amp;lt;/code&amp;gt; y &amp;lt;code&amp;gt;r9&amp;lt;/code&amp;gt; si los necesita.
+32 bytes, cuatro huecos de 8, para que la función pueda volcar &amp;amp;lt;code&amp;amp;gt;rcx&amp;amp;lt;/code&amp;amp;gt;, &amp;amp;lt;code&amp;amp;gt;rdx&amp;amp;lt;/code&amp;amp;gt;, &amp;amp;lt;code&amp;amp;gt;r8&amp;amp;lt;/code&amp;amp;gt; y &amp;amp;lt;code&amp;amp;gt;r9&amp;amp;lt;/code&amp;amp;gt; si los necesita.
 
 </details>
 

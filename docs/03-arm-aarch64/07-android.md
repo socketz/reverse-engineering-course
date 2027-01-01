@@ -72,7 +72,7 @@ Ese ZIP no está firmado: un APK que se instala lleva una firma `META-INF/*.RSA`
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué se diferencia el manifest de un APK de un XML normal?</summary>
 
-Está compilado en formato binario (AXML) y &amp;lt;code&amp;gt;apktool&amp;lt;/code&amp;gt; lo reconstruye como XML; el ZIP no guarda texto.
+Está compilado en formato binario (AXML) y &amp;amp;lt;code&amp;amp;gt;apktool&amp;amp;lt;/code&amp;amp;gt; lo reconstruye como XML; el ZIP no guarda texto.
 
 </details>
 
@@ -137,7 +137,7 @@ Smali es el ensamblador de Dalvik: `Lcalc/Suma;` es la clase `calc.Suma`, `p0` y
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué significa `Lcalc/Suma;` y por qué termina en `;`?</summary>
 
-Es el descriptor de la clase &amp;lt;code&amp;gt;calc.Suma&amp;lt;/code&amp;gt;; el &amp;lt;code&amp;gt;;&amp;lt;/code&amp;gt; cierra el nombre en la sintaxis de descriptors de la JVM.
+Es el descriptor de la clase &amp;amp;lt;code&amp;amp;gt;calc.Suma&amp;amp;lt;/code&amp;amp;gt;; el &amp;amp;lt;code&amp;amp;gt;;&amp;amp;lt;/code&amp;amp;gt; cierra el nombre en la sintaxis de descriptors de la JVM.
 
 </details>
 
@@ -169,7 +169,7 @@ La diferencia práctica: el smali se lee mejor; el `dexdump` es la verdad del fi
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos registros usa `suma` y por qué no son dos si la función tiene dos parámetros?</summary>
 
-Tres: dos parámetros (&amp;lt;code&amp;gt;p0&amp;lt;/code&amp;gt;, &amp;lt;code&amp;gt;p1&amp;lt;/code&amp;gt;) y una local (&amp;lt;code&amp;gt;v0&amp;lt;/code&amp;gt;) para el resultado.
+Tres: dos parámetros (&amp;amp;lt;code&amp;amp;gt;p0&amp;amp;lt;/code&amp;amp;gt;, &amp;amp;lt;code&amp;amp;gt;p1&amp;amp;lt;/code&amp;amp;gt;) y una local (&amp;amp;lt;code&amp;amp;gt;v0&amp;amp;lt;/code&amp;amp;gt;) para el resultado.
 
 </details>
 
@@ -236,7 +236,7 @@ La biblioteca también puede registrar sus funciones en tiempo de ejecución con
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué un `.so` podría no tener ningún símbolo `Java_*` y aun así llamarse desde Java?</summary>
 
-Porque registra sus funciones en &amp;lt;code&amp;gt;JNI_OnLoad&amp;lt;/code&amp;gt; con &amp;lt;code&amp;gt;RegisterNatives&amp;lt;/code&amp;gt; y no exporta símbolos &amp;lt;code&amp;gt;Java_*&amp;lt;/code&amp;gt;.
+Porque registra sus funciones en &amp;amp;lt;code&amp;amp;gt;JNI_OnLoad&amp;amp;lt;/code&amp;amp;gt; con &amp;amp;lt;code&amp;amp;gt;RegisterNatives&amp;amp;lt;/code&amp;amp;gt; y no exporta símbolos &amp;amp;lt;code&amp;amp;gt;Java_*&amp;amp;lt;/code&amp;amp;gt;.
 
 </details>
 
@@ -268,7 +268,7 @@ Eso no impide el laboratorio: `classes.dex` se lee en smali, que es más fiel al
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué herramienta hace falta para leer un método ofuscado en Java cuando solo se tiene el APK?</summary>
 
-Un descompilador como &amp;lt;code&amp;gt;jadx&amp;lt;/code&amp;gt;, o leer el smali; en este entorno no hay &amp;lt;code&amp;gt;jadx&amp;lt;/code&amp;gt;.
+Un descompilador como &amp;amp;lt;code&amp;amp;gt;jadx&amp;amp;lt;/code&amp;amp;gt;, o leer el smali; en este entorno no hay &amp;amp;lt;code&amp;amp;gt;jadx&amp;amp;lt;/code&amp;amp;gt;.
 
 </details>
 

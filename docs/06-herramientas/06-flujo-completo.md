@@ -66,7 +66,7 @@ Eso es todo lo que se pierde: nombres de funciones y líneas. El código, las ca
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `atoi` sigue apareciendo en `nm -D calc_strip` aunque `nm` no vea ningún símbolo?</summary>
 
-Porque &amp;lt;code&amp;gt;.dynsym&amp;lt;/code&amp;gt; se conserva: el cargador dinámico necesita resolver las funciones importadas.
+Porque &amp;amp;lt;code&amp;amp;gt;.dynsym&amp;amp;lt;/code&amp;amp;gt; se conserva: el cargador dinámico necesita resolver las funciones importadas.
 
 </details>
 
@@ -127,7 +127,7 @@ En el listado, el prólogo de una función normal. En `gdb`, al parar en esa dir
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos registros confirman que `0x401170` es `main` al arrancar el programa?</summary>
 
-Los primeros dos argumentos de &amp;lt;code&amp;gt;main&amp;lt;/code&amp;gt;: &amp;lt;code&amp;gt;argc&amp;lt;/code&amp;gt; y &amp;lt;code&amp;gt;argv&amp;lt;/code&amp;gt;.
+Los primeros dos argumentos de &amp;amp;lt;code&amp;amp;gt;main&amp;amp;lt;/code&amp;amp;gt;: &amp;amp;lt;code&amp;amp;gt;argc&amp;amp;lt;/code&amp;amp;gt; y &amp;amp;lt;code&amp;amp;gt;argv&amp;amp;lt;/code&amp;amp;gt;.
 
 </details>
 
@@ -245,7 +245,7 @@ La conclusión del flujo es que el binario stripped se ha reconstruido por compl
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué se gana verificando con `ltrace` y con dos ejecuciones extra?</summary>
 
-Que en &amp;lt;code&amp;gt;0x40115a&amp;lt;/code&amp;gt; hay &amp;lt;code&amp;gt;sub eax,edx&amp;lt;/code&amp;gt; con el mismo patrón que la suma, y que &amp;lt;code&amp;gt;ltrace&amp;lt;/code&amp;gt; muestra la resta.
+Que en &amp;amp;lt;code&amp;amp;gt;0x40115a&amp;amp;lt;/code&amp;amp;gt; hay &amp;amp;lt;code&amp;amp;gt;sub eax,edx&amp;amp;lt;/code&amp;amp;gt; con el mismo patrón que la suma, y que &amp;amp;lt;code&amp;amp;gt;ltrace&amp;amp;lt;/code&amp;amp;gt; muestra la resta.
 
 </details>
 
