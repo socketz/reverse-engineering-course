@@ -4,10 +4,10 @@
 
 ```text
 $ python3 scripts/check_nav.py | tail -2
-nav: 180 páginas · 180 ficheros Markdown
+nav: 181 páginas · 181 ficheros Markdown
 OK: navegación sincronizada y enlaces internos correctos
 $ python3 scripts/check_docs.py | tail -1
-180 OK · 0 con fallos
+181 OK · 0 con fallos
 ```
 
 Esta página deja por escrito el estado de la publicación: qué comprueba la integración continua, con qué números, qué queda pendiente y cómo repetirlo. No es un resumen del temario; es la hoja de verificación.
@@ -32,12 +32,12 @@ python3 scripts/check_docs.py | tail -1
 **Qué deberías ver.**
 
 ```text
-nav: 180 páginas · 180 ficheros Markdown
+nav: 181 páginas · 181 ficheros Markdown
 OK: navegación sincronizada y enlaces internos correctos
-180 OK · 0 con fallos
+181 OK · 0 con fallos
 ```
 
-Dos líneas verdes. `check_nav.py` confirma que las dos navegaciones tienen las mismas 180 páginas, que no hay ficheros fuera del menú y que ningún enlace relativo está roto. `check_docs.py` confirma que las 180 pasan su tipo: portada, concepto o referencia.
+Dos líneas verdes. `check_nav.py` confirma que las dos navegaciones tienen las mismas 181 páginas, que no hay ficheros fuera del menú y que ningún enlace relativo está roto. `check_docs.py` confirma que las 181 pasan su tipo: portada, concepto o referencia.
 
 Las dos se ejecutan en `.github/workflows/deploy.yml` antes de `mkdocs build --strict`; si alguna falla, no se publica.
 
@@ -61,12 +61,12 @@ grep -rho 'details class="checkpoint"' docs | wc -l
 **Qué deberías ver.**
 
 ```text
-258714
+260426
 598
 598
 ```
 
-A la fecha de esta revisión: 180 páginas, 258.714 palabras y 598 checkpoints desplegables. El curso tiene 31 módulos, de los cuales 01–13 están completos en el núcleo.
+A la fecha de esta revisión: 181 páginas, 260.426 palabras y 609 checkpoints desplegables. El curso tiene 31 módulos, de los cuales 01–13 están completos en el núcleo.
 
 Esa cifra de palabras incluye las salidas pegadas y las tablas; no son solo prosa.
 
@@ -184,9 +184,9 @@ python3 scripts/check_docs.py | tail -1
 **Qué deberías ver.**
 
 ```text
-nav: 180 páginas · 180 ficheros Markdown
+nav: 181 páginas · 181 ficheros Markdown
 OK: navegación sincronizada y enlaces internos correctos
-180 OK · 0 con fallos
+181 OK · 0 con fallos
 ```
 
 `sync_nav.py` reescribe el bloque `nav` de `mkdocs.yml` y `docs/SUMMARY.md` a partir del árbol: si se añade una página y no se ejecuta, la página existe en el disco pero está fuera del menú y `check_nav.py` falla por cobertura.
