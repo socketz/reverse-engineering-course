@@ -17,7 +17,7 @@ APT=(env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY apt-get)
   qemu-user qemu-user-static \
   gcc-aarch64-linux-gnu libc6-dev-arm64-cross gcc-arm-linux-gnueabihf libc6-dev-armhf-cross binutils-aarch64-linux-gnu \
   mingw-w64 nasm cmake bison flex \
-  openjdk-21-jdk-headless mono-mcs mono-utils mono-runtime libsmali-java android-framework-res apktool unzip zip \
+  rustc golang-go openjdk-21-jdk-headless mono-mcs mono-utils mono-runtime libsmali-java android-framework-res apktool unzip zip \
   python3-pefile python3-capstone
 
 # radare2 no está en Debian: se compila desde el tarball de GitHub.
