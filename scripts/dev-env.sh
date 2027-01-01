@@ -13,7 +13,7 @@ APT=(env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY apt-get)
 
 "${APT[@]}" update
 "${APT[@]}" install -y --no-install-recommends \
-  build-essential gdb gdb-multiarch strace ltrace file xxd \
+  build-essential gdb gdb-multiarch strace ltrace lsof iproute2 file xxd \
   qemu-user qemu-user-static \
   gcc-aarch64-linux-gnu libc6-dev-arm64-cross binutils-aarch64-linux-gnu \
   mingw-w64 nasm cmake bison flex \

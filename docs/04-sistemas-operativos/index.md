@@ -209,5 +209,5 @@ Un EDR y un anti-cheat viven de esto. Sin telemetría no hay detección, solo fi
 - [04 · Llamadas al sistema](04-syscalls.md) — **disponible**: `strace`, `syscall()` y asm.
 - [05 · Usuario y kernel](05-user-vs-kernel.md) — **disponible**: anillos, `ptrace` y capacidades.
 - [06 · Carga de binarios](06-carga-de-binarios.md) — **disponible**: cargador, `LD_PRELOAD` y RELRO.
-- [07 · Observabilidad](07-observabilidad.md) — en redacción.
+- [07 · Observabilidad](07-observabilidad.md) — **disponible**: `/proc`, `lsof` y `ss`.
 - [08 · Protecciones](08-protecciones.md) — en redacción.

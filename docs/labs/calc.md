@@ -38,6 +38,7 @@ Todos los ficheros del laboratorio están en el sitio, uno a uno:
 - [raw.c](../assets/codigo/raw.c) — syscalls con `syscall()` y con la instrucción `syscall`
 - [int80.c](../assets/codigo/int80.c), [ptrace_detect.c](../assets/codigo/ptrace_detect.c), [boundary.c](../assets/codigo/boundary.c) — frontera usuario/kernel
 - [hook.c](../assets/codigo/hook.c), [hook_write.c](../assets/codigo/hook_write.c) — interposición con `LD_PRELOAD`
+- [obs.c](../assets/codigo/obs.c) — proceso observable: ficheros, tubería, socket y `mmap`
 
 Si prefieres el repositorio completo: https://github.com/socketz/reverse-engineering-course (carpeta `labs/`).
 

@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -O0 -g -no-pie -fno-pie -Wall
 
-all: calc probe calc_long insn control args frame patterns ejercicios maps stack stack_canary heap heap_overflow proc exec zombie threads vmem raw int80 ptrace_detect boundary hook.so hook_write.so
+all: calc probe calc_long insn control args frame patterns ejercicios maps stack stack_canary heap heap_overflow proc exec zombie threads vmem raw int80 ptrace_detect boundary hook.so hook_write.so obs
 
 calc: calc.c
 	$(CC) $(CFLAGS) calc.c -o calc
@@ -90,5 +90,8 @@ hook.so: hook.c
 hook_write.so: hook_write.c
 	$(CC) -shared -fPIC -O0 -g -Wall hook_write.c -o hook_write.so -ldl
 
+obs: obs.c
+	$(CC) $(CFLAGS) obs.c -o obs
+
 clean:
-	rm -f calc probe calc_long insn control control_o2 args args_o2 frame patterns patterns_o2 ejercicios maps maps_pie stack stack_canary heap heap_overflow proc exec zombie threads threads_tsan vmem raw int80 ptrace_detect boundary hook.so hook_write.so hook.so hook_write.so conv32 conv_win.exe conv_this.exe
+	rm -f calc probe calc_long insn control control_o2 args args_o2 frame patterns patterns_o2 ejercicios maps maps_pie stack stack_canary heap heap_overflow proc exec zombie threads threads_tsan vmem raw int80 ptrace_detect boundary hook.so hook_write.so obs obs hook.so hook_write.so obs conv32 conv_win.exe conv_this.exe
