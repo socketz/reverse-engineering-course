@@ -4,6 +4,14 @@
 
 Aquí se cruza la técnica con el contrato. Entender cómo se manipula el estado de un juego es la mitad del trabajo; la otra mitad es saber qué está permitido y qué no. Sin esa frontera, este módulo sería un manual de trampas.
 
+## Páginas del módulo
+
+- [01 · La frontera](01-frontera-legal.md) — **disponible**: modding, cheating e investigación; laboratorio.
+- 02 · Estado en memoria — en redacción.
+- 03 · Trainer — en redacción.
+- 04 · Detecciones — en redacción.
+- 05 · Ejercicios — en redacción.
+
 ## Objetivos
 
 1. Delimitar modding legítimo, cheating e investigación de seguridad.
