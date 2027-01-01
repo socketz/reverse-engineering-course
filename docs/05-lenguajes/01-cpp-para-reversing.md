@@ -70,7 +70,7 @@ El mangling existe porque C++ permite sobrecargas: dos funciones con el mismo no
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué significa la `K` en `_ZNK5Perro6nombreEv`?</summary>
 
-Que el método es `const`.
+Que el método es <code>const</code>.
 
 </details>
 
@@ -129,7 +129,7 @@ Ese es el mecanismo que permite que un `Animal *` ejecute `Perro::nombre` o `Gat
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué valor tiene el offset del slot de `nombre` desde el vptr y por qué no es `0x10`?</summary>
 
-`0x10` es el slot de `nombre` contando desde el inicio de la vtable; desde el vptr (que apunta 16 bytes más allá) hay que sumar `0x10` para `nombre` y `0x18` para `ladridos`.
+<code>0x10</code> es el slot de <code>nombre</code> contando desde el inicio de la vtable; desde el vptr (que apunta 16 bytes más allá) hay que sumar <code>0x10</code> para <code>nombre</code> y <code>0x18</code> para <code>ladridos</code>.
 
 </details>
 
@@ -185,7 +185,7 @@ El `typeinfo` es lo que usa `dynamic_cast` para comprobar si un puntero apunta a
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué devuelve `typeid(*a).name()` y por qué no es simplemente `Perro`?</summary>
 
-El nombre mangleado de la clase, `5Perro`, con la longitud delante.
+El nombre mangleado de la clase, <code>5Perro</code>, con la longitud delante.
 
 </details>
 
@@ -213,7 +213,7 @@ Ese es el criterio práctico: una vtable solo se puede eliminar si el compilador
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos argumentos recibe `operator delete(void*, unsigned long)` y por qué el segundo?</summary>
 
-El puntero y el tamaño del bloque; el segundo es el tamaño que se reservó, para que una implementación de `delete` con tamaño pueda liberar sin consultar metadatos.
+El puntero y el tamaño del bloque; el segundo es el tamaño que se reservó, para que una implementación de <code>delete</code> con tamaño pueda liberar sin consultar metadatos.
 
 </details>
 

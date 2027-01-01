@@ -60,7 +60,7 @@ La regla se aplica igual a los tipos de punto flotante: una estructura de hasta 
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué registros vuelve una estructura de 16 bytes con dos `long`?</summary>
 
-En `x0` y `x1`.
+En <code>x0</code> y <code>x1</code>.
 
 </details>
 
@@ -140,7 +140,7 @@ aarch64-linux-gnu-objdump -d arm_abi | sed -n '/<main>:/,/bl.*devolver_grande/p'
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué registro usa AAPCS64 para el puntero de retorno de una estructura grande?</summary>
 
-`x8`.
+<code>x8</code>.
 
 </details>
 
@@ -208,7 +208,7 @@ Y hay un detalle de plataforma: en ARM Linux, `char` sin calificador es **sin si
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué instrucción usaría el compilador para convertir un `short` con signo a `long`?</summary>
 
-`ldrsh`.
+<code>ldrsh</code>.
 
 </details>
 

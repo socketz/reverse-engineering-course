@@ -54,7 +54,7 @@ Ese `leer()` lanza `ValueError` si la magia no es `PR`, si la trama está incomp
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué campo de la trama dice cuántos bytes tiene el payload?</summary>
 
-El campo de longitud (`04 00`, little-endian).
+El campo de longitud (<code>04 00</code>, little-endian).
 
 </details>
 Ese separado por pares es la forma de leer cualquier binario; en protobuf, además, hay que ir mirando el bit alto de cada byte para saber si el varint sigue y cuándo termina: mientras el bit alto sea 1, hay más bytes detrás en la misma cadena de bytes.
@@ -110,7 +110,7 @@ Ese `08 00 08 00 04 00 00 00` es la vtable: tamaño de vtable 8 (cuatro entradas
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cómo se calcula la posición de la vtable desde la tabla?</summary>
 
-`vtable = tabla - soffset`, donde el `soffset` está en los cuatro primeros bytes de la tabla.
+<code>vtable = tabla - soffset</code>, donde el <code>soffset</code> está en los cuatro primeros bytes de la tabla.
 
 </details>
 ## Paso 4 — La corrección del netcode

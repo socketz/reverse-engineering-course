@@ -84,7 +84,7 @@ Ese ida y vuelta es la prueba de que el formato es consistente entre las dos par
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué devuelve `leer()` y qué registra el servidor?</summary>
 
-`(versión, tipo, payload)`; el servidor registra `recibido 1 1 b'hola'`.
+<code>(versión, tipo, payload)</code>; el servidor registra <code>recibido 1 1 b&#x27;hola&#x27;</code>.
 
 </details>
 ## Paso 3 — Los bytes en el cable
@@ -113,7 +113,7 @@ Esa traza también muestra la respuesta del servidor: `PR\1\2\7\0ok:hola\302`, c
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos bytes se envían y qué vale el checksum en octal?</summary>
 
-11 bytes; el checksum es `\252` (0xaa).
+11 bytes; el checksum es <code>\252</code> (0xaa).
 
 </details>
 ## Paso 4 — Parsear a mano
@@ -157,7 +157,7 @@ Ese campo de longitud, si el servidor no lo limita de ninguna forma, es también
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué error da un checksum cambiado y qué error da una longitud imposible?</summary>
 
-`checksum invalido` y `trama incompleta`.
+<code>checksum invalido</code> y <code>trama incompleta</code>.
 
 </details>
 ## Paso 5 — Las preguntas de framing

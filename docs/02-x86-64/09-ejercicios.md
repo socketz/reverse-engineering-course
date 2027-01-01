@@ -61,7 +61,7 @@ La reconstrucción es `return (x & 1) == 0;` o, equivalentemente, `return !(x & 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué devolvería `not eax; and eax,1` para `x = 3`?</summary>
 
-`x = 3` es impar: `not` deja el bit 0 a 0 y `and` devuelve 0.
+<code>x = 3</code> es impar: <code>not</code> deja el bit 0 a 0 y <code>and</code> devuelve 0.
 
 </details>
 
@@ -96,7 +96,7 @@ La reconstrucción: `int s = 0; while (n > 0) { s += n; n--; } return s;`.
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué cambiaría si `n` fuera `unsigned`?</summary>
 
-Cambiaría el salto: `jg` pasaría a `ja`, y el decremento seguiría igual.
+Cambiaría el salto: <code>jg</code> pasaría a <code>ja</code>, y el decremento seguiría igual.
 
 </details>
 
@@ -135,7 +135,7 @@ El resto de la función repite el proceso al revés: `eax = n/10`, `eax*10` con 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `sar` y no `shr` después de la multiplicación?</summary>
 
-Porque `n` es `int` con signo y la división debe redondear hacia cero; `shr` rellenaría con ceros y daría mal los negativos.
+Porque <code>n</code> es <code>int</code> con signo y la división debe redondear hacia cero; <code>shr</code> rellenaría con ceros y daría mal los negativos.
 
 </details>
 
@@ -174,7 +174,7 @@ La reconstrucción: `return n <= 1 ? 1 : (long)n * factorial(n - 1);`. El `imul`
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué pasaría si el compilador guardara `n` en `rcx` en lugar de `rbx`?</summary>
 
-Se perdería: `rcx` es caller-saved y la llamada recursiva puede sobrescribirlo.
+Se perdería: <code>rcx</code> es caller-saved y la llamada recursiva puede sobrescribirlo.
 
 </details>
 
@@ -208,7 +208,7 @@ La reconstrucción es `size_t n = 0; while (s[n]) n++; return n;`. El `jmp` inic
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `movzx` y no `mov eax,[rax]`?</summary>
 
-Porque `movzx` carga un byte y limpia el resto; `mov eax,[rax]` cargaría cuatro bytes y leería fuera de la cadena.
+Porque <code>movzx</code> carga un byte y limpia el resto; <code>mov eax,[rax]</code> cargaría cuatro bytes y leería fuera de la cadena.
 
 </details>
 

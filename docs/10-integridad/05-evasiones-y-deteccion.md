@@ -60,7 +60,7 @@ Ese `cp` es la evasión más barata que existe: no requiere privilegios, no toca
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el detector por nombre no ve `/workspace/tmp/bash`?</summary>
 
-Porque su nombre base es `bash`, que está en la lista blanca de nombres.
+Porque su nombre base es <code>bash</code>, que está en la lista blanca de nombres.
 
 </details>
 ## Paso 2 — La detección por ruta y por hash
@@ -122,7 +122,7 @@ Ese `memfd_create` está disponible en Linux desde la versión 3.17 y lo usan ta
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué muestra el monitor para un proceso ejecutado desde `memfd`?</summary>
 
-`imagen` `/memfd:oculto (deleted)` y `sha256: null`.
+<code>imagen</code> <code>/memfd:oculto (deleted)</code> y <code>sha256: null</code>.
 
 </details>
 ## Paso 4 — El silencio del monitor
@@ -153,7 +153,7 @@ Ese `silencio=2.2s` es la única evidencia: no hay evento de «monitor muerto»,
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cómo se detecta que el monitor ha sido silenciado?</summary>
 
-Por el tiempo de silencio desde el último latido: si supera el umbral, `timeout`.
+Por el tiempo de silencio desde el último latido: si supera el umbral, <code>timeout</code>.
 
 </details>
 ## Paso 5 — Lo que no se puede demostrar aquí
@@ -180,7 +180,7 @@ Esa lista de pendientes es también la lista de lo que un atacante con kernel pu
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué tres evasiones se han demostrado y cuáles quedan como concepto?</summary>
 
-Demostradas: renombrar, `memfd` y silenciar el monitor. Como concepto: unhooking, rootkits, BYOVD y parcheo en memoria.
+Demostradas: renombrar, <code>memfd</code> y silenciar el monitor. Como concepto: unhooking, rootkits, BYOVD y parcheo en memoria.
 
 </details>
 ## Paso 6 — La tabla de evasión y detección
@@ -210,7 +210,7 @@ Cada evasión tiene su contramedida, y cada contramedida tiene su coste: el hash
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué contramedida corresponde a cada una de las tres evasiones demostradas?</summary>
 
-Renombrar → hash; `memfd` → `(deleted)` y hash nulo; silencio → heartbeat y timeout.
+Renombrar → hash; <code>memfd</code> → <code>(deleted)</code> y hash nulo; silencio → heartbeat y timeout.
 
 </details>
 ## Lo que acabas de aprender

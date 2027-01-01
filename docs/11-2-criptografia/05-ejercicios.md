@@ -55,7 +55,7 @@ Esa dirección es un offset de fichero; en el proceso cargado sería la base de 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántas veces aparece la S-box y en qué offsets?</summary>
 
-Tres veces: `0x47b800`, `0x47b900`, `0x47ba00`.
+Tres veces: <code>0x47b800</code>, <code>0x47b900</code>, <code>0x47ba00</code>.
 
 </details>
 Una cadena base64 en un binario se reconoce por su alfabeto (`A-Z`, `a-z`, `0-9`, `+`, `/`, `=`) y por longitudes múltiplo de 4; si al decodificarla sale texto, ya está resuelta. Esa comprobación se hace en un segundo y evita confundir codificación con cifrado.
@@ -155,7 +155,7 @@ Esa clave y ese IV están en `binario.c` como `const char`; si el compilador los
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué la clave se ve con `strings`?</summary>
 
-Porque está en `.rodata` en claro y `strings` muestra imprimibles.
+Porque está en <code>.rodata</code> en claro y <code>strings</code> muestra imprimibles.
 
 </details>
 ## Paso 5 — La cadena cifrada

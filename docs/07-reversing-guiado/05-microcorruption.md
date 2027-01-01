@@ -63,7 +63,7 @@ Eso es la primera fuente de errores en el juego: se escribe una dirección como 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cómo se guardan en memoria los bytes de la dirección `0x4400`?</summary>
 
-`00 44`: el byte bajo primero.
+<code>00 44</code>: el byte bajo primero.
 
 </details>
 ## Paso 2 — La pila y `ret`
@@ -89,7 +89,7 @@ La simulación no usa la pila real del proceso: mantiene una lista de Python y u
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuánto vale `sp` después de dos `push` y un `ret`, partiendo de `0x2400`?</summary>
 
-`0x23fe`.
+<code>0x23fe</code>.
 
 </details>
 ## Paso 3 — Registros y flags del procesador
@@ -113,7 +113,7 @@ Los registros `r0`–`r3` son especiales en el procesador del juego (`pc`, `sp`,
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué flag se pone cuando el resultado de una operación es cero?</summary>
 
-El flag `Z`.
+El flag <code>Z</code>.
 
 </details>
 ## Paso 4 — Construir un payload de palabras
@@ -144,7 +144,7 @@ La misma idea que en 07/04, con dos diferencias: las direcciones son de 16 bits 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el payload de 18 bytes lleva la dirección como `0044` y no como `4400`?</summary>
 
-Porque en little-endian el byte bajo va primero: `0x4400` se escribe `00 44`.
+Porque en little-endian el byte bajo va primero: <code>0x4400</code> se escribe <code>00 44</code>.
 
 </details>
 ## Paso 5 — Cómo se juega cada nivel

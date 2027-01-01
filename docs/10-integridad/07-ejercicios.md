@@ -108,7 +108,7 @@ Ese `0xcb` también se escribe en binario como `1100 1011`: bits 0, 1, 3, 6 y 7.
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos capacidades importantes faltan en `0xcb`?</summary>
 
-`CAP_SYS_MODULE` y `CAP_SYS_PTRACE`.
+<code>CAP_SYS_MODULE</code> y <code>CAP_SYS_PTRACE</code>.
 
 </details>
 ## Paso 4 — `ptrace_scope` y `hidepid`
@@ -181,7 +181,7 @@ Ese script de cinco líneas reproduce la lógica del servidor sin ficheros ni re
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué indica un `REPLAY` y qué indica un `HUECO`?</summary>
 
-`REPLAY` indica secuencia repetida; `HUECO` indica secuencia saltada.
+<code>REPLAY</code> indica secuencia repetida; <code>HUECO</code> indica secuencia saltada.
 
 </details>
 ## Cómo se corrige

@@ -83,7 +83,7 @@ Ese fuzzer es deliberadamente tonto: no entiende el formato en absoluto, solo mu
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué condición cuenta el fuzzer como fallo y por qué la semilla es fija?</summary>
 
-Un `Traceback` en la salida de error; la semilla fija hace reproducible el conjunto de casos.
+Un <code>Traceback</code> en la salida de error; la semilla fija hace reproducible el conjunto de casos.
 
 </details>
 ## Paso 3 — El parser vulnerable
@@ -139,7 +139,7 @@ Ese es el ciclo completo de trabajo: fuzzear, encontrar, corregir y volver a fuz
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos comprobaciones se añaden y cuántos tracebacks quedan?</summary>
 
-`n > 1024` y `4 + 10 * n > len(info)`; quedan cero tracebacks.
+<code>n &gt; 1024</code> y <code>4 + 10 * n &gt; len(info)</code>; quedan cero tracebacks.
 
 </details>
 ## Paso 5 — El `.pak`, que ya estaba validado

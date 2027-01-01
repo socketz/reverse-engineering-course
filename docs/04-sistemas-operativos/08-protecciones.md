@@ -66,7 +66,7 @@ El número de bits que se aleatorizan importa: en x86-64 la pila usa unos 22 bit
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué la dirección de `main` no cambia entre las dos ejecuciones?</summary>
 
-Porque `calc` no es PIE: su código se carga en una dirección fija y ASLR no lo mueve.
+Porque <code>calc</code> no es PIE: su código se carga en una dirección fija y ASLR no lo mueve.
 
 </details>
 
@@ -120,7 +120,7 @@ Con NX, un shellcode en la pila provoca un fallo de segmento al saltar a él. Po
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué un shellcode en la pila falla con NX y uno en `.text` no?</summary>
 
-Porque la pila está marcada como no ejecutable; en `.text` sí lo es, y ahí es donde vive el código legítimo que ROP reutiliza.
+Porque la pila está marcada como no ejecutable; en <code>.text</code> sí lo es, y ahí es donde vive el código legítimo que ROP reutiliza.
 
 </details>
 
@@ -204,7 +204,7 @@ Ninguno tiene `bind_now`: el RELRO es parcial. Ese es el resumen que se hace de 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué protección falta en todos los binarios del ejemplo y cómo se activaría?</summary>
 
-`bind_now` (RELRO total); se activa con `-Wl,-z,now`.
+<code>bind_now</code> (RELRO total); se activa con <code>-Wl,-z,now</code>.
 
 </details>
 

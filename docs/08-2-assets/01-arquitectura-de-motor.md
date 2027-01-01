@@ -93,7 +93,7 @@ Ese orden exacto —magia, versión, dos cadenas, tamaño y tres enteros— es l
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué offset empieza la versión y cuántos bytes ocupa?</summary>
 
-En el offset `0x08`; ocupa 4 bytes.
+En el offset <code>0x08</code>; ocupa 4 bytes.
 
 </details>
 ## Paso 3 — El índice de bloques
@@ -120,7 +120,7 @@ Esa es la estructura que se repite en casi todos los contenedores de assets: cab
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos bytes ocupa cada entrada del índice y por qué?</summary>
 
-10 bytes: dos enteros de 32 bits y un `flags` de 16.
+10 bytes: dos enteros de 32 bits y un <code>flags</code> de 16.
 
 </details>
 ## Paso 4 — El `.pak` y su pie
@@ -215,7 +215,7 @@ Esa honestidad sobre el laboratorio es parte del método: se aprende la forma co
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos partes del bundle son reales y qué parte está simplificada?</summary>
 
-Reales: la cabecera del bundle y el pie del `.pak`; simplificados: el índice y el cuerpo.
+Reales: la cabecera del bundle y el pie del <code>.pak</code>; simplificados: el índice y el cuerpo.
 
 </details>
 ## Lo que acabas de aprender

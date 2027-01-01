@@ -64,7 +64,7 @@ Ese `payload[]` está declarado en `payload.h`, que se genera con Python a parti
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué tres llamadas al sistema hace el stub y para qué sirve cada una?</summary>
 
-`memfd_create` (fichero anónimo), `write` (escribir el payload) y `fexecve` (ejecutarlo).
+<code>memfd_create</code> (fichero anónimo), <code>write</code> (escribir el payload) y <code>fexecve</code> (ejecutarlo).
 
 </details>
 ## Paso 2 — La traza
@@ -187,7 +187,7 @@ Ese `grep` sobre `objdump -d` es la forma rápida de encontrar la clave; tambié
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué instrucción está la clave XOR y por qué es un punto débil?</summary>
 
-En `0x110d` (`xor $0x5a,%eax`); la clave está en claro en el código.
+En <code>0x110d</code> (<code>xor $0x5a,%eax</code>); la clave está en claro en el código.
 
 </details>
 ## Paso 6 — Por qué el stub es lo analizable

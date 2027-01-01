@@ -62,7 +62,7 @@ ELF Header:
 <details class="checkpoint">
 <summary>Checkpoint: Si el binario fuera PIE, ¿qué valor esperarías en `Type` y qué cambiaría en el punto de entrada?</summary>
 
-`Type: DYN` (shared object) y un punto de entrada relativo, que el cargador suma a la base elegida.
+<code>Type: DYN</code> (shared object) y un punto de entrada relativo, que el cargador suma a la base elegida.
 
 </details>
 
@@ -91,7 +91,7 @@ Cada sección tiene dirección, tamaño y permisos (`AX` ejecutable, `WA` escrib
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `.rodata` y `.text` pueden acabar en segmentos distintos aunque ambas sean de solo lectura?</summary>
 
-Porque los permisos se agrupan por página: `.text` es ejecutable y `.rodata` no, así que van en segmentos distintos aunque ambas sean de solo lectura.
+Porque los permisos se agrupan por página: <code>.text</code> es ejecutable y <code>.rodata</code> no, así que van en segmentos distintos aunque ambas sean de solo lectura.
 
 </details>
 
@@ -164,7 +164,7 @@ objdump -s -j .got.plt ./calc
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dirección contiene la GOT de `printf` después de la primera llamada?</summary>
 
-La dirección real de `printf` en `libc.so.6`, escrita por el resolutor.
+La dirección real de <code>printf</code> en <code>libc.so.6</code>, escrita por el resolutor.
 
 </details>
 
@@ -192,7 +192,7 @@ Se puede desactivar con `LD_BIND_NOW=1` o con el flag de enlazado `-z now`; en e
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué diferencia hay entre `-z lazy` y `-z now` en el momento en que se escribe la GOT?</summary>
 
-Con `-z lazy` se escribe en la primera llamada; con `-z now` se escribe al arrancar, antes de `main`.
+Con <code>-z lazy</code> se escribe en la primera llamada; con <code>-z now</code> se escribe al arrancar, antes de <code>main</code>.
 
 </details>
 

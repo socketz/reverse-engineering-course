@@ -92,7 +92,7 @@ Ese `R5` es la regla más nueva y la que más falsos positivos genera, porque cu
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué caso es el falso positivo y qué regla lo marca?</summary>
 
-`/usr/bin/head`, marcado por R5 (hash desconocido).
+<code>/usr/bin/head</code>, marcado por R5 (hash desconocido).
 
 </details>
 ## Paso 3 — Cobertura y falsos positivos
@@ -157,7 +157,7 @@ Ese riesgo de «living off the land» es real: si la lista blanca incluye `bash`
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cómo se corrige el falso positivo y qué riesgo tiene esa corrección?</summary>
 
-Añadiendo el hash de `head` a la lista; el riesgo es que un atacante use binarios legítimos.
+Añadiendo el hash de <code>head</code> a la lista; el riesgo es que un atacante use binarios legítimos.
 
 </details>
 ## Paso 5 — El presupuesto de privacidad
@@ -195,7 +195,7 @@ Ese riesgo se puede mitigar con pseudonimización: guardar un hash del usuario e
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué campo tiene mayor riesgo y por qué?</summary>
 
-El `usuario`, porque identifica a una persona.
+El <code>usuario</code>, porque identifica a una persona.
 
 </details>
 ## Paso 6 — Decidir: expulsar, revisar o no actuar

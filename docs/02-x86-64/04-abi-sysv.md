@@ -71,7 +71,7 @@ Ese orden no es casual ni configurable: es parte de la ABI **System V AMD64**, l
 <details class="checkpoint">
 <summary>Checkpoint: Si una función recibe un `int` como tercer argumento, ¿en qué registro llega y con qué ancho se escribe?</summary>
 
-En `edx`, con 32 bits; el valor se escribe en la mitad baja del registro.
+En <code>edx</code>, con 32 bits; el valor se escribe en la mitad baja del registro.
 
 </details>
 
@@ -104,7 +104,7 @@ El orden inverso es obligatorio: si se empujaran al revés, el séptimo y el oct
 <details class="checkpoint">
 <summary>Checkpoint: Dentro de `sum8`, ¿cuál es la dirección del octavo argumento respecto a `rbp`?</summary>
 
-En `[rbp+24]`: el séptimo en `[rbp+16]` y el octavo 8 bytes más arriba.
+En <code>[rbp+24]</code>: el séptimo en <code>[rbp+16]</code> y el octavo 8 bytes más arriba.
 
 </details>
 
@@ -137,7 +137,7 @@ Ese `sub rsp,8` no reserva ninguna variable: **solo realinea**. La regla existe 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el `sub rsp,8` aparece después de los `push` y no antes?</summary>
 
-Porque los `push` cambian la alineación; el ajuste se calcula al final, cuando ya se sabe cuántos registros se han preservado.
+Porque los <code>push</code> cambian la alineación; el ajuste se calcula al final, cuando ya se sabe cuántos registros se han preservado.
 
 </details>
 
@@ -167,7 +167,7 @@ El compilador lo usa para funciones hoja porque ahorra dos instrucciones. En un 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué pasa si una función usa la red zone y después llama a `printf`?</summary>
 
-`printf` haría su propio `call`, que empuja la dirección de retorno sobre esos bytes y destruye el valor temporal.
+<code>printf</code> haría su propio <code>call</code>, que empuja la dirección de retorno sobre esos bytes y destruye el valor temporal.
 
 </details>
 
@@ -199,7 +199,7 @@ El reparto es: `rbx`, `rbp`, `r12`–`r15` los preserva quien llama (callee-save
 <details class="checkpoint">
 <summary>Checkpoint: Si guardas un contador en `r10` y llamas a `printf`, ¿qué le pasa al contador?</summary>
 
-Se pierde: `r10` es caller-saved y `printf` puede usarlo libremente.
+Se pierde: <code>r10</code> es caller-saved y <code>printf</code> puede usarlo libremente.
 
 </details>
 
@@ -223,7 +223,7 @@ No hay `mov rax, ...` final porque el `add` ya dejó el valor en `rax`. El llama
 <details class="checkpoint">
 <summary>Checkpoint: ¿Dónde buscarías el valor de retorno de una función que devuelve una `struct` de 32 bytes?</summary>
 
-En la memoria reservada por el llamador, cuya dirección se pasa como argumento oculto en `rdi`.
+En la memoria reservada por el llamador, cuya dirección se pasa como argumento oculto en <code>rdi</code>.
 
 </details>
 

@@ -62,7 +62,7 @@ La diferencia entre un método normal y uno nativo no está en la forma de la ll
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cómo se distingue en smali un método nativo de uno normal?</summary>
 
-Por la palabra `native` y la ausencia de cuerpo (ni `.registers` ni `.locals`).
+Por la palabra <code>native</code> y la ausencia de cuerpo (ni <code>.registers</code> ni <code>.locals</code>).
 
 </details>
 ## Paso 2 — El símbolo exportado
@@ -89,7 +89,7 @@ Un tercer detalle del nombre: si el paquete tuviera un guion bajo (`com.ejemplo_
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué nombre tendría el símbolo si el método `mezcla` estuviera sobrecargado con dos versiones `(II)I` e `(JJ)I`?</summary>
 
-`Java_calc_Suma_mezcla__II` y `Java_calc_Suma_mezcla__JJ`, o una sola `Java_calc_Suma_mezcla` si no hay sobrecarga.
+<code>Java_calc_Suma_mezcla__II</code> y <code>Java_calc_Suma_mezcla__JJ</code>, o una sola <code>Java_calc_Suma_mezcla</code> si no hay sobrecarga.
 
 </details>
 ## Paso 3 — Los dos argumentos que no se ven
@@ -156,7 +156,7 @@ Los primeros cuatro `str` del prólogo guardan `x0` y `x1` (`JNIEnv*` y `jclass`
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos instrucciones producen `12x` y cómo se llega a `13x`?</summary>
 
-`lsl w0, w0, #2` sobre `3x` da `12x`; `add w1, w0, w1` le suma `x` y da `13x`.
+<code>lsl w0, w0, #2</code> sobre <code>3x</code> da <code>12x</code>; <code>add w1, w0, w1</code> le suma <code>x</code> y da <code>13x</code>.
 
 </details>
 ## Paso 5 — Verificar fuera del móvil
@@ -187,7 +187,7 @@ Esa es la verificación posible en este contenedor: la lógica del `.so` se prue
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué la prueba en el host es válida como verificación de la fórmula?</summary>
 
-Porque es el mismo fuente C que se compiló en el `.so`; el AArch64 del `.so` es la traducción de esa misma lógica.
+Porque es el mismo fuente C que se compiló en el <code>.so</code>; el AArch64 del <code>.so</code> es la traducción de esa misma lógica.
 
 </details>
 ## Paso 6 — Lo que falta en un `.so` real
@@ -216,7 +216,7 @@ Un `.so` así suele estar además dividido por ABI: `lib/arm64-v8a`, `lib/armeab
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué función de `JNIEnv` convierte un `jstring` en una cadena C?</summary>
 
-`GetStringUTFChars`.
+<code>GetStringUTFChars</code>.
 
 </details>
 ## Lo que acabas de aprender

@@ -60,7 +60,7 @@ Ese `not stripped` es el hallazgo que cambia el esfuerzo esperado: un binario co
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dice `file` que reduce el trabajo de esta página, y por qué?</summary>
 
-`with debug_info, not stripped`: hay nombres de funciones y líneas, así que se puede leer como fuente casi.
+<code>with debug_info, not stripped</code>: hay nombres de funciones y líneas, así que se puede leer como fuente casi.
 
 </details>
 
@@ -91,7 +91,7 @@ Las dos cadenas de formato confirman el `%d %ld`: imprime un `int` y un `long`. 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué función importada indica que el programa lee un número de la línea de comandos?</summary>
 
-`atoi`.
+<code>atoi</code>.
 
 </details>
 
@@ -118,7 +118,7 @@ Con tres nombres y dos formatos, la hipótesis se puede escribir: `main` lee un 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Para qué sirve saber que `suma` es `t` y `main` es `T`?</summary>
 
-La `t` indica símbolo local (estático, no exportado) y `T` global; con eso se sabe qué podría llamar otro módulo.
+La <code>t</code> indica símbolo local (estático, no exportado) y <code>T</code> global; con eso se sabe qué podría llamar otro módulo.
 
 </details>
 
@@ -158,7 +158,7 @@ La lectura estática no ejecuta nada: se apoya en el listado y en los símbolos.
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué constante se pasa a `suma` y cuál a `resta`?</summary>
 
-`suma(n, 3)` y `resta(n, 7)`.
+<code>suma(n, 3)</code> y <code>resta(n, 7)</code>.
 
 </details>
 
@@ -189,7 +189,7 @@ El aviso `Error disabling address space randomization: Operation not permitted` 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué muestra `bt` y por qué importa?</summary>
 
-Qué función llamó a la actual y desde qué línea; confirma que el flujo viene de `main`.
+Qué función llamó a la actual y desde qué línea; confirma que el flujo viene de <code>main</code>.
 
 </details>
 

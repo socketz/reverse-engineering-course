@@ -85,7 +85,7 @@ El ensamblador no necesita declarar el tamaño de la pila porque no la usa. Si l
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué registro devuelve el resultado de una función ARM64 que suma dos `long`?</summary>
 
-`x0`.
+<code>x0</code>.
 
 </details>
 
@@ -118,7 +118,7 @@ Esa es la razón de que el compilador reserve `0x40` bytes en `sum9`: los ocho p
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué offset del marco de `sum9` está el noveno argumento después del prólogo?</summary>
 
-En `[sp, #64]`.
+En <code>[sp, #64]</code>.
 
 </details>
 
@@ -176,7 +176,7 @@ En un APK real, esa búsqueda se hace con `nm -D` sobre cada `.so` de `lib/` y s
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos argumentos van antes de los parámetros de Java en una función JNI?</summary>
 
-`JNIEnv *` y el `jobject`/`jclass`.
+<code>JNIEnv *</code> y el <code>jobject</code>/<code>jclass</code>.
 
 </details>
 

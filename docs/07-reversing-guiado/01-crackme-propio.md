@@ -65,7 +65,7 @@ Ese es el escenario más común en un reto de iniciación y el más raro en un b
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `strings` ve la clave y el código no la oculta?</summary>
 
-Porque está guardada como cadena literal en `.rodata` y `strings` lee esa sección.
+Porque está guardada como cadena literal en <code>.rodata</code> y <code>strings</code> lee esa sección.
 
 </details>
 
@@ -110,7 +110,7 @@ Esa lectura ya resuelve el reto sin ejecutarlo: el `mov esi` da la dirección de
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dirección carga `clave` en `rsi` y qué hay ahí?</summary>
 
-La dirección `0x402040`, que contiene `"s3cr3t!"`.
+La dirección <code>0x402040</code>, que contiene <code>&quot;s3cr3t!&quot;</code>.
 
 </details>
 
@@ -137,7 +137,7 @@ Poner un breakpoint en una función de libc es la forma más rápida de ver qué
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `rdi` contiene `"prueba"` y no `"s3cr3t!"`?</summary>
 
-Porque `strcmp` se llama como `strcmp(entrada, esperada)` y el usuario pasó `"prueba"`.
+Porque <code>strcmp</code> se llama como <code>strcmp(entrada, esperada)</code> y el usuario pasó <code>&quot;prueba&quot;</code>.
 
 </details>
 
@@ -209,7 +209,7 @@ Ese tipo de cifrado tan simple se encuentra mucho más de lo que parece: un XOR 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué aplicar el mismo XOR dos veces devuelve el valor original?</summary>
 
-Porque XOR es su propia inversa: `(x ^ k) ^ k = x`.
+Porque XOR es su propia inversa: <code>(x ^ k) ^ k = x</code>.
 
 </details>
 
@@ -242,7 +242,7 @@ Parchear es la prueba de que se ha entendido la comparación: cambiar un byte y 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el offset del byte en el fichero no es `0x4011b7`?</summary>
 
-Porque la dirección virtual de `.text` (`0x401000`) se carga en el offset `0x1000` del fichero.
+Porque la dirección virtual de <code>.text</code> (<code>0x401000</code>) se carga en el offset <code>0x1000</code> del fichero.
 
 </details>
 

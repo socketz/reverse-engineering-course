@@ -83,7 +83,7 @@ Ese `volatile` es muy importante: le dice al compilador que la variable puede ca
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué sección están `salud` y `municion` y cuántos bytes las separan?</summary>
 
-En `.data`; 4 bytes.
+En <code>.data</code>; 4 bytes.
 
 </details>
 ## Paso 3 — PIE y ASLR: por qué la dirección cambia
@@ -140,7 +140,7 @@ Ese `00004000` de la cuarta columna es el offset del fichero que se mapea en esa
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué permisos tiene la región que contiene `.data`?</summary>
 
-`rw-p`: lectura, escritura y privada.
+<code>rw-p</code>: lectura, escritura y privada.
 
 </details>
 ## Paso 5 — La frontera, con ejemplos
@@ -201,7 +201,7 @@ Los dos programas del módulo: `objetivo.c` (el proceso con salud y munición) y
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos programas forman el laboratorio y qué hace cada uno?</summary>
 
-`objetivo.c` (proceso con estado) y `trainer.c` (lectura y escritura de memoria).
+<code>objetivo.c</code> (proceso con estado) y <code>trainer.c</code> (lectura y escritura de memoria).
 
 </details>
 ## Lo que acabas de aprender

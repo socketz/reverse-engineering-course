@@ -112,7 +112,7 @@ En `main` se ve el patrón: `w0` (argc) y `x1` (argv) se guardan en la pila porq
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué pasa con la mitad alta de `x0` al escribir en `w0`?</summary>
 
-Se ponen a cero: escribir en `w0` escribe los 32 bits bajos y borra los altos.
+Se ponen a cero: escribir en <code>w0</code> escribe los 32 bits bajos y borra los altos.
 
 </details>
 
@@ -199,7 +199,7 @@ Eso hace que una función que llame a otra tenga que salvar `x30` antes, porque 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué una función que llama a otra debe guardar `x30`?</summary>
 
-Porque `bl` sobrescribe `x30` con la dirección de vuelta de la nueva llamada, y perdería la suya.
+Porque <code>bl</code> sobrescribe <code>x30</code> con la dirección de vuelta de la nueva llamada, y perdería la suya.
 
 </details>
 
@@ -229,7 +229,7 @@ La pila también tiene regla: en el punto de llamada debe estar alineada a 16 by
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué registros debe salvar una función ARM64 antes de usarlos?</summary>
 
-`x19`–`x28`, y también `x29` y `x30` si los modifica.
+<code>x19</code>–<code>x28</code>, y también <code>x29</code> y <code>x30</code> si los modifica.
 
 </details>
 

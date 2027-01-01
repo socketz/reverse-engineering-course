@@ -110,7 +110,7 @@ Ese `ALTERADO` es la única salida posible que da el script cuando el hash no co
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuánto cambia el hash al modificar un solo byte?</summary>
 
-Cambia por completo: de `b28c43…` a `a4390b…`.
+Cambia por completo: de <code>b28c43…</code> a <code>a4390b…</code>.
 
 </details>
 ## Paso 4 — El rango en cliente y servidor
@@ -169,7 +169,7 @@ Ese `7.54 ms` es sobre todo el tiempo de arrancar Python y abrir el fichero; el 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el coste del hash de `.text` es despreciable en un juego?</summary>
 
-Porque `.text` es pequeño y el hash es lineal; hacerlo cada 30 s no se nota.
+Porque <code>.text</code> es pequeño y el hash es lineal; hacerlo cada 30 s no se nota.
 
 </details>
 ## Paso 6 — El límite: el trainer no toca `.text`
@@ -197,7 +197,7 @@ Ese resultado es la demostración práctica de que las detecciones no son interc
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el hash de `.text` no detecta el trainer?</summary>
 
-Porque el trainer escribe en `.data` en memoria y `.text` no cambia.
+Porque el trainer escribe en <code>.data</code> en memoria y <code>.text</code> no cambia.
 
 </details>
 ## Lo que acabas de aprender

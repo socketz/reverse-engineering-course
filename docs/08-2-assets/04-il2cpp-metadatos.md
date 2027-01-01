@@ -50,7 +50,7 @@ Ese cambio de modelo de ejecución tiene una consecuencia práctica inmediata: l
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué fichero están los nombres en un juego IL2CPP?</summary>
 
-En `global-metadata.dat`.
+En <code>global-metadata.dat</code>.
 
 </details>
 ## Paso 2 — La magia
@@ -76,7 +76,7 @@ Esa magia aparece también en los ficheros de metadatos de juegos comerciales, y
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué bytes tiene la magia en el fichero y a qué valor corresponde?</summary>
 
-`af 1b b1 fa`, que corresponde a `0xFAB11BAF`.
+<code>af 1b b1 fa</code>, que corresponde a <code>0xFAB11BAF</code>.
 
 </details>
 ## Paso 3 — La cabecera del laboratorio
@@ -194,7 +194,7 @@ Esa limitación se dice en voz alta: este módulo enseña a leer la cabecera y a
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué parte de IL2CPP se puede practicar en este contenedor y cuál no?</summary>
 
-Se puede practicar la lectura de cabecera y cadenas; no el volcado completo, porque no hay `libil2cpp.so` real.
+Se puede practicar la lectura de cabecera y cadenas; no el volcado completo, porque no hay <code>libil2cpp.so</code> real.
 
 </details>
 ## Lo que acabas de aprender

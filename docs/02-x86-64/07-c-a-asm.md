@@ -67,7 +67,7 @@ El `>=` se ha convertido en `jl` (menor que) porque el compilador invierte la co
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué diferencia habría en el listado si la condición fuera `||` en lugar de `&&`?</summary>
 
-Los saltos irían al bloque del `return` en vez de al `else`: un `||` salta cuando **sí** se cumple la condición.
+Los saltos irían al bloque del <code>return</code> en vez de al <code>else</code>: un <code>||</code> salta cuando <strong>sí</strong> se cumple la condición.
 
 </details>
 
@@ -133,7 +133,7 @@ El `cdqe` convierte el índice de 32 a 64 bits conservando el signo, porque `i` 
 <details class="checkpoint">
 <summary>Checkpoint: Si `p` fuera `long *`, ¿qué cambiaría en el `lea`?</summary>
 
-La escala sería 8, porque cada `long` ocupa 8 bytes.
+La escala sería 8, porque cada <code>long</code> ocupa 8 bytes.
 
 </details>
 
@@ -166,7 +166,7 @@ Si el segundo campo fuera un `long`, el desplazamiento sería `0x8` por la aline
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuál sería el desplazamiento de `y` si `x` fuera `char` y `y` fuera `int`?</summary>
 
-`0x4`: el `char` ocupa 1 byte y el `int` se alinea a 4, así que hay 3 bytes de relleno.
+<code>0x4</code>: el <code>char</code> ocupa 1 byte y el <code>int</code> se alinea a 4, así que hay 3 bytes de relleno.
 
 </details>
 
@@ -194,7 +194,7 @@ objdump -d -M intel ./patterns | sed -n '/<aplica>:/,/^$/p' | tail -8
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué diferencia hay entre `call 401146 <suma>` y `call rcx` en cuanto a cuándo se conoce el destino?</summary>
 
-`call 401146` conoce el destino al compilar; `call rcx` lo resuelve en ejecución.
+<code>call 401146</code> conoce el destino al compilar; <code>call rcx</code> lo resuelve en ejecución.
 
 </details>
 
@@ -235,7 +235,7 @@ El compilador no cambia la semántica, pero sí la forma. Dos compiladores disti
 <details class="checkpoint">
 <summary>Checkpoint: Si un binario optimizado no tiene `cmp` seguido de `jcc`, ¿cómo se reconoce una decisión?</summary>
 
-Por los `cmov`, por los `setcc` o por el cálculo aritmético directo sin ramas.
+Por los <code>cmov</code>, por los <code>setcc</code> o por el cálculo aritmético directo sin ramas.
 
 </details>
 

@@ -103,7 +103,7 @@ Ese patrón —`lea` para sumas escaladas— es muy común en código optimizado
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué calcula `lea eax,[rdi+rdi*4]`?</summary>
 
-`rdi + rdi*4`, es decir, `5*rdi`.
+<code>rdi + rdi*4</code>, es decir, <code>5*rdi</code>.
 
 </details>
 
@@ -133,7 +133,7 @@ Al leer código optimizado, ese `imul` con una constante «rara» seguido de `sh
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el compilador puede sustituir `x / 10` por una multiplicación?</summary>
 
-Porque el resultado de `x/10` es exactamente el de `(x * 0xcccccccd) >> 35` para todo `x` de 32 bits sin signo.
+Porque el resultado de <code>x/10</code> es exactamente el de <code>(x * 0xcccccccd) &gt;&gt; 35</code> para todo <code>x</code> de 32 bits sin signo.
 
 </details>
 
@@ -175,7 +175,7 @@ Ese es el *inlining*: el cuerpo de la función se copia en el llamador y, si nad
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el optimizador puede eliminar `doble` pero no `mul3`?</summary>
 
-Porque `doble` es `static` y solo se llama desde `encadena`, así que el compilador puede copiarla y borrarla; `mul3` no es `static` y su símbolo es visible para otros objetos.
+Porque <code>doble</code> es <code>static</code> y solo se llama desde <code>encadena</code>, así que el compilador puede copiarla y borrarla; <code>mul3</code> no es <code>static</code> y su símbolo es visible para otros objetos.
 
 </details>
 
@@ -270,7 +270,7 @@ objdump -d -M intel c_opt | sed -n '/<_start>:/,/hlt/p'
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dirección pasa `_start` a `__libc_start_main` en `rdi`?</summary>
 
-La dirección de `main`, que en este binario es `0x4011d1`.
+La dirección de <code>main</code>, que en este binario es <code>0x4011d1</code>.
 
 </details>
 

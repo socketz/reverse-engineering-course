@@ -89,7 +89,7 @@ Ese `.source` es una comodidad del compilador: no cambia el bytecode, pero da el
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué directiva indica el fichero Java del que salió la clase?</summary>
 
-`.source`.
+<code>.source</code>.
 
 </details>
 ## Paso 2 — Registros `v` y parámetros `p`
@@ -131,7 +131,7 @@ El bucle: `const/4 v0, 0x0` y `const/4 v1, 0x0` ponen a cero el acumulador y el 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué registro es `p0` en un método estático con `.locals 2`?</summary>
 
-`v2`: con dos locales y un parámetro, `p0` es el tercer registro.
+<code>v2</code>: con dos locales y un parámetro, <code>p0</code> es el tercer registro.
 
 </details>
 ## Paso 3 — El mismo bucle en `dexdump`
@@ -218,7 +218,7 @@ dexdump -d build/classes.dex | sed -n '/prueba/,/return v2/p' | head -14
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué instrucción recoge el valor devuelto por `invoke-static`?</summary>
 
-`move-result`.
+<code>move-result</code>.
 
 </details>
 ## Paso 5 — `apktool` frente a `baksmali`
@@ -251,7 +251,7 @@ Para leer da igual; para reconstruir con `apktool b` conviene usar la salida de 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué diferencia hay entre `.registers` y `.locals`?</summary>
 
-`.registers` cuenta todos los registros del marco; `.locals` solo los locales (los parámetros van aparte).
+<code>.registers</code> cuenta todos los registros del marco; <code>.locals</code> solo los locales (los parámetros van aparte).
 
 </details>
 ## Paso 6 — De smali a la lógica
@@ -281,7 +281,7 @@ Ese mapa se hace con un `grep` y se anota en la ficha del reto: qué métodos so
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué método de la clase depende del código nativo y cuál no?</summary>
 
-`prueba` depende de `sumaNativo` (nativo); `acumula` y `suma` son DEX puro.
+<code>prueba</code> depende de <code>sumaNativo</code> (nativo); <code>acumula</code> y <code>suma</code> son DEX puro.
 
 </details>
 ## Lo que acabas de aprender

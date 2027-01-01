@@ -55,7 +55,7 @@ Ese 2,5 % de código es una proporción habitual en un binario pequeño con bibl
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué offset tiene `salud` dentro de la región y cuántos bytes mide `.text`?</summary>
 
-`0x38`; `.text` mide `0x1e0` (480 bytes).
+<code>0x38</code>; <code>.text</code> mide <code>0x1e0</code> (480 bytes).
 
 </details>
 ## Paso 2 — Los candidatos del escaneo
@@ -88,7 +88,7 @@ Ese escaneo se puede hacer más fino: limitar el rango a la región de `objetivo
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos candidatos hay y en qué tres regiones están?</summary>
 
-Cuatro: `objetivo`, `libc` y dos en la pila.
+Cuatro: <code>objetivo</code>, <code>libc</code> y dos en la pila.
 
 </details>
 ## Paso 3 — El hash de `.text`
@@ -118,7 +118,7 @@ Ese par de hashes también sirve para comparar dos builds: si el hash de `.text`
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos valores tiene el hash de `.text`: el original y el parcheado?</summary>
 
-`b28c43…` original y `a4390b…` parcheado.
+<code>b28c43…</code> original y <code>a4390b…</code> parcheado.
 
 </details>
 ## Paso 4 — El rango que delata el 999
@@ -181,7 +181,7 @@ Ese coste se puede reducir más: hashear solo al arrancar y después comparar un
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el coste de hashear `.text` es despreciable en un juego?</summary>
 
-Porque `.text` es pequeño y el hash es lineal; hacerlo cada 30 s no se nota.
+Porque <code>.text</code> es pequeño y el hash es lineal; hacerlo cada 30 s no se nota.
 
 </details>
 ## Cómo se corrige

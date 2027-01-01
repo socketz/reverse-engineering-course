@@ -94,7 +94,7 @@ Fíjese en que el 9 viene de `sizeof objetivo`, que es la tabla de 9 bytes. El c
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos caracteres debe tener la clave y de dónde sale ese número?</summary>
 
-Nueve caracteres; sale de `sizeof objetivo`, la tabla de 9 bytes.
+Nueve caracteres; sale de <code>sizeof objetivo</code>, la tabla de 9 bytes.
 
 </details>
 
@@ -131,7 +131,7 @@ Ese patrón de tres instrucciones —cargar el acumulador, multiplicarlo por una
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos instrucciones implementan `acc * 7` y por qué funcionan?</summary>
 
-`shl eax,0x3` y `sub eax,edx`: `8x - x = 7x`.
+<code>shl eax,0x3</code> y <code>sub eax,edx</code>: <code>8x - x = 7x</code>.
 
 </details>
 
@@ -166,7 +166,7 @@ Esa es toda la comprobación: no hay una segunda condición ni un hash. Con la t
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué dirección está la tabla y cuántos bytes tiene?</summary>
 
-En `0x402008`, nueve bytes.
+En <code>0x402008</code>, nueve bytes.
 
 </details>
 
@@ -203,7 +203,7 @@ Ese tipo de inversión es la razón de que los retos pidan «leer el código»: 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el acumulador se actualiza con `objetivo[i]` y no con el carácter calculado?</summary>
 
-Porque el acumulador después de cada vuelta es exactamente `objetivo[i]`, que es lo que la siguiente vuelta necesita.
+Porque el acumulador después de cada vuelta es exactamente <code>objetivo[i]</code>, que es lo que la siguiente vuelta necesita.
 
 </details>
 
@@ -251,7 +251,7 @@ El `je` de `main` en `0x401217` salta a «Incorrecto» cuando `valida` devuelve 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué instrucción de `main` se parchea y qué byte cambia?</summary>
 
-El `je` de `0x401217`; `74 11` se convierte en `90 90`.
+El <code>je</code> de <code>0x401217</code>; <code>74 11</code> se convierte en <code>90 90</code>.
 
 </details>
 

@@ -72,7 +72,7 @@ Ese ZIP no está firmado: un APK que se instala lleva una firma `META-INF/*.RSA`
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué se diferencia el manifest de un APK de un XML normal?</summary>
 
-Está compilado en formato binario (AXML) y `apktool` lo reconstruye como XML; el ZIP no guarda texto.
+Está compilado en formato binario (AXML) y <code>apktool</code> lo reconstruye como XML; el ZIP no guarda texto.
 
 </details>
 
@@ -137,7 +137,7 @@ Smali es el ensamblador de Dalvik: `Lcalc/Suma;` es la clase `calc.Suma`, `p0` y
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué significa `Lcalc/Suma;` y por qué termina en `;`?</summary>
 
-Es el descriptor de la clase `calc.Suma`; el `;` cierra el nombre en la sintaxis de descriptors de la JVM.
+Es el descriptor de la clase <code>calc.Suma</code>; el <code>;</code> cierra el nombre en la sintaxis de descriptors de la JVM.
 
 </details>
 
@@ -169,7 +169,7 @@ La diferencia práctica: el smali se lee mejor; el `dexdump` es la verdad del fi
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos registros usa `suma` y por qué no son dos si la función tiene dos parámetros?</summary>
 
-Tres: dos parámetros (`p0`, `p1`) y una local (`v0`) para el resultado.
+Tres: dos parámetros (<code>p0</code>, <code>p1</code>) y una local (<code>v0</code>) para el resultado.
 
 </details>
 
@@ -211,7 +211,7 @@ El nombre no es arbitrario: es la convención JNI para una clase `calc.Suma` y u
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos argumentos recibe toda función JNI además de los parámetros de Java?</summary>
 
-`JNIEnv *` y el `jclass`/`jobject` sobre el que se invoca.
+<code>JNIEnv *</code> y el <code>jclass</code>/<code>jobject</code> sobre el que se invoca.
 
 </details>
 
@@ -236,7 +236,7 @@ La biblioteca también puede registrar sus funciones en tiempo de ejecución con
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué un `.so` podría no tener ningún símbolo `Java_*` y aun así llamarse desde Java?</summary>
 
-Porque registra sus funciones en `JNI_OnLoad` con `RegisterNatives` y no exporta símbolos `Java_*`.
+Porque registra sus funciones en <code>JNI_OnLoad</code> con <code>RegisterNatives</code> y no exporta símbolos <code>Java_*</code>.
 
 </details>
 
@@ -268,7 +268,7 @@ Eso no impide el laboratorio: `classes.dex` se lee en smali, que es más fiel al
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué herramienta hace falta para leer un método ofuscado en Java cuando solo se tiene el APK?</summary>
 
-Un descompilador como `jadx`, o leer el smali; en este entorno no hay `jadx`.
+Un descompilador como <code>jadx</code>, o leer el smali; en este entorno no hay <code>jadx</code>.
 
 </details>
 

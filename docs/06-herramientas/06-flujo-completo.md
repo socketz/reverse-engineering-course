@@ -66,7 +66,7 @@ Eso es todo lo que se pierde: nombres de funciones y líneas. El código, las ca
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `atoi` sigue apareciendo en `nm -D calc_strip` aunque `nm` no vea ningún símbolo?</summary>
 
-Porque `.dynsym` se conserva: el cargador dinámico necesita resolver las funciones importadas.
+Porque <code>.dynsym</code> se conserva: el cargador dinámico necesita resolver las funciones importadas.
 
 </details>
 
@@ -95,7 +95,7 @@ La única diferencia con 06/01 es que el `call` ya no lleva nombre (`__libc_star
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué registro lleva la dirección de `main` antes de llamar a `__libc_start_main`?</summary>
 
-`rdi`.
+<code>rdi</code>.
 
 </details>
 
@@ -127,7 +127,7 @@ En el listado, el prólogo de una función normal. En `gdb`, al parar en esa dir
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos registros confirman que `0x401170` es `main` al arrancar el programa?</summary>
 
-Los primeros dos argumentos de `main`: `argc` y `argv`.
+Los primeros dos argumentos de <code>main</code>: <code>argc</code> y <code>argv</code>.
 
 </details>
 
@@ -164,7 +164,7 @@ Esa reconstrucción se anota en una tabla mientras se analiza: dirección, nombr
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué instrucción delata que `0x401146` es una suma?</summary>
 
-`add eax,edx`.
+<code>add eax,edx</code>.
 
 </details>
 
@@ -245,7 +245,7 @@ La conclusión del flujo es que el binario stripped se ha reconstruido por compl
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué se gana verificando con `ltrace` y con dos ejecuciones extra?</summary>
 
-Que en `0x40115a` hay `sub eax,edx` con el mismo patrón que la suma, y que `ltrace` muestra la resta.
+Que en <code>0x40115a</code> hay <code>sub eax,edx</code> con el mismo patrón que la suma, y que <code>ltrace</code> muestra la resta.
 
 </details>
 

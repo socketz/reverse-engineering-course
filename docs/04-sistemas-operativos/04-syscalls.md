@@ -61,7 +61,7 @@ Las dos primeras son del cargador dinámico: busca la libc y la abre. La tercera
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué proceso abre `/etc/ld.so.cache`: `calc` o el kernel?</summary>
 
-El propio proceso `calc`, a través del cargador dinámico.
+El propio proceso <code>calc</code>, a través del cargador dinámico.
 
 </details>
 
@@ -93,7 +93,7 @@ Algunas «llamadas» no llegan al kernel: `gettimeofday`, `clock_gettime` y `get
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `calc` hace `mmap` si no reserva memoria en su código?</summary>
 
-Porque la libc mapea su código y sus datos al arrancar, y reserva el montón con `mmap`.
+Porque la libc mapea su código y sus datos al arrancar, y reserva el montón con <code>mmap</code>.
 
 </details>
 
@@ -120,7 +120,7 @@ Un ejemplo con la syscall `write` (número 1): `rax=1`, `rdi=1` (stdout), `rsi=d
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el cuarto argumento de una syscall va en `r10` y no en `rcx`?</summary>
 
-Porque `syscall` guarda en `rcx` la dirección de retorno y en `r11` los flags, así que el argumento 4 se pasa en `r10`.
+Porque <code>syscall</code> guarda en <code>rcx</code> la dirección de retorno y en <code>r11</code> los flags, así que el argumento 4 se pasa en <code>r10</code>.
 
 </details>
 
@@ -188,7 +188,7 @@ Fíjese en que las dos primeras llamadas, `syscall(SYS_write,...)` y `syscall(SY
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos registros garantiza el kernel que cambian tras `syscall`?</summary>
 
-`rcx` (dirección de retorno) y `r11` (flags).
+<code>rcx</code> (dirección de retorno) y <code>r11</code> (flags).
 
 </details>
 
@@ -214,7 +214,7 @@ Esa es la diferencia de diseño con Linux: allí el número es un contrato estab
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué un rootkit prefiere llamar a `NtWriteFile` que a `WriteFile`?</summary>
 
-Porque `WriteFile` es Win32 y puede estar hooked; `NtWriteFile` está más abajo y el hook intermedio se salta.
+Porque <code>WriteFile</code> es Win32 y puede estar hooked; <code>NtWriteFile</code> está más abajo y el hook intermedio se salta.
 
 </details>
 

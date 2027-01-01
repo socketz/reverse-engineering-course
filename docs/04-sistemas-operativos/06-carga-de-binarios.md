@@ -68,7 +68,7 @@ Ese `ld-linux` es quien hace el trabajo: el ejecutable tiene un `PT_INTERP` que 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué diferencia hay entre el `NEEDED` y lo que resuelve `ldd`?</summary>
 
-`NEEDED` es el nombre que pide el binario; `ldd` es lo que ese nombre resuelve en el sistema concreto.
+<code>NEEDED</code> es el nombre que pide el binario; <code>ldd</code> es lo que ese nombre resuelve en el sistema concreto.
 
 </details>
 
@@ -97,7 +97,7 @@ Después llama a los constructores de cada biblioteca (`calling init`) en orden 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué comando genera `/etc/ld.so.cache` y cuándo hace falta ejecutarlo?</summary>
 
-`ldconfig`; hace falta ejecutarlo tras añadir una librería a los directorios de `ld.so.conf`.
+<code>ldconfig</code>; hace falta ejecutarlo tras añadir una librería a los directorios de <code>ld.so.conf</code>.
 
 </details>
 
@@ -150,7 +150,7 @@ Sin `RTLD_NEXT`, un hook que llame a `atoi` se llamaría a sí mismo para siempr
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué pasaría si `hook.so` no llamara a `dlsym(RTLD_NEXT, "atoi")`?</summary>
 
-Entraría en recursión: `atoi` llamaría a `atoi` (él mismo) hasta desbordar la pila.
+Entraría en recursión: <code>atoi</code> llamaría a <code>atoi</code> (él mismo) hasta desbordar la pila.
 
 </details>
 

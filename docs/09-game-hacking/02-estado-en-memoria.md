@@ -56,7 +56,7 @@ Ese `0x5afa0858f000` es la base aleatoria de esta ejecución concreta; en la sig
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué valor tiene `salud` en memoria y en qué dirección?</summary>
 
-`0x64` (100) en `0x5afa08593038`.
+<code>0x64</code> (100) en <code>0x5afa08593038</code>.
 
 </details>
 ## Paso 2 — `gdb -p` no puede adjuntarse
@@ -88,7 +88,7 @@ Ese `1` de `ptrace_scope` se puede cambiar como root escribiendo en `/proc/sys/k
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `gdb -p` falla y por qué el trainer hace `fork`?</summary>
 
-Porque Yama solo permite trazar descendientes y el proceso no tiene `CAP_SYS_PTRACE`; el trainer hace `fork` para ser padre.
+Porque Yama solo permite trazar descendientes y el proceso no tiene <code>CAP_SYS_PTRACE</code>; el trainer hace <code>fork</code> para ser padre.
 
 </details>
 ## Paso 3 — Escanear a ciegas
@@ -119,7 +119,7 @@ Ese escáner recorre todas las regiones `rw-p` de menos de 64 MB y lee cuatro by
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos candidatos aparecen y en qué tres regiones?</summary>
 
-Cuatro: ejecutable, `libc` y dos en la pila.
+Cuatro: ejecutable, <code>libc</code> y dos en la pila.
 
 </details>
 ## Paso 4 — Reducir candidatos cambiando el valor

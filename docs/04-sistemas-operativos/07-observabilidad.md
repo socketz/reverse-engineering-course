@@ -63,7 +63,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `cmdline` se lee con `tr` y no directamente con `cat`?</summary>
 
-Porque los argumentos están separados por bytes nulos y `cat` los imprimiría como caracteres invisibles; `tr` los convierte en espacios.
+Porque los argumentos están separados por bytes nulos y <code>cat</code> los imprimiría como caracteres invisibles; <code>tr</code> los convierte en espacios.
 
 </details>
 
@@ -150,7 +150,7 @@ Estos contadores son la forma de distinguir un proceso que «no hace nada» de u
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué diferencia hay entre `rchar` y `read_bytes` en `/proc/<pid>/io`?</summary>
 
-`rchar` cuenta bytes pasados por `read`, aunque vengan de caché; `read_bytes` cuenta los que se leyeron del disco.
+<code>rchar</code> cuenta bytes pasados por <code>read</code>, aunque vengan de caché; <code>read_bytes</code> cuenta los que se leyeron del disco.
 
 </details>
 
@@ -177,7 +177,7 @@ El `mmap` de 1 MB solo aparece en `Anonymous` por las páginas tocadas: una pág
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `Anonymous` es mucho menor que el `mmap` pedido?</summary>
 
-Porque solo se asignan páginas físicas de las que se tocan; el resto del `mmap` sigue reservado sin memoria detrás.
+Porque solo se asignan páginas físicas de las que se tocan; el resto del <code>mmap</code> sigue reservado sin memoria detrás.
 
 </details>
 
@@ -208,7 +208,7 @@ Esa última línea es la que se usa a diario para responder «¿qué proceso est
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué fichero de `/proc` habría que consultar para encontrar el socket sin usar `ss`?</summary>
 
-`/proc/net/tcp` (y `/proc/net/unix` para sockets locales), cruzando el inodo con `/proc/<pid>/fd`.
+<code>/proc/net/tcp</code> (y <code>/proc/net/unix</code> para sockets locales), cruzando el inodo con <code>/proc/&lt;pid&gt;/fd</code>.
 
 </details>
 

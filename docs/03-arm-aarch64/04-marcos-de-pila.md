@@ -78,7 +78,7 @@ El marco mide 48 bytes: 16 para `x29`/`x30`, 8 para el argumento `s` guardado en
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos registros guarda el prólogo y en qué orden?</summary>
 
-`x29` y `x30`, en ese orden, con `stp`.
+<code>x29</code> y <code>x30</code>, en ese orden, con <code>stp</code>.
 
 </details>
 
@@ -117,7 +117,7 @@ Para conectar con QEMU hace falta `set architecture aarch64` antes de `target re
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué contiene `[sp]` en el primer marco de una función que acaba de entrar?</summary>
 
-El `x29` del llamador, que es el puntero al marco anterior.
+El <code>x29</code> del llamador, que es el puntero al marco anterior.
 
 </details>
 
@@ -153,7 +153,7 @@ Fíjese en que la función no guarda `x29` ni `x30`: no llama a nadie, así que 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `suma_local` no guarda `x30`?</summary>
 
-Porque no llama a ninguna función: no hay `bl` que sobrescriba `x30`.
+Porque no llama a ninguna función: no hay <code>bl</code> que sobrescriba <code>x30</code>.
 
 </details>
 
@@ -189,7 +189,7 @@ Ese es el mismo mecanismo que en x86-64 con `push rbp`/`push rip`, pero aquí el
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué pasaría si `factorial` no guardara `x30` antes de su `bl`?</summary>
 
-La segunda llamada sobrescribiría `x30` y al volver saltaría a la dirección de la primera, en un bucle o en un sitio incorrecto.
+La segunda llamada sobrescribiría <code>x30</code> y al volver saltaría a la dirección de la primera, en un bucle o en un sitio incorrecto.
 
 </details>
 
@@ -228,7 +228,7 @@ El canario se lee de una variable global (`adrp` + `ldr` + `ldr`) y se guarda en
 <details class="checkpoint">
 <summary>Checkpoint: ¿Dónde se guarda el canario en ARM64 Linux y cómo se comprueba?</summary>
 
-En una variable global inicializada por el cargador; se compara con `subs` y se llama a `__stack_chk_fail` si difiere.
+En una variable global inicializada por el cargador; se compara con <code>subs</code> y se llama a <code>__stack_chk_fail</code> si difiere.
 
 </details>
 
@@ -256,7 +256,7 @@ El aviso sale por `stderr` y el proceso muere antes de volver: el atacante no ll
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el binario con canario muere con `SIGABRT` y no con `SIGSEGV`?</summary>
 
-Porque el canario se comprueba antes de `ret` y `__stack_chk_fail` llama a `abort`, que envía `SIGABRT`.
+Porque el canario se comprueba antes de <code>ret</code> y <code>__stack_chk_fail</code> llama a <code>abort</code>, que envía <code>SIGABRT</code>.
 
 </details>
 

@@ -48,7 +48,7 @@ Ese paso, en un reto real, se hace con una calculadora a mano o con un script; l
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué se suman 8 bytes al tamaño reservado con `sub rsp,0x20`?</summary>
 
-Porque el `rbp` guardado está entre el búfer y la dirección de retorno, y ocupa 8 bytes.
+Porque el <code>rbp</code> guardado está entre el búfer y la dirección de retorno, y ocupa 8 bytes.
 
 </details>
 
@@ -84,7 +84,7 @@ Y si el reto estuviera `stripped` sin DWARF, esa dirección se encontraría mira
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dirección tiene `win` y por qué es fija?</summary>
 
-`0x401146`; es fija porque el binario es `EXEC` y no PIE.
+<code>0x401146</code>; es fija porque el binario es <code>EXEC</code> y no PIE.
 
 </details>
 
@@ -119,7 +119,7 @@ Esa inversión supone que la fórmula es reversible. Si en lugar de sumar y mult
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el primer carácter es `0x61`?</summary>
 
-Porque el primer byte del objetivo (`0x61`) es `0*7 + 0x61` y se despeja directamente.
+Porque el primer byte del objetivo (<code>0x61</code>) es <code>0*7 + 0x61</code> y se despeja directamente.
 
 </details>
 
@@ -149,7 +149,7 @@ Ese caso —XOR con constante y tabla corta— es el ejemplo más simple de cifr
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos caracteres tiene la clave y de dónde sale el número?</summary>
 
-Siete; longitud de la tabla y `cmp rax,0x7`.
+Siete; longitud de la tabla y <code>cmp rax,0x7</code>.
 
 </details>
 

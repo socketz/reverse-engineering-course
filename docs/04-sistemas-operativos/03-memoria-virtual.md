@@ -116,7 +116,7 @@ Por eso `mprotect` redondea a páginas, por eso un desbordamiento que escribe 20
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué pasa si se intenta `mprotect` sobre una dirección que no es múltiplo de página?</summary>
 
-`mprotect` falla con `EINVAL`: la dirección debe estar alineada al tamaño de página.
+<code>mprotect</code> falla con <code>EINVAL</code>: la dirección debe estar alineada al tamaño de página.
 
 </details>
 

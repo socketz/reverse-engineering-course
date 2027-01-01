@@ -71,7 +71,7 @@ Existe también `csetm`, que escribe -1 en vez de 1 cuando se cumple la condici�
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué devuelve `cset w0, gt` si `w1` es menor que `w0`?</summary>
 
-0: la condición `gt` no se cumple.
+0: la condición <code>gt</code> no se cumple.
 
 </details>
 
@@ -102,7 +102,7 @@ El bit V (desbordamiento) se pone cuando el resultado con signo no cabe en el ta
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué valor de `nzcv` deja `cmp` de dos números iguales?</summary>
 
-`0x60000000`: Z y C a 1.
+<code>0x60000000</code>: Z y C a 1.
 
 </details>
 
@@ -129,7 +129,7 @@ Ese detalle explica un fallo de lectura frecuente: ver `subs` y pensar que solo 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué diferencia hay entre `sub` y `subs`?</summary>
 
-`sub` no toca los flags; `subs` los actualiza.
+<code>sub</code> no toca los flags; <code>subs</code> los actualiza.
 
 </details>
 
@@ -191,7 +191,7 @@ Las condiciones también se pueden negar: `b.le` es lo contrario de `b.gt`, y el
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué diferencia hay entre `b.gt` y `b.hi`?</summary>
 
-`b.gt` compara con signo; `b.hi` compara sin signo (mayor).
+<code>b.gt</code> compara con signo; <code>b.hi</code> compara sin signo (mayor).
 
 </details>
 
@@ -219,7 +219,7 @@ Y hay una diferencia de filosofía: ARM64 tiene selección condicional en casi t
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué instrucción de x86-64 equivale a `csel`?</summary>
 
-`cmovcc`.
+<code>cmovcc</code>.
 
 </details>
 

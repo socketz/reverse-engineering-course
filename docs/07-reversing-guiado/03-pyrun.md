@@ -69,7 +69,7 @@ Para extraer el `code object` a mano se salta esa cabecera: `open("clave.pyc","r
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué contiene la cabecera de 16 bytes además de la magia?</summary>
 
-Los flags, el `mtime` del fuente y el tamaño del `.py`, 12 bytes además de la magia.
+Los flags, el <code>mtime</code> del fuente y el tamaño del <code>.py</code>, 12 bytes además de la magia.
 
 </details>
 ## Paso 2 — Qué sobrevive en un `.pyc`
@@ -102,7 +102,7 @@ Eso hace que `strings` siga siendo útil en un `.pyc`, aunque no resuelva el ret
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `strings` ve `OBJETIVO` y `Correcto` en un `.pyc`?</summary>
 
-Porque el bytecode usa `LOAD_GLOBAL OBJETIVO` con el nombre y `marshal` guarda los nombres como texto.
+Porque el bytecode usa <code>LOAD_GLOBAL OBJETIVO</code> con el nombre y <code>marshal</code> guarda los nombres como texto.
 
 </details>
 ## Paso 3 — Cargar el `code object` y desensamblarlo
@@ -157,7 +157,7 @@ Más abajo, en el bucle, el reconocimiento es directo:
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué instrucción corresponde a `!=` y cuál a la suma?</summary>
 
-`COMPARE_OP` con `bool(!=)`; `BINARY_OP 0 (+)`.
+<code>COMPARE_OP</code> con <code>bool(!=)</code>; <code>BINARY_OP 0 (+)</code>.
 
 </details>
 ## Paso 4 — La constante objetivo
@@ -190,7 +190,7 @@ En un `.pyc` real de un proyecto, `co_consts` es además el sitio donde aparecen
 <details class="checkpoint">
 <summary>Checkpoint: ¿Dónde están los bytes de la constante objetivo y en qué forma?</summary>
 
-En `co_consts`, como una tupla de seis enteros; la lista se construye al ejecutar.
+En <code>co_consts</code>, como una tupla de seis enteros; la lista se construye al ejecutar.
 
 </details>
 ## Paso 5 — Resolver la clave
@@ -224,7 +224,7 @@ La comprobación con `python3 clave.py pyrev!` cierra el reto. Y si se quisiera 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el acumulador se actualiza con el valor de la tabla y no con el carácter?</summary>
 
-Porque el acumulador tras cada vuelta es exactamente `objetivo[i]`.
+Porque el acumulador tras cada vuelta es exactamente <code>objetivo[i]</code>.
 
 </details>
 ## Paso 6 — Herramientas: `dis`, decompiladores y límites
@@ -254,7 +254,7 @@ Hay un límite que conviene conocer: el bytecode cambia entre versiones de Pytho
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué herramienta de la biblioteca estándar permite leer bytecode de Python?</summary>
 
-`dis`.
+<code>dis</code>.
 
 </details>
 Un detalle práctico: `dis.dis` acepta un `code object`, una función o un módulo, no el contenido de un fichero. Por eso hay que hacer `marshal.loads` a mano cuando se parte del `.pyc` y no del fuente.

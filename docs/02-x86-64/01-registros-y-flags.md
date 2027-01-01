@@ -95,7 +95,7 @@ objdump -d -M intel ./calc_o2 | grep -E "<suma>|<resta>|<main>"
 <details class="checkpoint">
 <summary>Checkpoint: En el listado de `suma`, ¿qué instrucción marca el final del cuerpo y por qué no hay que guardar `eax` antes de ella?</summary>
 
-`ret` cierra el cuerpo; `eax` no se guarda porque es, por convención, el registro donde el llamador espera el resultado.
+<code>ret</code> cierra el cuerpo; <code>eax</code> no se guarda porque es, por convención, el registro donde el llamador espera el resultado.
 
 </details>
 
@@ -224,7 +224,7 @@ Al llamarla, `edi` contiene `3` (la parte baja del argumento) y `esi` contiene `
 <details class="checkpoint">
 <summary>Checkpoint: Si cambias `lea` por `add` en `suma_asm`, ¿qué dos registros tendrías que tocar y por qué `lea` evita ese problema?</summary>
 
-`add` escribe en su destino, así que habría que mover `rdi` a `rax` y sumar `rsi`; `lea` calcula y deja el resultado en `rax` sin tocar los operandos.
+<code>add</code> escribe en su destino, así que habría que mover <code>rdi</code> a <code>rax</code> y sumar <code>rsi</code>; <code>lea</code> calcula y deja el resultado en <code>rax</code> sin tocar los operandos.
 
 </details>
 
@@ -254,7 +254,7 @@ La consecuencia práctica es doble. Un `mov eax, 0xFFFFFFFF` deja `rax` en `0x00
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué vale `rax` después de `mov eax, -1`? ¿Y después de `mov rax, -1`?</summary>
 
-`0x00000000ffffffff` y `0xffffffffffffffff`: el primero perdió la mitad alta.
+<code>0x00000000ffffffff</code> y <code>0xffffffffffffffff</code>: el primero perdió la mitad alta.
 
 </details>
 
@@ -285,7 +285,7 @@ El tercer caso es el interesante: `0x7fffffff` es el mayor `int` positivo. Al su
 <details class="checkpoint">
 <summary>Checkpoint: Después de `cmp 5,5`, ¿por qué `je` salta y `jne` no, si ninguno de los dos ha leído `eax`?</summary>
 
-`je` mira ZF, que vale 1; `jne` mira el mismo bit invertido. Ninguno necesita el valor original.
+<code>je</code> mira ZF, que vale 1; <code>jne</code> mira el mismo bit invertido. Ninguno necesita el valor original.
 
 </details>
 
@@ -317,7 +317,7 @@ Ese `mov esi,eax` es el punto exacto donde un valor de 32 bits se convierte en a
 <details class="checkpoint">
 <summary>Checkpoint: Si `suma` devolviera `long` pero `printf` siguiera usando `%d`, ¿qué imprimiría para un valor mayor que dos mil millones?</summary>
 
-Imprimiría la parte baja interpretada como `int`, con signo: un número distinto y, probablemente, negativo.
+Imprimiría la parte baja interpretada como <code>int</code>, con signo: un número distinto y, probablemente, negativo.
 
 </details>
 

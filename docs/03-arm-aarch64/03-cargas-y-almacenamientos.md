@@ -65,7 +65,7 @@ El sufijo del `ldr` dice el tamaño y el signo: `ldrb` carga un byte sin signo, 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `mover_punto` no necesita prólogo ni epílogo?</summary>
 
-Porque no llama a nada ni usa la pila: solo usa registros volátiles y vuelve con `ret`.
+Porque no llama a nada ni usa la pila: solo usa registros volátiles y vuelve con <code>ret</code>.
 
 </details>
 
@@ -94,7 +94,7 @@ Ese `lsl #2` es la pista de que el array es de `int`. Si fuera de `long`, sería
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué instrucción aparecería en lugar de `lsl #2` para un array de `long`?</summary>
 
-`lsl x0, x0, #3`.
+<code>lsl x0, x0, #3</code>.
 
 </details>
 
@@ -123,7 +123,7 @@ El bucle compara el puntero con el final (`x3`, calculado antes con `add x3, x2,
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué diferencia hay entre `[x2], #4` y `[x2, #4]!`?</summary>
 
-`[x2], #4` suma después de cargar; `[x2, #4]!` suma antes y usa la dirección nueva.
+<code>[x2], #4</code> suma después de cargar; <code>[x2, #4]!</code> suma antes y usa la dirección nueva.
 
 </details>
 
@@ -157,7 +157,7 @@ No hay hueco entre `y` y `z` porque los dos `int` ocupan 8 bytes y `long` está 
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué offset estaría `z` en una estructura `int x; char c; long z;`?</summary>
 
-En el offset 16: 4 de `x`, 1 de `c`, 3 de relleno y 8 de `z`.
+En el offset 16: 4 de <code>x</code>, 1 de <code>c</code>, 3 de relleno y 8 de <code>z</code>.
 
 </details>
 
@@ -187,7 +187,7 @@ Existe también la carga literal, `ldr x0, =valor` o `ldr x0, etiqueta`, que lee
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `adrp` no puede sumar el desplazamiento completo en una sola instrucción?</summary>
 
-Porque el desplazamiento de `adrp` es de 21 bits con signo y se aplica a la página, no al byte.
+Porque el desplazamiento de <code>adrp</code> es de 21 bits con signo y se aplica a la página, no al byte.
 
 </details>
 
@@ -219,7 +219,7 @@ Diferencias que importan al leer: x86-64 permite escalas 1, 2, 4 y 8 en el modo 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué significa `sxtw #2` en `[x0, w1, sxtw #2]`?</summary>
 
-Que `w1` es un índice de 32 bits con signo, extendido a 64 y multiplicado por 4.
+Que <code>w1</code> es un índice de 32 bits con signo, extendido a 64 y multiplicado por 4.
 
 </details>
 

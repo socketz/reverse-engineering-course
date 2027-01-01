@@ -73,7 +73,7 @@ En un APK real esa lista es mucho más larga: `classes2.dex`, `classes3.dex`, `r
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `AndroidManifest.xml` no se lee con `cat`?</summary>
 
-Porque es XML compilado (AXML) y los bytes no son texto; hay que decodificarlo con `aapt2` o `apktool`.
+Porque es XML compilado (AXML) y los bytes no son texto; hay que decodificarlo con <code>aapt2</code> o <code>apktool</code>.
 
 </details>
 ## Paso 2 — Identidad y manifiesto con `aapt2`
@@ -104,7 +104,7 @@ El hash identifica el APK; `badging` da lo esencial del manifiesto en una línea
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué actividad se abre al arrancar el APK y qué SDK mínimo declara?</summary>
 
-`com.example.suma.MainActivity`; SDK mínimo 24.
+<code>com.example.suma.MainActivity</code>; SDK mínimo 24.
 
 </details>
 ## Paso 3 — El manifiesto binario en detalle
@@ -136,7 +136,7 @@ Para el análisis, ahí se buscan los permisos, los servicios y receptores expor
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué son los números entre paréntesis en los atributos del manifiesto?</summary>
 
-Los identificadores de recurso de Android (ID del atributo en `android.R.attr`).
+Los identificadores de recurso de Android (ID del atributo en <code>android.R.attr</code>).
 
 </details>
 ## Paso 4 — `apktool`: el APK desmontado
@@ -181,7 +181,7 @@ Ese es el punto de partida para leer o modificar una app: se trabaja sobre `buil
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué carpeta de `apktool` contiene el bytecode en forma de ensamblador?</summary>
 
-`smali/`.
+<code>smali/</code>.
 
 </details>
 ## Paso 5 — El DEX
@@ -211,7 +211,7 @@ Ese `-d` es importante: sin él, `dexdump` muestra solo la estructura de las cla
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos métodos tiene la clase `calc.Suma` y cuáles son?</summary>
 
-Cuatro: `<clinit>`, `main`, `suma` y `sumaNativo`.
+Cuatro: <code>&lt;clinit&gt;</code>, <code>main</code>, <code>suma</code> y <code>sumaNativo</code>.
 
 </details>
 ## Paso 6 — El nativo
@@ -241,7 +241,7 @@ Ese símbolo es también la respuesta a «¿dónde está la lógica?»: si el m�
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué nombre espera JNI para un método `sumaNativo` de la clase `calc.Suma`?</summary>
 
-`Java_calc_Suma_sumaNativo`.
+<code>Java_calc_Suma_sumaNativo</code>.
 
 </details>
 ## Lo que acabas de aprender

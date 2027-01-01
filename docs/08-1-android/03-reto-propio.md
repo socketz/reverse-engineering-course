@@ -79,7 +79,7 @@ Ese `.locals 6` dice que el método usa seis registros locales (`v0`–`v5`) y q
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué método de `String` se llama y qué registro recoge el resultado?</summary>
 
-`String.length()`; el resultado se recoge en `v0`.
+<code>String.length()</code>; el resultado se recoge en <code>v0</code>.
 
 </details>
 ## Paso 2 — El bucle, instrucción a instrucción
@@ -126,7 +126,7 @@ Eso es exactamente `acc = (acc * 13 + c) & 0xff` comparado con `OBJ[i]`. La tabl
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué instrucción trunca el acumulador a 8 bits?</summary>
 
-`and-int/lit16 v2, v2, 0xff`.
+<code>and-int/lit16 v2, v2, 0xff</code>.
 
 </details>
 ## Paso 3 — La tabla en `<clinit>`
@@ -155,7 +155,7 @@ La tabla también se puede ver con `dexdump` en el bloque de datos, pero el smal
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué instrucción rellena el array con los valores de `:array_0`?</summary>
 
-`fill-array-data`.
+<code>fill-array-data</code>.
 
 </details>
 ## Paso 4 — Resolver la clave
@@ -222,7 +222,7 @@ Ese parche es de una sola línea en smali: es exactamente la ventaja de trabajar
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué instrucción se elimina y qué efecto tiene sobre el retorno de `valida`?</summary>
 
-`if-ne v2, v4, :cond_1`; sin ella, el bucle termina y devuelve `true`.
+<code>if-ne v2, v4, :cond_1</code>; sin ella, el bucle termina y devuelve <code>true</code>.
 
 </details>
 ## Paso 6 — Verificar el parche

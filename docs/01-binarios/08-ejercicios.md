@@ -56,7 +56,7 @@ El mismo método sirve para cualquier referencia a datos: se toma la dirección 
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué dirección está la segunda cadena, la del formato de `printf`?</summary>
 
-`0x402011`: `.rodata` + 0x11.
+<code>0x402011</code>: <code>.rodata</code> + 0x11.
 
 </details>
 
@@ -82,7 +82,7 @@ El cálculo es siempre `base + índice * sizeof(tipo)`, y ese producto es el que
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuál sería la dirección de `arr[7]` y cuántos bytes ocupa el array completo?</summary>
 
-`0x40407c`; el array ocupa 32 bytes (8 `int`).
+<code>0x40407c</code>; el array ocupa 32 bytes (8 <code>int</code>).
 
 </details>
 
@@ -107,7 +107,7 @@ La fórmula general, que glibc documenta en los comentarios de `malloc.c`, es: s
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué `size` tendría un `malloc(1)`?</summary>
 
-`0x21`, igual que 16 bytes: el mínimo de un chunk es 32 bytes de bloque.
+<code>0x21</code>, igual que 16 bytes: el mínimo de un chunk es 32 bytes de bloque.
 
 </details>
 
@@ -133,7 +133,7 @@ Ese detalle importa porque dos regiones pueden compartir prefijo y no ser la mis
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué región cae una dirección `0x401234`?</summary>
 
-En `.text`, la región `r-xp` que empieza en `0x401000`.
+En <code>.text</code>, la región <code>r-xp</code> que empieza en <code>0x401000</code>.
 
 </details>
 
@@ -159,7 +159,7 @@ La suma se hace en 64 bits y sin desbordamiento porque la base es alta. Si un PE
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dirección tiene la primera entrada de la IAT de `KERNEL32.dll`, en la RVA `0xd1d0`?</summary>
 
-`0x14000d1d0`.
+<code>0x14000d1d0</code>.
 
 </details>
 

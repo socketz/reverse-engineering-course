@@ -54,7 +54,7 @@ Ese `ps` muestra tres columnas: `pid`, `comm` (el nombre corto del kernel) y `ar
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué nombre tiene el proceso y por qué no es `victima_larga`?</summary>
 
-`memfd:carga`; es el nombre del `memfd`, no el del binario.
+<code>memfd:carga</code>; es el nombre del <code>memfd</code>, no el del binario.
 
 </details>
 ## Paso 2 — Leer el enlace
@@ -87,7 +87,7 @@ Ese `pgrep -x` busca por `comm` exacto; si el nombre tuviera más de 15 caracter
 <details class="checkpoint">
 <summary>Checkpoint: ¿A dónde apunta `/proc/<pid>/exe` en un proceso `memfd`?</summary>
 
-A `/memfd:carga`.
+A <code>/memfd:carga</code>.
 
 </details>
 ## Paso 3 — El volcado
@@ -118,7 +118,7 @@ Ese `strings -t x` da el offset en hexadecimal (`0x2004`) y la cadena; con `xxd 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué es el volcado y en qué offset está la cadena?</summary>
 
-Un ELF completo; la cadena está en el offset `0x2004`.
+Un ELF completo; la cadena está en el offset <code>0x2004</code>.
 
 </details>
 ## Paso 4 — La verificación
@@ -149,7 +149,7 @@ Ese `cmp` devuelve 0 si los ficheros son iguales y 1 si difieren; en un script, 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos comprobaciones confirman que el volcado es el original?</summary>
 
-El SHA-256 y `cmp`.
+El SHA-256 y <code>cmp</code>.
 
 </details>
 ## Paso 5 — Por qué aquí no hay OEP que buscar
@@ -211,7 +211,7 @@ Esa detección se puede implementar en el monitor de 10/01 con una línea: si `c
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos señales delatan un proceso ejecutado desde `memfd`?</summary>
 
-`execveat` con `AT_EMPTY_PATH` y un `comm` o `/proc/<pid>/exe` que empieza por `memfd:`.
+<code>execveat</code> con <code>AT_EMPTY_PATH</code> y un <code>comm</code> o <code>/proc/&lt;pid&gt;/exe</code> que empieza por <code>memfd:</code>.
 
 </details>
 ## Lo que acabas de aprender

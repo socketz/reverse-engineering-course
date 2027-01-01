@@ -70,7 +70,7 @@ Después de la versión viene la tabla de constantes, luego los flags de la clas
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué significa `major version: 65`?</summary>
 
-Que el `.class` fue compilado para Java 21 (versión mayor 65).
+Que el <code>.class</code> fue compilado para Java 21 (versión mayor 65).
 
 </details>
 
@@ -156,7 +156,7 @@ Esa tabla es el equivalente exacto de la tabla de símbolos de un ELF y de la de
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `strings Perro.class` encuentra `perro` si el bytecode solo tiene `ldc #7`?</summary>
 
-Porque la cadena está en la tabla de constantes como `Utf8` y `strings` la lee del fichero.
+Porque la cadena está en la tabla de constantes como <code>Utf8</code> y <code>strings</code> la lee del fichero.
 
 </details>
 
@@ -193,7 +193,7 @@ La línea 22 es la interesante: `invokedynamic` con `makeConcatWithConstants`. D
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué diferencia hay entre `invokespecial` e `invokevirtual`?</summary>
 
-`invokespecial` llama sin despacho virtual (constructores, privados, `super`); `invokevirtual` despacha según la clase real del objeto.
+<code>invokespecial</code> llama sin despacho virtual (constructores, privados, <code>super</code>); <code>invokevirtual</code> despacha según la clase real del objeto.
 
 </details>
 
@@ -225,7 +225,7 @@ Para el análisis, la diferencia importa: `invokevirtual` puede acabar en cualqu
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué instrucción se usa para llamar a un método estático?</summary>
 
-`invokestatic`.
+<code>invokestatic</code>.
 
 </details>
 

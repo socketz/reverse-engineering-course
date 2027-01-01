@@ -86,7 +86,7 @@ Esa diferencia entre «métodos referenciados» y «métodos definidos» importa
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el número de nombres del listado no coincide con `method_ids_size`?</summary>
 
-Porque `method_ids_size` cuenta referencias (incluidas las de `String`) y el listado solo definiciones.
+Porque <code>method_ids_size</code> cuenta referencias (incluidas las de <code>String</code>) y el listado solo definiciones.
 
 </details>
 ## Paso 3 — El símbolo JNI
@@ -113,7 +113,7 @@ Ese offset es lo que se usa para poner un breakpoint en un dispositivo con `frid
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dirección tiene `Java_calc_Suma_mezcla` en el `.so`?</summary>
 
-`0x2bc`.
+<code>0x2bc</code>.
 
 </details>
 ## Paso 4 — El pin decodificado

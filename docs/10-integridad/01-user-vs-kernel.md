@@ -47,7 +47,7 @@ Ese `sha256` se calcula en cada vuelta del monitor, así que el coste crece con 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué cinco campos incluye cada evento y de dónde sale cada uno?</summary>
 
-`pid`, `ppid`, `imagen`, `comm` y `sha256`; salen de `/proc/<pid>/exe`, `comm`, `status` y del hash del ejecutable.
+<code>pid</code>, <code>ppid</code>, <code>imagen</code>, <code>comm</code> y <code>sha256</code>; salen de <code>/proc/&lt;pid&gt;/exe</code>, <code>comm</code>, <code>status</code> y del hash del ejecutable.
 
 </details>
 ## Paso 2 — El hash del ejecutable
@@ -78,7 +78,7 @@ Ese mismo truco del enlace se usa para verificar la integridad de un binario en 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el hash de `/proc/<pid>/exe` coincide con el del fichero?</summary>
 
-Porque `/proc/<pid>/exe` apunta al fichero real.
+Porque <code>/proc/&lt;pid&gt;/exe</code> apunta al fichero real.
 
 </details>
 ## Paso 3 — El binario borrado
@@ -108,7 +108,7 @@ Ese caso del binario borrado es muy frecuente en malware y en cheats: se copia e
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué muestra el monitor cuando el ejecutable ha sido borrado?</summary>
 
-`(deleted)` y `sha256: null`.
+<code>(deleted)</code> y <code>sha256: null</code>.
 
 </details>
 ## Paso 4 — Namespaces: el alcance del monitor
@@ -169,7 +169,7 @@ Ese valor `0xcb` es exactamente el mismo que ya apareció en la página 04/05 de
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué capacidad falta para cargar un módulo y qué implica?</summary>
 
-`CAP_SYS_MODULE`; sin ella no se pueden cargar módulos de kernel.
+<code>CAP_SYS_MODULE</code>; sin ella no se pueden cargar módulos de kernel.
 
 </details>
 ## Paso 6 — La comparación

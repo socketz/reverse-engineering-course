@@ -106,7 +106,7 @@ Declarar los tipos no es opcional en la práctica: sin `argtypes`, un `long` de 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué tipo de retorno asume `ctypes` si no se declara?</summary>
 
-`c_int`.
+<code>c_int</code>.
 
 </details>
 
@@ -172,7 +172,7 @@ Ahí se ve el *marshaling* en su forma más simple: el lenguaje interpretado no 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué objeto de `ctypes` se usa para pasar un array de enteros a C?</summary>
 
-`(ctypes.c_int * n)()`.
+<code>(ctypes.c_int * n)()</code>.
 
 </details>
 
@@ -206,7 +206,7 @@ Esa duplicación de la descripción es una fuente de errores: la biblioteca dice
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué pasa si la descripción de la estructura en Python no coincide con la de C?</summary>
 
-Que `p.x` lee el valor del campo que esté en ese offset en la descripción de C; los campos quedan cambiados sin aviso.
+Que <code>p.x</code> lee el valor del campo que esté en ese offset en la descripción de C; los campos quedan cambiados sin aviso.
 
 </details>
 

@@ -66,7 +66,7 @@ Para el análisis, eso cambia el plan por completo: no se desensambla con `objdu
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `objdump -d` sobre un assembly .NET no muestra código útil?</summary>
 
-Porque `.text` contiene IL y metadatos, no instrucciones x86; el desensamblador las interpreta como si lo fueran.
+Porque <code>.text</code> contiene IL y metadatos, no instrucciones x86; el desensamblador las interpreta como si lo fueran.
 
 </details>
 
@@ -99,7 +99,7 @@ Ese stub es lo que permite que un `.exe` de .NET se ejecute con doble clic en Wi
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué función de `mscoree.dll` está en la IAT que usa el punto de entrada?</summary>
 
-`_CorExeMain`.
+<code>_CorExeMain</code>.
 
 </details>
 
@@ -134,7 +134,7 @@ En un assembly ofuscado los nombres pueden ser `a`, `b`, `c`, pero los tokens y 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos métodos tiene el assembly y cuántos son constructores?</summary>
 
-Siete métodos, tres de ellos constructores (`.ctor` de `Animal`, `Perro` y `Program`).
+Siete métodos, tres de ellos constructores (<code>.ctor</code> de <code>Animal</code>, <code>Perro</code> y <code>Program</code>).
 
 </details>
 
@@ -180,7 +180,7 @@ monodis cil_demo.exe | sed -n '/method line 5/,/end of method Perro::Ladridos/p'
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué hace `ldstr` y de dónde saca la cadena?</summary>
 
-Carga una cadena desde el heap `#US` de metadatos y la deja en la pila de evaluación.
+Carga una cadena desde el heap <code>#US</code> de metadatos y la deja en la pila de evaluación.
 
 </details>
 
@@ -224,7 +224,7 @@ monodis cil_demo.exe | sed -n '/method line 7/,/end of method Program::Main/p' |
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué diferencia hay entre `call` y `callvirt` en CIL?</summary>
 
-`callvirt` hace una llamada virtual y comprueba que el objeto no sea nulo; `call` llama directamente a una dirección concreta.
+<code>callvirt</code> hace una llamada virtual y comprueba que el objeto no sea nulo; <code>call</code> llama directamente a una dirección concreta.
 
 </details>
 
@@ -259,7 +259,7 @@ Y hay dos casos en los que el IL no está: **NativeAOT** compila el assembly a c
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cómo se distingue un assembly .NET de un binario NativeAOT?</summary>
 
-Porque el gestionado importa `mscoree.dll` y tiene CLR header; el NativeAOT no.
+Porque el gestionado importa <code>mscoree.dll</code> y tiene CLR header; el NativeAOT no.
 
 </details>
 

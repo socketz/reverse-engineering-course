@@ -71,7 +71,7 @@ La columna de números es: dirección, tamaño en bytes y número de bloques bá
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué prefijo usa `radare2` para una función con nombre de DWARF y qué prefijo usa sin nombres?</summary>
 
-`dbg.` con nombres de DWARF y `fcn.<dirección>` sin ellos.
+<code>dbg.</code> con nombres de DWARF y <code>fcn.&lt;dirección&gt;</code> sin ellos.
 
 </details>
 
@@ -163,7 +163,7 @@ En `radare2` se renombra con `afn suma @ 0x401146`. A partir de ahí, `pdf @ sum
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cómo deduce `radare2` que `0x401170` es `main` en un binario stripped?</summary>
 
-Por la llamada desde `entry0`, que `radare2` sigue al analizar.
+Por la llamada desde <code>entry0</code>, que <code>radare2</code> sigue al analizar.
 
 </details>
 
@@ -194,7 +194,7 @@ Además de `db`/`dc`, `radare2` permite ejecutar hasta una dirección (`dcu 0x40
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué comando de `r2` equivale a `b *dirección` de `gdb`?</summary>
 
-`db 0x401146`.
+<code>db 0x401146</code>.
 
 </details>
 
@@ -237,7 +237,7 @@ Un detalle que se aprende con la práctica: `pdf` en un binario sin símbolos si
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué comando lista las cadenas con su dirección?</summary>
 
-`izz`.
+<code>izz</code>.
 
 </details>
 

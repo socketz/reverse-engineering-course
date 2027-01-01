@@ -70,7 +70,7 @@ Escribir en `al` no toca los otros 24 bits de `eax`, y eso es intencionado: el v
 <details class="checkpoint">
 <summary>Checkpoint: Si `edi` trae `0xFFFFFF80` y solo se guarda `al`, ¿qué byte queda en la pila?</summary>
 
-`0x80`: el byte bajo se conserva tal cual; los bits altos de `edi` no se escriben.
+<code>0x80</code>: el byte bajo se conserva tal cual; los bits altos de <code>edi</code> no se escriben.
 
 </details>
 
@@ -153,7 +153,7 @@ $2 = (int *) 0x40406c <arr+12>
 <details class="checkpoint">
 <summary>Checkpoint: Si `arr` fuera de `long`, ¿qué escala aparecería en la instrucción: 4 u 8?</summary>
 
-Aparecería 8, porque cada `long` ocupa 8 bytes y la escala es el tamaño del elemento.
+Aparecería 8, porque cada <code>long</code> ocupa 8 bytes y la escala es el tamaño del elemento.
 
 </details>
 
@@ -192,7 +192,7 @@ La ventaja de `lea` es que no modifica los flags. Un `imul` sí los tocaría, y 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `lea rdx,[rax*4]` es equivalente a multiplicar por cuatro y no a leer `arr[rax]`?</summary>
 
-Porque `lea` solo calcula; para leer `arr[rax]` haría falta `mov` con corchetes.
+Porque <code>lea</code> solo calcula; para leer <code>arr[rax]</code> haría falta <code>mov</code> con corchetes.
 
 </details>
 
@@ -225,7 +225,7 @@ Y en la versión sin signo:
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué instrucción usarías para convertir un `unsigned char` de `0x80` a `int`, y qué valor daría con la otra?</summary>
 
-`movzx`; con `movsx` daría −128, porque el bit alto del byte se propagaría.
+<code>movzx</code>; con <code>movsx</code> daría −128, porque el bit alto del byte se propagaría.
 
 </details>
 
@@ -257,7 +257,7 @@ Han desaparecido el prólogo, el epílogo y los derrames a la pila: dos instrucc
 <details class="checkpoint">
 <summary>Checkpoint: En el binario optimizado, ¿dónde está el valor de retorno de `por_indice`?</summary>
 
-En `eax`, que es donde el ABI espera el valor de retorno de una función que devuelve `int`.
+En <code>eax</code>, que es donde el ABI espera el valor de retorno de una función que devuelve <code>int</code>.
 
 </details>
 

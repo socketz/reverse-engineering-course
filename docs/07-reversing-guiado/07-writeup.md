@@ -125,7 +125,7 @@ Una evidencia sin dirección es una opinión («hay un bucle que suma»); con di
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dirección se cita para la multiplicación por 7 y qué instrucciones la forman?</summary>
 
-`0x401184`; `shl eax,0x3` y `sub eax,edx`.
+<code>0x401184</code>; <code>shl eax,0x3</code> y <code>sub eax,edx</code>.
 
 </details>
 ## Paso 4 — Reproducir la solución

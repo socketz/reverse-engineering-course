@@ -72,7 +72,7 @@ Hay un tercer formato, menos común en iniciación: los CTF de **ataque y defens
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué es una flag y cómo se valida su formato?</summary>
 
-Una cadena con el formato `flag{...}`; se valida con una expresión regular antes de enviarla.
+Una cadena con el formato <code>flag{...}</code>; se valida con una expresión regular antes de enviarla.
 
 </details>
 ## Paso 2 — Triaje automático del adjunto
@@ -104,7 +104,7 @@ Ese triaje se hace a mano con `file`, `readelf`, `nm` y `strings`, que es exacta
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos importaciones del triaje hacen pensar en un desbordamiento?</summary>
 
-`fgets` y `printf`.
+<code>fgets</code> y <code>printf</code>.
 
 </details>
 ## Paso 3 — La ficha del reto

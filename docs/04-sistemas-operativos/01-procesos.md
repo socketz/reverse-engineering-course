@@ -107,7 +107,7 @@ Threads: 1
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué diferencia hay entre `S` y `D` en el campo `State`?</summary>
 
-`S` es suspensión interrumpible (espera una señal o un evento); `D` es espera no interrumpible (E/S), y un proceso en `D` no responde ni a `SIGKILL` hasta que termina la operación.
+<code>S</code> es suspensión interrumpible (espera una señal o un evento); <code>D</code> es espera no interrumpible (E/S), y un proceso en <code>D</code> no responde ni a <code>SIGKILL</code> hasta que termina la operación.
 
 </details>
 
@@ -135,7 +135,7 @@ Esa es la base de la línea de comandos: un shell hace `fork`, y el hijo hace `e
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué ocurre con los descriptores de fichero abiertos tras un `exec`?</summary>
 
-Los descriptores siguen abiertos salvo que se marquen como `close-on-exec`.
+Los descriptores siguen abiertos salvo que se marquen como <code>close-on-exec</code>.
 
 </details>
 
@@ -163,7 +163,7 @@ Cuando el padre muere, los hijos huérfanos pasan a `init` (o al subreaper) y se
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué un zombi no se puede matar con `kill -9`?</summary>
 
-Porque ya está muerto: solo queda su entrada para que el padre lea el estado; hay que recolectarlo con `wait`.
+Porque ya está muerto: solo queda su entrada para que el padre lea el estado; hay que recolectarlo con <code>wait</code>.
 
 </details>
 
@@ -189,7 +189,7 @@ PID    PPID STAT COMMAND
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué proceso es el padre de todos los procesos en un sistema Linux típico?</summary>
 
-`systemd` (PID 1) o `init` en sistemas sin systemd.
+<code>systemd</code> (PID 1) o <code>init</code> en sistemas sin systemd.
 
 </details>
 

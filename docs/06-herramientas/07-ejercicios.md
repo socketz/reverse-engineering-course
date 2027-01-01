@@ -47,7 +47,7 @@ La coincidencia de los dos métodos independientes es la comprobación: si `r2` 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué registro usa `_start` para pasar la dirección de `main` a `__libc_start_main`?</summary>
 
-`rdi`.
+<code>rdi</code>.
 
 </details>
 
@@ -72,7 +72,7 @@ Ese paso sirve para cualquier dirección constante que aparezca en un listado: s
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué hace `x/s 0x402004` y por qué funciona también en un binario sin símbolos?</summary>
 
-Lee memoria como cadena terminada en nulo; la cadena está en `.rodata` y la dirección no depende de símbolos.
+Lee memoria como cadena terminada en nulo; la cadena está en <code>.rodata</code> y la dirección no depende de símbolos.
 
 </details>
 
@@ -97,7 +97,7 @@ Ese cruce de referencias es exactamente lo que permite responder «¿qué funci�
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué instrucción usa la cadena `"%d %ld\n"` y en qué dirección está?</summary>
 
-`mov edi, 0x402011` en `0x4011ec`.
+<code>mov edi, 0x402011</code> en <code>0x4011ec</code>.
 
 </details>
 
@@ -126,7 +126,7 @@ Ese mismo cruce sirve para el análisis defensivo: si un binario tiene una entra
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dirección salta la PLT de `atoi` tras resolverse?</summary>
 
-La que está en `0x404010`, que el cargador rellena al resolver el símbolo.
+La que está en <code>0x404010</code>, que el cargador rellena al resolver el símbolo.
 
 </details>
 
@@ -156,7 +156,7 @@ Ese valor de `rbx` es la prueba de que la llamada a `resta` ya ocurrió antes: e
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué es el valor `-2` de `rbx` y en qué llamada se calculó?</summary>
 
-El resultado de `resta(5,7)`; lo calculó la llamada a `resta` en `0x4011d0`.
+El resultado de <code>resta(5,7)</code>; lo calculó la llamada a <code>resta</code> en <code>0x4011d0</code>.
 
 </details>
 
