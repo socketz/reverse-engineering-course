@@ -119,3 +119,6 @@ labs/integridad/memfd_evade
 labs/packers/packer
 labs/packers/victima
 labs/packers/payload.h
+labs/packers/packer_largo
+labs/packers/victima_larga
+labs/packers/payload_larga.h
