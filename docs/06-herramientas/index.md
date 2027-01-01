@@ -209,3 +209,13 @@ sha256sum check | tee check.sha256
 - [R12 MalwareIntel: comparativa Ghidra/IDA/r2](https://malwareintel.es/blog/distros-frameworks/ghidra-ida-radare2-comparativa/) — en castellano, sin licencia declarada; solo enlace.
 - [R18 Ghidra](https://github.com/NationalSecurityAgency/ghidra) (Apache-2.0) y [x64dbg](https://x64dbg.com/).
 - Contenido original del curso bajo CC BY-NC-SA 4.0.
+
+## Mapa del módulo
+
+- [01 · Triaje y flujo](01-flujo-de-trabajo.md) — **disponible**: estático, dinámico y verificación.
+- [02 · Ghidra](02-ghidra.md) — en redacción.
+- [03 · x64dbg](03-x64dbg.md) — en redacción.
+- [04 · WinDbg](04-windbg.md) — en redacción.
+- [05 · radare2 y rizin](05-radare2.md) — en redacción.
+- [06 · Flujo completo](06-flujo-completo.md) — en redacción.
+- [07 · Ejercicios](07-ejercicios.md) — en redacción.
