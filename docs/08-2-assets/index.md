@@ -10,7 +10,7 @@ El código dice **cómo** funciona un juego; los assets dicen **qué** contiene:
 - [02 · Unity y AssetBundle](02-unity-assetbundle.md) — **disponible**: cabecera, bloques y extracción.
 - [03 · Unreal `.pak`](03-unreal-pak.md) — **disponible**: pie, hash e índice.
 - [04 · IL2CPP y `global-metadata.dat`](04-il2cpp-metadatos.md) — **disponible**: magia, cabecera y nombres.
-- 05 · Assets como superficie de ataque — en redacción.
+- [05 · Assets como superficie de ataque](05-assets-como-superficie.md) — **disponible**: fuzzing y corrección.
 
 ## Objetivos
 

@@ -23,7 +23,7 @@ El curso se escribe por fases publicables: cada una deja el sitio coherente y ve
 | F7 | Módulo 00: laboratorio, shell, legalidad, método | 4 | Pendiente |
 | F8 | Módulos 06 y 07: herramientas y reversing guiado | 14 | Pendiente |
 | F9 | Módulos 03 y 05: ARM y lenguajes | 13 | Pendiente |
-| F10 | Módulos 08.1, 08.2, 09, 10 | 23 | En curso (08.1 completo: 6 de 6 páginas) |
+| F10 | Módulos 08.1, 08.2, 09, 10 | 23 | En curso (08.1 y 08.2 completos: 11 páginas) |
 | F11 | Módulos 11.1–11.3, 12, 13 | 28 | Pendiente |
 | F12 | Capstone, pistas, anexos, glosario, QA final | 15 | Pendiente |
 | F13 | Mejoras del repositorio (CI, enlaces, redirecciones, plantillas) | — | En curso |
