@@ -62,11 +62,11 @@ grep -rho 'details class="checkpoint"' docs | wc -l
 
 ```text
 184
-265438
-626
+270614
+644
 ```
 
-A la fecha de esta revisión: 184 páginas, 260.426 palabras y 626 checkpoints desplegables. El curso tiene 31 módulos, de los cuales 01–13 están completos en el núcleo.
+A la fecha de esta revisión: 184 páginas, 270.614 palabras y 644 checkpoints desplegables. El curso tiene 31 módulos, de los cuales 01–13 están completos en el núcleo.
 
 Esa cifra de palabras incluye las salidas pegadas y las tablas; no son solo prosa.
 
@@ -88,9 +88,7 @@ grep -rl '<!-- stub -->' docs --include='*.md' | sed 's|docs/||' | sort
 **Qué deberías ver.**
 
 ```text
-06-herramientas/02-ghidra.md
-06-herramientas/03-x64dbg.md
-06-herramientas/04-windbg.md
+anexos/qa-final.md
 traducciones/r06-x86-64/aritmetica-y-control.md
 traducciones/r06-x86-64/cadena-de-herramientas.md
 traducciones/r06-x86-64/formato-de-programa.md
@@ -101,9 +99,9 @@ traducciones/r06-x86-64/representacion-de-datos.md
 traducciones/r06-x86-64/tamanos-de-datos.md
 ```
 
-Once: tres de herramientas (Ghidra, x64dbg, WinDbg) y ocho de redirección de traducciones que ya están integradas en el núcleo.
+Nueve: esta misma página (que menciona el marcador en un bloque de código) y ocho redirecciones de traducciones que ya están integradas en el núcleo.
 
-Los tres de herramientas están bloqueados por el entorno: los assets de GitHub releases no se descargan desde el contenedor y esas páginas piden ejecutar la herramienta en una VM del lector. Los ocho de traducción son stubs permanentes: su contenido vive en la página del núcleo correspondiente.
+Las tres páginas de herramientas (Ghidra, x64dbg y WinDbg) ya están escritas, con un aviso que marca sus salidas como pendientes de verificar en la VM del lector. Los ocho de traducción son stubs permanentes: su contenido vive en la página del núcleo correspondiente.
 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué diferencia hay entre un stub temporal y uno de redirección?</summary>
