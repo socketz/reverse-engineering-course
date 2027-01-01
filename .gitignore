@@ -113,3 +113,5 @@ labs/android/build/out_parcheado/
 labs/android/build/patched.apk
 labs/gamehack/objetivo
 labs/gamehack/trainer
+labs/integridad/seccomp
+labs/integridad/win_demo.exe
