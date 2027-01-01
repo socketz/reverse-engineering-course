@@ -108,3 +108,6 @@ labs/rop/payload
 labs/crackme/crackme3_protegido
 labs/micro/__pycache__/
 labs/ctf/__pycache__/
+labs/android/build/out_p/
+labs/android/build/out_parcheado/
+labs/android/build/patched.apk
