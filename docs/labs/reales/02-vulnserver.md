@@ -134,3 +134,12 @@ Versión del binario, hash, captura del crash con `EIP` y `ESP`, offset calculad
 - Módulo 02 para marcos y convenciones; taller T0 para el desbordamiento local.
 - Taller T1 para la regla de detección del ataque.
 - Documentación de `mona.py` y de `msf-pattern_create`.
+
+## Referencias verificadas
+
+- **Phil Keeble, «Fuzzing and Exploiting Windows Buffer Overflows — Vulnserver [TRUN]»** — recorrido completo con fuzzing, offset, `JMP ESP` y shellcode: https://philkeeble.com/exploitation/windows/Vulnserver-Walkthrough-Part-2/
+- **dunderhay, «Exploiting vulnserver: trun»** — variante con `mona.py` y notas de mitigaciones: https://dunderhay.github.io/posts/vulnserver/trun/
+- **Scritty, «Writeup: Vulnserver Remote Code Execution via TRUN()»** — segunda opinión sobre el offset y el salto: https://scritty.medium.com/writeup-vulnserver-remote-code-execution-via-trun-function-df81f087160c
+- **thebluetoob/ctf-notes-public** — notas de laboratorio con los pasos de `JMP ESP`: https://github.com/thebluetoob/ctf-notes-public/blob/master/bufferoverflow/vulnserver-trun/7-find-jmp-esp.md
+
+Los tres primeros coinciden en la estructura (offset, salto a `ESP`, espacio para shellcode); el offset exacto y la dirección del salto deben comprobarse en el binario concreto, porque cambian con la versión.

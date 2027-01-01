@@ -29,7 +29,7 @@ Si el software no está disponible legalmente o su licencia no permite el uso, n
 | [PwnKit](01-pwnkit.md) | Linux | Elevación local, análisis de un binario setuid, variables de entorno | Media |
 | [Vulnserver](02-vulnserver.md) | Windows | Desbordamiento de pila por red, offset, salto, shellcode | Media-alta |
 | [vsftpd 2.3.4](03-vsftpd.md) | Linux | Análisis de un binario con puerta trasera, tráfico de red | Media |
-| 7-Zip CVE-2024-11477 | Windows | Heap en un parser de archivos | Alta |
+| 7-Zip CVE-2024-11477 | Windows | Heap en un parser de archivos (writeup de referencia: https://github.com/TheN00bBuilder/cve-2024-11477-writeup) | Alta |
 | OWASP UnCrackable | Android | Reversing de APK y hooks con Frida | Media |
 
 Los tres primeros están escritos y marcan su estado de verificación; los dos últimos se añaden cuando se puedan probar en el entorno del curso.

@@ -139,3 +139,12 @@ Entrega un documento con: versión exacta, evidencia de la comprobación de vuln
 - Aviso de Qualys: https://www.qualys.com/2022/01/25/cve-2021-4034/pwnkit.txt
 - Boletín de la distribución que uses (Debian DSA-5053, Ubuntu USN-5252).
 - Módulo 02 para `argc`, `argv` y marcos de pila.
+
+## Referencias verificadas
+
+Estos enlaces se comprobaron al escribir la página; se citan como fuente y no se copia su texto.
+
+- **Qualys, «PwnKit: Local Privilege Escalation Vulnerability Discovered in polkit's pkexec»** — análisis original del fallo, con la explicación del desajuste `argc`/`argv` y el PoC de referencia: https://blog.qualys.com/vulnerabilities-threat-research/2022/01/25/pwnkit-local-privilege-escalation-vulnerability-discovered-in-polkits-pkexec-cve-2021-4034
+- **Mend, «CVE-2021-4034: A Walkthrough of PwnKit»** — recorrido paso a paso de la explotación: https://www.mend.io/blog/polkit-pkexec-vulnerability-cve-2021-4034/
+- **Snyk, «Analyzing the PwnKit local privilege escalation exploit»** — lectura del exploit línea a línea: https://snyk.io/blog/pwnkit-linux-exploit-cve-2021-4034/
+- **ly4k/PwnKit** — implementación autocontenida (revisar licencia antes de reutilizar código): https://github.com/ly4k/PwnKit

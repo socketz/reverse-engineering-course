@@ -115,3 +115,11 @@ Hash de la muestra, evidencia de las cadenas, listado comentado de la función d
 - Aviso original: CVE-2011-2523.
 - Módulo 07 para el método de análisis; taller T1 para detección.
 - Módulo 13 para el análisis de malware en general.
+
+## Referencias verificadas
+
+- **NVD, CVE-2011-2523** — ficha oficial con la descripción y las referencias: https://nvd.nist.gov/vuln/detail/cve-2011-2523
+- **kavinsuriya3107-cyber, «CVE-2011-2523 — vsftpd 2.3.4 Backdoor Exploit»** — writeup sobre Metasploitable 2 con los pasos de activación y conexión al 6200: https://github.com/kavinsuriya3107-cyber/Metasploitable2---home-lab--writeups/blob/main/vsftpd-2.3.4-backdoor/writeup.md
+- **AymanAhmedAli, security-notes** — notas de pentesting con el análisis de la puerta trasera: https://github.com/AymanAhmedAli/security-notes/blob/main/pentesting/vsftpd_writeup.md
+
+Los writeups confirman el disparador (`USER :)`) y el puerto, pero no sustituyen al diff con el binario oficial: esa comparación es la que demuestra qué se añadió.
