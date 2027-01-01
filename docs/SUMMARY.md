@@ -79,6 +79,7 @@
   * [05 · Protecciones](08-1-android/05-protecciones.md)
   * [06 · Ejercicios del módulo 08.1](08-1-android/06-ejercicios.md)
 * [08.2 · Motores y formatos de assets](08-2-assets/index.md)
+  * [01 · Arquitectura de un motor](08-2-assets/01-arquitectura-de-motor.md)
 * [09 · Game hacking y anti-cheat: fundamentos](09-game-hacking/index.md)
 * [10 · Integridad de sistemas y anti-cheat](10-integridad/index.md)
 * [11.1 · Ofuscación y packers](11-1-ofuscacion/index.md)

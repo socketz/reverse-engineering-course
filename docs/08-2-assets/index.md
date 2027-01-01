@@ -4,6 +4,14 @@
 
 El código dice **cómo** funciona un juego; los assets dicen **qué** contiene: escenas, tablas, textos, configuración y, a veces, lógica. Además, los parsers de assets son C++ que come datos no confiables, y eso los convierte en superficie de ataque real.
 
+## Páginas del módulo
+
+- [01 · Arquitectura de un motor](01-arquitectura-de-motor.md) — **disponible**: código, datos y contenedores.
+- 02 · Unity y AssetBundle — en redacción.
+- 03 · Unreal `.pak` — en redacción.
+- 04 · IL2CPP y metadatos — en redacción.
+- 05 · Assets como superficie de ataque — en redacción.
+
 ## Objetivos
 
 1. Explicar la arquitectura de un motor y dónde vive cada dato.

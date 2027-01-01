@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Parser de la cabecera UnityFS y del indice de bloques (sin compresion)."""
+import struct, sys
+
+def rdstr(d, o):
+    fin = d.index(b"\0", o)
+    return d[o:fin].decode("utf-8", "replace"), fin + 1
+
+def main(ruta):
+    d = open(ruta, "rb").read()
+    if d[:8] != b"UnityFS\0":
+        sys.exit("no es UnityFS")
+    ver = struct.unpack_from(">I", d, 8)[0]
+    uv, o = rdstr(d, 12)
+    ur, o = rdstr(d, o)
+    tam, cbis, ubis, flags = struct.unpack_from(">qIII", d, o)
+    o += 20
+    if o + cbis > len(d):
+        sys.exit("blocksInfo fuera de rango")
+    info = d[o:o + cbis]
+    if len(info) < 4:
+        sys.exit("blocksInfo truncado")
+    n = struct.unpack_from(">I", info, 0)[0]
+    if n > 1024 or 4 + 10 * n > len(info):
+        sys.exit(f"numero de bloques invalido: {n}")
+    p = 4
+    print(f"version={ver} unity={uv} rev={ur} size={tam} flags=0x{flags:x}")
+    print(f"blocksInfo={cbis}/{ubis} bloques={n}")
+    for i in range(n):
+        us, cs, fl = struct.unpack_from(">IIH", info, p)
+        p += 10
+        print(f"  bloque {i}: sin_comprimir={us} comprimido={cs} flags=0x{fl:x}")
+
+if __name__ == "__main__":
+    main(sys.argv[1])
