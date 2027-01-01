@@ -96,7 +96,7 @@ La reconstrucción: `int s = 0; while (n > 0) { s += n; n--; } return s;`.
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué cambiaría si `n` fuera `unsigned`?</summary>
 
-Cambiaría el salto: &lt;code&gt;jg&lt;/code&gt; pasaría a &lt;code&gt;ja&lt;/code&gt;, y el decremento seguiría igual.
+Cambiaría el salto: &amp;lt;code&amp;gt;jg&amp;lt;/code&amp;gt; pasaría a &amp;lt;code&amp;gt;ja&amp;lt;/code&amp;gt;, y el decremento seguiría igual.
 
 </details>
 
@@ -135,7 +135,7 @@ El resto de la función repite el proceso al revés: `eax = n/10`, `eax*10` con 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `sar` y no `shr` después de la multiplicación?</summary>
 
-Porque &lt;code&gt;n&lt;/code&gt; es &lt;code&gt;int&lt;/code&gt; con signo y la división debe redondear hacia cero; &lt;code&gt;shr&lt;/code&gt; rellenaría con ceros y daría mal los negativos.
+Porque &amp;lt;code&amp;gt;n&amp;lt;/code&amp;gt; es &amp;lt;code&amp;gt;int&amp;lt;/code&amp;gt; con signo y la división debe redondear hacia cero; &amp;lt;code&amp;gt;shr&amp;lt;/code&amp;gt; rellenaría con ceros y daría mal los negativos.
 
 </details>
 
@@ -174,7 +174,7 @@ La reconstrucción: `return n <= 1 ? 1 : (long)n * factorial(n - 1);`. El `imul`
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué pasaría si el compilador guardara `n` en `rcx` en lugar de `rbx`?</summary>
 
-Se perdería: &lt;code&gt;rcx&lt;/code&gt; es caller-saved y la llamada recursiva puede sobrescribirlo.
+Se perdería: &amp;lt;code&amp;gt;rcx&amp;lt;/code&amp;gt; es caller-saved y la llamada recursiva puede sobrescribirlo.
 
 </details>
 
@@ -208,7 +208,7 @@ La reconstrucción es `size_t n = 0; while (s[n]) n++; return n;`. El `jmp` inic
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `movzx` y no `mov eax,[rax]`?</summary>
 
-Porque &lt;code&gt;movzx&lt;/code&gt; carga un byte y limpia el resto; &lt;code&gt;mov eax,[rax]&lt;/code&gt; cargaría cuatro bytes y leería fuera de la cadena.
+Porque &amp;lt;code&amp;gt;movzx&amp;lt;/code&amp;gt; carga un byte y limpia el resto; &amp;lt;code&amp;gt;mov eax,[rax]&amp;lt;/code&amp;gt; cargaría cuatro bytes y leería fuera de la cadena.
 
 </details>
 

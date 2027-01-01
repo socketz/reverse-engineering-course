@@ -91,7 +91,7 @@ Ese `sscanf` con `%lx-%lx` lee las direcciones en hexadecimal, que es exactament
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos condiciones debe cumplir una línea de `maps` para ser elegida?</summary>
 
-Que contenga &lt;code&gt;objetivo&lt;/code&gt; y tenga permisos &lt;code&gt;rw-p&lt;/code&gt;.
+Que contenga &amp;lt;code&amp;gt;objetivo&amp;lt;/code&amp;gt; y tenga permisos &amp;lt;code&amp;gt;rw-p&amp;lt;/code&amp;gt;.
 
 </details>
 ## Paso 3 — El barrido
@@ -132,7 +132,7 @@ Ese `pread` devuelve el número de bytes leídos; si no es exactamente `n`, el b
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué se busca de 4 en 4 y no byte a byte?</summary>
 
-Porque un &lt;code&gt;int&lt;/code&gt; está alineado a 4 y buscar en offsets no alineados da falsos positivos.
+Porque un &amp;lt;code&amp;gt;int&amp;lt;/code&amp;gt; está alineado a 4 y buscar en offsets no alineados da falsos positivos.
 
 </details>
 ## Paso 4 — La escritura
@@ -162,7 +162,7 @@ Ese `pwrite` es la única operación de escritura que realiza todo el trainer a 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué valor se escribe y cómo se comprueba que ha funcionado?</summary>
 
-Se escribe 999; se comprueba leyendo la línea siguiente del hijo (&lt;code&gt;salud=999&lt;/code&gt;).
+Se escribe 999; se comprueba leyendo la línea siguiente del hijo (&amp;lt;code&amp;gt;salud=999&amp;lt;/code&amp;gt;).
 
 </details>
 ## Paso 5 — Por qué esa escritura es detectable
@@ -190,7 +190,7 @@ Otras señales son el patrón de escritura (un proceso externo escribiendo en la
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuál es la señal más barata de que la salud ha sido manipulada?</summary>
 
-Un valor fuera de rango (999 &amp;gt; 100).
+Un valor fuera de rango (999 &amp;amp;gt; 100).
 
 </details>
 ## Paso 6 — La defensa correspondiente

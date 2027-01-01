@@ -206,7 +206,7 @@ Esa vista es la que usan los depuradores para cambiar de hilo: `info threads` en
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué diferencia hay entre el `PID` y el `TID` de una línea de `ps -T`?</summary>
 
-El TEB, accesible por &lt;code&gt;gs:[0x30]&lt;/code&gt; en x86-64.
+El TEB, accesible por &amp;lt;code&amp;gt;gs:[0x30]&amp;lt;/code&amp;gt; en x86-64.
 
 </details>
 

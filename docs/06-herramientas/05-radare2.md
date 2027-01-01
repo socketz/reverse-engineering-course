@@ -163,7 +163,7 @@ En `radare2` se renombra con `afn suma @ 0x401146`. A partir de ahí, `pdf @ sum
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cómo deduce `radare2` que `0x401170` es `main` en un binario stripped?</summary>
 
-Por la llamada desde &lt;code&gt;entry0&lt;/code&gt;, que &lt;code&gt;radare2&lt;/code&gt; sigue al analizar.
+Por la llamada desde &amp;lt;code&amp;gt;entry0&amp;lt;/code&amp;gt;, que &amp;lt;code&amp;gt;radare2&amp;lt;/code&amp;gt; sigue al analizar.
 
 </details>
 

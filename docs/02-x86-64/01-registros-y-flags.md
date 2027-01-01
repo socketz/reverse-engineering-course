@@ -317,7 +317,7 @@ Ese `mov esi,eax` es el punto exacto donde un valor de 32 bits se convierte en a
 <details class="checkpoint">
 <summary>Checkpoint: Si `suma` devolviera `long` pero `printf` siguiera usando `%d`, ¿qué imprimiría para un valor mayor que dos mil millones?</summary>
 
-Imprimiría la parte baja interpretada como &lt;code&gt;int&lt;/code&gt;, con signo: un número distinto y, probablemente, negativo.
+Imprimiría la parte baja interpretada como &amp;lt;code&amp;gt;int&amp;lt;/code&amp;gt;, con signo: un número distinto y, probablemente, negativo.
 
 </details>
 

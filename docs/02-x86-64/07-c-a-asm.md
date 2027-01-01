@@ -67,7 +67,7 @@ El `>=` se ha convertido en `jl` (menor que) porque el compilador invierte la co
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué diferencia habría en el listado si la condición fuera `||` en lugar de `&&`?</summary>
 
-Los saltos irían al bloque del &lt;code&gt;return&lt;/code&gt; en vez de al &lt;code&gt;else&lt;/code&gt;: un &lt;code&gt;||&lt;/code&gt; salta cuando &lt;strong&gt;sí&lt;/strong&gt; se cumple la condición.
+Los saltos irían al bloque del &amp;lt;code&amp;gt;return&amp;lt;/code&amp;gt; en vez de al &amp;lt;code&amp;gt;else&amp;lt;/code&amp;gt;: un &amp;lt;code&amp;gt;||&amp;lt;/code&amp;gt; salta cuando &amp;lt;strong&amp;gt;sí&amp;lt;/strong&amp;gt; se cumple la condición.
 
 </details>
 
@@ -133,7 +133,7 @@ El `cdqe` convierte el índice de 32 a 64 bits conservando el signo, porque `i` 
 <details class="checkpoint">
 <summary>Checkpoint: Si `p` fuera `long *`, ¿qué cambiaría en el `lea`?</summary>
 
-La escala sería 8, porque cada &lt;code&gt;long&lt;/code&gt; ocupa 8 bytes.
+La escala sería 8, porque cada &amp;lt;code&amp;gt;long&amp;lt;/code&amp;gt; ocupa 8 bytes.
 
 </details>
 
@@ -235,7 +235,7 @@ El compilador no cambia la semántica, pero sí la forma. Dos compiladores disti
 <details class="checkpoint">
 <summary>Checkpoint: Si un binario optimizado no tiene `cmp` seguido de `jcc`, ¿cómo se reconoce una decisión?</summary>
 
-Por los &lt;code&gt;cmov&lt;/code&gt;, por los &lt;code&gt;setcc&lt;/code&gt; o por el cálculo aritmético directo sin ramas.
+Por los &amp;lt;code&amp;gt;cmov&amp;lt;/code&amp;gt;, por los &amp;lt;code&amp;gt;setcc&amp;lt;/code&amp;gt; o por el cálculo aritmético directo sin ramas.
 
 </details>
 

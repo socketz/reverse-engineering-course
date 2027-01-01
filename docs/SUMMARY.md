@@ -118,6 +118,7 @@
   * [05 · Canal encubierto por tiempo](11-3-protocolos/05-canal-encubierto.md)
   * [06 · Ejercicios del módulo 11.3](11-3-protocolos/06-ejercicios.md)
 * [12 · Avanzado: kernel en Windows y Linux](12-kernel/index.md)
+  * [01 · Anatomía de un módulo del kernel (LKM)](12-kernel/01-anatomia-lkm.md)
 * [13 · Malware, patch diffing y arquitecturas alternativas](13-malware-diffing/index.md)
   * [04 · Ejecución simbólica](13-malware-diffing/04-automatizacion.md)
 * [T0 · Taller T0](taller-t0/index.md)

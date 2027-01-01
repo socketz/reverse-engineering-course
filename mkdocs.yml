@@ -198,6 +198,7 @@ nav:
           - "06 · Ejercicios del módulo 11.3": 11-3-protocolos/06-ejercicios.md
       - "12 · Avanzado: kernel en Windows y Linux":
           - "Portada": 12-kernel/index.md
+          - "01 · Anatomía de un módulo del kernel (LKM)": 12-kernel/01-anatomia-lkm.md
       - "13 · Malware, patch diffing y arquitecturas alternativas":
           - "Portada": 13-malware-diffing/index.md
           - "04 · Ejecución simbólica": 13-malware-diffing/04-automatizacion.md

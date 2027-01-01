@@ -69,7 +69,7 @@ Para extraer el `code object` a mano se salta esa cabecera: `open("clave.pyc","r
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué contiene la cabecera de 16 bytes además de la magia?</summary>
 
-Los flags, el &lt;code&gt;mtime&lt;/code&gt; del fuente y el tamaño del &lt;code&gt;.py&lt;/code&gt;, 12 bytes además de la magia.
+Los flags, el &amp;lt;code&amp;gt;mtime&amp;lt;/code&amp;gt; del fuente y el tamaño del &amp;lt;code&amp;gt;.py&amp;lt;/code&amp;gt;, 12 bytes además de la magia.
 
 </details>
 ## Paso 2 — Qué sobrevive en un `.pyc`
@@ -102,7 +102,7 @@ Eso hace que `strings` siga siendo útil en un `.pyc`, aunque no resuelva el ret
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `strings` ve `OBJETIVO` y `Correcto` en un `.pyc`?</summary>
 
-Porque el bytecode usa &lt;code&gt;LOAD_GLOBAL OBJETIVO&lt;/code&gt; con el nombre y &lt;code&gt;marshal&lt;/code&gt; guarda los nombres como texto.
+Porque el bytecode usa &amp;lt;code&amp;gt;LOAD_GLOBAL OBJETIVO&amp;lt;/code&amp;gt; con el nombre y &amp;lt;code&amp;gt;marshal&amp;lt;/code&amp;gt; guarda los nombres como texto.
 
 </details>
 ## Paso 3 — Cargar el `code object` y desensamblarlo
@@ -190,7 +190,7 @@ En un `.pyc` real de un proyecto, `co_consts` es además el sitio donde aparecen
 <details class="checkpoint">
 <summary>Checkpoint: ¿Dónde están los bytes de la constante objetivo y en qué forma?</summary>
 
-En &lt;code&gt;co_consts&lt;/code&gt;, como una tupla de seis enteros; la lista se construye al ejecutar.
+En &amp;lt;code&amp;gt;co_consts&amp;lt;/code&amp;gt;, como una tupla de seis enteros; la lista se construye al ejecutar.
 
 </details>
 ## Paso 5 — Resolver la clave
@@ -224,7 +224,7 @@ La comprobación con `python3 clave.py pyrev!` cierra el reto. Y si se quisiera 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el acumulador se actualiza con el valor de la tabla y no con el carácter?</summary>
 
-Porque el acumulador tras cada vuelta es exactamente &lt;code&gt;objetivo[i]&lt;/code&gt;.
+Porque el acumulador tras cada vuelta es exactamente &amp;lt;code&amp;gt;objetivo[i]&amp;lt;/code&amp;gt;.
 
 </details>
 ## Paso 6 — Herramientas: `dis`, decompiladores y límites

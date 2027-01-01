@@ -86,7 +86,7 @@ Esa diferencia entre «métodos referenciados» y «métodos definidos» importa
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el número de nombres del listado no coincide con `method_ids_size`?</summary>
 
-Porque &lt;code&gt;method_ids_size&lt;/code&gt; cuenta referencias (incluidas las de &lt;code&gt;String&lt;/code&gt;) y el listado solo definiciones.
+Porque &amp;lt;code&amp;gt;method_ids_size&amp;lt;/code&amp;gt; cuenta referencias (incluidas las de &amp;lt;code&amp;gt;String&amp;lt;/code&amp;gt;) y el listado solo definiciones.
 
 </details>
 ## Paso 3 — El símbolo JNI

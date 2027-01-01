@@ -156,7 +156,7 @@ Ese es el patrón de la explotación de montón: no se controla el flujo con un 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el programa imprime la dirección de `b` antes de morir?</summary>
 
-Porque la impresión ocurre antes de los &lt;code&gt;free&lt;/code&gt;, que es cuando glibc detecta la incoherencia.
+Porque la impresión ocurre antes de los &amp;lt;code&amp;gt;free&amp;lt;/code&amp;gt;, que es cuando glibc detecta la incoherencia.
 
 </details>
 
@@ -190,7 +190,7 @@ El primero aparece cuando el `size` del bloque siguiente no cuadra con el solici
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué comprobación detecta un `free` del mismo puntero dos veces?</summary>
 
-La comprobación de la clave (&lt;code&gt;key&lt;/code&gt;) del tcache, que se escribe al liberar y se limpia al reutilizar.
+La comprobación de la clave (&amp;lt;code&amp;gt;key&amp;lt;/code&amp;gt;) del tcache, que se escribe al liberar y se limpia al reutilizar.
 
 </details>
 

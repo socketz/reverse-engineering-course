@@ -53,7 +53,7 @@ Ese cálculo se hace con la frecuencia de cada byte en la sección, no en el fic
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué entropía tiene `.rodata` de `packer` y por qué es baja?</summary>
 
-1,49; el XOR sobre ceros produce &lt;code&gt;0x5a&lt;/code&gt; repetidos.
+1,49; el XOR sobre ceros produce &amp;lt;code&amp;gt;0x5a&amp;lt;/code&amp;gt; repetidos.
 
 </details>
 ## Paso 2 — El tamaño del payload
@@ -118,7 +118,7 @@ Ese `grep -B2 -A2` muestra el contexto: el `xor` va seguido de `mov %al,(%rsp)` 
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué dirección está la instrucción `xor $0x5a,%eax` y cuántas veces aparece?</summary>
 
-En &lt;code&gt;0x110d&lt;/code&gt;; una vez.
+En &amp;lt;code&amp;gt;0x110d&amp;lt;/code&amp;gt;; una vez.
 
 </details>
 ## Paso 4 — Líneas de la función limpia y la ofuscada

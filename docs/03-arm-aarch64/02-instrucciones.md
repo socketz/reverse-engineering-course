@@ -71,7 +71,7 @@ Existe también `csetm`, que escribe -1 en vez de 1 cuando se cumple la condici�
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué devuelve `cset w0, gt` si `w1` es menor que `w0`?</summary>
 
-0: la condición &lt;code&gt;gt&lt;/code&gt; no se cumple.
+0: la condición &amp;lt;code&amp;gt;gt&amp;lt;/code&amp;gt; no se cumple.
 
 </details>
 

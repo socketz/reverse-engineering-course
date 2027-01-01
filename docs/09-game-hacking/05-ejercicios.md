@@ -88,7 +88,7 @@ Ese escaneo se puede hacer más fino: limitar el rango a la región de `objetivo
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos candidatos hay y en qué tres regiones están?</summary>
 
-Cuatro: &lt;code&gt;objetivo&lt;/code&gt;, &lt;code&gt;libc&lt;/code&gt; y dos en la pila.
+Cuatro: &amp;lt;code&amp;gt;objetivo&amp;lt;/code&amp;gt;, &amp;lt;code&amp;gt;libc&amp;lt;/code&amp;gt; y dos en la pila.
 
 </details>
 ## Paso 3 — El hash de `.text`
@@ -181,7 +181,7 @@ Ese coste se puede reducir más: hashear solo al arrancar y después comparar un
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el coste de hashear `.text` es despreciable en un juego?</summary>
 
-Porque &lt;code&gt;.text&lt;/code&gt; es pequeño y el hash es lineal; hacerlo cada 30 s no se nota.
+Porque &amp;lt;code&amp;gt;.text&amp;lt;/code&amp;gt; es pequeño y el hash es lineal; hacerlo cada 30 s no se nota.
 
 </details>
 ## Cómo se corrige

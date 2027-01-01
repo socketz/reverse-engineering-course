@@ -76,7 +76,7 @@ Ese cálculo también sirve para detectar objetos polimórficos en un listado: s
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos bytes ocupa un objeto de una clase con vptr y dos `int`?</summary>
 
-16 bytes: 8 del vptr y 8 de los dos &lt;code&gt;int&lt;/code&gt;.
+16 bytes: 8 del vptr y 8 de los dos &amp;lt;code&amp;gt;int&amp;lt;/code&amp;gt;.
 
 </details>
 
@@ -103,7 +103,7 @@ La diferencia entre contar en el fuente y contar en el binario es la lección: e
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué hay cinco `call rdx` si en el fuente hay tres llamadas virtuales?</summary>
 
-Porque los dos &lt;code&gt;delete&lt;/code&gt; llaman a los destructores virtuales a través de la vtable.
+Porque los dos &amp;lt;code&amp;gt;delete&amp;lt;/code&amp;gt; llaman a los destructores virtuales a través de la vtable.
 
 </details>
 
@@ -133,7 +133,7 @@ En un `.class` real, las cadenas de la tabla de constantes son un buen sitio par
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué tipo de entrada es `#7` y a cuál apunta?</summary>
 
-Un &lt;code&gt;String&lt;/code&gt; que apunta a la entrada &lt;code&gt;Utf8&lt;/code&gt; con el texto.
+Un &amp;lt;code&amp;gt;String&amp;lt;/code&amp;gt; que apunta a la entrada &amp;lt;code&amp;gt;Utf8&amp;lt;/code&amp;gt; con el texto.
 
 </details>
 
@@ -160,7 +160,7 @@ En un APK real se buscan todos los `Java_` de todos los `.so` y se cruzan con lo
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué prefijo lleva todo símbolo JNI y qué separa el paquete de la clase?</summary>
 
-El prefijo &lt;code&gt;Java_&lt;/code&gt; y el guion bajo entre paquete y clase.
+El prefijo &amp;lt;code&amp;gt;Java_&amp;lt;/code&amp;gt; y el guion bajo entre paquete y clase.
 
 </details>
 

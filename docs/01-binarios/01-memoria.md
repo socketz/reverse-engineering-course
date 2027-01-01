@@ -104,7 +104,7 @@ Además de las regiones del ejecutable aparecen otras que no vienen de ningún f
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué significa la `p` final y en qué caso aparecería una `s`?</summary>
 
-La &lt;code&gt;p&lt;/code&gt; indica mapeo privado (copy-on-write); la &lt;code&gt;s&lt;/code&gt; aparecería en regiones compartidas, como una biblioteca mapeada con &lt;code&gt;MAP_SHARED&lt;/code&gt;.
+La &amp;lt;code&amp;gt;p&amp;lt;/code&amp;gt; indica mapeo privado (copy-on-write); la &amp;lt;code&amp;gt;s&amp;lt;/code&amp;gt; aparecería en regiones compartidas, como una biblioteca mapeada con &amp;lt;code&amp;gt;MAP_SHARED&amp;lt;/code&amp;gt;.
 
 </details>
 
@@ -136,7 +136,7 @@ Eso explica por qué un parcheo en caliente requiere cambiar primero los permiso
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué región vive una cadena literal y por qué no se puede modificar?</summary>
 
-En &lt;code&gt;.rodata&lt;/code&gt;, que se mapea &lt;code&gt;r--p&lt;/code&gt;: la página no tiene permiso de escritura, así que el contenido literal es inmutable.
+En &amp;lt;code&amp;gt;.rodata&amp;lt;/code&amp;gt;, que se mapea &amp;lt;code&amp;gt;r--p&amp;lt;/code&amp;gt;: la página no tiene permiso de escritura, así que el contenido literal es inmutable.
 
 </details>
 
@@ -164,7 +164,7 @@ Ahí se ve la correspondencia: las secciones son la vista del enlazador; las reg
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué región del mapa buscarías una cadena literal del programa, y con qué permisos aparece?</summary>
 
-En la región &lt;code&gt;r--p&lt;/code&gt; que contiene &lt;code&gt;.rodata&lt;/code&gt;, normalmente la segunda o tercera del ejecutable.
+En la región &amp;lt;code&amp;gt;r--p&amp;lt;/code&amp;gt; que contiene &amp;lt;code&amp;gt;.rodata&amp;lt;/code&amp;gt;, normalmente la segunda o tercera del ejecutable.
 
 </details>
 
@@ -214,7 +214,7 @@ Se puede desactivar por proceso con `setarch -R ./programa`, que es lo que hace 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué componente del sistema decide la base aleatoria de un PIE?</summary>
 
-El cargador dinámico (&lt;code&gt;ld.so&lt;/code&gt;) junto con el kernel, que elige la base al mapear el ejecutable.
+El cargador dinámico (&amp;lt;code&amp;gt;ld.so&amp;lt;/code&amp;gt;) junto con el kernel, que elige la base al mapear el ejecutable.
 
 </details>
 
@@ -251,7 +251,7 @@ malloc2 0x3d2d82c0
 <details class="checkpoint">
 <summary>Checkpoint: Si una función recursiva sin condición base agota la pila, ¿qué dirección alcanza antes de fallar, y por qué el proceso muere antes de tocar el montón?</summary>
 
-Baja hasta la página de guarda que hay bajo la pila y provoca &lt;code&gt;SIGSEGV&lt;/code&gt;; el montón está lejos, en direcciones bajas, así que no llega a tocarlo.
+Baja hasta la página de guarda que hay bajo la pila y provoca &amp;lt;code&amp;gt;SIGSEGV&amp;lt;/code&amp;gt;; el montón está lejos, en direcciones bajas, así que no llega a tocarlo.
 
 </details>
 

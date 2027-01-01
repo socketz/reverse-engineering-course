@@ -72,7 +72,7 @@ Ese paso sirve para cualquier dirección constante que aparezca en un listado: s
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué hace `x/s 0x402004` y por qué funciona también en un binario sin símbolos?</summary>
 
-Lee memoria como cadena terminada en nulo; la cadena está en &lt;code&gt;.rodata&lt;/code&gt; y la dirección no depende de símbolos.
+Lee memoria como cadena terminada en nulo; la cadena está en &amp;lt;code&amp;gt;.rodata&amp;lt;/code&amp;gt; y la dirección no depende de símbolos.
 
 </details>
 
@@ -126,7 +126,7 @@ Ese mismo cruce sirve para el análisis defensivo: si un binario tiene una entra
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dirección salta la PLT de `atoi` tras resolverse?</summary>
 
-La que está en &lt;code&gt;0x404010&lt;/code&gt;, que el cargador rellena al resolver el símbolo.
+La que está en &amp;lt;code&amp;gt;0x404010&amp;lt;/code&amp;gt;, que el cargador rellena al resolver el símbolo.
 
 </details>
 
@@ -156,7 +156,7 @@ Ese valor de `rbx` es la prueba de que la llamada a `resta` ya ocurrió antes: e
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué es el valor `-2` de `rbx` y en qué llamada se calculó?</summary>
 
-El resultado de &lt;code&gt;resta(5,7)&lt;/code&gt;; lo calculó la llamada a &lt;code&gt;resta&lt;/code&gt; en &lt;code&gt;0x4011d0&lt;/code&gt;.
+El resultado de &amp;lt;code&amp;gt;resta(5,7)&amp;lt;/code&amp;gt;; lo calculó la llamada a &amp;lt;code&amp;gt;resta&amp;lt;/code&amp;gt; en &amp;lt;code&amp;gt;0x4011d0&amp;lt;/code&amp;gt;.
 
 </details>
 

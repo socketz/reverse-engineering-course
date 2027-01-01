@@ -136,3 +136,11 @@ labs/cripto/repetido.txt
 labs/cripto/repetido.ecb
 labs/cripto/repetido.cbc
 labs/cripto/cadenas
+labs/kernel/*.ko
+labs/kernel/*.o
+labs/kernel/*.mod
+labs/kernel/*.mod.c
+labs/kernel/*.symvers
+labs/kernel/modules.order
+labs/kernel/.*.cmd
+labs/kernel/.tmp_versions

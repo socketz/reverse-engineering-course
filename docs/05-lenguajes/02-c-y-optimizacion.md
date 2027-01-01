@@ -133,7 +133,7 @@ Al leer código optimizado, ese `imul` con una constante «rara» seguido de `sh
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el compilador puede sustituir `x / 10` por una multiplicación?</summary>
 
-Porque el resultado de &lt;code&gt;x/10&lt;/code&gt; es exactamente el de &lt;code&gt;(x * 0xcccccccd) &amp;gt;&amp;gt; 35&lt;/code&gt; para todo &lt;code&gt;x&lt;/code&gt; de 32 bits sin signo.
+Porque el resultado de &amp;lt;code&amp;gt;x/10&amp;lt;/code&amp;gt; es exactamente el de &amp;lt;code&amp;gt;(x * 0xcccccccd) &amp;amp;gt;&amp;amp;gt; 35&amp;lt;/code&amp;gt; para todo &amp;lt;code&amp;gt;x&amp;lt;/code&amp;gt; de 32 bits sin signo.
 
 </details>
 
@@ -175,7 +175,7 @@ Ese es el *inlining*: el cuerpo de la función se copia en el llamador y, si nad
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el optimizador puede eliminar `doble` pero no `mul3`?</summary>
 
-Porque &lt;code&gt;doble&lt;/code&gt; es &lt;code&gt;static&lt;/code&gt; y solo se llama desde &lt;code&gt;encadena&lt;/code&gt;, así que el compilador puede copiarla y borrarla; &lt;code&gt;mul3&lt;/code&gt; no es &lt;code&gt;static&lt;/code&gt; y su símbolo es visible para otros objetos.
+Porque &amp;lt;code&amp;gt;doble&amp;lt;/code&amp;gt; es &amp;lt;code&amp;gt;static&amp;lt;/code&amp;gt; y solo se llama desde &amp;lt;code&amp;gt;encadena&amp;lt;/code&amp;gt;, así que el compilador puede copiarla y borrarla; &amp;lt;code&amp;gt;mul3&amp;lt;/code&amp;gt; no es &amp;lt;code&amp;gt;static&amp;lt;/code&amp;gt; y su símbolo es visible para otros objetos.
 
 </details>
 
@@ -270,7 +270,7 @@ objdump -d -M intel c_opt | sed -n '/<_start>:/,/hlt/p'
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dirección pasa `_start` a `__libc_start_main` en `rdi`?</summary>
 
-La dirección de &lt;code&gt;main&lt;/code&gt;, que en este binario es &lt;code&gt;0x4011d1&lt;/code&gt;.
+La dirección de &amp;lt;code&amp;gt;main&amp;lt;/code&amp;gt;, que en este binario es &amp;lt;code&amp;gt;0x4011d1&amp;lt;/code&amp;gt;.
 
 </details>
 

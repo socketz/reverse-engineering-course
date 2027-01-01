@@ -83,7 +83,7 @@ Ese `volatile` es muy importante: le dice al compilador que la variable puede ca
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué sección están `salud` y `municion` y cuántos bytes las separan?</summary>
 
-En &lt;code&gt;.data&lt;/code&gt;; 4 bytes.
+En &amp;lt;code&amp;gt;.data&amp;lt;/code&amp;gt;; 4 bytes.
 
 </details>
 ## Paso 3 — PIE y ASLR: por qué la dirección cambia
