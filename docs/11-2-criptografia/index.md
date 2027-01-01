@@ -7,7 +7,7 @@ La criptografía en reversing casi nunca se rompe: se **reconoce**. El algoritmo
 ## Páginas del módulo
 
 - [01 · Codificación, cifrado y hash](01-codificacion-cifrado-hash.md) — **disponible**: base64, XOR, AES y SHA-256.
-- 02 · Constantes y firmas — en redacción.
+- [02 · Constantes y firmas](02-constantes-y-firmas.md) — **disponible**: S-box, IV y cabeceras.
 - 03 · Claves embebidas y modos — en redacción.
 - 04 · Cripto en malware y protección — en redacción.
 - 05 · Ejercicios — en redacción.

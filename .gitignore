@@ -127,3 +127,4 @@ labs/ofuscacion/ofuscado
 labs/ofuscacion/ofuscado_g
 labs/cripto/secreto.aes
 labs/cripto/secreto.xor
+labs/cripto/secreto.zlib
