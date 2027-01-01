@@ -125,3 +125,5 @@ labs/packers/payload_larga.h
 labs/ofuscacion/limpio
 labs/ofuscacion/ofuscado
 labs/ofuscacion/ofuscado_g
+labs/cripto/secreto.aes
+labs/cripto/secreto.xor
