@@ -45,6 +45,7 @@ Todos los ficheros del laboratorio están en el sitio, uno a uno:
 - [arm_mem.c](../assets/codigo/arm_mem.c) — arrays, estructuras y direccionamiento ARM64
 - [arm_frame.c](../assets/codigo/arm_frame.c) — marcos de pila ARM64, recursión y desbordamiento con canario
 - [arm_abi.c](../assets/codigo/arm_abi.c) — estructuras por valor, retorno con `x8` y extensión de signo
+- [arm32.c](../assets/codigo/arm32.c) — ARM32 y Thumb, con ejecución condicional e `it` blocks
 
 Si prefieres el repositorio completo: https://github.com/socketz/reverse-engineering-course (carpeta `labs/`).
 
