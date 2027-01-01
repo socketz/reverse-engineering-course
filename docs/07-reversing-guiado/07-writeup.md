@@ -3,7 +3,7 @@
 **Nivel:** principiante · **Duración:** 3 h · **Prerrequisitos:** 07/02, 07/04
 
 ```text
-$ grep -n "^#" ejemplo-writeup.md
+$ grep -n "^#" ejemplo-writeup.txt
 1:# Writeup: crackme3 (acumulador de 8 bits)
 3:## Objetivo
 8:## Entorno
@@ -26,11 +26,11 @@ Un reto resuelto sin documentar se olvida pronto y no se puede revisar por nadie
 
 ## El artefacto
 
-`docs/assets/codigo/ejemplo-writeup.md` es el informe completo de `crackme3`.
+`docs/assets/codigo/ejemplo-writeup.txt` es el informe completo de `crackme3`.
 
 ```bash
-grep -n "^#" docs/assets/codigo/ejemplo-writeup.md
-wc -w docs/assets/codigo/ejemplo-writeup.md
+grep -n "^#" docs/assets/codigo/ejemplo-writeup.txt
+wc -w docs/assets/codigo/ejemplo-writeup.txt
 ```
 
 Salida:
@@ -39,7 +39,7 @@ Salida:
 1:# Writeup: crackme3 (acumulador de 8 bits)
 3:## Objetivo
 ...
-408 docs/assets/codigo/ejemplo-writeup.md
+408 docs/assets/codigo/ejemplo-writeup.txt
 ```
 
 ## Paso 1 — Identidad y entorno
@@ -69,7 +69,7 @@ El hash importa también cuando se publican retos: dos versiones de un crackme c
 ## Paso 2 — El esqueleto
 
 ```bash
-grep -n "^##" docs/assets/codigo/ejemplo-writeup.md
+grep -n "^##" docs/assets/codigo/ejemplo-writeup.txt
 ```
 
 **Antes de ejecutarlo.** Un writeup tiene secciones fijas. ¿Cuáles son las siete del ejemplo?
@@ -172,8 +172,8 @@ Esa honestidad es parte del informe técnico escrito. Una mitigación que solo �
 ## Paso 6 — La rúbrica
 
 ```bash
-wc -w docs/assets/codigo/ejemplo-writeup.md
-grep -c "^##" docs/assets/codigo/ejemplo-writeup.md
+wc -w docs/assets/codigo/ejemplo-writeup.txt
+grep -c "^##" docs/assets/codigo/ejemplo-writeup.txt
 ```
 
 **Antes de ejecutarlo.** ¿Cómo se autoevalúa un writeup? ¿Por qué se mide en palabras y secciones?
@@ -181,7 +181,7 @@ grep -c "^##" docs/assets/codigo/ejemplo-writeup.md
 **Qué deberías ver.**
 
 ```text
-408 docs/assets/codigo/ejemplo-writeup.md
+408 docs/assets/codigo/ejemplo-writeup.txt
 7
 ```
 
@@ -235,9 +235,9 @@ Documentar así hace que el trabajo se pueda revisar por otra persona, que el si
 
 - [Crackme propio](01-crackme-propio.md), [Leyendo el bucle](02-leyendo-codigo.md) y [ret2win](04-rop-emporium.md).
 - [Protecciones](../04-sistemas-operativos/08-protecciones.md).
-- El ejemplo completo en `docs/assets/codigo/ejemplo-writeup.md`.
+- El ejemplo completo en `docs/assets/codigo/ejemplo-writeup.txt`.
 
 ## Fuentes
 
 - Salidas capturadas con GCC 14.2.0, binutils y Python 3.13 sobre `labs/crackme/crackme3`.
-- `docs/assets/codigo/ejemplo-writeup.md`, escrito para este curso.
+- `docs/assets/codigo/ejemplo-writeup.txt`, escrito para este curso.
