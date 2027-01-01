@@ -11,7 +11,7 @@ Un anti-cheat de producción y un EDR resuelven el mismo problema: decidir si el
 - [03 · Hardening en Windows y Linux](03-hardening-windows-linux.md) — **disponible**: montaje, seccomp y PE.
 - [04 · Un detector propio](04-detector-propio.md) — **disponible**: reglas, alertas y línea base.
 - [05 · Evasiones y detección](05-evasiones-y-deteccion.md) — **disponible**: nombre, `memfd` y silencio.
-- 06 · Evaluación y privacidad — en redacción.
+- [06 · Evaluación y privacidad](06-evaluacion-privacidad.md) — **disponible**: cobertura, FP y presupuesto de privacidad.
 - 07 · Ejercicios — en redacción.
 
 ## Objetivos
