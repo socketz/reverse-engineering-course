@@ -42,6 +42,7 @@ Todos los ficheros del laboratorio están en el sitio, uno a uno:
 - [protections.sh](../assets/codigo/protections.sh) — resumen de PIE, NX, canario, Fortify y RELRO
 - [arm_args.c](../assets/codigo/arm_args.c) — argumentos en ARM64 (seis y nueve parámetros)
 - [arm_flags.c](../assets/codigo/arm_flags.c) — comparaciones, `csel`/`cneg` y lectura de `nzcv`
+- [arm_mem.c](../assets/codigo/arm_mem.c) — arrays, estructuras y direccionamiento ARM64
 
 Si prefieres el repositorio completo: https://github.com/socketz/reverse-engineering-course (carpeta `labs/`).
 

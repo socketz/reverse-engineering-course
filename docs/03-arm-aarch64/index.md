@@ -233,7 +233,7 @@ Lee [ARM: inmediatos y movimiento](../traducciones/rp2350-arm/cap-08.md), traduc
 
 - [01 · Registros y ABI](01-registros-y-abi.md) — **disponible**: registros, argumentos, `bl`/`ret` y AAPCS64.
 - [02 · Instrucciones y flags](02-instrucciones.md) — **disponible**: `cmp`, `cset`, `csel` y `nzcv`.
-- [03 · Cargas y almacenamientos](03-cargas-y-almacenamientos.md) — en redacción.
+- [03 · Cargas y almacenamientos](03-cargas-y-almacenamientos.md) — **disponible**: `ldr`/`str`, `ldp`/`stp` y `adrp`.
 - [04 · Marcos de pila](04-marcos-de-pila.md) — en redacción.
 - [05 · AAPCS64 en detalle](05-aapcs64.md) — en redacción.
 - [06 · A32, Thumb y A64](06-a32-y-thumb.md) — en redacción.
