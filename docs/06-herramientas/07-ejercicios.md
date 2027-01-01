@@ -42,7 +42,7 @@ r2 -q -c "aaa; afl~main" calc_strip
 
 Dos caminos que coinciden. A mano: el punto de entrada es `_start`, que carga `0x401170` en `rdi` y llama a `__libc_start_main`; ese `rdi` es `main`. Con `r2`: `aaa` sigue la llamada desde `entry0` y le pone el nombre `main` a `0x401170`.
 
-La coincidencia de los dos métodos es la comprobación: si `r2` dijera otra dirección, uno de los dos estaría mal. En un binario ofuscado que llame a `main` de forma no estándar, `r2` puede fallar y el método manual sigue funcionando.
+La coincidencia de los dos métodos independientes es la comprobación: si `r2` dijera otra dirección, uno de los dos estaría mal. En un binario ofuscado que llame a `main` de forma no estándar, `r2` puede fallar y el método manual sigue funcionando.
 
 **Checkpoint.** ¿Qué registro usa `_start` para pasar la dirección de `main` a `__libc_start_main`?
 
@@ -82,7 +82,7 @@ dbg.main 0x4011ec [STRN:r--] mov edi, str._d__ld_n
 
 Una sola referencia: `main` en `0x4011ec` carga la dirección en `edi` (que será el primer argumento de `printf`, el formato). Coincide con el listado de 06/01, donde `printf` recibía `rdi=0x402011`.
 
-Ese cruce es lo que permite responder «¿qué función imprime el resultado?» sin leer todo el listado. Con `axt` sobre la cadena del formato, se llega a la instrucción; con `axt` sobre la función `printf` de la PLT, se llega a todas las llamadas.
+Ese cruce de referencias es exactamente lo que permite responder «¿qué función imprime este resultado?» sin tener que leer todo el listado entero de instrucciones desde el principio mismo. Con `axt` sobre la cadena del formato, se llega a la instrucción; con `axt` sobre la función `printf` de la PLT, se llega a todas las llamadas.
 
 **Checkpoint.** ¿Qué instrucción usa la cadena `"%d %ld\n"` y en qué dirección está?
 
@@ -131,7 +131,7 @@ r2 -q -d -e scr.color=0 -c "db 0x401146" -c "dc" -c "dr=" -c "q" calc 5 2>/dev/n
 
 `rdi=5`, `rsi=3`: los dos argumentos de `suma`. `rbx=0xfffffffffffffffe` es `-2`, el resultado de `resta(5, 7)`, que `main` guardó en `rbx` antes de llamar a `suma`. Y `rflags=0x293`: los flags están en un valor normal de ejecución, no después de una comparación concreta.
 
-Ese `rbx` es la prueba de que la llamada a `resta` ya ocurrió: el orden de las llamadas en `main` es `resta` y luego `suma`, como se vio en el listado de 06/01. Con solo los registros se reconstruye el estado de la ejecución.
+Ese valor de `rbx` es la prueba de que la llamada a `resta` ya ocurrió antes: el orden de las llamadas en `main` es `resta` y luego `suma`, como se vio en el listado de 06/01. Con solo los registros se reconstruye el estado de la ejecución.
 
 **Checkpoint.** ¿Qué es el valor `-2` de `rbx` y en qué llamada se calculó?
 
@@ -141,7 +141,7 @@ Cada respuesta se comprueba con la herramienta que la produjo, no con una soluci
 
 Para la referencia cruzada, `axt` da una sola línea; si dan dos o más, hay que mirar cada una: una cadena de formato puede usarse en varios sitios y `radare2` las lista todas. Para la IAT, `objdump -R` se contrasta con `readelf -r`; los dos leen las mismas tablas y deben coincidir en dirección y nombre. Y para el breakpoint, `dr=` se contrasta con lo que se espera: si `rdi` no es 5, la dirección del breakpoint no es la función que se cree.
 
-La regla general es que ninguna de estas respuestas debe quedar como «lo dice la herramienta». Una dirección se comprueba leyendo memoria, una referencia se comprueba mirando la instrucción que la usa, y un breakpoint se comprueba mirando los registros y la pila. Esa doble comprobación es lo que distingue un análisis de una suposición.
+La regla general es que ninguna de estas respuestas debe quedar como «lo dice la herramienta». Una dirección se comprueba leyendo memoria, una referencia se comprueba mirando la instrucción que la usa, y un breakpoint se comprueba mirando los registros y la pila. Esa doble comprobación es lo que distingue un análisis de una simple suposición.
 
 ## Lo que acabas de aprender
 
