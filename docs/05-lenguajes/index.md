@@ -214,4 +214,4 @@ Cada frontera es un buen sitio para poner un breakpoint: los datos cambian de re
 - [04 · Java y Dalvik](04-java-bytecode.md) — **disponible**: `javap`, constant pool e `invokedynamic`.
 - [05 · Rust y Go](05-rust-y-go.md) — **disponible**: símbolos con hash, `gopclntab` y prólogo de Go.
 - [06 · Marshaling e interop](06-marshaling.md) — **disponible**: `ctypes`, P/Invoke y JNI.
-- [07 · Ejercicios](07-ejercicios.md) — en redacción.
+- [07 · Ejercicios](07-ejercicios.md) — **disponible**: cinco cálculos entre lenguajes.
