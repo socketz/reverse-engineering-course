@@ -147,6 +147,10 @@ nav:
       - "08.2 · Motores y formatos de assets":
           - "Portada": 08-2-assets/index.md
           - "01 · Arquitectura de un motor": 08-2-assets/01-arquitectura-de-motor.md
+          - "02 · Unity y AssetBundle": 08-2-assets/02-unity-assetbundle.md
+          - "03 · Unreal": 08-2-assets/03-unreal-pak.md
+          - "04 · IL2CPP y global-metadata.dat": 08-2-assets/04-il2cpp-metadatos.md
+          - "05 · Assets como superficie de ataque": 08-2-assets/05-assets-como-superficie.md
       - "09 · Game hacking y anti-cheat: fundamentos":
           - "Portada": 09-game-hacking/index.md
       - "10 · Integridad de sistemas y anti-cheat":

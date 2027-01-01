@@ -1,5 +1,4 @@
-# Unreal: el formato `.pak`
+<!-- stub -->
+# Unreal: el formato .pak
 
-**Nivel:** intermedio · **Duración:** 3 h
-
-> Página en redacción. El laboratorio está en `labs/assets/`.
+En redacción. Empieza por [Arquitectura de un motor](01-arquitectura-de-motor.md).

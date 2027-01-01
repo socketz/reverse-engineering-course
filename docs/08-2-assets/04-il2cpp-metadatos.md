@@ -1,5 +1,4 @@
-# IL2CPP y `global-metadata.dat`
+<!-- stub -->
+# IL2CPP y global-metadata.dat
 
-**Nivel:** intermedio · **Duración:** 3 h
-
-> Página en redacción. El laboratorio está en `labs/assets/`.
+En redacción. Empieza por [Arquitectura de un motor](01-arquitectura-de-motor.md).
