@@ -18,7 +18,7 @@ El curso se escribe por fases publicables: cada una deja el sitio coherente y ve
 | F2 | Módulo 02: datos, control, ABI SysV, ABI Win64 | 3 | Hecho |
 | F3 | Módulo 02: marcos de pila, C→asm, 32 bits, ejercicios | 4 | Hecho |
 | F4 | Talleres T1–T4 (YARA/Sigma, Ghidra, informe, payloads) | 7 | Hecho |
-| F5 | Módulo 01: memoria, tipos, stack, heap, ELF, PE, compilación | 8 | En curso (5 de 8) |
+| F5 | Módulo 01: memoria, tipos, stack, heap, ELF, PE, compilación y ejercicios | 8 | Hecho |
 | F6 | Módulo 04: procesos, hilos, memoria virtual, syscalls, kernel, carga, observabilidad, protecciones | 8 | Pendiente |
 | F7 | Módulo 00: laboratorio, shell, legalidad, método | 4 | Pendiente |
 | F8 | Módulos 06 y 07: herramientas y reversing guiado | 14 | Pendiente |
