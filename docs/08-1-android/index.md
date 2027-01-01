@@ -217,4 +217,4 @@ Java_com_ejemplo_validadora_Licencia_validate(JNIEnv *env, jobject thiz, jstring
 - [03 · Un reto propio en APK](03-reto-propio.md) — **disponible**: `valida` en smali, clave y parcheo.
 - [04 · Del DEX al `.so`](04-nativo-jni.md) — **disponible**: JNI, símbolos y verificación en host.
 - [05 · Anti-root, anti-debug y pinning](05-protecciones.md) — **disponible**: pinning, indicadores y límites.
-- [06 · Ejercicios](06-ejercicios.md) — en redacción.
+- [06 · Ejercicios](06-ejercicios.md) — **disponible**: cinco cuentas sobre el APK.

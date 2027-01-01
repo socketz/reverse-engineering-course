@@ -77,7 +77,7 @@
   * [03 · Un reto propio en APK](08-1-android/03-reto-propio.md)
   * [04 · Del DEX al `.so`](08-1-android/04-nativo-jni.md)
   * [05 · Protecciones](08-1-android/05-protecciones.md)
-  * [06 · Ejercicios](08-1-android/06-ejercicios.md)
+  * [06 · Ejercicios del módulo 08.1](08-1-android/06-ejercicios.md)
 * [08.2 · Motores y formatos de assets](08-2-assets/index.md)
 * [09 · Game hacking y anti-cheat: fundamentos](09-game-hacking/index.md)
 * [10 · Integridad de sistemas y anti-cheat](10-integridad/index.md)
