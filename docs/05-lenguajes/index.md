@@ -211,7 +211,7 @@ Cada frontera es un buen sitio para poner un breakpoint: los datos cambian de re
 - [01 · C++ en el binario](01-cpp-para-reversing.md) — **disponible**: mangling, vtables y RTTI.
 - [02 · C, CRT y optimización](02-c-y-optimizacion.md) — **disponible**: `-O0`/`-O2`/`-Os`, inlining y CRT.
 - [03 · .NET y CIL](03-dotnet-cil.md) — **disponible**: assembly, metadatos e IL.
-- [04 · Java y Dalvik](04-java-bytecode.md) — en redacción.
+- [04 · Java y Dalvik](04-java-bytecode.md) — **disponible**: `javap`, constant pool e `invokedynamic`.
 - [05 · Rust y Go](05-rust-y-go.md) — en redacción.
 - [06 · Marshaling e interop](06-marshaling.md) — en redacción.
 - [07 · Ejercicios](07-ejercicios.md) — en redacción.

@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -O0 -g -no-pie -fno-pie -Wall
 
-all: calc cil_demo.exe c_opt c_opt_o2 c_opt_os cpp_demo cpp_demo_o2 arm_asm arm32 arm32_thumb arm32_o2 calc_arm arm_args arm_flags arm_flags_o2 arm_mem arm_mem_o2 arm_frame arm_frame_canary arm_abi probe calc_long insn control args frame patterns ejercicios maps stack stack_canary heap heap_overflow proc exec zombie threads vmem raw int80 ptrace_detect boundary hook.so hook_write.so obs calc_pie calc_execstack calc_canary calc_fort calc_pie calc_execstack calc_canary calc_fort
+all: calc JavaDemo.class cil_demo.exe c_opt c_opt_o2 c_opt_os cpp_demo cpp_demo_o2 arm_asm arm32 arm32_thumb arm32_o2 calc_arm arm_args arm_flags arm_flags_o2 arm_mem arm_mem_o2 arm_frame arm_frame_canary arm_abi probe calc_long insn control args frame patterns ejercicios maps stack stack_canary heap heap_overflow proc exec zombie threads vmem raw int80 ptrace_detect boundary hook.so hook_write.so obs calc_pie calc_execstack calc_canary calc_fort calc_pie calc_execstack calc_canary calc_fort
 
 calc: calc.c
 	$(CC) $(CFLAGS) calc.c -o calc
@@ -162,5 +162,8 @@ c_opt_os: c_opt.c
 cil_demo.exe: cil_demo.cs
 	mcs -out:cil_demo.exe cil_demo.cs
 
+JavaDemo.class: JavaDemo.java
+	javac -g JavaDemo.java
+
 clean:
-	rm -f calc cil_demo.exe c_opt c_opt_o2 c_opt_os cpp_demo cpp_demo_o2 arm_asm arm32 arm32_thumb arm32_o2 calc_arm calc_arm_dyn arm_args arm_flags arm_flags_o2 arm_mem arm_mem_o2 arm_frame arm_frame_canary arm_abi probe calc_long insn control control_o2 args args_o2 frame patterns patterns_o2 ejercicios maps maps_pie stack stack_canary heap heap_overflow proc exec zombie threads threads_tsan vmem raw int80 ptrace_detect boundary hook.so hook_write.so obs calc_pie calc_execstack calc_canary calc_fort calc_pie calc_execstack calc_canary calc_fort obs hook.so hook_write.so obs calc_pie calc_execstack calc_canary calc_fort calc_pie calc_execstack calc_canary calc_fort conv32 conv_win.exe conv_this.exe
+	rm -f calc JavaDemo.class Animal.class Perro.class cil_demo.exe c_opt c_opt_o2 c_opt_os cpp_demo cpp_demo_o2 arm_asm arm32 arm32_thumb arm32_o2 calc_arm calc_arm_dyn arm_args arm_flags arm_flags_o2 arm_mem arm_mem_o2 arm_frame arm_frame_canary arm_abi probe calc_long insn control control_o2 args args_o2 frame patterns patterns_o2 ejercicios maps maps_pie stack stack_canary heap heap_overflow proc exec zombie threads threads_tsan vmem raw int80 ptrace_detect boundary hook.so hook_write.so obs calc_pie calc_execstack calc_canary calc_fort calc_pie calc_execstack calc_canary calc_fort obs hook.so hook_write.so obs calc_pie calc_execstack calc_canary calc_fort calc_pie calc_execstack calc_canary calc_fort conv32 conv_win.exe conv_this.exe
