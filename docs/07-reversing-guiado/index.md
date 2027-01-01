@@ -192,7 +192,7 @@ Los ejercicios de este módulo usan binarios propios. Para dar el salto a softwa
 - [02 · Leyendo código](02-leyendo-codigo.md) — **disponible**: acumulador, tabla e inversión.
 - [03 · Retos de Python](03-pyrun.md) — **disponible**: `.pyc`, `marshal` y `dis`.
 - [04 · ROP Emporium](04-rop-emporium.md) — **disponible**: `ret2win` propio y la cadena ROP.
-- [05 · Microcorruption](05-microcorruption.md) — en redacción.
+- [05 · Microcorruption](05-microcorruption.md) — **disponible**: 16 bits, pila y payloads.
 - [06 · CTF](06-ctf.md) — en redacción.
 - [07 · El writeup](07-writeup.md) — **disponible**: estructura, evidencia, mitigación y rúbrica.
 - [08 · Ejercicios](08-ejercicios.md) — en redacción.
