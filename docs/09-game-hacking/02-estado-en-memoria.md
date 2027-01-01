@@ -88,7 +88,7 @@ Ese `1` de `ptrace_scope` se puede cambiar como root escribiendo en `/proc/sys/k
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `gdb -p` falla y por qué el trainer hace `fork`?</summary>
 
-Porque Yama solo permite trazar descendientes y el proceso no tiene &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;CAP_SYS_PTRACE&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;; el trainer hace &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;fork&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; para ser padre.
+Porque Yama solo permite trazar descendientes y el proceso no tiene &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;CAP_SYS_PTRACE&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt;; el trainer hace &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;fork&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; para ser padre.
 
 </details>
 ## Paso 3 — Escanear a ciegas
@@ -119,7 +119,7 @@ Ese escáner recorre todas las regiones `rw-p` de menos de 64 MB y lee cuatro by
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos candidatos aparecen y en qué tres regiones?</summary>
 
-Cuatro: ejecutable, &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;libc&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; y dos en la pila.
+Cuatro: ejecutable, &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;libc&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; y dos en la pila.
 
 </details>
 ## Paso 4 — Reducir candidatos cambiando el valor

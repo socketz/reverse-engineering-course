@@ -97,7 +97,7 @@ Los `#include` han desaparecido: el compilador solo ve las declaraciones. Aparec
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el `.s` es mucho más grande que el fuente original?</summary>
 
-Porque incluye las directivas de depuración &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;.cfi_*&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; y porque el compilador genera código explícito para cada operación.
+Porque incluye las directivas de depuración &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;.cfi_*&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; y porque el compilador genera código explícito para cada operación.
 
 </details>
 
@@ -130,7 +130,7 @@ El objeto también contiene una tabla de relocaciones que dice qué hay que parc
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué significa que `printf` aparezca como `U` y no como `T`?</summary>
 
-Que está declarado pero no definido en este objeto; su dirección la pondrá el enlazador al unir &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;libc&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;.
+Que está declarado pero no definido en este objeto; su dirección la pondrá el enlazador al unir &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;libc&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt;.
 
 </details>
 

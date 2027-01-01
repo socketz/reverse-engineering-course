@@ -66,7 +66,7 @@ Eso es todo lo que se pierde: nombres de funciones y líneas. El código, las ca
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `atoi` sigue apareciendo en `nm -D calc_strip` aunque `nm` no vea ningún símbolo?</summary>
 
-Porque &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;.dynsym&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; se conserva: el cargador dinámico necesita resolver las funciones importadas.
+Porque &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;.dynsym&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; se conserva: el cargador dinámico necesita resolver las funciones importadas.
 
 </details>
 
@@ -127,7 +127,7 @@ En el listado, el prólogo de una función normal. En `gdb`, al parar en esa dir
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos registros confirman que `0x401170` es `main` al arrancar el programa?</summary>
 
-Los primeros dos argumentos de &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;main&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;: &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;argc&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; y &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;argv&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;.
+Los primeros dos argumentos de &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;main&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt;: &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;argc&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; y &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;argv&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt;.
 
 </details>
 
@@ -245,7 +245,7 @@ La conclusión del flujo es que el binario stripped se ha reconstruido por compl
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué se gana verificando con `ltrace` y con dos ejecuciones extra?</summary>
 
-Que en &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;0x40115a&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; hay &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;sub eax,edx&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; con el mismo patrón que la suma, y que &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;ltrace&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; muestra la resta.
+Que en &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;0x40115a&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; hay &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;sub eax,edx&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; con el mismo patrón que la suma, y que &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;ltrace&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; muestra la resta.
 
 </details>
 

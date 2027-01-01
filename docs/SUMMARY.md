@@ -122,6 +122,7 @@
   * [02 · IOCTL](12-kernel/02-ioctl-despachador.md)
   * [03 · Rootkits y detección](12-kernel/03-rootkits-deteccion.md)
   * [04 · eBPF](12-kernel/04-ebpf.md)
+  * [05 · Ejercicios del módulo 12](12-kernel/05-ejercicios.md)
 * [13 · Malware, patch diffing y arquitecturas alternativas](13-malware-diffing/index.md)
   * [04 · Ejecución simbólica](13-malware-diffing/04-automatizacion.md)
 * [T0 · Taller T0](taller-t0/index.md)

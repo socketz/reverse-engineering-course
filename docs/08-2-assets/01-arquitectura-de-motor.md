@@ -93,7 +93,7 @@ Ese orden exacto —magia, versión, dos cadenas, tamaño y tres enteros— es l
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué offset empieza la versión y cuántos bytes ocupa?</summary>
 
-En el offset &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;0x08&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;; ocupa 4 bytes.
+En el offset &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;0x08&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt;; ocupa 4 bytes.
 
 </details>
 ## Paso 3 — El índice de bloques
@@ -120,7 +120,7 @@ Esa es la estructura que se repite en casi todos los contenedores de assets: cab
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos bytes ocupa cada entrada del índice y por qué?</summary>
 
-10 bytes: dos enteros de 32 bits y un &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;flags&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; de 16.
+10 bytes: dos enteros de 32 bits y un &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;flags&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; de 16.
 
 </details>
 ## Paso 4 — El `.pak` y su pie
@@ -215,7 +215,7 @@ Esa honestidad sobre el laboratorio es parte del método: se aprende la forma co
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos partes del bundle son reales y qué parte está simplificada?</summary>
 
-Reales: la cabecera del bundle y el pie del &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;.pak&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;; simplificados: el índice y el cuerpo.
+Reales: la cabecera del bundle y el pie del &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;.pak&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt;; simplificados: el índice y el cuerpo.
 
 </details>
 ## Lo que acabas de aprender

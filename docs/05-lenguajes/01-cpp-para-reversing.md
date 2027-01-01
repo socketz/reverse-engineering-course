@@ -70,7 +70,7 @@ El mangling existe porque C++ permite sobrecargas: dos funciones con el mismo no
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué significa la `K` en `_ZNK5Perro6nombreEv`?</summary>
 
-Que el método es &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;const&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;.
+Que el método es &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;const&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt;.
 
 </details>
 
@@ -185,7 +185,7 @@ El `typeinfo` es lo que usa `dynamic_cast` para comprobar si un puntero apunta a
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué devuelve `typeid(*a).name()` y por qué no es simplemente `Perro`?</summary>
 
-El nombre mangleado de la clase, &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;5Perro&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;, con la longitud delante.
+El nombre mangleado de la clase, &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;5Perro&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt;, con la longitud delante.
 
 </details>
 
@@ -213,7 +213,7 @@ Ese es el criterio práctico: una vtable solo se puede eliminar si el compilador
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos argumentos recibe `operator delete(void*, unsigned long)` y por qué el segundo?</summary>
 
-El puntero y el tamaño del bloque; el segundo es el tamaño que se reservó, para que una implementación de &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;delete&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; con tamaño pueda liberar sin consultar metadatos.
+El puntero y el tamaño del bloque; el segundo es el tamaño que se reservó, para que una implementación de &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;delete&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; con tamaño pueda liberar sin consultar metadatos.
 
 </details>
 

@@ -72,7 +72,7 @@ Hay un tercer formato, menos común en iniciación: los CTF de **ataque y defens
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué es una flag y cómo se valida su formato?</summary>
 
-Una cadena con el formato &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;flag{...}&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;; se valida con una expresión regular antes de enviarla.
+Una cadena con el formato &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;flag{...}&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt;; se valida con una expresión regular antes de enviarla.
 
 </details>
 ## Paso 2 — Triaje automático del adjunto
