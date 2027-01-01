@@ -238,4 +238,4 @@ Lee [ARM: inmediatos y movimiento](../traducciones/rp2350-arm/cap-08.md), traduc
 - [05 · AAPCS64 en detalle](05-aapcs64.md) — **disponible**: estructuras, `x8` y extensión.
 - [06 · A32, Thumb y A64](06-a32-y-thumb.md) — **disponible**: ejecución condicional, `it` blocks y `bx lr`.
 - [07 · ARM en Android](07-android.md) — **disponible**: APK, `classes.dex`, `smali` y `.so` JNI.
-- [08 · Ejercicios](08-ejercicios.md) — en redacción.
+- [08 · Ejercicios](08-ejercicios.md) — **disponible**: cinco cálculos resueltos.

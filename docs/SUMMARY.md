@@ -36,7 +36,7 @@
   * [05 · ARM64](03-arm-aarch64/05-aapcs64.md)
   * [06 · ARM32, Thumb y la era anterior a AArch64](03-arm-aarch64/06-a32-y-thumb.md)
   * [07 · Android](03-arm-aarch64/07-android.md)
-  * [08 · Ejercicios](03-arm-aarch64/08-ejercicios.md)
+  * [08 · Ejercicios del módulo 03](03-arm-aarch64/08-ejercicios.md)
 * [04 · Internals de sistemas operativos: Windows y Linux](04-sistemas-operativos/index.md)
   * [01 · Procesos](04-sistemas-operativos/01-procesos.md)
   * [02 · Hilos](04-sistemas-operativos/02-hilos.md)

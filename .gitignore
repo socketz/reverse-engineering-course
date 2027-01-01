@@ -73,6 +73,7 @@ labs/calc/arm_frame
 labs/calc/arm_frame_canary
 labs/calc/arm_abi
 labs/calc/arm32
+labs/calc/arm_asm
 labs/calc/arm32_thumb
 labs/calc/arm32_o2
 labs/calc/conv32
