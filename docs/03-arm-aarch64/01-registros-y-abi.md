@@ -9,7 +9,7 @@ $ file calc_arm
 calc_arm: ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), statically linked
 ```
 
-El mismo `calc.c` compilado para ARM64 da el mismo resultado, pero el binario no se ejecuta directamente en un x86-64: hace falta un emulador que traduzca cada instrucción. Esta página monta ese entorno, lee el listado ARM64 y explica dónde van los argumentos, dónde vuelve el resultado y qué registros debe preservar una función.
+El mismo `calc.c` compilado para ARM64 da el mismo resultado, pero el binario no se ejecuta directamente en un x86-64: hace falta un emulador que traduzca cada instrucción ARM64 al conjunto de instrucciones del procesador anfitrión. Esta página monta ese entorno, lee el listado ARM64 y explica dónde van los argumentos, dónde vuelve el resultado y qué registros debe preservar una función.
 
 ## Qué vas a saber hacer
 
