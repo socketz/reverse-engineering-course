@@ -221,7 +221,7 @@ En Ghidra la base es la que fijes al importar; en x64dbg, la que veas en *Symbol
 - [03 · La pila y el desbordamiento](03-stack.md) — **disponible**: marco, canario y NX.
 - [04 · El montón y sus estructuras](04-heap.md) — **disponible**: chunks, tcache y corrupción.
 - [05 · PLT, GOT e IAT](05-elf.md) — **disponible**: secciones, relocaciones y enlace dinámico.
-- [06 · El formato PE](06-pe.md) — en redacción.
+- [06 · El formato PE](06-pe.md) — **disponible**: cabecera, secciones e IAT.
 - [07 · De fuente a ejecutable](07-compilacion.md) — en redacción.
 - [08 · Ejercicios](08-ejercicios.md) — en redacción.
 
