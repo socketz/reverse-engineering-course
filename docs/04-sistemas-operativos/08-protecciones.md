@@ -66,7 +66,7 @@ El número de bits que se aleatorizan importa: en x86-64 la pila usa unos 22 bit
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué la dirección de `main` no cambia entre las dos ejecuciones?</summary>
 
-Porque &amp;amp;lt;code&amp;amp;gt;calc&amp;amp;lt;/code&amp;amp;gt; no es PIE: su código se carga en una dirección fija y ASLR no lo mueve.
+Porque &amp;amp;amp;lt;code&amp;amp;amp;gt;calc&amp;amp;amp;lt;/code&amp;amp;amp;gt; no es PIE: su código se carga en una dirección fija y ASLR no lo mueve.
 
 </details>
 
@@ -120,7 +120,7 @@ Con NX, un shellcode en la pila provoca un fallo de segmento al saltar a él. Po
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué un shellcode en la pila falla con NX y uno en `.text` no?</summary>
 
-Porque la pila está marcada como no ejecutable; en &amp;amp;lt;code&amp;amp;gt;.text&amp;amp;lt;/code&amp;amp;gt; sí lo es, y ahí es donde vive el código legítimo que ROP reutiliza.
+Porque la pila está marcada como no ejecutable; en &amp;amp;amp;lt;code&amp;amp;amp;gt;.text&amp;amp;amp;lt;/code&amp;amp;amp;gt; sí lo es, y ahí es donde vive el código legítimo que ROP reutiliza.
 
 </details>
 

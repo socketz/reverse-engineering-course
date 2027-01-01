@@ -50,7 +50,7 @@ Ese cambio de modelo de ejecución tiene una consecuencia práctica inmediata: l
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué fichero están los nombres en un juego IL2CPP?</summary>
 
-En &amp;amp;lt;code&amp;amp;gt;global-metadata.dat&amp;amp;lt;/code&amp;amp;gt;.
+En &amp;amp;amp;lt;code&amp;amp;amp;gt;global-metadata.dat&amp;amp;amp;lt;/code&amp;amp;amp;gt;.
 
 </details>
 ## Paso 2 — La magia
@@ -194,7 +194,7 @@ Esa limitación se dice en voz alta: este módulo enseña a leer la cabecera y a
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué parte de IL2CPP se puede practicar en este contenedor y cuál no?</summary>
 
-Se puede practicar la lectura de cabecera y cadenas; no el volcado completo, porque no hay &amp;amp;lt;code&amp;amp;gt;libil2cpp.so&amp;amp;lt;/code&amp;amp;gt; real.
+Se puede practicar la lectura de cabecera y cadenas; no el volcado completo, porque no hay &amp;amp;amp;lt;code&amp;amp;amp;gt;libil2cpp.so&amp;amp;amp;lt;/code&amp;amp;amp;gt; real.
 
 </details>
 ## Lo que acabas de aprender

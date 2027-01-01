@@ -24,7 +24,7 @@ El curso se escribe por fases publicables: cada una deja el sitio coherente y ve
 | F8 | Módulos 06 y 07: herramientas y reversing guiado | 15 | En curso (06: 4 de 7; 07 completo) |
 | F9 | Módulos 03 y 05: ARM y lenguajes | 15 | Hecho (03 y 05 completos) |
 | F10 | Módulos 08.1, 08.2, 09, 10 | 23 | Hecho (08.1, 08.2, 09 y 10 completos: 23 páginas) |
-| F11 | Módulos 11.1–11.3, 12, 13 | 28 | En curso (11.1–11.3 completos; 12: 2 páginas) |
+| F11 | Módulos 11.1–11.3, 12, 13 | 28 | En curso (11.1–11.3 completos; 12: 3 páginas) |
 | F12 | Capstone, pistas, anexos, glosario, QA final | 15 | Pendiente |
 | F13 | Mejoras del repositorio (CI, enlaces, redirecciones, plantillas) | — | En curso |
 

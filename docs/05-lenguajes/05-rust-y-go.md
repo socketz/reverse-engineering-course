@@ -126,7 +126,7 @@ Go también incluye la ruta del paquete: si el módulo se llama `example.com/cal
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `Punto.Suma` no aparece en `go tool nm`?</summary>
 
-Porque el compilador la inlineó en &amp;amp;lt;code&amp;amp;gt;main&amp;amp;lt;/code&amp;amp;gt;; no hay símbolo propio.
+Porque el compilador la inlineó en &amp;amp;amp;lt;code&amp;amp;amp;gt;main&amp;amp;amp;lt;/code&amp;amp;amp;gt;; no hay símbolo propio.
 
 </details>
 
@@ -192,7 +192,7 @@ Después viene el prólogo normal (`PUSHQ BP`, `MOVQ SP, BP`, `SUBQ $0x48, SP`).
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué hace `CMPQ SP, 0x10(R14)` y por qué solo aparece en Go?</summary>
 
-Compara la pila actual con el límite de la goroutine y salta a &amp;amp;lt;code&amp;amp;gt;runtime.morestack&amp;amp;lt;/code&amp;amp;gt; si no hay sitio; solo existe en Go porque sus pilas crecen.
+Compara la pila actual con el límite de la goroutine y salta a &amp;amp;amp;lt;code&amp;amp;amp;gt;runtime.morestack&amp;amp;amp;lt;/code&amp;amp;amp;gt; si no hay sitio; solo existe en Go porque sus pilas crecen.
 
 </details>
 
@@ -231,7 +231,7 @@ Para el revés, un binario de Rust compilado en release pierde las comprobacione
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué información de Rust sobrevive a un `strip`?</summary>
 
-Las cadenas de pánico y los nombres de fichero fuente en &amp;amp;lt;code&amp;amp;gt;.rodata&amp;amp;lt;/code&amp;amp;gt;; los símbolos y el DWARF desaparecen.
+Las cadenas de pánico y los nombres de fichero fuente en &amp;amp;amp;lt;code&amp;amp;amp;gt;.rodata&amp;amp;amp;lt;/code&amp;amp;amp;gt;; los símbolos y el DWARF desaparecen.
 
 </details>
 

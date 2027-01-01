@@ -153,7 +153,7 @@ Ese `(deleted)` es la marca que pone el kernel en el enlace de `/proc/<pid>/exe`
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos reglas saltan y por qué están relacionadas?</summary>
 
-R1 y R3; el fichero borrado hace que la ruta lleve &amp;amp;lt;code&amp;amp;gt;(deleted)&amp;amp;lt;/code&amp;amp;gt; y que no se pueda calcular el hash.
+R1 y R3; el fichero borrado hace que la ruta lleve &amp;amp;amp;lt;code&amp;amp;amp;gt;(deleted)&amp;amp;amp;lt;/code&amp;amp;amp;gt; y que no se pueda calcular el hash.
 
 </details>
 ## Paso 5 — Falsos positivos

@@ -121,7 +121,7 @@ Esa diferencia de importaciones, que se ve con `objdump -p`, es la primera pista
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cómo se distingue un `.sys` de un `.exe` por sus importaciones?</summary>
 
-El <code>.sys</code> importa <code>ntoskrnl.exe</code>; el <code>.exe</code> importa <code>KERNEL32.dll</code> y <code>msvcrt.dll</code>.
+El &lt;code&gt;.sys&lt;/code&gt; importa &lt;code&gt;ntoskrnl.exe&lt;/code&gt;; el &lt;code&gt;.exe&lt;/code&gt; importa &lt;code&gt;KERNEL32.dll&lt;/code&gt; y &lt;code&gt;msvcrt.dll&lt;/code&gt;.
 
 </details>
 
@@ -227,7 +227,7 @@ En el código de esta página la comprobación de longitud está; el análogo de
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos protecciones añadiría a este despachador para convertirlo en un driver real?</summary>
 
-Validar el tamaño con <code>ProbeForRead</code>/<code>ProbeForWrite</code> y restringir el acceso al dispositivo.
+Validar el tamaño con &lt;code&gt;ProbeForRead&lt;/code&gt;/&lt;code&gt;ProbeForWrite&lt;/code&gt; y restringir el acceso al dispositivo.
 
 </details>
 

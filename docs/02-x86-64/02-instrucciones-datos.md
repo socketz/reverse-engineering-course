@@ -153,7 +153,7 @@ $2 = (int *) 0x40406c <arr+12>
 <details class="checkpoint">
 <summary>Checkpoint: Si `arr` fuera de `long`, ¿qué escala aparecería en la instrucción: 4 u 8?</summary>
 
-Aparecería 8, porque cada &amp;amp;lt;code&amp;amp;gt;long&amp;amp;lt;/code&amp;amp;gt; ocupa 8 bytes y la escala es el tamaño del elemento.
+Aparecería 8, porque cada &amp;amp;amp;lt;code&amp;amp;amp;gt;long&amp;amp;amp;lt;/code&amp;amp;amp;gt; ocupa 8 bytes y la escala es el tamaño del elemento.
 
 </details>
 
@@ -192,7 +192,7 @@ La ventaja de `lea` es que no modifica los flags. Un `imul` sí los tocaría, y 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `lea rdx,[rax*4]` es equivalente a multiplicar por cuatro y no a leer `arr[rax]`?</summary>
 
-Porque &amp;amp;lt;code&amp;amp;gt;lea&amp;amp;lt;/code&amp;amp;gt; solo calcula; para leer &amp;amp;lt;code&amp;amp;gt;arr[rax]&amp;amp;lt;/code&amp;amp;gt; haría falta &amp;amp;lt;code&amp;amp;gt;mov&amp;amp;lt;/code&amp;amp;gt; con corchetes.
+Porque &amp;amp;amp;lt;code&amp;amp;amp;gt;lea&amp;amp;amp;lt;/code&amp;amp;amp;gt; solo calcula; para leer &amp;amp;amp;lt;code&amp;amp;amp;gt;arr[rax]&amp;amp;amp;lt;/code&amp;amp;amp;gt; haría falta &amp;amp;amp;lt;code&amp;amp;amp;gt;mov&amp;amp;amp;lt;/code&amp;amp;amp;gt; con corchetes.
 
 </details>
 
@@ -257,7 +257,7 @@ Han desaparecido el prólogo, el epílogo y los derrames a la pila: dos instrucc
 <details class="checkpoint">
 <summary>Checkpoint: En el binario optimizado, ¿dónde está el valor de retorno de `por_indice`?</summary>
 
-En &amp;amp;lt;code&amp;amp;gt;eax&amp;amp;lt;/code&amp;amp;gt;, que es donde el ABI espera el valor de retorno de una función que devuelve &amp;amp;lt;code&amp;amp;gt;int&amp;amp;lt;/code&amp;amp;gt;.
+En &amp;amp;amp;lt;code&amp;amp;amp;gt;eax&amp;amp;amp;lt;/code&amp;amp;amp;gt;, que es donde el ABI espera el valor de retorno de una función que devuelve &amp;amp;amp;lt;code&amp;amp;amp;gt;int&amp;amp;amp;lt;/code&amp;amp;amp;gt;.
 
 </details>
 

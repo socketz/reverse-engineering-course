@@ -197,7 +197,7 @@ Esa lista de pendientes es también la lista de prácticas para quien tenga una 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué tres cosas de Windows quedan pendientes sin VM?</summary>
 
-Authenticode, &amp;amp;lt;code&amp;amp;gt;SeDebugPrivilege&amp;amp;lt;/code&amp;amp;gt; y &amp;amp;lt;code&amp;amp;gt;SetProcessMitigationPolicy&amp;amp;lt;/code&amp;amp;gt;.
+Authenticode, &amp;amp;amp;lt;code&amp;amp;amp;gt;SeDebugPrivilege&amp;amp;amp;lt;/code&amp;amp;amp;gt; y &amp;amp;amp;lt;code&amp;amp;amp;gt;SetProcessMitigationPolicy&amp;amp;amp;lt;/code&amp;amp;amp;gt;.
 
 </details>
 ## Lo que acabas de aprender

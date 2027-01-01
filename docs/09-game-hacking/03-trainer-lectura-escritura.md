@@ -91,7 +91,7 @@ Ese `sscanf` con `%lx-%lx` lee las direcciones en hexadecimal, que es exactament
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos condiciones debe cumplir una línea de `maps` para ser elegida?</summary>
 
-Que contenga &amp;amp;lt;code&amp;amp;gt;objetivo&amp;amp;lt;/code&amp;amp;gt; y tenga permisos &amp;amp;lt;code&amp;amp;gt;rw-p&amp;amp;lt;/code&amp;amp;gt;.
+Que contenga &amp;amp;amp;lt;code&amp;amp;amp;gt;objetivo&amp;amp;amp;lt;/code&amp;amp;amp;gt; y tenga permisos &amp;amp;amp;lt;code&amp;amp;amp;gt;rw-p&amp;amp;amp;lt;/code&amp;amp;amp;gt;.
 
 </details>
 ## Paso 3 — El barrido
@@ -132,7 +132,7 @@ Ese `pread` devuelve el número de bytes leídos; si no es exactamente `n`, el b
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué se busca de 4 en 4 y no byte a byte?</summary>
 
-Porque un &amp;amp;lt;code&amp;amp;gt;int&amp;amp;lt;/code&amp;amp;gt; está alineado a 4 y buscar en offsets no alineados da falsos positivos.
+Porque un &amp;amp;amp;lt;code&amp;amp;amp;gt;int&amp;amp;amp;lt;/code&amp;amp;amp;gt; está alineado a 4 y buscar en offsets no alineados da falsos positivos.
 
 </details>
 ## Paso 4 — La escritura
@@ -162,7 +162,7 @@ Ese `pwrite` es la única operación de escritura que realiza todo el trainer a 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué valor se escribe y cómo se comprueba que ha funcionado?</summary>
 
-Se escribe 999; se comprueba leyendo la línea siguiente del hijo (&amp;amp;lt;code&amp;amp;gt;salud=999&amp;amp;lt;/code&amp;amp;gt;).
+Se escribe 999; se comprueba leyendo la línea siguiente del hijo (&amp;amp;amp;lt;code&amp;amp;amp;gt;salud=999&amp;amp;amp;lt;/code&amp;amp;amp;gt;).
 
 </details>
 ## Paso 5 — Por qué esa escritura es detectable
@@ -190,7 +190,7 @@ Otras señales son el patrón de escritura (un proceso externo escribiendo en la
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuál es la señal más barata de que la salud ha sido manipulada?</summary>
 
-Un valor fuera de rango (999 &amp;amp;amp;gt; 100).
+Un valor fuera de rango (999 &amp;amp;amp;amp;gt; 100).
 
 </details>
 ## Paso 6 — La defensa correspondiente

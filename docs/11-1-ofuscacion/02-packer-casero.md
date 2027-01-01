@@ -187,7 +187,7 @@ Ese `grep` sobre `objdump -d` es la forma rápida de encontrar la clave; tambié
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué instrucción está la clave XOR y por qué es un punto débil?</summary>
 
-En &amp;amp;lt;code&amp;amp;gt;0x110d&amp;amp;lt;/code&amp;amp;gt; (&amp;amp;lt;code&amp;amp;gt;xor $0x5a,%eax&amp;amp;lt;/code&amp;amp;gt;); la clave está en claro en el código.
+En &amp;amp;amp;lt;code&amp;amp;amp;gt;0x110d&amp;amp;amp;lt;/code&amp;amp;amp;gt; (&amp;amp;amp;lt;code&amp;amp;amp;gt;xor $0x5a,%eax&amp;amp;amp;lt;/code&amp;amp;amp;gt;); la clave está en claro en el código.
 
 </details>
 ## Paso 6 — Por qué el stub es lo analizable

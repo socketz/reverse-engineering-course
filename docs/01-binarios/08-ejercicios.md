@@ -133,7 +133,7 @@ Ese detalle importa porque dos regiones pueden compartir prefijo y no ser la mis
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué región cae una dirección `0x401234`?</summary>
 
-En &amp;amp;lt;code&amp;amp;gt;.text&amp;amp;lt;/code&amp;amp;gt;, la región &amp;amp;lt;code&amp;amp;gt;r-xp&amp;amp;lt;/code&amp;amp;gt; que empieza en &amp;amp;lt;code&amp;amp;gt;0x401000&amp;amp;lt;/code&amp;amp;gt;.
+En &amp;amp;amp;lt;code&amp;amp;amp;gt;.text&amp;amp;amp;lt;/code&amp;amp;amp;gt;, la región &amp;amp;amp;lt;code&amp;amp;amp;gt;r-xp&amp;amp;amp;lt;/code&amp;amp;amp;gt; que empieza en &amp;amp;amp;lt;code&amp;amp;amp;gt;0x401000&amp;amp;amp;lt;/code&amp;amp;amp;gt;.
 
 </details>
 
