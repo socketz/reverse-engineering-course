@@ -10,7 +10,7 @@ La criptografía en reversing casi nunca se rompe: se **reconoce**. El algoritmo
 - [02 · Constantes y firmas](02-constantes-y-firmas.md) — **disponible**: S-box, IV y cabeceras.
 - [03 · Claves embebidas y modos](03-claves-embebidas-y-modos.md) — **disponible**: ECB, CBC, IV fijo y clave embebida.
 - [04 · Cripto en malware y protección](04-cripto-en-malware-y-proteccion.md) — **disponible**: cadenas cifradas y clave derivada.
-- 05 · Ejercicios — en redacción.
+- [05 · Ejercicios](05-ejercicios.md) — **disponible**: cinco cuentas sobre criptografía.
 
 ## Objetivos
 
