@@ -13,7 +13,7 @@
   * [01 · El mapa de memoria de un proceso](01-binarios/01-memoria.md)
   * [02 · Tipos, alineación y endianness](01-binarios/02-tipos-y-endianness.md)
   * [03 · La pila y el desbordamiento controlado](01-binarios/03-stack.md)
-  * [04 · El montón y sus estructuras](01-binarios/04-heap.md)
+  * [04 · El montón](01-binarios/04-heap.md)
   * [05 · PLT, GOT e IAT](01-binarios/05-elf.md)
   * [06 · El formato PE](01-binarios/06-pe.md)
   * [07 · De fuente a ejecutable](01-binarios/07-compilacion.md)

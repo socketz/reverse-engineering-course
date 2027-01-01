@@ -31,6 +31,7 @@ Todos los ficheros del laboratorio están en el sitio, uno a uno:
 - [check.sh](../assets/codigo/check.sh) — comprueba las salidas del laboratorio
 - [maps.c](../assets/codigo/maps.c) — imprime su propio mapa de memoria
 - [stack.c](../assets/codigo/stack.c) — desbordamiento controlado
+- [heap.c](../assets/codigo/heap.c) y [heap_overflow.c](../assets/codigo/heap_overflow.c) — chunks y corrupción
 
 Si prefieres el repositorio completo: https://github.com/socketz/reverse-engineering-course (carpeta `labs/`).
 
