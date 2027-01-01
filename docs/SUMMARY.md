@@ -31,7 +31,7 @@
 * [03 · Arquitectura ARM/AArch64 básica](03-arm-aarch64/index.md)
 * [04 · Internals de sistemas operativos: Windows y Linux](04-sistemas-operativos/index.md)
   * [01 · Procesos](04-sistemas-operativos/01-procesos.md)
-  * [02 · Hilos y sincronizacion](04-sistemas-operativos/02-hilos.md)
+  * [02 · Hilos](04-sistemas-operativos/02-hilos.md)
   * [03 · Memoria virtual](04-sistemas-operativos/03-memoria-virtual.md)
   * [04 · Llamadas al sistema](04-sistemas-operativos/04-syscalls.md)
   * [05 · Espacio de usuario y kernel](04-sistemas-operativos/05-user-vs-kernel.md)

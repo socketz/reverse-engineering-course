@@ -48,6 +48,8 @@ labs/calc/heap_overflow
 labs/calc/proc
 labs/calc/exec
 labs/calc/zombie
+labs/calc/threads
+labs/calc/threads_tsan
 labs/calc/conv32
 labs/calc/conv_win.exe
 labs/calc/conv_this.exe
