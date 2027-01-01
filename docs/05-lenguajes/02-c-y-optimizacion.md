@@ -133,7 +133,7 @@ Al leer código optimizado, ese `imul` con una constante «rara» seguido de `sh
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el compilador puede sustituir `x / 10` por una multiplicación?</summary>
 
-Porque el resultado de &amp;amp;amp;lt;code&amp;amp;amp;gt;x/10&amp;amp;amp;lt;/code&amp;amp;amp;gt; es exactamente el de &amp;amp;amp;lt;code&amp;amp;amp;gt;(x * 0xcccccccd) &amp;amp;amp;amp;gt;&amp;amp;amp;amp;gt; 35&amp;amp;amp;lt;/code&amp;amp;amp;gt; para todo &amp;amp;amp;lt;code&amp;amp;amp;gt;x&amp;amp;amp;lt;/code&amp;amp;amp;gt; de 32 bits sin signo.
+Porque el resultado de &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;x/10&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; es exactamente el de &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;(x * 0xcccccccd) &amp;amp;amp;amp;amp;gt;&amp;amp;amp;amp;amp;gt; 35&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; para todo &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;x&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; de 32 bits sin signo.
 
 </details>
 
@@ -175,7 +175,7 @@ Ese es el *inlining*: el cuerpo de la función se copia en el llamador y, si nad
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el optimizador puede eliminar `doble` pero no `mul3`?</summary>
 
-Porque &amp;amp;amp;lt;code&amp;amp;amp;gt;doble&amp;amp;amp;lt;/code&amp;amp;amp;gt; es &amp;amp;amp;lt;code&amp;amp;amp;gt;static&amp;amp;amp;lt;/code&amp;amp;amp;gt; y solo se llama desde &amp;amp;amp;lt;code&amp;amp;amp;gt;encadena&amp;amp;amp;lt;/code&amp;amp;amp;gt;, así que el compilador puede copiarla y borrarla; &amp;amp;amp;lt;code&amp;amp;amp;gt;mul3&amp;amp;amp;lt;/code&amp;amp;amp;gt; no es &amp;amp;amp;lt;code&amp;amp;amp;gt;static&amp;amp;amp;lt;/code&amp;amp;amp;gt; y su símbolo es visible para otros objetos.
+Porque &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;doble&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; es &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;static&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; y solo se llama desde &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;encadena&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;, así que el compilador puede copiarla y borrarla; &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;mul3&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; no es &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;static&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; y su símbolo es visible para otros objetos.
 
 </details>
 
@@ -270,7 +270,7 @@ objdump -d -M intel c_opt | sed -n '/<_start>:/,/hlt/p'
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dirección pasa `_start` a `__libc_start_main` en `rdi`?</summary>
 
-La dirección de &amp;amp;amp;lt;code&amp;amp;amp;gt;main&amp;amp;amp;lt;/code&amp;amp;amp;gt;, que en este binario es &amp;amp;amp;lt;code&amp;amp;amp;gt;0x4011d1&amp;amp;amp;lt;/code&amp;amp;amp;gt;.
+La dirección de &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;main&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;, que en este binario es &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;0x4011d1&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;.
 
 </details>
 

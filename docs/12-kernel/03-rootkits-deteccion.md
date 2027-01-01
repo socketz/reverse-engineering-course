@@ -57,7 +57,7 @@ Esa lista es la vista oficial y, como toda vista oficial, es también la que un 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué significa que la dirección aparezca a cero y qué control lo decide?</summary>
 
-Que el kernel oculta las direcciones; lo decide <code>kptr_restrict</code>.
+Que el kernel oculta las direcciones; lo decide &lt;code&gt;kptr_restrict&lt;/code&gt;.
 
 </details>
 
@@ -88,7 +88,7 @@ Esa segunda vista la llena `sysfs` a partir de los objetos que el kernel crea al
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué se filtran los directorios de `/sys/module` por la presencia de `sections`?</summary>
 
-Porque <code>sections</code> solo existe mientras el módulo está cargado.
+Porque &lt;code&gt;sections&lt;/code&gt; solo existe mientras el módulo está cargado.
 
 </details>
 
@@ -118,7 +118,7 @@ Ese es el método de trabajo real: no buscar el rootkit por su nombre, sino busc
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué significa `ocultos: 1` y por qué delata a un rootkit?</summary>
 
-Que un módulo está en <code>/sys</code> y no en <code>/proc</code>: la lista que debería mostrarlo ha sido manipulada.
+Que un módulo está en &lt;code&gt;/sys&lt;/code&gt; y no en &lt;code&gt;/proc&lt;/code&gt;: la lista que debería mostrarlo ha sido manipulada.
 
 </details>
 
@@ -152,7 +152,7 @@ Ese `fantasma` sirve para descartar falsos positivos y para no confundir una car
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué significa `fantasma` y por qué no es la firma de un rootkit?</summary>
 
-Un módulo en <code>/proc</code> sin directorio en <code>/sys</code>; puede ser una carrera o una manipulación de <code>sysfs</code>, no la firma clásica.
+Un módulo en &lt;code&gt;/proc&lt;/code&gt; sin directorio en &lt;code&gt;/sys&lt;/code&gt;; puede ser una carrera o una manipulación de &lt;code&gt;sysfs&lt;/code&gt;, no la firma clásica.
 
 </details>
 

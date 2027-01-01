@@ -73,7 +73,7 @@ En un APK real esa lista es mucho más larga: `classes2.dex`, `classes3.dex`, `r
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `AndroidManifest.xml` no se lee con `cat`?</summary>
 
-Porque es XML compilado (AXML) y los bytes no son texto; hay que decodificarlo con &amp;amp;amp;lt;code&amp;amp;amp;gt;aapt2&amp;amp;amp;lt;/code&amp;amp;amp;gt; o &amp;amp;amp;lt;code&amp;amp;amp;gt;apktool&amp;amp;amp;lt;/code&amp;amp;amp;gt;.
+Porque es XML compilado (AXML) y los bytes no son texto; hay que decodificarlo con &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;aapt2&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; o &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;apktool&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;.
 
 </details>
 ## Paso 2 — Identidad y manifiesto con `aapt2`
@@ -136,7 +136,7 @@ Para el análisis, ahí se buscan los permisos, los servicios y receptores expor
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué son los números entre paréntesis en los atributos del manifiesto?</summary>
 
-Los identificadores de recurso de Android (ID del atributo en &amp;amp;amp;lt;code&amp;amp;amp;gt;android.R.attr&amp;amp;amp;lt;/code&amp;amp;amp;gt;).
+Los identificadores de recurso de Android (ID del atributo en &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;android.R.attr&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;).
 
 </details>
 ## Paso 4 — `apktool`: el APK desmontado
@@ -211,7 +211,7 @@ Ese `-d` es importante: sin él, `dexdump` muestra solo la estructura de las cla
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos métodos tiene la clase `calc.Suma` y cuáles son?</summary>
 
-Cuatro: &amp;amp;amp;lt;code&amp;amp;amp;gt;&amp;amp;amp;amp;lt;clinit&amp;amp;amp;amp;gt;&amp;amp;amp;lt;/code&amp;amp;amp;gt;, &amp;amp;amp;lt;code&amp;amp;amp;gt;main&amp;amp;amp;lt;/code&amp;amp;amp;gt;, &amp;amp;amp;lt;code&amp;amp;amp;gt;suma&amp;amp;amp;lt;/code&amp;amp;amp;gt; y &amp;amp;amp;lt;code&amp;amp;amp;gt;sumaNativo&amp;amp;amp;lt;/code&amp;amp;amp;gt;.
+Cuatro: &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;&amp;amp;amp;amp;amp;lt;clinit&amp;amp;amp;amp;amp;gt;&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;, &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;main&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;, &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;suma&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; y &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;sumaNativo&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;.
 
 </details>
 ## Paso 6 — El nativo

@@ -146,3 +146,4 @@ labs/kernel/.*.cmd
 labs/kernel/.tmp_versions
 labs/kernel/ioctl_demo
 labs/kernel/ioctl_demo.exe
+labs/kernel/bpf_demo.o

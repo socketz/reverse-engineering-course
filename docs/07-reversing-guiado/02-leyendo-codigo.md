@@ -94,7 +94,7 @@ Fíjese en que el 9 viene de `sizeof objetivo`, que es la tabla de 9 bytes. El c
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos caracteres debe tener la clave y de dónde sale ese número?</summary>
 
-Nueve caracteres; sale de &amp;amp;amp;lt;code&amp;amp;amp;gt;sizeof objetivo&amp;amp;amp;lt;/code&amp;amp;amp;gt;, la tabla de 9 bytes.
+Nueve caracteres; sale de &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;sizeof objetivo&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;, la tabla de 9 bytes.
 
 </details>
 
@@ -166,7 +166,7 @@ Esa es toda la comprobación: no hay una segunda condición ni un hash. Con la t
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué dirección está la tabla y cuántos bytes tiene?</summary>
 
-En &amp;amp;amp;lt;code&amp;amp;amp;gt;0x402008&amp;amp;amp;lt;/code&amp;amp;amp;gt;, nueve bytes.
+En &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;0x402008&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;, nueve bytes.
 
 </details>
 
@@ -203,7 +203,7 @@ Ese tipo de inversión es la razón de que los retos pidan «leer el código»: 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el acumulador se actualiza con `objetivo[i]` y no con el carácter calculado?</summary>
 
-Porque el acumulador después de cada vuelta es exactamente &amp;amp;amp;lt;code&amp;amp;amp;gt;objetivo[i]&amp;amp;amp;lt;/code&amp;amp;amp;gt;, que es lo que la siguiente vuelta necesita.
+Porque el acumulador después de cada vuelta es exactamente &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;objetivo[i]&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;, que es lo que la siguiente vuelta necesita.
 
 </details>
 
@@ -251,7 +251,7 @@ El `je` de `main` en `0x401217` salta a «Incorrecto» cuando `valida` devuelve 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué instrucción de `main` se parchea y qué byte cambia?</summary>
 
-El &amp;amp;amp;lt;code&amp;amp;amp;gt;je&amp;amp;amp;lt;/code&amp;amp;amp;gt; de &amp;amp;amp;lt;code&amp;amp;amp;gt;0x401217&amp;amp;amp;lt;/code&amp;amp;amp;gt;; &amp;amp;amp;lt;code&amp;amp;amp;gt;74 11&amp;amp;amp;lt;/code&amp;amp;amp;gt; se convierte en &amp;amp;amp;lt;code&amp;amp;amp;gt;90 90&amp;amp;amp;lt;/code&amp;amp;amp;gt;.
+El &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;je&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; de &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;0x401217&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;; &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;74 11&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; se convierte en &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;90 90&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;.
 
 </details>
 

@@ -78,7 +78,7 @@ Ese mismo truco del enlace se usa para verificar la integridad de un binario en 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el hash de `/proc/<pid>/exe` coincide con el del fichero?</summary>
 
-Porque &amp;amp;amp;lt;code&amp;amp;amp;gt;/proc/&amp;amp;amp;amp;lt;pid&amp;amp;amp;amp;gt;/exe&amp;amp;amp;lt;/code&amp;amp;amp;gt; apunta al fichero real.
+Porque &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;/proc/&amp;amp;amp;amp;amp;lt;pid&amp;amp;amp;amp;amp;gt;/exe&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; apunta al fichero real.
 
 </details>
 ## Paso 3 — El binario borrado

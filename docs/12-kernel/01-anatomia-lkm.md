@@ -103,7 +103,7 @@ vermagic:       6.12.107+deb13-amd64 SMP preempt mod_unload modversions
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué comprueba el kernel con `vermagic` y qué pasa si no coincide?</summary>
 
-Compara la cadena de versión del kernel; si no coincide, rechaza la carga con un error de &amp;lt;em&amp;gt;version magic&amp;lt;/em&amp;gt;.
+Compara la cadena de versión del kernel; si no coincide, rechaza la carga con un error de &amp;amp;lt;em&amp;amp;gt;version magic&amp;amp;lt;/em&amp;amp;gt;.
 
 </details>
 
@@ -168,7 +168,7 @@ Ese alias es la razón por la que en un módulo real sin símbolos se busca `ini
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué hace `module_init` con el nombre de la función?</summary>
 
-Crea un alias con el nombre &amp;lt;code&amp;gt;init_module&amp;lt;/code&amp;gt; que es el que el kernel busca al cargar.
+Crea un alias con el nombre &amp;amp;lt;code&amp;amp;gt;init_module&amp;amp;lt;/code&amp;amp;gt; que es el que el kernel busca al cargar.
 
 </details>
 
@@ -208,7 +208,7 @@ El bucle es `cmp` contra `veces`, `jle` para salir del bucle, `inc %ebx` y `jmp`
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué es `R_X86_64_PLT32 _printk-0x4` y cuándo se rellena?</summary>
 
-Es una relocación de llamada relativa a &amp;lt;code&amp;gt;_printk&amp;lt;/code&amp;gt;; se rellena cuando el kernel enlaza el módulo.
+Es una relocación de llamada relativa a &amp;amp;lt;code&amp;amp;gt;_printk&amp;amp;lt;/code&amp;amp;gt;; se rellena cuando el kernel enlaza el módulo.
 
 </details>
 
@@ -238,7 +238,7 @@ En la VM: `dmesg` muestra tres líneas `hola desde el kernel: ronda 1`, `ronda 2
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos cosas impiden cargar el módulo en este contenedor?</summary>
 
-La falta de &amp;lt;code&amp;gt;CAP_SYS_MODULE&amp;lt;/code&amp;gt; y un &amp;lt;code&amp;gt;vermagic&amp;lt;/code&amp;gt; que no coincide con el kernel en ejecución.
+La falta de &amp;amp;lt;code&amp;amp;gt;CAP_SYS_MODULE&amp;amp;lt;/code&amp;amp;gt; y un &amp;amp;lt;code&amp;amp;gt;vermagic&amp;amp;lt;/code&amp;amp;gt; que no coincide con el kernel en ejecución.
 
 </details>
 

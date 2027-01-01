@@ -130,7 +130,7 @@ La convención de llamada de 32 bits (AAPCS32) es la de AArch64 recortada: los c
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `factorial` guarda `lr` y `suma` no?</summary>
 
-Porque llama a &amp;amp;amp;lt;code&amp;amp;amp;gt;factorial&amp;amp;amp;lt;/code&amp;amp;amp;gt; con &amp;amp;amp;lt;code&amp;amp;amp;gt;bl&amp;amp;amp;lt;/code&amp;amp;amp;gt;, que sobrescribe &amp;amp;amp;lt;code&amp;amp;amp;gt;lr&amp;amp;amp;lt;/code&amp;amp;amp;gt;; &amp;amp;amp;lt;code&amp;amp;amp;gt;suma&amp;amp;amp;lt;/code&amp;amp;amp;gt; no llama a nadie.
+Porque llama a &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;factorial&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; con &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;bl&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;, que sobrescribe &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;lr&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;; &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;suma&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; no llama a nadie.
 
 </details>
 
@@ -218,7 +218,7 @@ En Android esa convivencia se ve en la práctica: los APK con librerías nativas
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cómo se reconoce un listado A64 frente a uno ARM32 de un vistazo?</summary>
 
-Por los nombres: &amp;amp;amp;lt;code&amp;amp;amp;gt;movge&amp;amp;amp;lt;/code&amp;amp;amp;gt;/&amp;amp;amp;lt;code&amp;amp;amp;gt;push {r4, lr}&amp;amp;amp;lt;/code&amp;amp;amp;gt;/&amp;amp;amp;lt;code&amp;amp;amp;gt;bx lr&amp;amp;amp;lt;/code&amp;amp;amp;gt; son 32 bits ARM; &amp;amp;amp;lt;code&amp;amp;amp;gt;ret&amp;amp;amp;lt;/code&amp;amp;amp;gt;, &amp;amp;amp;lt;code&amp;amp;amp;gt;x0&amp;amp;amp;lt;/code&amp;amp;amp;gt; y &amp;amp;amp;lt;code&amp;amp;amp;gt;csel&amp;amp;amp;lt;/code&amp;amp;amp;gt; son A64.
+Por los nombres: &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;movge&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;/&amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;push {r4, lr}&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;/&amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;bx lr&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; son 32 bits ARM; &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;ret&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;, &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;x0&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; y &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;csel&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; son A64.
 
 </details>
 

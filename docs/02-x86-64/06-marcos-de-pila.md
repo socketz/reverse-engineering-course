@@ -65,7 +65,7 @@ No hay `sub rsp`. La función es **hoja** (no llama a nadie) y usa la red zone: 
 <details class="checkpoint">
 <summary>Checkpoint: Si la función llamara a `printf`, ¿podría seguir usando la red zone?</summary>
 
-No: la llamada empujaría la dirección de retorno sobre esos bytes y los destruiría. Tendría que reservar con &amp;amp;amp;lt;code&amp;amp;amp;gt;sub rsp&amp;amp;amp;lt;/code&amp;amp;amp;gt;.
+No: la llamada empujaría la dirección de retorno sobre esos bytes y los destruiría. Tendría que reservar con &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;sub rsp&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;.
 
 </details>
 
@@ -95,7 +95,7 @@ Fíjate en el orden: `rdi` acaba en `[rbp-0x28]`, `rsi` en `[rbp-0x30]`, y así 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `[rbp-0x8]` es la primera local y no `[rbp-0x4]`?</summary>
 
-Porque cada local es un &amp;amp;amp;lt;code&amp;amp;amp;gt;long&amp;amp;amp;lt;/code&amp;amp;amp;gt; de 8 bytes; las locales se empaquetan desde &amp;amp;amp;lt;code&amp;amp;amp;gt;rbp-0x8&amp;amp;amp;lt;/code&amp;amp;amp;gt; hacia abajo en bloques de 8.
+Porque cada local es un &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;long&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; de 8 bytes; las locales se empaquetan desde &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;rbp-0x8&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; hacia abajo en bloques de 8.
 
 </details>
 
@@ -152,7 +152,7 @@ El breakpoint cae en la primera instrucción, antes del prólogo, así que `rbp`
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué la dirección de vuelta está en `[rbp+8]` y no en `[rbp+16]`?</summary>
 
-Porque el &amp;amp;amp;lt;code&amp;amp;amp;gt;call&amp;amp;amp;lt;/code&amp;amp;amp;gt; empuja la dirección de retorno justo después del &amp;amp;amp;lt;code&amp;amp;amp;gt;rbp&amp;amp;amp;lt;/code&amp;amp;amp;gt; guardado, y cada hueco es de 8 bytes.
+Porque el &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;call&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; empuja la dirección de retorno justo después del &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;rbp&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; guardado, y cada hueco es de 8 bytes.
 
 </details>
 
@@ -229,7 +229,7 @@ rbp ->  |  rbp anterior    |  [rbp]
 <details class="checkpoint">
 <summary>Checkpoint: En el volcado, ¿qué dirección ocupa el octavo argumento y por qué está por encima de la de retorno?</summary>
 
-En &amp;amp;amp;lt;code&amp;amp;amp;gt;[rbp+0x30]&amp;amp;amp;lt;/code&amp;amp;amp;gt;: los argumentos más allá del sexto se pasan en la pila del llamador, por encima de la dirección de retorno.
+En &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;[rbp+0x30]&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;: los argumentos más allá del sexto se pasan en la pila del llamador, por encima de la dirección de retorno.
 
 </details>
 
