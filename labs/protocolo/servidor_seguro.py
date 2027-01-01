@@ -40,4 +40,5 @@ def arrancar():
             c.sendall(trama(2, b"ok:" + payload))
     c.close()
 
-arrancar()
+if __name__ == "__main__":
+    arrancar()

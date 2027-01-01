@@ -116,6 +116,7 @@
   * [03 · Capas de red, predicción y reconciliación](11-3-protocolos/03-capas-y-netcode.md)
   * [04 · Validación en servidor](11-3-protocolos/04-validacion-servidor.md)
   * [05 · Canal encubierto por tiempo](11-3-protocolos/05-canal-encubierto.md)
+  * [05 · Ejercicios del módulo 11.3](11-3-protocolos/05-ejercicios.md)
 * [12 · Avanzado: kernel en Windows y Linux](12-kernel/index.md)
 * [13 · Malware, patch diffing y arquitecturas alternativas](13-malware-diffing/index.md)
   * [04 · Ejecución simbólica](13-malware-diffing/04-automatizacion.md)
