@@ -160,7 +160,7 @@ Es el mismo mecanismo que las relocaciones del `.ko` de 12/01: el código no con
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué instrucción toca la relocación y con qué se rellena?</summary>
 
-La instrucción 5 (&amp;amp;lt;code&amp;amp;gt;r1 = 0x0 ll&amp;amp;lt;/code&amp;amp;gt;), con el descriptor del mapa.
+La instrucción 5 (&amp;amp;amp;lt;code&amp;amp;amp;gt;r1 = 0x0 ll&amp;amp;amp;lt;/code&amp;amp;amp;gt;), con el descriptor del mapa.
 
 </details>
 

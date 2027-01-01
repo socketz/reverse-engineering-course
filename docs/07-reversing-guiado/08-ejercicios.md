@@ -48,7 +48,7 @@ Ese paso, en un reto real, se hace con una calculadora a mano o con un script; l
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué se suman 8 bytes al tamaño reservado con `sub rsp,0x20`?</summary>
 
-Porque el &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;rbp&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt; guardado está entre el búfer y la dirección de retorno, y ocupa 8 bytes.
+Porque el &amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;gt;rbp&amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;gt; guardado está entre el búfer y la dirección de retorno, y ocupa 8 bytes.
 
 </details>
 
@@ -119,7 +119,7 @@ Esa inversión supone que la fórmula es reversible. Si en lugar de sumar y mult
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el primer carácter es `0x61`?</summary>
 
-Porque el primer byte del objetivo (&amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;0x61&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt;) es &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;0*7 + 0x61&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt; y se despeja directamente.
+Porque el primer byte del objetivo (&amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;gt;0x61&amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;gt;) es &amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;gt;0*7 + 0x61&amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;gt; y se despeja directamente.
 
 </details>
 
@@ -149,7 +149,7 @@ Ese caso —XOR con constante y tabla corta— es el ejemplo más simple de cifr
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos caracteres tiene la clave y de dónde sale el número?</summary>
 
-Siete; longitud de la tabla y &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;cmp rax,0x7&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt;.
+Siete; longitud de la tabla y &amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;gt;cmp rax,0x7&amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;gt;.
 
 </details>
 

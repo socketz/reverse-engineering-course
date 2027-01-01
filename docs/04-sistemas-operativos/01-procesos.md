@@ -135,7 +135,7 @@ Esa es la base de la línea de comandos: un shell hace `fork`, y el hijo hace `e
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué ocurre con los descriptores de fichero abiertos tras un `exec`?</summary>
 
-Los descriptores siguen abiertos salvo que se marquen como &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;close-on-exec&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt;.
+Los descriptores siguen abiertos salvo que se marquen como &amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;gt;close-on-exec&amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;gt;.
 
 </details>
 
@@ -163,7 +163,7 @@ Cuando el padre muere, los hijos huérfanos pasan a `init` (o al subreaper) y se
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué un zombi no se puede matar con `kill -9`?</summary>
 
-Porque ya está muerto: solo queda su entrada para que el padre lea el estado; hay que recolectarlo con &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;wait&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt;.
+Porque ya está muerto: solo queda su entrada para que el padre lea el estado; hay que recolectarlo con &amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;gt;wait&amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;gt;.
 
 </details>
 

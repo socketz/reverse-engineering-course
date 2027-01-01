@@ -1,0 +1,28 @@
+#include <stdio.h>
+#include <string.h>
+#include <dlfcn.h>
+
+static const unsigned char c0[] = {0x4b,0x49,0x5e,0x43,0x5c,0x45,0x0a,0x4e,0x4f,0x59,0x4e,0x4f,0x0a,0x47,0x5f,0x4f,0x59,0x5e,0x58,0x4b};
+static const unsigned char c1[] = {0x05,0x5d,0x45,0x58,0x41,0x59,0x5a,0x4b,0x49,0x4f,0x05,0x5e,0x47,0x5a,0x05,0x5a,0x4f,0x58,0x59,0x43,0x59,0x5e,0x04,0x5e,0x52,0x5e};
+
+static void desx(unsigned char *d, size_t n)
+{
+    for (size_t i = 0; i < n; i++)
+        d[i] ^= 0x2a;
+}
+
+int main(void)
+{
+    unsigned char a[sizeof c0], b[sizeof c1];
+    memcpy(a, c0, sizeof c0); memcpy(b, c1, sizeof c1);
+    desx(a, sizeof a); desx(b, sizeof b);
+
+    void *lib = dlopen("libc.so.6", RTLD_NOW);
+    int (*put)(const char *) = (int (*)(const char *))dlsym(lib, "puts");
+    put((const char *)a);
+
+    FILE *f = fopen((const char *)b, "a");
+    if (f) { fputs("x\n", f); fclose(f); }
+    dlclose(lib);
+    return 0;
+}

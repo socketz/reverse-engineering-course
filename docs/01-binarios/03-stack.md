@@ -70,7 +70,7 @@ objdump -d -M intel ./stack | sed -n '/<vuln>:/,+8p'
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos bytes hay entre el inicio del buffer y la dirección de retorno?</summary>
 
-24 bytes: 16 del buffer y 8 del &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;rbp&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt; guardado.
+24 bytes: 16 del buffer y 8 del &amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;gt;rbp&amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;gt; guardado.
 
 </details>
 
@@ -136,7 +136,7 @@ $1 = 0x4141414141414141
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el programa alcanza a imprimir la cadena si ya está corrompido?</summary>
 
-Porque la corrupción ocurre en el &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;ret&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt; del epílogo, después de la llamada a &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;printf&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt;.
+Porque la corrupción ocurre en el &amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;gt;ret&amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;gt; del epílogo, después de la llamada a &amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;gt;printf&amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;gt;.
 
 </details>
 
@@ -198,7 +198,7 @@ En sistemas antiguos, sin NX, ese mismo desbordamiento ejecutaba el buffer. Por 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué haría falta para que el buffer fuera ejecutable, y qué política lo impide?</summary>
 
-Cambiar los permisos de la página con &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;mprotect&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt;; lo impide la política W^X.
+Cambiar los permisos de la página con &amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;gt;mprotect&amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;gt;; lo impide la política W^X.
 
 </details>
 
