@@ -254,8 +254,8 @@ Eso permite leer cualquier función ARM64: el tamaño del marco, qué registros 
 ## Para profundizar
 
 - *Arm Architecture Reference Manual*, instrucciones `STP`, `LDP`, `BL`, `RET`.
-- [Marcos de pila en x86-64](../../02-x86-64/06-marcos-de-pila.md) para comparar.
-- [Protecciones](../../04-sistemas-operativos/08-protecciones.md) para el canario en general.
+- [Marcos de pila en x86-64](../02-x86-64/06-marcos-de-pila.md) para comparar.
+- [Protecciones](../04-sistemas-operativos/08-protecciones.md) para el canario en general.
 
 ## Fuentes
 
