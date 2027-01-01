@@ -102,7 +102,7 @@ El tamaño de cada región es siempre múltiplo de **página**, 4096 bytes en x8
 Además de las regiones del ejecutable aparecen otras que no vienen de ningún fichero. La más interesante es `[vdso]`, una página de código que el kernel mapea en cada proceso para acelerar llamadas como `gettimeofday`: evita el cambio a modo kernel. También puede aparecer `[vvar]`, con datos que el kernel actualiza sin syscall.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué significa la `p` final y en qué caso aparecería una `s`?</summary>
+<summary>Checkpoint: ¿Qué significa la <code>p</code> final y en qué caso aparecería una <code>s</code>?</summary>
 
 La <code>p</code> indica mapeo privado (copy-on-write); la <code>s</code> aparecería en regiones compartidas, como una biblioteca mapeada con <code>MAP_SHARED</code>.
 

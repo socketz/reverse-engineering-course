@@ -166,7 +166,7 @@ Ese patrón —cargar una cadena y llamar a algo— es lo que se busca con `grep
 Ese método es también un recordatorio de que `strings` no basta: las cadenas aparecen aunque la comprobación no exista. El paso siguiente siempre es leer quién las referencia, con `grep` en smali o con `axt` en el DEX si se tiene una herramienta que lo soporte.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué devuelve `compruebaEntorno()` y por qué no es una comprobación real?</summary>
+<summary>Checkpoint: ¿Qué devuelve <code>compruebaEntorno()</code> y por qué no es una comprobación real?</summary>
 
 Devuelve <code>0</code>; no lee el sistema ni ejecuta nada, solo carga las cadenas.
 
@@ -197,7 +197,7 @@ En un APK de pruebas, `android:debuggable="true"` es una señal clara de que se 
 Un APK que no declara `networkSecurityConfig` usa la configuración por defecto, que en Android moderno rechaza certificados de usuario.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué significa que `debuggable` no aparezca en el manifiesto?</summary>
+<summary>Checkpoint: ¿Qué significa que <code>debuggable</code> no aparezca en el manifiesto?</summary>
 
 Que no se pide explícitamente; el valor efectivo depende de la versión y del build.
 

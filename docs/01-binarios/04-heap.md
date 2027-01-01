@@ -59,7 +59,7 @@ distancia=32
 Ese detalle es el que explica por qué un `malloc(16)` seguido de otro `malloc(16)` no da direcciones consecutivas de 16 en 16, sino separadas por 32, y por qué el espacio útil real siempre es algo mayor que lo pedido.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Cuántos bytes hay entre el inicio de los datos de `a` y el inicio de los datos de `b`?</summary>
+<summary>Checkpoint: ¿Cuántos bytes hay entre el inicio de los datos de <code>a</code> y el inicio de los datos de <code>b</code>?</summary>
 
 32 bytes: 16 de datos redondeados más 16 de cabecera del bloque siguiente.
 
@@ -88,7 +88,7 @@ El tamaño se guarda en múltiplos de 16, así que los tres bits bajos quedan li
 `prev_size` solo se usa cuando el bloque anterior está libre: en ese caso guarda su tamaño para poder fusionar dos bloques contiguos al liberar. Esa fusión, llamada *coalescing*, evita que el montón se fragmente en trozos diminutos y es la razón de que `free` a veces no devuelva el bloque a la tcache sino que lo una al vecino.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué valdría `size` si el bloque anterior estuviera libre?</summary>
+<summary>Checkpoint: ¿Qué valdría <code>size</code> si el bloque anterior estuviera libre?</summary>
 
 <code>0x20</code>: sin el bit <code>PREV_INUSE</code>.
 
@@ -125,7 +125,7 @@ tras free/malloc: c=0x144c92a0 (reutiliza a: si)
 ```
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `free` no devuelve la memoria al sistema operativo?</summary>
+<summary>Checkpoint: ¿Por qué <code>free</code> no devuelve la memoria al sistema operativo?</summary>
 
 Porque el bloque queda en la tcache del proceso, disponible para la siguiente reserva; devolverlo al kernel costaría una llamada al sistema.
 
@@ -154,7 +154,7 @@ Los 24 bytes de más alcanzan la cabecera del bloque `b` y su contenido. Al hace
 Ese es el patrón de la explotación de montón: no se controla el flujo con un `ret`, sino que se manipulan cabeceras para que un `free` o un `malloc` escriban en una dirección elegida.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué el programa imprime la dirección de `b` antes de morir?</summary>
+<summary>Checkpoint: ¿Por qué el programa imprime la dirección de <code>b</code> antes de morir?</summary>
 
 Porque la impresión ocurre antes de los <code>free</code>, que es cuando glibc detecta la incoherencia.
 
@@ -188,7 +188,7 @@ El primero aparece cuando el `size` del bloque siguiente no cuadra con el solici
 > **Aviso — el mensaje no dice dónde está el fallo.** `double free or corruption (out)` puede venir de un desbordamiento en el bloque anterior, de un `free` repetido o de un puntero liberado dos veces. Se localiza con `MALLOC_CHECK_=3` y ejecutando bajo `gdb` con un breakpoint en `malloc_printerr`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué comprobación detecta un `free` del mismo puntero dos veces?</summary>
+<summary>Checkpoint: ¿Qué comprobación detecta un <code>free</code> del mismo puntero dos veces?</summary>
 
 La comprobación de la clave (<code>key</code>) del tcache, que se escribe al liberar y se limpia al reutilizar.
 
@@ -212,7 +212,7 @@ Aborted (core dumped)
 El mensaje es el mismo porque glibc 2.41 ya hace esas comprobaciones por defecto; `MALLOC_CHECK_` añade detección de escrituras pequeñas fuera de rango en versiones antiguas y cambia el comportamiento a abortar en vez de continuar. En un sistema con glibc anterior a 2.34, activarlo puede ser la diferencia entre un fallo silencioso y un abort con mensaje.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué hace `MALLOC_CHECK_=3` que no haga ya glibc 2.41 por defecto?</summary>
+<summary>Checkpoint: ¿Qué hace <code>MALLOC_CHECK_=3</code> que no haga ya glibc 2.41 por defecto?</summary>
 
 Detecta la corrupción del montón al liberar y aborta con un mensaje; en glibc 2.41 ese comportamiento ya es el de por defecto, así que no añade nada nuevo.
 

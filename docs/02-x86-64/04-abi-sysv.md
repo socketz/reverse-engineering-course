@@ -69,7 +69,7 @@ Seis registros, en este orden: `rdi`, `rsi`, `rdx`, `rcx`, `r8`, `r9`. La funci�
 Ese orden no es casual ni configurable: es parte de la ABI **System V AMD64**, la que usan Linux, BSD y macOS. Si se cambia, las bibliotecas del sistema dejan de entender las llamadas.
 
 <details class="checkpoint">
-<summary>Checkpoint: Si una función recibe un `int` como tercer argumento, ¿en qué registro llega y con qué ancho se escribe?</summary>
+<summary>Checkpoint: Si una función recibe un <code>int</code> como tercer argumento, ¿en qué registro llega y con qué ancho se escribe?</summary>
 
 En <code>edx</code>, con 32 bits; el valor se escribe en la mitad baja del registro.
 
@@ -102,7 +102,7 @@ Se empuja primero el octavo (8) y luego el séptimo (7). Como la pila crece haci
 El orden inverso es obligatorio: si se empujaran al revés, el séptimo y el octavo llegarían intercambiados y la suma saldría mal sin ningún error visible.
 
 <details class="checkpoint">
-<summary>Checkpoint: Dentro de `sum8`, ¿cuál es la dirección del octavo argumento respecto a `rbp`?</summary>
+<summary>Checkpoint: Dentro de <code>sum8</code>, ¿cuál es la dirección del octavo argumento respecto a <code>rbp</code>?</summary>
 
 En <code>[rbp+24]</code>: el séptimo en <code>[rbp+16]</code> y el octavo 8 bytes más arriba.
 
@@ -135,7 +135,7 @@ Ese `sub rsp,8` no reserva ninguna variable: **solo realinea**. La regla existe 
 > **Aviso — SIGSEGV dentro de `printf` sin motivo aparente.** Si se llama con `rsp` desalineado, `printf` puede fallar en un `movaps` sobre su propio marco, y el depurador señala una instrucción que no tiene relación con el código escrito. Se detecta mirando `rsp` en el momento del `call`: debe terminar en `0`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué el `sub rsp,8` aparece después de los `push` y no antes?</summary>
+<summary>Checkpoint: ¿Por qué el <code>sub rsp,8</code> aparece después de los <code>push</code> y no antes?</summary>
 
 Porque los <code>push</code> cambian la alineación; el ajuste se calcula al final, cuando ya se sabe cuántos registros se han preservado.
 
@@ -165,7 +165,7 @@ Escribe en `[rsp-8]` sin haber reservado nada. Eso es la **red zone**: los 128 b
 El compilador lo usa para funciones hoja porque ahorra dos instrucciones. En un listado, un acceso a `[rsp-8]`, `[rsp-16]`… sin `sub rsp` previo es la firma de la red zone.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué pasa si una función usa la red zone y después llama a `printf`?</summary>
+<summary>Checkpoint: ¿Qué pasa si una función usa la red zone y después llama a <code>printf</code>?</summary>
 
 <code>printf</code> haría su propio <code>call</code>, que empuja la dirección de retorno sobre esos bytes y destruye el valor temporal.
 
@@ -197,7 +197,7 @@ Porque son **callee-saved**: si una función los usa, está obligada a dejarlos 
 El reparto es: `rbx`, `rbp`, `r12`–`r15` los preserva quien llama (callee-saved); el resto (`rax`, `rcx`, `rdx`, `rsi`, `rdi`, `r8`–`r11`) los puede destruir la función llamada (caller-saved). Por eso un valor que deba sobrevivir a una llamada se guarda en `rbx` o en la pila, nunca en `rcx`.
 
 <details class="checkpoint">
-<summary>Checkpoint: Si guardas un contador en `r10` y llamas a `printf`, ¿qué le pasa al contador?</summary>
+<summary>Checkpoint: Si guardas un contador en <code>r10</code> y llamas a <code>printf</code>, ¿qué le pasa al contador?</summary>
 
 Se pierde: <code>r10</code> es caller-saved y <code>printf</code> puede usarlo libremente.
 
@@ -221,7 +221,7 @@ objdump -d -M intel ./args | sed -n '/<sum6>:/,/^$/p' | tail -4
 No hay `mov rax, ...` final porque el `add` ya dejó el valor en `rax`. El llamador lo recoge de ahí, igual que en `suma` del módulo 02/01.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Dónde buscarías el valor de retorno de una función que devuelve una `struct` de 32 bytes?</summary>
+<summary>Checkpoint: ¿Dónde buscarías el valor de retorno de una función que devuelve una <code>struct</code> de 32 bytes?</summary>
 
 En la memoria reservada por el llamador, cuya dirección se pasa como argumento oculto en <code>rdi</code>.
 

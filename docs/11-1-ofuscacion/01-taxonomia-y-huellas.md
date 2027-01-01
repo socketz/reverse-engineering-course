@@ -99,7 +99,7 @@ Ese es exactamente el patrón de un crypter o de un dropper fileless: el payload
 Ese `payload.h` se genera con Python a partir de `victima`; el `packer` no lee el fichero en tiempo de ejecución, lo lleva dentro. Por eso el binario empaquetado es autosuficiente: se puede copiar a otra máquina y sigue funcionando.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué hace `packer` con el payload antes de ejecutarlo?</summary>
+<summary>Checkpoint: ¿Qué hace <code>packer</code> con el payload antes de ejecutarlo?</summary>
 
 Lo descifra en un <code>memfd</code> y lo ejecuta con <code>fexecve</code>.
 
@@ -130,7 +130,7 @@ Ese `0` es la primera comprobación de un analista: si la cadena que esperabas n
 Ese `strings -n 8` busca secuencias de al menos 8 bytes imprimibles; con `-n 4` aparecerían más cadenas cortas, pero la clave de 15 caracteres cifrada sigue sin ser imprimible. Para encontrarla habría que deshacer el XOR, que es lo que se hace en la página 03.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `strings` no encuentra la clave en `packer`?</summary>
+<summary>Checkpoint: ¿Por qué <code>strings</code> no encuentra la clave en <code>packer</code>?</summary>
 
 Porque los bytes cifrados con XOR dejan de ser imprimibles.
 
@@ -165,7 +165,7 @@ Ese contraste entre 1,49 y 7,86 es la diferencia entre ocultar y comprimir: el X
 Ese cálculo se hace con la fórmula de Shannon sobre la frecuencia de cada byte: `H = -Σ p·log2(p)`. Un fichero con todos los bytes distintos tiene entropía cercana a 8; uno con un solo byte repetido, 0. El script `entropia.py` lo aplica a cada sección.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué la entropía de `.rodata` baja con XOR y sube con gzip?</summary>
+<summary>Checkpoint: ¿Por qué la entropía de <code>.rodata</code> baja con XOR y sube con gzip?</summary>
 
 Porque el XOR sobre ceros produce <code>0x5a</code> repetidos; gzip produce bytes casi aleatorios.
 
@@ -196,7 +196,7 @@ Ese crecimiento es otra huella: un binario que contiene otro binario suele pesar
 Ese tamaño desproporcionado se ve también con `readelf -SW`: `.rodata` pasa de 25 bytes a 16.016. Una sección de datos que ocupa más que el código es una señal fuerte de payload embebido.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Cuánto mide `.rodata` de `packer` y qué contiene?</summary>
+<summary>Checkpoint: ¿Cuánto mide <code>.rodata</code> de <code>packer</code> y qué contiene?</summary>
 
 16.016 bytes; el payload cifrado más cabecera.
 
@@ -226,7 +226,7 @@ Esa diferencia importa mucho para el análisis: con UPX se busca el OEP y se dum
 Ese `memfd` es también lo que hace que el proceso aparezca como `/memfd:carga (deleted)` en `/proc`, que es la huella que se busca en el análisis dinámico.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué tres cosas hace UPX que este `packer` no hace?</summary>
+<summary>Checkpoint: ¿Qué tres cosas hace UPX que este <code>packer</code> no hace?</summary>
 
 Comprimir, añadir stub y reconstruir la IAT.
 

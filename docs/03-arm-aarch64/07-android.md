@@ -135,7 +135,7 @@ cat build/out/smali/calc/Suma.smali
 Smali es el ensamblador de Dalvik: `Lcalc/Suma;` es la clase `calc.Suma`, `p0` y `p1` son los parámetros, `v0` una variable local y `add-int` la suma de enteros. El constructor estático carga la biblioteca `libsuma.so` con `System.loadLibrary("suma")`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué significa `Lcalc/Suma;` y por qué termina en `;`?</summary>
+<summary>Checkpoint: ¿Qué significa <code>Lcalc/Suma;</code> y por qué termina en <code>;</code>?</summary>
 
 Es el descriptor de la clase <code>calc.Suma</code>; el <code>;</code> cierra el nombre en la sintaxis de descriptors de la JVM.
 
@@ -167,7 +167,7 @@ dexdump -d build/classes.dex | grep -A8 "'suma'" | head -14
 La diferencia práctica: el smali se lee mejor; el `dexdump` es la verdad del fichero y sirve cuando el smali no está (binario sin `apktool`) o cuando hay que verificar que `apktool` no ha reescrito algo.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Cuántos registros usa `suma` y por qué no son dos si la función tiene dos parámetros?</summary>
+<summary>Checkpoint: ¿Cuántos registros usa <code>suma</code> y por qué no son dos si la función tiene dos parámetros?</summary>
 
 Tres: dos parámetros (<code>p0</code>, <code>p1</code>) y una local (<code>v0</code>) para el resultado.
 
@@ -234,7 +234,7 @@ El símbolo exportado con prefijo `Java_`, el paquete y la clase con guiones baj
 La biblioteca también puede registrar sus funciones en tiempo de ejecución con `RegisterNatives` en `JNI_OnLoad`, en cuyo caso no hay símbolos `Java_*` visibles: eso es lo que se ve en un `.so` ofuscado. Buscar `JNI_OnLoad` en `nm -D` es la primera comprobación.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué un `.so` podría no tener ningún símbolo `Java_*` y aun así llamarse desde Java?</summary>
+<summary>Checkpoint: ¿Por qué un <code>.so</code> podría no tener ningún símbolo <code>Java_*</code> y aun así llamarse desde Java?</summary>
 
 Porque registra sus funciones en <code>JNI_OnLoad</code> con <code>RegisterNatives</code> y no exporta símbolos <code>Java_*</code>.
 

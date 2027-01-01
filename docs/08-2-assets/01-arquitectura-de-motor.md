@@ -149,7 +149,7 @@ Que el índice vaya al final es una decisión de diseño: el motor puede añadir
 Ese pie de 44 bytes es también el punto de entrada de cualquier análisis: si un fichero termina en `e1 12 6f 5a`, es un `.pak`, y los dos enteros que siguen dicen dónde está el índice. Sin ese pie, habría que buscar la estructura a ciegas.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué el índice de un `.pak` está al final y no al principio?</summary>
+<summary>Checkpoint: ¿Por qué el índice de un <code>.pak</code> está al final y no al principio?</summary>
 
 Porque el motor puede añadir entradas al final sin reescribir el cuerpo.
 
@@ -184,7 +184,7 @@ El `.ini` tiene una sección `[Online]` con una URL y el `.csv` una tabla de tre
 Ese es precisamente el motivo principal por el que la configuración es lo primero que se mira en un juego: no requiere desensamblar, y un cambio de valor se prueba en segundos.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué dos datos rentables aparecen en el `.ini` y el `.csv` del laboratorio?</summary>
+<summary>Checkpoint: ¿Qué dos datos rentables aparecen en el <code>.ini</code> y el <code>.csv</code> del laboratorio?</summary>
 
 Una URL de servidor y una tabla de balance.
 

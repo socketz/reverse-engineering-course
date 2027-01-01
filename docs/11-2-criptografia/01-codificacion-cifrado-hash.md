@@ -198,7 +198,7 @@ Ese `0x47b800` es un offset de fichero, no una dirección virtual; en el proceso
 Ese `find` en Python es la versión manual de `grep -abo`; sirve para buscar cualquier secuencia de bytes en un binario y localizar la constante y muy paciente en cada paso.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿En qué offset de `libcrypto.so.3` está la S-box de AES?</summary>
+<summary>Checkpoint: ¿En qué offset de <code>libcrypto.so.3</code> está la S-box de AES?</summary>
 
 En <code>0x47b800</code>.
 

@@ -76,7 +76,7 @@ El hijo hereda una copia de la memoria del padre, pero no la comparte: escribir 
 Ese detalle del búfer es la causa de un fallo clásico: si el padre imprime sin `fflush` y luego hace `fork`, el búfer duplicado se vacía dos veces y el mensaje sale repetido. En el programa de ejemplo hay un `fflush(stdout)` justo antes del `fork` por esa razón.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué devuelve `fork` en el padre y qué devuelve en el hijo?</summary>
+<summary>Checkpoint: ¿Qué devuelve <code>fork</code> en el padre y qué devuelve en el hijo?</summary>
 
 El PID del hijo; el hijo recibe 0.
 
@@ -105,7 +105,7 @@ Threads: 1
 `State` puede ser `R` (ejecutando), `S` (dormido), `D` (esperando E/S), `Z` (zombi) o `T` (detenido). `Threads` cuenta los hilos: 1 aquí, porque `fork` no crea hilos nuevos.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué diferencia hay entre `S` y `D` en el campo `State`?</summary>
+<summary>Checkpoint: ¿Qué diferencia hay entre <code>S</code> y <code>D</code> en el campo <code>State</code>?</summary>
 
 <code>S</code> es suspensión interrumpible (espera una señal o un evento); <code>D</code> es espera no interrumpible (E/S), y un proceso en <code>D</code> no responde ni a <code>SIGKILL</code> hasta que termina la operación.
 
@@ -133,7 +133,7 @@ El hijo sigue siendo el mismo proceso (mismo PID, misma entrada en `/proc`), per
 Esa es la base de la línea de comandos: un shell hace `fork`, y el hijo hace `exec` del programa; si el `exec` falla, el hijo sigue vivo y debe salir con un código de error, que es lo que hace el `_exit(127)` del ejemplo. La combinación `fork` + `exec` es el `CreateProcess` de Windows en dos pasos.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué ocurre con los descriptores de fichero abiertos tras un `exec`?</summary>
+<summary>Checkpoint: ¿Qué ocurre con los descriptores de fichero abiertos tras un <code>exec</code>?</summary>
 
 Los descriptores siguen abiertos salvo que se marquen como <code>close-on-exec</code>.
 
@@ -161,7 +161,7 @@ El proceso ha terminado pero su entrada sigue en la tabla de procesos: el padre 
 Cuando el padre muere, los hijos huérfanos pasan a `init` (o al subreaper) y se recolectan solos. Por eso un zombi persistente suele indicar un proceso padre que no está haciendo su trabajo.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué un zombi no se puede matar con `kill -9`?</summary>
+<summary>Checkpoint: ¿Por qué un zombi no se puede matar con <code>kill -9</code>?</summary>
 
 Porque ya está muerto: solo queda su entrada para que el padre lea el estado; hay que recolectarlo con <code>wait</code>.
 
@@ -212,7 +212,7 @@ exit=143
 `SIGKILL` (9) no se puede capturar ni ignorar; `SIGTERM` sí. Por eso un proceso que quiere guardar estado antes de morir captura `SIGTERM` y no `SIGKILL`. Y por eso un anti-cheat que recibe `SIGTERM` puede intentar terminar ordenadamente, mientras que un `kill -9` no le da oportunidad de reaccionar.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué código de salida deja un proceso terminado con `kill -9`?</summary>
+<summary>Checkpoint: ¿Qué código de salida deja un proceso terminado con <code>kill -9</code>?</summary>
 
 137 = 128 + 9.
 

@@ -90,7 +90,7 @@ En un juego real habría que recorrer también las regiones anónimas (el heap),
 Ese `sscanf` con `%lx-%lx` lee las direcciones en hexadecimal, que es exactamente como vienen en `maps`. Si el formato cambiara (por ejemplo con un espacio), el `sscanf` fallaría y la región quedaría a cero; por eso el trainer comprueba `if (!inicio)` antes de seguir.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué dos condiciones debe cumplir una línea de `maps` para ser elegida?</summary>
+<summary>Checkpoint: ¿Qué dos condiciones debe cumplir una línea de <code>maps</code> para ser elegida?</summary>
 
 Que contenga <code>objetivo</code> y tenga permisos <code>rw-p</code>.
 
@@ -222,7 +222,7 @@ En el laboratorio, esa defensa se puede añadir a `objetivo.c` con dos líneas y
 Esa defensa no impide leer la memoria, pero hace que escribir un valor imposible no sirva de nada: el juego lo corrige en la siguiente operación. Y si el servidor es la autoridad, ni siquiera el cliente puede decidir su propia salud.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué hace un `clamp` y por qué es la defensa mínima?</summary>
+<summary>Checkpoint: ¿Qué hace un <code>clamp</code> y por qué es la defensa mínima?</summary>
 
 Limita el valor a 0..100 en cada operación; es barato y neutraliza valores imposibles.
 

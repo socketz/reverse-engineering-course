@@ -52,7 +52,7 @@ Ese `const char` hace que la cadena acabe en `.rodata` con su terminador; si el 
 Ese `strings -n 8` muestra cadenas de al menos 8 caracteres; la clave (`clave-16-bytes!!`) y el IV (`0123456789abcdef`) pasan el filtro. Con `-n 4` aparecerían más cadenas, pero estas ya se ven.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Dónde están la clave y el IV en `binario` y por qué se ven con `strings`?</summary>
+<summary>Checkpoint: ¿Dónde están la clave y el IV en <code>binario</code> y por qué se ven con <code>strings</code>?</summary>
 
 En <code>.rodata</code>, en claro; <code>strings</code> muestra cualquier cadena imprimible.
 
@@ -87,7 +87,7 @@ Ese `-nopad` evita el relleno PKCS#7, para que el texto de 32 bytes dé exactame
 Ese `xxd` muestra el cifrado en hexadecimal; si se comparan las dos líneas, son iguales byte a byte. Ese es el patrón que ECB filtra incluso sin conocer la clave.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué los dos bloques de `repetido.ecb` son idénticos?</summary>
+<summary>Checkpoint: ¿Por qué los dos bloques de <code>repetido.ecb</code> son idénticos?</summary>
 
 Porque ECB cifra cada bloque de forma independiente.
 
@@ -182,7 +182,7 @@ Ese `subprocess.run` llama a `openssl enc -d` con la clave y el IV en hexadecima
 Ese script tiene una expresión regular concreta para esta clave; en un binario real se buscaría la cadena por su longitud o se leería de `.rodata` con `objdump -s -j .rodata`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué hace `descifrar.py` y por qué funciona?</summary>
+<summary>Checkpoint: ¿Qué hace <code>descifrar.py</code> y por qué funciona?</summary>
 
 Lee la clave del binario y descifra con <code>openssl</code>.
 

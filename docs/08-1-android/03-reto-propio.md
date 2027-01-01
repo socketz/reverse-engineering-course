@@ -77,7 +77,7 @@ Ese patrón —`invoke-virtual`, `move-result`, `const`, `if-ne`— es el mismo 
 Ese `.locals 6` dice que el método usa seis registros locales (`v0`–`v5`) y que el parámetro `p0` es el séptimo, `v6`. Por eso `dexdump` muestra `invoke-virtual {v6}` donde el smali dice `{p0}`: son el mismo registro con dos nombres.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué método de `String` se llama y qué registro recoge el resultado?</summary>
+<summary>Checkpoint: ¿Qué método de <code>String</code> se llama y qué registro recoge el resultado?</summary>
 
 <code>String.length()</code>; el resultado se recoge en <code>v0</code>.
 
@@ -155,7 +155,7 @@ Los seis bytes son la tabla de acumuladores, no la clave. Con la fórmula del pa
 La tabla también se puede ver con `dexdump` en el bloque de datos, pero el smali la muestra ya en forma de enteros, que es más cómodo.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué instrucción rellena el array con los valores de `:array_0`?</summary>
+<summary>Checkpoint: ¿Qué instrucción rellena el array con los valores de <code>:array_0</code>?</summary>
 
 <code>fill-array-data</code>.
 
@@ -224,7 +224,7 @@ Sin la comparación, el bucle nunca sale por la rama falsa: acumula los seis car
 Ese parche es de una sola línea en smali: es exactamente la ventaja de trabajar con el proyecto desmontado en vez de con bytes sueltos del DEX.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué instrucción se elimina y qué efecto tiene sobre el retorno de `valida`?</summary>
+<summary>Checkpoint: ¿Qué instrucción se elimina y qué efecto tiene sobre el retorno de <code>valida</code>?</summary>
 
 <code>if-ne v2, v4, :cond_1</code>; sin ella, el bucle termina y devuelve <code>true</code>.
 

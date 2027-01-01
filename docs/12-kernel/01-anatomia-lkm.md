@@ -67,7 +67,7 @@ Un ELF **relocatable** (no ejecutable, no shared object): tiene secciones y sím
 El tamaño (308 KB) es casi todo `debug_info`; el código real son 62 bytes en `.init.text` y 32 en `.exit.text`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué tipo de ELF es un `.ko` y por qué no es un ejecutable?</summary>
+<summary>Checkpoint: ¿Qué tipo de ELF es un <code>.ko</code> y por qué no es un ejecutable?</summary>
 
 Relocatable: sus direcciones son relativas y las llamadas al kernel son relocaciones que se resuelven al cargar.
 
@@ -101,7 +101,7 @@ vermagic:       6.12.107+deb13-amd64 SMP preempt mod_unload modversions
 `depends` vacío significa que no usa símbolos de otros módulos; `retpoline: Y` indica que se compiló con la mitigación de Spectre, que el compilador añade por defecto.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué comprueba el kernel con `vermagic` y qué pasa si no coincide?</summary>
+<summary>Checkpoint: ¿Qué comprueba el kernel con <code>vermagic</code> y qué pasa si no coincide?</summary>
 
 Compara la cadena de versión del kernel; si no coincide, rechaza la carga con un error de <em>version magic</em>.
 
@@ -166,7 +166,7 @@ nm hola.ko | grep -E "hola_(init|exit)"
 Ese alias es la razón por la que en un módulo real sin símbolos se busca `init_module` y no el nombre que tenía la función en el fuente.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué hace `module_init` con el nombre de la función?</summary>
+<summary>Checkpoint: ¿Qué hace <code>module_init</code> con el nombre de la función?</summary>
 
 Crea un alias con el nombre <code>init_module</code> que es el que el kernel busca al cargar.
 
@@ -206,7 +206,7 @@ Las llamadas y las direcciones están a cero; debajo, `objdump` muestra la reloc
 El bucle es `cmp` contra `veces`, `jle` para salir del bucle, `inc %ebx` y `jmp` de vuelta al `cmp`. `endbr64` al principio es la instrucción de aterrizaje indirecto que exige CET en este kernel, y `call __fentry__` es el gancho de `ftrace`: cada función del kernel empieza así para que se pueda trazar con ese mecanismo.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué es `R_X86_64_PLT32 _printk-0x4` y cuándo se rellena?</summary>
+<summary>Checkpoint: ¿Qué es <code>R_X86_64_PLT32 _printk-0x4</code> y cuándo se rellena?</summary>
 
 Es una relocación de llamada relativa a <code>_printk</code>; se rellena cuando el kernel enlaza el módulo.
 

@@ -146,7 +146,7 @@ Guarda `rdi` y `rsi`, que en SysV son *caller-saved* y no hace falta preservar. 
 También aparece `call __main`, una inicialización del runtime de MSVC que en Linux no existe. Y el marco se construye con `lea rbp,[rsp+0x40]` en lugar de `mov rbp,rsp`, porque el compilador reservó espacio antes de fijar el puntero.
 
 <details class="checkpoint">
-<summary>Checkpoint: Si un payload para Windows usa `rsi` para guardar un valor entre llamadas, ¿qué debe hacer antes y después?</summary>
+<summary>Checkpoint: Si un payload para Windows usa <code>rsi</code> para guardar un valor entre llamadas, ¿qué debe hacer antes y después?</summary>
 
 Guardarlo en la pila o en otro registro callee-saved antes de llamar, y restaurarlo después.
 

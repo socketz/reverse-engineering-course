@@ -60,7 +60,7 @@ disp 0x8000 acceso 0 funcion 0x800 metodo 0
 Esos dos números son exactamente los que aparecerán en el `cmp` del desensamblado un par de pasos más abajo. En un driver real salen del macro `CTL_CODE` de `winioctl.h`; aquí están escritos a mano para ver la aritmética completa de los cuatro campos.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Cómo se decodifica un `CTL_CODE` en sus cuatro campos?</summary>
+<summary>Checkpoint: ¿Cómo se decodifica un <code>CTL_CODE</code> en sus cuatro campos?</summary>
 
 <code>dispositivo = codigo &gt;&gt; 16</code>, <code>acceso = (codigo &gt;&gt; 14) &amp; 3</code>, <code>funcion = (codigo &gt;&gt; 2) &amp; 0xfff</code>, <code>metodo = codigo &amp; 3</code>.
 
@@ -119,7 +119,7 @@ Un ejecutable de consola que importa `KERNEL32.dll` y `msvcrt.dll`. Un driver re
 Esa diferencia de importaciones, que se ve con `objdump -p`, es la primera pista para distinguir un `.exe` de un `.sys` en un volcado de memoria o en un listado de `objdump -p`: el `.sys` arrastra `ntoskrnl.exe` y sus secciones `.text`/`.data` sin `msvcrt`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Cómo se distingue un `.sys` de un `.exe` por sus importaciones?</summary>
+<summary>Checkpoint: ¿Cómo se distingue un <code>.sys</code> de un <code>.exe</code> por sus importaciones?</summary>
 
 El <code>.sys</code> importa <code>ntoskrnl.exe</code>; el <code>.exe</code> importa <code>KERNEL32.dll</code> y <code>msvcrt.dll</code>.
 

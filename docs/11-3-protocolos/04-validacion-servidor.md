@@ -55,7 +55,7 @@ El orden importa: se valida la longitud antes de parsear, porque `leer()` con un
 Ese `if len(d) < 7` es una cuenta: 2 de magia, 1 de versión, 1 de tipo, 2 de longitud y 1 de checksum. Sin esos siete bytes no hay trama posible, y comprobarlo antes de `leer()` evita excepciones que acabarían en un traceback del servidor.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué cuatro cosas valida `validar()` y en qué orden?</summary>
+<summary>Checkpoint: ¿Qué cuatro cosas valida <code>validar()</code> y en qué orden?</summary>
 
 Longitud mínima, máximo del payload, tipo en lista blanca y cuota.
 

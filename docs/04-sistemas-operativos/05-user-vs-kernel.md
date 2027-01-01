@@ -52,7 +52,7 @@ $3 = 0x2b
 Los anillos 1 y 2 existen en el manual de Intel pero Linux no los usa: solo hay usuario (3) y kernel (0), y esa simplificación también la heredan otros Unix y Windows. Eso simplifica el modelo: o se está en un lado o en el otro, y el paso del usuario al kernel ocurre solo en puntos controlados.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué vale `cs & 3` dentro de una rutina del kernel?</summary>
+<summary>Checkpoint: ¿Qué vale <code>cs &amp; 3</code> dentro de una rutina del kernel?</summary>
 
 0: el kernel corre en el anillo 0.
 
@@ -79,7 +79,7 @@ La interrupción también guarda menos estado y tiene un coste distinto. En reve
 El punto al que salta `syscall` lo configura el kernel escribiendo en el registro `MSR_LSTAR` durante el arranque; en `int 0x80`, la dirección sale de la tabla de interrupciones (IDT). Ambas rutas acaban en el mismo manejador de llamadas, pero entran con registros distintos: `syscall` guarda `rcx` y `r11`, e `int 0x80` guarda la pila de usuario en la pila del kernel. Por eso la elección cambia lo que queda en los registros al volver.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué los punteros de una llamada por `int 0x80` deben caber en 32 bits?</summary>
+<summary>Checkpoint: ¿Por qué los punteros de una llamada por <code>int 0x80</code> deben caber en 32 bits?</summary>
 
 Porque <code>int 0x80</code> usa la convención i386, donde los punteros son de 32 bits: el kernel los trunca al leerlos.
 
@@ -108,7 +108,7 @@ Los depuradores y herramientas de análisis reciben este tipo de comprobación d
 La protección moderna usa además `/proc/sys/kernel/yama/ptrace_scope`: con valor 1, solo el padre puede trazar a un hijo; con 0, cualquier proceso con los mismos UID. En un contenedor suele estar en 1. Eso no impide `strace` lanzado como padre, pero sí impide a un proceso ajeno engancharse a uno que ya corre.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `ptrace_scope=1` no impide `strace ./programa` pero sí impide engancharse a un proceso en marcha?</summary>
+<summary>Checkpoint: ¿Por qué <code>ptrace_scope=1</code> no impide <code>strace ./programa</code> pero sí impide engancharse a un proceso en marcha?</summary>
 
 Porque <code>strace</code> es el padre del proceso y cae dentro de la regla; un proceso ya en marcha tiene otro padre.
 
@@ -138,7 +138,7 @@ open(/proc/kcore, O_RDONLY)  -> -1 (Permission denied)
 Por encima de todo eso hay una capa que un proceso se puede poner a sí mismo: el filtro **seccomp**. Un proceso puede declarar que solo usarán ciertas syscalls y que las demás serán rechazadas con `EPERM` o matarán al proceso. Eso es lo que protege a un sandbox: aunque un atacante consiga ejecutar código, no puede llamar a `execve` ni a `open` si el filtro no lo permite.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `ioctl(1, TIOCGWINSZ)` devuelve `ENOTTY` en vez de `EPERM`?</summary>
+<summary>Checkpoint: ¿Por qué <code>ioctl(1, TIOCGWINSZ)</code> devuelve <code>ENOTTY</code> en vez de <code>EPERM</code>?</summary>
 
 Porque el descriptor no es un terminal: es un error de tipo de dispositivo, no de permisos.
 
@@ -163,7 +163,7 @@ CapEff:	00000000000000cb
 Las capacidades son una capa más fina que el anillo: permiten dar una sola operación privilegiada sin dar todo el anillo 0. Un binario con `setcap cap_net_raw+ep` puede abrir sockets crudos sin ser root, y esa es la forma correcta de dar un privilegio concreto a una herramienta en vez de ejecutarla como root entero. Para el análisis de un proceso, `CapEff` y `CapPrm` dicen más que el UID: `CapPrm` es el máximo permitido y `CapEff` el que está activo en este momento, y un proceso puede soltar capacidades a propósito para quedar más aislado.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué capacidad le falta a este proceso para que `iopl(3)` funcione?</summary>
+<summary>Checkpoint: ¿Qué capacidad le falta a este proceso para que <code>iopl(3)</code> funcione?</summary>
 
 <code>CAP_SYS_RAWIO</code>.
 
@@ -188,7 +188,7 @@ Con 1, solo el padre puede trazar al hijo. Un proceso que quiere analizar a otro
 En Windows no existe Yama, pero el equivalente de esta frontera se llama **KPTI**, separación de tablas de páginas: el kernel no está mapeado en el espacio de usuario mientras se ejecuta código de usuario, salvo una pequeña zona de entrada. Eso hace que un exploit que salta a código del kernel no pueda leer sus datos sin un paso intermedio, lo que encarece los ataques de tipo Spectre y Meltdown.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué proceso puede trazar a otro con `ptrace_scope=1`?</summary>
+<summary>Checkpoint: ¿Qué proceso puede trazar a otro con <code>ptrace_scope=1</code>?</summary>
 
 El proceso padre (o alguien con <code>CAP_SYS_PTRACE</code>).
 

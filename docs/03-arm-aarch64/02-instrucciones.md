@@ -69,7 +69,7 @@ El orden importa: `cmp w1, w0` compara `w1` con `w0`, y `w1` es el primer argume
 Existe también `csetm`, que escribe -1 en vez de 1 cuando se cumple la condición. Se usa cuando el resultado se va a combinar con una máscara: `-1` es todos los bits a uno, así que `and` con `csetm` selecciona o anula un valor sin ramificar. Ver `cset` o `csetm` en un listado dice si el booleano se va a usar como 0/1 o como máscara.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué devuelve `cset w0, gt` si `w1` es menor que `w0`?</summary>
+<summary>Checkpoint: ¿Qué devuelve <code>cset w0, gt</code> si <code>w1</code> es menor que <code>w0</code>?</summary>
 
 0: la condición <code>gt</code> no se cumple.
 
@@ -100,7 +100,7 @@ En ARM la resta se hace como suma del complemento a dos, así que «sin préstam
 El bit V (desbordamiento) se pone cuando el resultado con signo no cabe en el tamaño del registro: `0x7fffffff + 1` da `0x80000000`, que como entero con signo es negativo. Ese bit es el que usan las condiciones `vs`/`vc` y el que distingue una comparación con signo de una sin signo cuando hay valores cercanos al límite. En el ejemplo no aparece porque 5 y 3 están lejos de los extremos.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué valor de `nzcv` deja `cmp` de dos números iguales?</summary>
+<summary>Checkpoint: ¿Qué valor de <code>nzcv</code> deja <code>cmp</code> de dos números iguales?</summary>
 
 <code>0x60000000</code>: Z y C a 1.
 
@@ -127,7 +127,7 @@ Eso importa al leer código: si se ve un `subs` con destino real, el resultado *
 Ese detalle explica un fallo de lectura frecuente: ver `subs` y pensar que solo resta. Si el destino es un registro real, el resultado se guarda; si es `xzr`, es un `cmp` disfrazado. Y al revés, un `cmp` no se puede usar para calcular una diferencia: el valor se ha perdido.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué diferencia hay entre `sub` y `subs`?</summary>
+<summary>Checkpoint: ¿Qué diferencia hay entre <code>sub</code> y <code>subs</code>?</summary>
 
 <code>sub</code> no toca los flags; <code>subs</code> los actualiza.
 
@@ -162,7 +162,7 @@ Eso es lo que hace el compilador con `-O2`: convierte los `if` cortos en selecci
 Además de rendimiento, la selección sin saltos tiene una ventaja de seguridad: un salto condicional sobre un dato secreto (una clave, un bit de una contraseña) deja una huella en el predictor de ramas que otro proceso puede medir. `csel` no ramifica, así que no deja esa huella. Por eso las bibliotecas criptográficas escriben a mano las comparaciones de secretos con selección condicional y no con `if`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `csel` es más rápido que un salto condicional en un procesador con predicción?</summary>
+<summary>Checkpoint: ¿Por qué <code>csel</code> es más rápido que un salto condicional en un procesador con predicción?</summary>
 
 Porque no hay que predecir una rama ni vaciar el pipeline si la predicción falla.
 
@@ -189,7 +189,7 @@ El desplazamiento del salto es relativo al `pc` y está codificado en la propia 
 Las condiciones también se pueden negar: `b.le` es lo contrario de `b.gt`, y el compilador elige una u otra según cómo esté escrito el `if` para que el caso más probable caiga en el camino sin salto. En un listado, el orden de los bloques suele delatar cuál consideró probable el autor del código.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué diferencia hay entre `b.gt` y `b.hi`?</summary>
+<summary>Checkpoint: ¿Qué diferencia hay entre <code>b.gt</code> y <code>b.hi</code>?</summary>
 
 <code>b.gt</code> compara con signo; <code>b.hi</code> compara sin signo (mayor).
 
@@ -217,7 +217,7 @@ El paralelo es directo: `cmp` ↔ `cmp`, `cset` ↔ `setcc`, `csel` ↔ `cmovcc`
 Y hay una diferencia de filosofía: ARM64 tiene selección condicional en casi todas las instrucciones (`csel`, `cneg`, `cinc`, `csinc`), así que el compilador evita ramificar más a menudo. En x86-64 solo `cmov` cumple ese papel, y solo para mover valores.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué instrucción de x86-64 equivale a `csel`?</summary>
+<summary>Checkpoint: ¿Qué instrucción de x86-64 equivale a <code>csel</code>?</summary>
 
 <code>cmovcc</code>.
 

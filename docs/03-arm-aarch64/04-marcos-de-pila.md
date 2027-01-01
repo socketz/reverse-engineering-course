@@ -115,7 +115,7 @@ sp             0x7e52ebc10670      0x7e52ebc10670
 Para conectar con QEMU hace falta `set architecture aarch64` antes de `target remote`; si no, `gdb-multiarch` interpreta los registros como x86 y todo sale mal. Y el proceso se queda parado esperando al depurador hasta que se hace `c`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué contiene `[sp]` en el primer marco de una función que acaba de entrar?</summary>
+<summary>Checkpoint: ¿Qué contiene <code>[sp]</code> en el primer marco de una función que acaba de entrar?</summary>
 
 El <code>x29</code> del llamador, que es el puntero al marco anterior.
 
@@ -151,7 +151,7 @@ aarch64-linux-gnu-objdump -d arm_frame | sed -n '/<suma_local>:/,/ret/p'
 Fíjese en que la función no guarda `x29` ni `x30`: no llama a nadie, así que no necesita retorno guardado, y no usa el marco. El compilador solo abre marco cuando hace falta.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `suma_local` no guarda `x30`?</summary>
+<summary>Checkpoint: ¿Por qué <code>suma_local</code> no guarda <code>x30</code>?</summary>
 
 Porque no llama a ninguna función: no hay <code>bl</code> que sobrescriba <code>x30</code>.
 
@@ -187,7 +187,7 @@ Cada llamada guarda su propio `x29`/`x30` en su marco y hace `bl factorial`, que
 Ese es el mismo mecanismo que en x86-64 con `push rbp`/`push rip`, pero aquí el retorno no se empuja: se copia en `x30` y se salva explícitamente si va a haber más llamadas.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué pasaría si `factorial` no guardara `x30` antes de su `bl`?</summary>
+<summary>Checkpoint: ¿Qué pasaría si <code>factorial</code> no guardara <code>x30</code> antes de su <code>bl</code>?</summary>
 
 La segunda llamada sobrescribiría <code>x30</code> y al volver saltaría a la dirección de la primera, en un bucle o en un sitio incorrecto.
 
@@ -254,7 +254,7 @@ Sin canario, los 40 bytes salen del búfer y alcanzan el marco de `main`: se cor
 El aviso sale por `stderr` y el proceso muere antes de volver: el atacante no llega a controlar `x30`. Eso no lo hace invulnerable: si conoce el canario por una fuga, puede escribirlo correctamente y saltarse la comprobación.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué el binario con canario muere con `SIGABRT` y no con `SIGSEGV`?</summary>
+<summary>Checkpoint: ¿Por qué el binario con canario muere con <code>SIGABRT</code> y no con <code>SIGSEGV</code>?</summary>
 
 Porque el canario se comprueba antes de <code>ret</code> y <code>__stack_chk_fail</code> llama a <code>abort</code>, que envía <code>SIGABRT</code>.
 

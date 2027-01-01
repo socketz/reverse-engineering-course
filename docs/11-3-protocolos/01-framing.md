@@ -83,7 +83,7 @@ Ese `leer()` devuelve una tupla y lanza `ValueError` si algo no cuadra; en un cl
 Ese ida y vuelta es la prueba de que el formato es consistente entre las dos partes; si el cliente usara otra versión o otro checksum, `leer()` fallaría en el servidor.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué devuelve `leer()` y qué registra el servidor?</summary>
+<summary>Checkpoint: ¿Qué devuelve <code>leer()</code> y qué registra el servidor?</summary>
 
 <code>(versión, tipo, payload)</code>; el servidor registra <code>recibido 1 1 b&#x27;hola&#x27;</code>.
 

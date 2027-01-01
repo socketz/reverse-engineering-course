@@ -69,7 +69,7 @@ Eso es lo primero que hay que comprobar en el análisis: una aplicación que usa
 Por debajo, tanto `ctypes` como P/Invoke acaban llamando a `dlopen` y `dlsym`: abren la biblioteca, buscan el símbolo por nombre y guardan su dirección. Eso significa que el nombre de la función es el punto de unión, y que renombrar una función en la biblioteca rompe la llamada aunque la firma sea idéntica. También significa que una biblioteca puede cargarse en tiempo de ejecución y no aparecer en `ldd` ni en `NEEDED`: solo se ve en el `dlopen` de la traza.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué significa la `T` en la salida de `nm -D`?</summary>
+<summary>Checkpoint: ¿Qué significa la <code>T</code> en la salida de <code>nm -D</code>?</summary>
 
 Que el símbolo es global de código (texto).
 
@@ -104,7 +104,7 @@ El resultado de `suma` se desborda a 32 bits y da negativo: es el comportamiento
 Declarar los tipos no es opcional en la práctica: sin `argtypes`, un `long` de 64 bits se pasa como `int` de 32 y la función lee basura en la mitad alta. El tipo de retorno, si no se declara, es `c_int`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué tipo de retorno asume `ctypes` si no se declara?</summary>
+<summary>Checkpoint: ¿Qué tipo de retorno asume <code>ctypes</code> si no se declara?</summary>
 
 <code>c_int</code>.
 
@@ -136,7 +136,7 @@ Un número. `ctypes` ha leído los 32 bits bajos del puntero y los ha interpreta
 Ese es el fallo más común al usar `ctypes` y explica muchos «crashes inexplicables»: no hay error, solo un valor que no es lo que se esperaba. En un análisis, si una función nativa devuelve un puntero y la app lo trata como entero, revisar la declaración de tipos es lo primero.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué el resultado sin `restype` es negativo?</summary>
+<summary>Checkpoint: ¿Por qué el resultado sin <code>restype</code> es negativo?</summary>
 
 Porque los 32 bits bajos del puntero, leídos como entero con signo, tienen el bit alto a 1.
 
@@ -170,7 +170,7 @@ arr= [0, 10, 20, 30]
 Ahí se ve el *marshaling* en su forma más simple: el lenguaje interpretado no tiene punteros, así que se crea un objeto que representa memoria contigua y se pasa su dirección. Si la función escribiera más de 4 enteros, corrompería memoria fuera del objeto, igual que en C.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué objeto de `ctypes` se usa para pasar un array de enteros a C?</summary>
+<summary>Checkpoint: ¿Qué objeto de <code>ctypes</code> se usa para pasar un array de enteros a C?</summary>
 
 <code>(ctypes.c_int * n)()</code>.
 
@@ -236,7 +236,7 @@ El tercer caso es JNI, que ya se vio en 03/07: el método `native` de Java y el 
 En Windows, `DllImport` busca la biblioteca por nombre con el orden de búsqueda de DLL que se vio en 04/06, y el nombre de la función puede llevar el sufijo de la convención (`Suma@8` en `stdcall`). En Linux, `mono` resuelve `libmate.so` por el mismo mecanismo que el cargador. Esa diferencia explica por qué un `DllImport("kernel32.dll")` no funciona en Linux sin un `mono` que lo emule.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué información da `pinvokeimpl` en el IL?</summary>
+<summary>Checkpoint: ¿Qué información da <code>pinvokeimpl</code> en el IL?</summary>
 
 La biblioteca, la función y la convención de llamada.
 

@@ -52,7 +52,7 @@ Si `grep` da cero en tu anfitrión, entra en la BIOS o UEFI y activa *Intel VT-x
 Esa comprobación es lo primero en cualquier máquina nueva: si no hay virtualización, no hay laboratorio, y descubrirlo después de descargar dos ISO es perder media tarde.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué comprueba `grep -cE 'vmx|svm' /proc/cpuinfo` y para qué sirve?</summary>
+<summary>Checkpoint: ¿Qué comprueba <code>grep -cE &#x27;vmx|svm&#x27; /proc/cpuinfo</code> y para qué sirve?</summary>
 
 Cuenta los procesadores con extensión de virtualización (Intel <code>vmx</code> o AMD <code>svm</code>); sin ella no arrancan VM de 64 bits.
 
@@ -85,7 +85,7 @@ Ese es el límite real de este contenedor: las páginas del curso se verifican a
 Por eso el curso separa lo que se verifica en el contenedor de lo que pide tu VM: no es una limitación del método, es una limitación del entorno donde se escribe.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué capacidades faltan en `0xcb` y qué dos laboratorios del curso dependen de ellas?</summary>
+<summary>Checkpoint: ¿Qué capacidades faltan en <code>0xcb</code> y qué dos laboratorios del curso dependen de ellas?</summary>
 
 Faltan <code>CAP_SYS_MODULE</code>, <code>CAP_SYS_PTRACE</code>, <code>CAP_BPF</code> y <code>CAP_SYS_ADMIN</code>; dependen de ellas el módulo 12 (kernel) y la depuración de procesos ajenos del módulo 09.
 
@@ -122,7 +122,7 @@ Si necesitas Internet para instalar paquetes, añade un segundo adaptador NAT **
 Esa prueba de `ping` se hace dos veces en cada VM y se anota el resultado: la primera confirma que las VM se ven; la segunda, que no hay salida. Si `ping 8.8.8.8` responde, el adaptador NAT sigue conectado.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué dirección IP tiene `vboxnet0` y para qué se usa?</summary>
+<summary>Checkpoint: ¿Qué dirección IP tiene <code>vboxnet0</code> y para qué se usa?</summary>
 
 <code>192.168.56.1</code>; es la puerta de enlace de la red solo-anfitrión y no enruta hacia Internet.
 
@@ -190,7 +190,7 @@ En la VM de Windows el comando equivalente es `cl`, `winver` y `winget list`; en
 El fichero de entorno se guarda junto a las notas del módulo, no en la carpeta del proyecto ni en el escritorio: es una foto de la máquina, no un resultado del análisis.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Para qué sirve guardar `entorno.txt` junto al informe?</summary>
+<summary>Checkpoint: ¿Para qué sirve guardar <code>entorno.txt</code> junto al informe?</summary>
 
 Para saber con qué herramientas exactas se verificó cada resultado.
 

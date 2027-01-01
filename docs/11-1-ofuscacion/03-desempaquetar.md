@@ -52,7 +52,7 @@ Ese `comm` se fija al crear el `memfd` y el kernel lo trunca a 15 caracteres; po
 Ese `ps` muestra tres columnas: `pid`, `comm` (el nombre corto del kernel) y `args` (la línea de comandos). Mirar solo `args` daría `victima` y ocultaría que el proceso viene de un `memfd`; por eso se miran las dos.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué nombre tiene el proceso y por qué no es `victima_larga`?</summary>
+<summary>Checkpoint: ¿Qué nombre tiene el proceso y por qué no es <code>victima_larga</code>?</summary>
 
 <code>memfd:carga</code>; es el nombre del <code>memfd</code>, no el del binario.
 
@@ -86,7 +86,7 @@ Ese enlace también aparece en `/proc/<pid>/maps` como una región mapeada del `
 Ese `pgrep -x` busca por `comm` exacto; si el nombre tuviera más de 15 caracteres, habría que usar `pgrep -f` sobre la línea de comandos o filtrar con `ps`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿A dónde apunta `/proc/<pid>/exe` en un proceso `memfd`?</summary>
+<summary>Checkpoint: ¿A dónde apunta <code>/proc/&lt;pid&gt;/exe</code> en un proceso <code>memfd</code>?</summary>
 
 A <code>/memfd:carga</code>.
 
@@ -184,7 +184,7 @@ Ese flujo de UPX se puede practicar con un binario propio empaquetado con `upx`,
 Ese `execveat` con `AT_EMPTY_PATH` es también la razón por la que el volcado funciona: el kernel ya ha leído el ELF del `memfd` y lo tiene mapeado como ejecutable.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué este `packer` no necesita encontrar un OEP?</summary>
+<summary>Checkpoint: ¿Por qué este <code>packer</code> no necesita encontrar un OEP?</summary>
 
 Porque el payload es un ELF completo que carga el kernel.
 
@@ -214,7 +214,7 @@ Y una vez detectado, el volcado de `/proc/<pid>/exe` da el payload para analizar
 Esa detección se puede implementar en el monitor de 10/01 con una línea: si `comm` empieza por `memfd:`, emitir alerta. Y en el servidor, con una regla sobre eventos de ejecución.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué dos señales delatan un proceso ejecutado desde `memfd`?</summary>
+<summary>Checkpoint: ¿Qué dos señales delatan un proceso ejecutado desde <code>memfd</code>?</summary>
 
 <code>execveat</code> con <code>AT_EMPTY_PATH</code> y un <code>comm</code> o <code>/proc/&lt;pid&gt;/exe</code> que empieza por <code>memfd:</code>.
 

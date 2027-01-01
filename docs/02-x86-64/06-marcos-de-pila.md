@@ -63,7 +63,7 @@ No hay `sub rsp`. La función es **hoja** (no llama a nadie) y usa la red zone: 
 `push rbp` guarda el marco del llamador y `mov rbp,rsp` fija la referencia: a partir de aquí, todo se direcciona respecto a `rbp`, positivo hacia arriba (argumentos y retorno) y negativo hacia abajo (locales).
 
 <details class="checkpoint">
-<summary>Checkpoint: Si la función llamara a `printf`, ¿podría seguir usando la red zone?</summary>
+<summary>Checkpoint: Si la función llamara a <code>printf</code>, ¿podría seguir usando la red zone?</summary>
 
 No: la llamada empujaría la dirección de retorno sobre esos bytes y los destruiría. Tendría que reservar con <code>sub rsp</code>.
 
@@ -93,7 +93,7 @@ Con `-O0`, el compilador trata cada argumento como una variable más y lo guarda
 Fíjate en el orden: `rdi` acaba en `[rbp-0x28]`, `rsi` en `[rbp-0x30]`, y así hasta `r9` en `[rbp-0x50]`. Las locales empiezan en `[rbp-0x8]`, por encima de los argumentos derramados.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `[rbp-0x8]` es la primera local y no `[rbp-0x4]`?</summary>
+<summary>Checkpoint: ¿Por qué <code>[rbp-0x8]</code> es la primera local y no <code>[rbp-0x4]</code>?</summary>
 
 Porque cada local es un <code>long</code> de 8 bytes; las locales se empaquetan desde <code>rbp-0x8</code> hacia abajo en bloques de 8.
 
@@ -150,7 +150,7 @@ El breakpoint cae en la primera instrucción, antes del prólogo, así que `rbp`
 `info frame` lo confirma con nombres: `Saved registers: rbp at …, rip at …`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué la dirección de vuelta está en `[rbp+8]` y no en `[rbp+16]`?</summary>
+<summary>Checkpoint: ¿Por qué la dirección de vuelta está en <code>[rbp+8]</code> y no en <code>[rbp+16]</code>?</summary>
 
 Porque el <code>call</code> empuja la dirección de retorno justo después del <code>rbp</code> guardado, y cada hueco es de 8 bytes.
 
@@ -176,7 +176,7 @@ objdump -d -M intel ./frame | sed -n '/<con_locales>:/,/^$/p' | tail -3
 Cuando sí hay reserva, el compilador usa `leave` (equivalente a `mov rsp,rbp; pop rbp`) o `add rsp,N` seguido de `pop`. Las tres formas hacen lo mismo: dejar `rsp` y `rbp` como estaban.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué dos cosas debe restaurar un epílogo para que el `ret` funcione?</summary>
+<summary>Checkpoint: ¿Qué dos cosas debe restaurar un epílogo para que el <code>ret</code> funcione?</summary>
 
 <code>rsp</code> y <code>rbp</code>: sin ellos, <code>ret</code> leería una dirección equivocada.
 

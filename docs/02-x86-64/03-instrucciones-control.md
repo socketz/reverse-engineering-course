@@ -66,7 +66,7 @@ Hay dos saltos porque hay dos caminos, y el compilador ha invertido la condició
 El `jle` es un salto **con signo**. Si los valores fueran `unsigned`, aparecería `jbe`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué hay un `jmp` incondicional en `40113b` si el `if` ya tiene su salto?</summary>
+<summary>Checkpoint: ¿Por qué hay un <code>jmp</code> incondicional en <code>40113b</code> si el <code>if</code> ya tiene su salto?</summary>
 
 Porque el bloque del <code>return a</code> termina y debe saltar por encima del <code>return b</code>; sin él, ejecutaría los dos.
 
@@ -96,7 +96,7 @@ Antes de `cmp`, ZF estaba a 1 (residuo de la comparación anterior de `argc`). D
 `jle` salta si `ZF=1` **o** `SF≠OF`. Aquí `SF=1` y `OF=0`, así que la condición se cumple y salta al `return b`. La instrucción no sabe nada de `a` ni de `b`: solo mira bits.
 
 <details class="checkpoint">
-<summary>Checkpoint: Si `a` y `b` fueran `unsigned`, ¿qué bandera cambiaría de significado y por qué `jle` dejaría de ser correcto?</summary>
+<summary>Checkpoint: Si <code>a</code> y <code>b</code> fueran <code>unsigned</code>, ¿qué bandera cambiaría de significado y por qué <code>jle</code> dejaría de ser correcto?</summary>
 
 CF deja de significar «préstamo» y pasa a ser el acarreo de una resta sin signo; <code>jle</code> usa SF y OF, que no describen la comparación sin signo.
 
@@ -136,7 +136,7 @@ La estructura es la de un `while`: primero salta a la condición, y solo entra a
 Ese `jmp` de la primera línea parece redundante, pero no lo es: sin él, el cuerpo se ejecutaría al menos una vez, como un `do-while`. El compilador con `-O0` no reordena nada.
 
 <details class="checkpoint">
-<summary>Checkpoint: Si `n` vale 0, ¿cuántas veces se ejecuta el `add` de `40115c`?</summary>
+<summary>Checkpoint: Si <code>n</code> vale 0, ¿cuántas veces se ejecuta el <code>add</code> de <code>40115c</code>?</summary>
 
 Ninguna: el <code>jmp</code> inicial lleva a la condición antes de entrar al cuerpo.
 
@@ -170,7 +170,7 @@ objdump -d -M intel ./control | sed -n '/<clasificar>:/,/^$/p' | head -12
 Cada caso se comprueba dos veces: una con `je`, otra con `jg` para descartar los mayores. Es el patrón que genera `-O0` y el que hay que reconocer cuando se ve una función con veinte comparaciones seguidas.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué el compilador compara dos veces el mismo valor (`cmp ...,0x3` seguido de `je` y de `jg`)?</summary>
+<summary>Checkpoint: ¿Por qué el compilador compara dos veces el mismo valor (<code>cmp ...,0x3</code> seguido de <code>je</code> y de <code>jg</code>)?</summary>
 
 Porque <code>-O0</code> genera la comprobación de igualdad y, sin optimizar, no reutiliza las banderas para la de orden.
 
@@ -215,7 +215,7 @@ objdump -s -j .rodata ./control_o2 | head -5
 `0x00401230`, `0x00401240`, `0x00401250`… son direcciones de código, no datos. Cada ocho bytes, una entrada. El `mov edi,edi` que las precede no hace nada útil salvo **cero-extender** el índice y que el cálculo de la dirección sea correcto.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué la tabla empieza en `0x402008` y no en `0x402000`?</summary>
+<summary>Checkpoint: ¿Por qué la tabla empieza en <code>0x402008</code> y no en <code>0x402000</code>?</summary>
 
 Porque hay ocho bytes de relleno antes de la primera entrada; el índice 0 debe apuntar a la entrada 0, y la base real es <code>0x402008</code>.
 
@@ -239,7 +239,7 @@ gdb -q -batch ./calc -ex "b suma" -ex "run 5" -ex bt
 `0x4011e7` es la instrucción **siguiente** al `call suma` en `main`. La ha puesto allí el propio `call`, que empuja la dirección de retorno antes de saltar; `ret` la saca de la pila y salta a ella. Por eso una pila corrupta permite cambiar el flujo: si se sobrescribe esa dirección, `ret` vuelve a donde diga el atacante.
 
 <details class="checkpoint">
-<summary>Checkpoint: Si `suma` hiciera `pop` de un valor sin `push` previo, ¿qué dirección usaría el `ret`?</summary>
+<summary>Checkpoint: Si <code>suma</code> hiciera <code>pop</code> de un valor sin <code>push</code> previo, ¿qué dirección usaría el <code>ret</code>?</summary>
 
 La que hubiera en la cima en ese momento, que no sería la de vuelta: el programa saltaría a una dirección arbitraria.
 

@@ -69,7 +69,7 @@ La columna de números es: dirección, tamaño en bytes y número de bloques bá
 `radare2` tiene además un modo visual (`V`), paneles (`v`), y un modo «curses» con tres ventanas. En una sesión interactiva se usan; en los ejemplos de esta página se usan los comandos en línea para que la salida sea reproducible y se pueda pegar en un informe.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué prefijo usa `radare2` para una función con nombre de DWARF y qué prefijo usa sin nombres?</summary>
+<summary>Checkpoint: ¿Qué prefijo usa <code>radare2</code> para una función con nombre de DWARF y qué prefijo usa sin nombres?</summary>
 
 <code>dbg.</code> con nombres de DWARF y <code>fcn.&lt;dirección&gt;</code> sin ellos.
 
@@ -105,7 +105,7 @@ Con DWARF, `pdf` anota el nombre de la variable (`argc`, `argv`, `var_24h`) y la
 Sin DWARF, `pdf` sigue dibujando bloques y mostrando las instrucciones, pero las variables salen como `var_8h` y no hay línea de fuente. La estructura del control de flujo se mantiene.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿De dónde saca `pdf` los nombres `argc` y `argv`?</summary>
+<summary>Checkpoint: ¿De dónde saca <code>pdf</code> los nombres <code>argc</code> y <code>argv</code>?</summary>
 
 De la información de depuración (DWARF) del binario.
 
@@ -132,7 +132,7 @@ dbg.main 0x401194 [STRN:r--] mov esi, str.uso:__s__n__n
 Ese comando es el sustituto de buscar a mano una dirección en el listado. Para encontrar quién usa una función importada, `axt @ sym.imp.atoi`; para una cadena concreta, `axt @ 0x402004`. Y `axt` también sirve para las llamadas: `axt @ dbg.suma` lista los lugares que la llaman.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué hace `axt @ 0x402004` y qué información da la línea que devuelve?</summary>
+<summary>Checkpoint: ¿Qué hace <code>axt @ 0x402004</code> y qué información da la línea que devuelve?</summary>
 
 Da las referencias a esa dirección; la línea muestra la función, la dirección de la instrucción y la operación que la usa.
 
@@ -161,7 +161,7 @@ r2 -q -c "aaa; afl~4011" calc_strip
 En `radare2` se renombra con `afn suma @ 0x401146`. A partir de ahí, `pdf @ suma` y las referencias usan el nombre nuevo, y el análisis se vuelve legible. Es la versión de la tabla de reconstrucción en forma de comando.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Cómo deduce `radare2` que `0x401170` es `main` en un binario stripped?</summary>
+<summary>Checkpoint: ¿Cómo deduce <code>radare2</code> que <code>0x401170</code> es <code>main</code> en un binario stripped?</summary>
 
 Por la llamada desde <code>entry0</code>, que <code>radare2</code> sigue al analizar.
 
@@ -192,7 +192,7 @@ El flujo es el mismo que con `gdb`: `db` ↔ `b *`, `dc` ↔ `continue`, `dr=` �
 Además de `db`/`dc`, `radare2` permite ejecutar hasta una dirección (`dcu 0x401170`), listar los breakpoints (`dbl`), modificarlos y borrarlos (`db-`), y ver el mapa de memoria (`dm`). Ese `dm` es el equivalente a `/proc/<pid>/maps` dentro del depurador: muestra qué regiones hay, con qué permisos y en qué rango de direcciones, lo que sirve para decidir si una página es escribible o ejecutable antes de parchear.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué comando de `r2` equivale a `b *dirección` de `gdb`?</summary>
+<summary>Checkpoint: ¿Qué comando de <code>r2</code> equivale a <code>b *dirección</code> de <code>gdb</code>?</summary>
 
 <code>db 0x401146</code>.
 

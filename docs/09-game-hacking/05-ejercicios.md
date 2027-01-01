@@ -53,7 +53,7 @@ Ese cálculo es el mismo que se hace en el paso 5 de la página 02, pero ahora c
 Ese 2,5 % de código es una proporción habitual en un binario pequeño con bibliotecas dinámicas: la mayor parte del fichero son cabeceras, tablas de símbolos y secciones de solo lectura. En un juego grande el código pesa mucho más, pero la cuenta del offset sigue siendo la misma.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué offset tiene `salud` dentro de la región y cuántos bytes mide `.text`?</summary>
+<summary>Checkpoint: ¿Qué offset tiene <code>salud</code> dentro de la región y cuántos bytes mide <code>.text</code>?</summary>
 
 <code>0x38</code>; <code>.text</code> mide <code>0x1e0</code> (480 bytes).
 
@@ -118,7 +118,7 @@ Ese hash también se puede calcular a mano con `dd` y `sha256sum`: se extraen 48
 Ese par de hashes también sirve para comparar dos builds: si el hash de `.text` cambia entre dos versiones, el código cambió; si solo cambia el de `.data`, cambió una tabla o un valor inicial. Es una forma rápida de ver qué tocó un parche.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué dos valores tiene el hash de `.text`: el original y el parcheado?</summary>
+<summary>Checkpoint: ¿Qué dos valores tiene el hash de <code>.text</code>: el original y el parcheado?</summary>
 
 <code>b28c43…</code> original y <code>a4390b…</code> parcheado.
 
@@ -183,7 +183,7 @@ Esa medida incluye el arranque del intérprete; para medir solo el hash habría 
 Ese coste se puede reducir más: hashear solo al arrancar y después comparar una muestra de páginas, o usar un hash más rápido como xxHash si no se necesita resistencia criptográfica. Para detectar parches accidentales basta; para un atacante decidido, no.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué el coste de hashear `.text` es despreciable en un juego?</summary>
+<summary>Checkpoint: ¿Por qué el coste de hashear <code>.text</code> es despreciable en un juego?</summary>
 
 Porque <code>.text</code> es pequeño y el hash es lineal; hacerlo cada 30 s no se nota.
 

@@ -101,7 +101,7 @@ Los nombres de funciones, variables globales y cadenas siguen ahí: el `code obj
 Eso hace que `strings` siga siendo útil en un `.pyc`, aunque no resuelva el reto: da el nombre de la función de validación y de la constante objetivo. Para obtener el valor de esa constante hay que desensamblar.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `strings` ve `OBJETIVO` y `Correcto` en un `.pyc`?</summary>
+<summary>Checkpoint: ¿Por qué <code>strings</code> ve <code>OBJETIVO</code> y <code>Correcto</code> en un <code>.pyc</code>?</summary>
 
 Porque el bytecode usa <code>LOAD_GLOBAL OBJETIVO</code> con el nombre y <code>marshal</code> guarda los nombres como texto.
 
@@ -157,7 +157,7 @@ Más abajo, en el bucle, el reconocimiento es directo:
 `acc * 13 + ord(ch) & 255`: exactamente el `acc = (acc * 13 + ord(ch)) & 0xff` del fuente. Los nombres `acc` y `ch` aparecen en el propio listado de bytecode.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué instrucción corresponde a `!=` y cuál a la suma?</summary>
+<summary>Checkpoint: ¿Qué instrucción corresponde a <code>!=</code> y cuál a la suma?</summary>
 
 <code>COMPARE_OP</code> con <code>bool(!=)</code>; <code>BINARY_OP 0 (+)</code>.
 

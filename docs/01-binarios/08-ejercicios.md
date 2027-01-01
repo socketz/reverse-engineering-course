@@ -54,7 +54,7 @@ objdump -d -M intel ./calc | grep -m1 "402004"
 El mismo método sirve para cualquier referencia a datos: se toma la dirección que aparece en el listado, se le resta la base de la sección y el resultado es el offset que se ve en el volcado. Si la resta no da un offset razonable, la dirección no pertenece a esa sección y la hipótesis es incorrecta.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿En qué dirección está la segunda cadena, la del formato de `printf`?</summary>
+<summary>Checkpoint: ¿En qué dirección está la segunda cadena, la del formato de <code>printf</code>?</summary>
 
 <code>0x402011</code>: <code>.rodata</code> + 0x11.
 
@@ -80,7 +80,7 @@ $2 = 40
 El cálculo es siempre `base + índice * sizeof(tipo)`, y ese producto es el que aparece como escala en el modo de direccionamiento. Cambiar el tipo cambia la escala: con `long` sería `*8` y con `char` sería `*1`. Por eso el compilador genera un `lea` con escala distinta según el tipo, y por eso un error de tipo en el análisis desplaza todas las direcciones.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Cuál sería la dirección de `arr[7]` y cuántos bytes ocupa el array completo?</summary>
+<summary>Checkpoint: ¿Cuál sería la dirección de <code>arr[7]</code> y cuántos bytes ocupa el array completo?</summary>
 
 <code>0x40407c</code>; el array ocupa 32 bytes (8 <code>int</code>).
 
@@ -105,7 +105,7 @@ gdb -q -batch ./heap -ex "b 9" -ex run -ex "x/2gx a-16"
 La fórmula general, que glibc documenta en los comentarios de `malloc.c`, es: se suma 8 al tamaño pedido (la cabecera del siguiente bloque se cuenta aparte en glibc), se redondea a 16 y se le suma 1 si el bloque anterior está en uso. Para 16 bytes: 16 + 8 = 24, redondeado a 16 → 32, más 1 → `0x21`. Para 100: 108 → 112, más 1 → `0x71`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué `size` tendría un `malloc(1)`?</summary>
+<summary>Checkpoint: ¿Qué <code>size</code> tendría un <code>malloc(1)</code>?</summary>
 
 <code>0x21</code>, igual que 16 bytes: el mínimo de un chunk es 32 bytes de bloque.
 
@@ -131,7 +131,7 @@ La fórmula general, que glibc documenta en los comentarios de `malloc.c`, es: s
 Ese detalle importa porque dos regiones pueden compartir prefijo y no ser la misma. Un script que compare cadenas se equivoca; uno que compare enteros no. Y cuando una dirección no cae en ninguna región, el proceso la tiene mapeada de forma anónima o el puntero está corrupto.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿En qué región cae una dirección `0x401234`?</summary>
+<summary>Checkpoint: ¿En qué región cae una dirección <code>0x401234</code>?</summary>
 
 En <code>.text</code>, la región <code>r-xp</code> que empieza en <code>0x401000</code>.
 
@@ -157,7 +157,7 @@ La dirección es `0x1400013f0`. La misma operación sirve para la IAT: la entrad
 La suma se hace en 64 bits y sin desbordamiento porque la base es alta. Si un PE se carga en otra base por ASLR, todas las direcciones cambian a la vez y las RVA del fichero siguen siendo las mismas: por eso las herramientas muestran RVA y el cargador suma la base.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué dirección tiene la primera entrada de la IAT de `KERNEL32.dll`, en la RVA `0xd1d0`?</summary>
+<summary>Checkpoint: ¿Qué dirección tiene la primera entrada de la IAT de <code>KERNEL32.dll</code>, en la RVA <code>0xd1d0</code>?</summary>
 
 <code>0x14000d1d0</code>.
 

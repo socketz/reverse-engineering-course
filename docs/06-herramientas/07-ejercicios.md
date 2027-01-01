@@ -45,7 +45,7 @@ Dos caminos que coinciden. A mano: el punto de entrada es `_start`, que carga `0
 La coincidencia de los dos métodos independientes es la comprobación: si `r2` dijera otra dirección, uno de los dos estaría mal. En un binario ofuscado que llame a `main` de forma no estándar, `r2` puede fallar y el método manual sigue funcionando.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué registro usa `_start` para pasar la dirección de `main` a `__libc_start_main`?</summary>
+<summary>Checkpoint: ¿Qué registro usa <code>_start</code> para pasar la dirección de <code>main</code> a <code>__libc_start_main</code>?</summary>
 
 <code>rdi</code>.
 
@@ -70,7 +70,7 @@ gdb -q -batch -ex "x/s 0x402004" ./calc 2>&1 | tail -1
 Ese paso sirve para cualquier dirección constante que aparezca en un listado: si un `mov` carga una dirección constante, `x/s` (o `x/8bx` si no es texto) dice qué es. Es la forma de convertir «un número raro» en «una cadena» sin adivinar.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué hace `x/s 0x402004` y por qué funciona también en un binario sin símbolos?</summary>
+<summary>Checkpoint: ¿Qué hace <code>x/s 0x402004</code> y por qué funciona también en un binario sin símbolos?</summary>
 
 Lee memoria como cadena terminada en nulo; la cadena está en <code>.rodata</code> y la dirección no depende de símbolos.
 
@@ -95,7 +95,7 @@ Una sola referencia: `main` en `0x4011ec` carga la dirección en `edi` (que ser�
 Ese cruce de referencias es exactamente lo que permite responder «¿qué función imprime este resultado?» sin tener que leer todo el listado entero de instrucciones desde el principio mismo. Con `axt` sobre la cadena del formato, se llega a la instrucción; con `axt` sobre la función `printf` de la PLT, se llega a todas las llamadas.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué instrucción usa la cadena `"%d %ld\n"` y en qué dirección está?</summary>
+<summary>Checkpoint: ¿Qué instrucción usa la cadena <code>&quot;%d %ld\n&quot;</code> y en qué dirección está?</summary>
 
 <code>mov edi, 0x402011</code> en <code>0x4011ec</code>.
 
@@ -124,7 +124,7 @@ Eso se une con lo de 01/05: la entrada de la GOT es la que se reescribe cuando s
 Ese mismo cruce sirve para el análisis defensivo: si un binario tiene una entrada de la IAT que nunca se usa, o si una entrada se reescribe en tiempo de ejecución, ahí hay algo. La IAT es el punto donde un hook de usuario cambia el comportamiento de un proceso, y leerla es la mitad del trabajo de detectar ese hook.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué dirección salta la PLT de `atoi` tras resolverse?</summary>
+<summary>Checkpoint: ¿Qué dirección salta la PLT de <code>atoi</code> tras resolverse?</summary>
 
 La que está en <code>0x404010</code>, que el cargador rellena al resolver el símbolo.
 
@@ -154,7 +154,7 @@ r2 -q -d -e scr.color=0 -c "db 0x401146" -c "dc" -c "dr=" -c "q" calc 5 2>/dev/n
 Ese valor de `rbx` es la prueba de que la llamada a `resta` ya ocurrió antes: el orden de las llamadas en `main` es `resta` y luego `suma`, como se vio en el listado de 06/01. Con solo los registros se reconstruye el estado de la ejecución.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué es el valor `-2` de `rbx` y en qué llamada se calculó?</summary>
+<summary>Checkpoint: ¿Qué es el valor <code>-2</code> de <code>rbx</code> y en qué llamada se calculó?</summary>
 
 El resultado de <code>resta(5,7)</code>; lo calculó la llamada a <code>resta</code> en <code>0x4011d0</code>.
 

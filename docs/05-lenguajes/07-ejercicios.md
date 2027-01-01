@@ -44,7 +44,7 @@ rust_demo::Punto::suma::h9f5c6c2f412f813c
 Esa diferencia importa al buscar: si se usa `c++filt` sobre un binario de Rust, los nombres llevan el hash y las búsquedas por nombre exacto fallan. Con `nm -C` o con `rustfilt` (si está instalado) se obtiene el nombre limpio.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `c++filt` deja el hash en el nombre de Rust?</summary>
+<summary>Checkpoint: ¿Por qué <code>c++filt</code> deja el hash en el nombre de Rust?</summary>
 
 Porque el demangler de C++ no conoce la convención de Rust y trata el hash como un identificador más.
 
@@ -74,7 +74,7 @@ Ese cálculo se hace al revés cuando se lee un listado: si un objeto se reserva
 Ese cálculo también sirve para detectar objetos polimórficos en un listado: si una función reserva 8 bytes y escribe un puntero a una tabla al principio, es un objeto con vtable; si reserva 24 y escribe tres campos, es una estructura. La reserva dice el tamaño y el primer almacén dice si hay vtable.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Cuántos bytes ocupa un objeto de una clase con vptr y dos `int`?</summary>
+<summary>Checkpoint: ¿Cuántos bytes ocupa un objeto de una clase con vptr y dos <code>int</code>?</summary>
 
 16 bytes: 8 del vptr y 8 de los dos <code>int</code>.
 
@@ -101,7 +101,7 @@ Cinco `call rdx` en C++: las tres del fuente más las llamadas a los destructore
 La diferencia entre contar en el fuente y contar en el binario es la lección: el compilador añade llamadas que no están escritas (destructores, constructores, comprobaciones) y el optimizador puede quitar otras. Contar en el binario es lo que se hace al analizar, y hay que saber qué se espera antes de contar.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué hay cinco `call rdx` si en el fuente hay tres llamadas virtuales?</summary>
+<summary>Checkpoint: ¿Por qué hay cinco <code>call rdx</code> si en el fuente hay tres llamadas virtuales?</summary>
 
 Porque los dos <code>delete</code> llaman a los destructores virtuales a través de la vtable.
 
@@ -131,7 +131,7 @@ La entrada 7 es un `String` que apunta a la 8 (`Utf8 "perro"`). El bytecode solo
 En un `.class` real, las cadenas de la tabla de constantes son un buen sitio para buscar: mensajes de error, URLs, nombres de clases. `javap -v` las lista todas.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué tipo de entrada es `#7` y a cuál apunta?</summary>
+<summary>Checkpoint: ¿Qué tipo de entrada es <code>#7</code> y a cuál apunta?</summary>
 
 Un <code>String</code> que apunta a la entrada <code>Utf8</code> con el texto.
 

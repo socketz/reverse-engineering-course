@@ -108,7 +108,7 @@ Ese `CapEff` es el del proceso actual, no el del contenedor entero; cada proceso
 Ese `0xcb` también se escribe en binario como `1100 1011`: bits 0, 1, 3, 6 y 7. Cada uno tiene un nombre en `capabilities(7)` y un efecto concreto sobre lo que el proceso puede hacer.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué dos capacidades importantes faltan en `0xcb`?</summary>
+<summary>Checkpoint: ¿Qué dos capacidades importantes faltan en <code>0xcb</code>?</summary>
 
 <code>CAP_SYS_MODULE</code> y <code>CAP_SYS_PTRACE</code>.
 
@@ -141,7 +141,7 @@ Ese `hidepid` se lee en `/proc/mounts`, no en `/proc/sys`; es una opción de mon
 Ese `1` es el que explica por qué `gdb -p` falla en este contenedor y por qué el trainer de 09/03 hace `fork`: no es una limitación del depurador, es la política del kernel.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué permite `ptrace_scope = 0` que no permite `1`?</summary>
+<summary>Checkpoint: ¿Qué permite <code>ptrace_scope = 0</code> que no permite <code>1</code>?</summary>
 
 Que cualquier proceso puede trazar a cualquier otro.
 
@@ -183,7 +183,7 @@ Esa secuencia de prueba —1, 2, 3, 2, 6— se puede construir a mano en un fich
 Ese script de cinco líneas reproduce la lógica del servidor sin ficheros ni red: es la forma de comprobar que la regla de secuencia es correcta antes de meterla en un sistema con latencia y pérdidas.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué indica un `REPLAY` y qué indica un `HUECO`?</summary>
+<summary>Checkpoint: ¿Qué indica un <code>REPLAY</code> y qué indica un <code>HUECO</code>?</summary>
 
 <code>REPLAY</code> indica secuencia repetida; <code>HUECO</code> indica secuencia saltada.
 

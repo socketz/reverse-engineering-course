@@ -82,7 +82,7 @@ Esa comparación es también una defensa: un módulo de otra versión no puede e
 Esa cadena no se adivina: sale del Makefile del kernel y cambia con la configuración. El campo `name` del `modinfo` es `hola`, igual que el del fichero sin extensión del fichero, como exige el cargador al buscar el símbolo por su nombre exacto del módulo cargado. Copiarla en un `if` del usuario es una forma rápida de saber si el módulo cargaría en el kernel actual.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué pasa si el módulo se compila sin `modversions` y el kernel lo tiene?</summary>
+<summary>Checkpoint: ¿Qué pasa si el módulo se compila sin <code>modversions</code> y el kernel lo tiene?</summary>
 
 Que el kernel rechaza la carga: la cadena <code>vermagic</code> no coincide.
 
@@ -111,7 +111,7 @@ Si el `cmp` no aparece, el `switch` puede haberse convertido en una tabla de sal
 Ese número se calcula en el análisis para convertir un IOCTL desconocido en un caso identificable y con nombre: si se ve un `cmp` con una constante de la forma `0x80xxxxxx`, se decodifica con la misma aritmética y se sabe qué función del driver se llama.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Cómo se comprueba que un `CTL_CODE` calculado a mano es el del binario?</summary>
+<summary>Checkpoint: ¿Cómo se comprueba que un <code>CTL_CODE</code> calculado a mano es el del binario?</summary>
 
 Buscando el <code>cmp</code> con esa constante en el desensamblado del despachador.
 

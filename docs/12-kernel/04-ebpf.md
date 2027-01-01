@@ -131,7 +131,7 @@ Dieciocho instrucciones y ninguna instrucción de más de las necesarias. `r1` e
 Sin bucles, sin llamadas arbitrarias y con la pila acotada a unos cientos de bytes: eso es lo que el verificador necesita para poder demostrar que el programa termina en todos los caminos.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué helper llama `call 0x1` y qué comprueba la instrucción 8?</summary>
+<summary>Checkpoint: ¿Qué helper llama <code>call 0x1</code> y qué comprueba la instrucción 8?</summary>
 
 <code>bpf_map_lookup_elem</code>; comprueba que el resultado no sea <code>NULL</code> antes de usarlo.
 
@@ -225,7 +225,7 @@ bpftool prog dump jited name filtro | head
 En la VM: `prog load` crea el programa y el mapa a partir del objeto; `dump xlated` muestra las instrucciones reescritas por el verificador; `map show` lista el mapa con su id; `dump jited` muestra el código nativo generado por el JIT. En este contenedor no hay `CAP_BPF` ni `bpftool`, así que esa parte queda pendiente de verificar en tu VM, aunque el objeto ya se ha compilado y desensamblado aquí.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué diferencia hay entre el volcado `xlated` y el `jited`?</summary>
+<summary>Checkpoint: ¿Qué diferencia hay entre el volcado <code>xlated</code> y el <code>jited</code>?</summary>
 
 <code>xlated</code> es el programa tras el verificador; <code>jited</code> es el código máquina que genera el JIT.
 

@@ -61,7 +61,7 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 `environ` refleja el entorno **inicial**: si el programa llama a `setenv` después, `/proc/<pid>/environ` no cambia. Para ver el valor actual habría que leer la memoria del proceso, y eso ya requiere `ptrace` o `/proc/<pid>/mem`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `cmdline` se lee con `tr` y no directamente con `cat`?</summary>
+<summary>Checkpoint: ¿Por qué <code>cmdline</code> se lee con <code>tr</code> y no directamente con <code>cat</code>?</summary>
 
 Porque los argumentos están separados por bytes nulos y <code>cat</code> los imprimiría como caracteres invisibles; <code>tr</code> los convierte en espacios.
 
@@ -120,7 +120,7 @@ state=S utime=0 stime=0 threads=1
 `stat` da el estado (`S` dormido), los tiempos de usuario y sistema en *ticks* (normalmente 100 por segundo) y el número de hilos. `utime=0` porque el proceso no ha hecho más que arrancar. Con `top` o `pidstat` se ve lo mismo en tiempo real, pero `stat` es la fuente.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué significa `wchan` vacío o `0`?</summary>
+<summary>Checkpoint: ¿Qué significa <code>wchan</code> vacío o <code>0</code>?</summary>
 
 Que el proceso está ejecutando código de usuario en ese instante, no bloqueado en el kernel.
 
@@ -148,7 +148,7 @@ syscw: 1
 Estos contadores son la forma de distinguir un proceso que «no hace nada» de uno que lee mucho sin escribir. Si `rchar` crece y `wchar` no, está leyendo; si `syscr` es enorme y `rchar` pequeño, está haciendo muchas lecturas de poco tamaño.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué diferencia hay entre `rchar` y `read_bytes` en `/proc/<pid>/io`?</summary>
+<summary>Checkpoint: ¿Qué diferencia hay entre <code>rchar</code> y <code>read_bytes</code> en <code>/proc/&lt;pid&gt;/io</code>?</summary>
 
 <code>rchar</code> cuenta bytes pasados por <code>read</code>, aunque vengan de caché; <code>read_bytes</code> cuenta los que se leyeron del disco.
 
@@ -175,7 +175,7 @@ Anonymous:           108 kB
 El `mmap` de 1 MB solo aparece en `Anonymous` por las páginas tocadas: una página de 4 kB, más algo de la pila y el montón. El resto sigue sin asignar.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `Anonymous` es mucho menor que el `mmap` pedido?</summary>
+<summary>Checkpoint: ¿Por qué <code>Anonymous</code> es mucho menor que el <code>mmap</code> pedido?</summary>
 
 Porque solo se asignan páginas físicas de las que se tocan; el resto del <code>mmap</code> sigue reservado sin memoria detrás.
 
@@ -206,7 +206,7 @@ LISTEN 0      4          127.0.0.1:56705      0.0.0.0:*    users:(("obs",pid=198
 Esa última línea es la que se usa a diario para responder «¿qué proceso está escuchando en este puerto?» sin adivinar entre todos los procesos del sistema. Sin `ss`, se vería el inodo del socket en `/proc/<pid>/fd` y habría que cruzarlo con `/proc/net/tcp`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué fichero de `/proc` habría que consultar para encontrar el socket sin usar `ss`?</summary>
+<summary>Checkpoint: ¿Qué fichero de <code>/proc</code> habría que consultar para encontrar el socket sin usar <code>ss</code>?</summary>
 
 <code>/proc/net/tcp</code> (y <code>/proc/net/unix</code> para sockets locales), cruzando el inodo con <code>/proc/&lt;pid&gt;/fd</code>.
 

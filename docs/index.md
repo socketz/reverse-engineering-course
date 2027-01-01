@@ -41,7 +41,7 @@ Tres principios lo ordenan todo:
 | Diseño curricular | ✅ completo (núcleo + pistas) |
 | Sitio y repositorio | ✅ funcional |
 | Contenido de los módulos | ✅ núcleo 00–13 + T0 + capstone completos |
-| Traducciones | 🚧 2 páginas publicadas; Nivel 1 en curso |
+| Traducciones | ✅ 3 páginas publicadas (R24, R01, R06) y 8 secciones integradas |
 
 ## Licencia y ética
 

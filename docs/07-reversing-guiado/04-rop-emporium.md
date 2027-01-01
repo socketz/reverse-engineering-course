@@ -103,7 +103,7 @@ objdump -d -M intel ret2win | sed -n '/<win>:/,/ret/p'
 `win` carga la dirección `0x402004` (la cadena de la flag) y llama a `puts`. No recibe argumentos ni devuelve nada; toda su gracia es existir en una dirección conocida. Un `ret` de `vulnerable` que salte a `0x401146` ejecuta `win` como si la hubieran llamado.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `win` no necesita argumentos para imprimir la flag?</summary>
+<summary>Checkpoint: ¿Por qué <code>win</code> no necesita argumentos para imprimir la flag?</summary>
 
 Porque ya tiene la cadena dentro del código y la única función que llama es <code>puts</code>.
 
@@ -166,7 +166,7 @@ rbp            0x4141414141414141  0x4141414141414141
 El breakpoint está en `0x401199`, el `ret` de `vulnerable`: ahí `rsp` ya apunta a la dirección que se va a usar como destino.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `rbp` vale `0x4141414141414141` al llegar al `ret`?</summary>
+<summary>Checkpoint: ¿Por qué <code>rbp</code> vale <code>0x4141414141414141</code> al llegar al <code>ret</code>?</summary>
 
 Porque los <code>A</code> han sobrescrito el <code>rbp</code> guardado y <code>leave</code> lo ha restaurado desde la pila.
 
@@ -197,7 +197,7 @@ La flag sale. El `Recibido:` mezcla el relleno con los bytes de la dirección po
 Ese payload de 48 bytes es todo el exploit completo: 40 de relleno y la dirección de la función a la que no se debía poder llamar. No hay shellcode, no hay aleatoriedad que superar, no hay canario que saltar.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Cuántos bytes tiene el payload y qué parte es la dirección de `win`?</summary>
+<summary>Checkpoint: ¿Cuántos bytes tiene el payload y qué parte es la dirección de <code>win</code>?</summary>
 
 48 bytes: 40 de relleno y 8 de la dirección de <code>win</code>.
 
@@ -232,7 +232,7 @@ Los binarios de ROP Emporium están en GitHub releases y aquí no se pueden desc
 En un segundo nivel, la dirección que se pone detrás de `win` no es basura: se coloca la de una función como `exit` o `_start` para que el programa termine de forma controlada. Ese es el primer paso para convertir un ret2win en una cadena útil, y es lo que el ejercicio 2 adelanta con el gadget `pop rdi; ret`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué el proceso muere con `SIGSEGV` después de imprimir la flag?</summary>
+<summary>Checkpoint: ¿Por qué el proceso muere con <code>SIGSEGV</code> después de imprimir la flag?</summary>
 
 Porque <code>win</code> termina con <code>ret</code> y la siguiente palabra de la pila no es una dirección válida.
 

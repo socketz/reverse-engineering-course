@@ -66,7 +66,7 @@ ldd ./calc
 Ese `ld-linux` es quien hace el trabajo: el ejecutable tiene un `PT_INTERP` que apunta a él, y el kernel lo arranca primero. Por eso `ldd` puede ejecutarse sobre un binario que no es de este sistema y fallar; y por eso un ejecutable puede ser independiente de la versión de libc pero no del cargador.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué diferencia hay entre el `NEEDED` y lo que resuelve `ldd`?</summary>
+<summary>Checkpoint: ¿Qué diferencia hay entre el <code>NEEDED</code> y lo que resuelve <code>ldd</code>?</summary>
 
 <code>NEEDED</code> es el nombre que pide el binario; <code>ldd</code> es lo que ese nombre resuelve en el sistema concreto.
 
@@ -95,7 +95,7 @@ El cargador busca `libc.so.6` en el caché `/etc/ld.so.cache`, que genera `ldcon
 Después llama a los constructores de cada biblioteca (`calling init`) en orden de dependencias y por fin al programa. Ahí se ejecutan los `__attribute__((constructor))` y las asignaciones estáticas de C++.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué comando genera `/etc/ld.so.cache` y cuándo hace falta ejecutarlo?</summary>
+<summary>Checkpoint: ¿Qué comando genera <code>/etc/ld.so.cache</code> y cuándo hace falta ejecutarlo?</summary>
 
 <code>ldconfig</code>; hace falta ejecutarlo tras añadir una librería a los directorios de <code>ld.so.conf</code>.
 
@@ -122,7 +122,7 @@ Noventa y cuatro enlaces en un programa de quince líneas: cada símbolo externo
 En un binario normal este enlace es **perezoso**: no se resuelve hasta la primera llamada, y por eso el primer `printf` es más lento. Con `LD_BIND_NOW=1` se resuelven todos al arrancar. Eso es exactamente lo que se vio al leer la GOT: al principio apunta a la PLT y se reescribe cuando se resuelve.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué el primer `printf` tarda más que el segundo?</summary>
+<summary>Checkpoint: ¿Por qué el primer <code>printf</code> tarda más que el segundo?</summary>
 
 Porque la primera llamada pasa por la PLT y resuelve el símbolo; las siguientes van directamente a la dirección ya guardada en la GOT.
 
@@ -148,7 +148,7 @@ La suya. `LD_PRELOAD` carga la biblioteca antes que las demás, y el cargador re
 Sin `RTLD_NEXT`, un hook que llame a `atoi` se llamaría a sí mismo para siempre: la recursión infinita que termina en desborde de pila. Ese es el primer error al escribir una interposición.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué pasaría si `hook.so` no llamara a `dlsym(RTLD_NEXT, "atoi")`?</summary>
+<summary>Checkpoint: ¿Qué pasaría si <code>hook.so</code> no llamara a <code>dlsym(RTLD_NEXT, &quot;atoi&quot;)</code>?</summary>
 
 Entraría en recursión: <code>atoi</code> llamaría a <code>atoi</code> (él mismo) hasta desbordar la pila.
 

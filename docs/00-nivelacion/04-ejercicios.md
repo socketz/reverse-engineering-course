@@ -93,7 +93,7 @@ Esa es la razón exacta por la que el módulo 12 compila pero no carga en el con
 Esa máscara se lee con un simple `grep` y se interpreta con dos desplazamientos de bits; no hace falta ninguna herramienta de seguridad para saber qué puede y qué no puede hacer el proceso.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué dos cosas no puede hacer un proceso con `CapEff = 0xcb`?</summary>
+<summary>Checkpoint: ¿Qué dos cosas no puede hacer un proceso con <code>CapEff = 0xcb</code>?</summary>
 
 Cargar módulos del kernel y depurar procesos ajenos.
 
@@ -186,7 +186,7 @@ Si falta alguna, se instala con `scripts/dev-env.sh` o con el gestor de paquetes
 Esas cuatro herramientas son las que permiten los laboratorios de arquitecturas y formatos sin salir de Linux; si falta una, se instala antes de empezar el módulo que la pide.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Para qué módulo se usa `x86_64-w64-mingw32-gcc`?</summary>
+<summary>Checkpoint: ¿Para qué módulo se usa <code>x86_64-w64-mingw32-gcc</code>?</summary>
 
 Para generar ejecutables PE de Windows desde Linux (módulos 01 y 06).
 
@@ -220,7 +220,7 @@ No hace falta absolutamente nada más para cerrar el módulo: el laboratorio est
 Esos tres registros son la memoria del laboratorio: sin ellos, dentro de un mes no se sabe con qué versión se hizo el análisis ni sobre qué snapshot.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué tres registros deja el módulo 00 en `lab/00/`?</summary>
+<summary>Checkpoint: ¿Qué tres registros deja el módulo 00 en <code>lab/00/</code>?</summary>
 
 Versiones de herramientas, hash del binario de prueba y snapshot base.
 

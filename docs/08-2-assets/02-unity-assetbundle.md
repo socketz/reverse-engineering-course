@@ -45,7 +45,7 @@ En un bundle real, `size` sirve para detectar ficheros truncados: si el tamaño 
 Ese orden de campos es fijo en la versión 6: magia de 8 bytes, versión de 4, dos cadenas terminadas en cero y veinte bytes de enteros. Por eso el offset del índice se puede calcular a mano: 8 + 4 + 6 + 11 + 20 = 49. Si la versión de Unity tuviera otro tamaño de cabecera, el cálculo cambiaría y habría que leerla del propio fichero.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué significa que `blocksInfo` tenga el mismo valor comprimido y sin comprimir?</summary>
+<summary>Checkpoint: ¿Qué significa que <code>blocksInfo</code> tenga el mismo valor comprimido y sin comprimir?</summary>
 
 Que el índice de bloques no está comprimido.
 
@@ -78,7 +78,7 @@ Ese campo es lo primero que hay que mirar en un bundle real: si los bits bajos n
 Ese campo es también el que explica por qué un parser de laboratorio no abre un bundle comercial: con `flags = 0x03` los bloques van en LZ4 y el índice puede estar comprimido, así que leer los bytes tal cual da basura. Antes de escribir una sola línea de extracción hay que mirar `flags`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué algoritmo indica el valor 0 en los bits bajos de `flags`?</summary>
+<summary>Checkpoint: ¿Qué algoritmo indica el valor 0 en los bits bajos de <code>flags</code>?</summary>
 
 Sin compresión.
 

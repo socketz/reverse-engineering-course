@@ -204,7 +204,7 @@ Con `-T` se muestran las tareas: una línea por hilo, con el `TID` distinto del 
 Esa vista es la que usan los depuradores para cambiar de hilo: `info threads` en `gdb` lista exactamente esas tareas, y `thread apply all bt` recorre sus pilas. Cuando un programa se cuelga y no se sabe dónde, mirar todas las pilas suele mostrar el hilo que está bloqueado y el que espera.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué diferencia hay entre el `PID` y el `TID` de una línea de `ps -T`?</summary>
+<summary>Checkpoint: ¿Qué diferencia hay entre el <code>PID</code> y el <code>TID</code> de una línea de <code>ps -T</code>?</summary>
 
 El TEB, accesible por <code>gs:[0x30]</code> en x86-64.
 

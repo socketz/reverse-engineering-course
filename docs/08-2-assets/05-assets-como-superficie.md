@@ -182,7 +182,7 @@ Eso no prueba que sea seguro: solo prueba que aguanta este tipo de mutaciones al
 Ese cero es un buen resultado, aunque no constituye una garantía absoluta: el fuzzer solo ha probado mutaciones aleatorias de uno a cuatro bytes. Un fuzzer que entienda el formato, o que use un corpus de ficheros reales, encontraría más caminos.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué el parser del `.pak` no falla con las mutaciones?</summary>
+<summary>Checkpoint: ¿Por qué el parser del <code>.pak</code> no falla con las mutaciones?</summary>
 
 Porque valida magia, rangos y SHA-1 antes de leer.
 

@@ -54,7 +54,7 @@ Ese `x/wx` (examinar una palabra de 4 bytes en hexadecimal) es la forma de ver e
 Ese `0x5afa0858f000` es la base aleatoria de esta ejecución concreta; en la siguiente será otra dirección distinta. Lo que no cambia nunca es el offset `0x4038`, que es el que se ve en `readelf`. Un trainer que guarde solo la dirección absoluta funciona una vez y falla siempre al reiniciar el juego.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué valor tiene `salud` en memoria y en qué dirección?</summary>
+<summary>Checkpoint: ¿Qué valor tiene <code>salud</code> en memoria y en qué dirección?</summary>
 
 <code>0x64</code> (100) en <code>0x5afa08593038</code>.
 
@@ -87,7 +87,7 @@ Ese detalle de Yama explica perfectamente el diseño de `trainer.c`: hace `fork`
 Ese `1` de `ptrace_scope` se puede cambiar como root escribiendo en `/proc/sys/kernel/yama/ptrace_scope`, pero no es lo que se hace en un laboratorio: se acepta la política y se diseña el trainer como padre, que es además lo que hace un lanzador de juegos.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `gdb -p` falla y por qué el trainer hace `fork`?</summary>
+<summary>Checkpoint: ¿Por qué <code>gdb -p</code> falla y por qué el trainer hace <code>fork</code>?</summary>
 
 Porque Yama solo permite trazar descendientes y el proceso no tiene <code>CAP_SYS_PTRACE</code>; el trainer hace <code>fork</code> para ser padre.
 

@@ -60,7 +60,7 @@ ELF Header:
 `Type: EXEC` significa direcciones fijas (sin PIE). El `Entry point` es la primera instrucción que ejecuta el cargador, y corresponde a `_start`, no a `main`: la libc arranca primero y llama a `main` después.
 
 <details class="checkpoint">
-<summary>Checkpoint: Si el binario fuera PIE, ¿qué valor esperarías en `Type` y qué cambiaría en el punto de entrada?</summary>
+<summary>Checkpoint: Si el binario fuera PIE, ¿qué valor esperarías en <code>Type</code> y qué cambiaría en el punto de entrada?</summary>
 
 <code>Type: DYN</code> (shared object) y un punto de entrada relativo, que el cargador suma a la base elegida.
 
@@ -89,7 +89,7 @@ readelf -SW calc | grep -E "\.plt|\.got|\.text|\.rodata|\.data|\.bss"
 Cada sección tiene dirección, tamaño y permisos (`AX` ejecutable, `WA` escribible). Pero el cargador no las mapea una a una: mapea **segmentos**, que agrupan secciones con los mismos permisos. `readelf -l` los muestra. Las secciones son para el enlazador y para las herramientas; los segmentos, para el cargador.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `.rodata` y `.text` pueden acabar en segmentos distintos aunque ambas sean de solo lectura?</summary>
+<summary>Checkpoint: ¿Por qué <code>.rodata</code> y <code>.text</code> pueden acabar en segmentos distintos aunque ambas sean de solo lectura?</summary>
 
 Porque los permisos se agrupan por página: <code>.text</code> es ejecutable y <code>.rodata</code> no, así que van en segmentos distintos aunque ambas sean de solo lectura.
 
@@ -162,7 +162,7 @@ objdump -s -j .got.plt ./calc
 `0x00401036`, `0x00401046` y `0x00401056`: los `push` de cada trampolín. La GOT empieza apuntando al código que la rellenará.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué dirección contiene la GOT de `printf` después de la primera llamada?</summary>
+<summary>Checkpoint: ¿Qué dirección contiene la GOT de <code>printf</code> después de la primera llamada?</summary>
 
 La dirección real de <code>printf</code> en <code>libc.so.6</code>, escrita por el resolutor.
 
@@ -190,7 +190,7 @@ Se puede desactivar con `LD_BIND_NOW=1` o con el flag de enlazado `-z now`; en e
 > **Aviso — la GOT escribible es un objetivo.** Si la GOT está en una página escribible y un fallo permite escribir en ella, cambiar una entrada convierte la siguiente llamada a `printf` en un salto a código arbitrario. Se detecta con `readelf -l` buscando un segmento `GNU_RELRO` y comprobando `BIND_NOW`. Se mitiga con `-z now -z relro`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué diferencia hay entre `-z lazy` y `-z now` en el momento en que se escribe la GOT?</summary>
+<summary>Checkpoint: ¿Qué diferencia hay entre <code>-z lazy</code> y <code>-z now</code> en el momento en que se escribe la GOT?</summary>
 
 Con <code>-z lazy</code> se escribe en la primera llamada; con <code>-z now</code> se escribe al arrancar, antes de <code>main</code>.
 
@@ -234,7 +234,7 @@ La diferencia está en **cuándo** y **cómo** se rellena. Windows no usa *lazy 
 Las dos tablas resuelven el mismo problema: llamar a código cuya dirección no se conoce al compilar. Y las dos son objetivos clásicos de explotación, por la misma razón: si se puede escribir en ellas, se puede redirigir una llamada legítima a código propio sin tocar el ejecutable original.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué en Windows no hace falta un `push` de índice antes de resolver, como en la PLT?</summary>
+<summary>Checkpoint: ¿Por qué en Windows no hace falta un <code>push</code> de índice antes de resolver, como en la PLT?</summary>
 
 Porque el cargador conoce todas las direcciones al arrancar y las escribe en la IAT; no hace falta resolver en la primera llamada.
 

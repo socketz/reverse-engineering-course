@@ -71,7 +71,7 @@ La carpeta `lib/` es la que decide el siguiente paso: si hay un `.so` grande, la
 En un APK real esa lista es mucho más larga: `classes2.dex`, `classes3.dex`, `res/` con recursos, `assets/` con modelos o bases de datos, `META-INF/` con la firma. El orden en que se miran es siempre el mismo: primero el manifiesto, después el DEX y por último las bibliotecas nativas, porque el manifiesto dice qué hace la app y las otras dos, cómo lo hace.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `AndroidManifest.xml` no se lee con `cat`?</summary>
+<summary>Checkpoint: ¿Por qué <code>AndroidManifest.xml</code> no se lee con <code>cat</code>?</summary>
 
 Porque es XML compilado (AXML) y los bytes no son texto; hay que decodificarlo con <code>aapt2</code> o <code>apktool</code>.
 
@@ -182,7 +182,7 @@ sdkInfo:
 Ese es el punto de partida para leer o modificar una app: se trabaja sobre `build/out` y al final se reconstruye con `apktool b`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué carpeta de `apktool` contiene el bytecode en forma de ensamblador?</summary>
+<summary>Checkpoint: ¿Qué carpeta de <code>apktool</code> contiene el bytecode en forma de ensamblador?</summary>
 
 <code>smali/</code>.
 
@@ -213,7 +213,7 @@ Aquí el DEX no esconde nada: no hay ofuscación y los nombres son los del fuent
 Ese `-d` es importante: sin él, `dexdump` muestra solo la estructura de las clases; con él, añade el bytecode con las instrucciones y los registros, que es lo que se lee para entender qué hace un método.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Cuántos métodos tiene la clase `calc.Suma` y cuáles son?</summary>
+<summary>Checkpoint: ¿Cuántos métodos tiene la clase <code>calc.Suma</code> y cuáles son?</summary>
 
 Cuatro: <code>&lt;clinit&gt;</code>, <code>main</code>, <code>suma</code> y <code>sumaNativo</code>.
 
@@ -244,7 +244,7 @@ Ese es el puente que se estudia en 08.1/04 y en 03/07: el `native` del smali y e
 Ese símbolo es también la respuesta a «¿dónde está la lógica?»: si el método `native` existe en el DEX y el símbolo `Java_*` en el `.so`, la implementación está en el `.so`; si el símbolo no existe, la biblioteca puede estar registrando sus métodos con `JNINativeMethod` y `RegisterNatives`, y hay que buscar `JNI_OnLoad`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué nombre espera JNI para un método `sumaNativo` de la clase `calc.Suma`?</summary>
+<summary>Checkpoint: ¿Qué nombre espera JNI para un método <code>sumaNativo</code> de la clase <code>calc.Suma</code>?</summary>
 
 <code>Java_calc_Suma_sumaNativo</code>.
 

@@ -65,7 +65,7 @@ Dos `cmp` y dos `jl` **al mismo destino**: si falla cualquiera de las dos condic
 El `>=` se ha convertido en `jl` (menor que) porque el compilador invierte la condición: prefiere saltar cuando **no** se cumple. Y `a` se recarga de la pila antes de cada comparación porque `-O0` no la mantiene en un registro.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué diferencia habría en el listado si la condición fuera `||` en lugar de `&&`?</summary>
+<summary>Checkpoint: ¿Qué diferencia habría en el listado si la condición fuera <code>||</code> en lugar de <code>&amp;&amp;</code>?</summary>
 
 Los saltos irían al bloque del <code>return</code> en vez de al <code>else</code>: un <code>||</code> salta cuando <strong>sí</strong> se cumple la condición.
 
@@ -95,7 +95,7 @@ En `401148`, que es el destino del salto anterior. Cada rama devuelve su valor e
 Ese salto al final es la razón por la que una función con varios `return` tiene varios `jmp` a la misma dirección: el compilador unifica la salida.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Cuántos `jmp` al epílogo tiene `max3` y por qué?</summary>
+<summary>Checkpoint: ¿Cuántos <code>jmp</code> al epílogo tiene <code>max3</code> y por qué?</summary>
 
 Dos: uno por cada rama que devuelve un valor distinto del último.
 
@@ -131,7 +131,7 @@ El cuerpo calcula `p + i*4` en dos pasos: `lea rdx,[rax*4]` y `add rax,rdx`. Con
 El `cdqe` convierte el índice de 32 a 64 bits conservando el signo, porque `i` es `int` y la aritmética de punteros es de 64.
 
 <details class="checkpoint">
-<summary>Checkpoint: Si `p` fuera `long *`, ¿qué cambiaría en el `lea`?</summary>
+<summary>Checkpoint: Si <code>p</code> fuera <code>long *</code>, ¿qué cambiaría en el <code>lea</code>?</summary>
 
 La escala sería 8, porque cada <code>long</code> ocupa 8 bytes.
 
@@ -164,7 +164,7 @@ objdump -d -M intel ./patterns | sed -n '/<suma_punto>:/,/^$/p'
 Si el segundo campo fuera un `long`, el desplazamiento sería `0x8` por la alineación, y la struct ocuparía 16 bytes en lugar de 8. Eso se comprueba con `sizeof` y con `pahole`, y explica por qué reordenar campos ahorra memoria.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Cuál sería el desplazamiento de `y` si `x` fuera `char` y `y` fuera `int`?</summary>
+<summary>Checkpoint: ¿Cuál sería el desplazamiento de <code>y</code> si <code>x</code> fuera <code>char</code> y <code>y</code> fuera <code>int</code>?</summary>
 
 <code>0x4</code>: el <code>char</code> ocupa 1 byte y el <code>int</code> se alinea a 4, así que hay 3 bytes de relleno.
 
@@ -192,7 +192,7 @@ objdump -d -M intel ./patterns | sed -n '/<aplica>:/,/^$/p' | tail -8
 `call rcx`: la dirección está en un registro, no en el propio opcode. Es la misma instrucción que usa un exploit para saltar a un payload o un anti-cheat para interceptar una función. Y explica por qué una entrada de la PLT/GOT es, literalmente, un puntero que se llama así.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué diferencia hay entre `call 401146 <suma>` y `call rcx` en cuanto a cuándo se conoce el destino?</summary>
+<summary>Checkpoint: ¿Qué diferencia hay entre <code>call 401146 &lt;suma&gt;</code> y <code>call rcx</code> en cuanto a cuándo se conoce el destino?</summary>
 
 <code>call 401146</code> conoce el destino al compilar; <code>call rcx</code> lo resuelve en ejecución.
 
@@ -233,7 +233,7 @@ Hay una consecuencia práctica en el análisis: en un binario optimizado la lóg
 El compilador no cambia la semántica, pero sí la forma. Dos compiladores distintos pueden generar secuencias diferentes para el mismo `if`: uno con salto, otro sin él. Si el objetivo es entender el programa, da igual; si es comparar dos versiones de un binario, obliga a mirar el grafo de flujo y no las instrucciones sueltas.
 
 <details class="checkpoint">
-<summary>Checkpoint: Si un binario optimizado no tiene `cmp` seguido de `jcc`, ¿cómo se reconoce una decisión?</summary>
+<summary>Checkpoint: Si un binario optimizado no tiene <code>cmp</code> seguido de <code>jcc</code>, ¿cómo se reconoce una decisión?</summary>
 
 Por los <code>cmov</code>, por los <code>setcc</code> o por el cálculo aritmético directo sin ramas.
 

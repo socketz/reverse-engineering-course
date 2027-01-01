@@ -50,7 +50,7 @@ Ese montaje de `/tmp` es justo el que trae Docker por defecto, y es un buen ejem
 Ese `relatime` es una optimización de rendimiento: no actualiza el tiempo de acceso en cada lectura, solo cuando es anterior al de modificación. No es hardening, pero aparece en la misma línea y conviene saber qué significa.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué impide cada una de las opciones `nosuid`, `nodev` y `noexec`?</summary>
+<summary>Checkpoint: ¿Qué impide cada una de las opciones <code>nosuid</code>, <code>nodev</code> y <code>noexec</code>?</summary>
 
 <code>nosuid</code> ignora setuid/setgid; <code>nodev</code> ignora dispositivos; <code>noexec</code> impide ejecutar.
 
@@ -79,7 +79,7 @@ grep -c hidepid /proc/mounts
 Ese `0` de `hidepid` es una decisión de diseño deliberada del contenedor: con un solo usuario, ocultar procesos no aporta seguridad y rompería `ps`. En un servidor compartido, en cambio, `hidepid=2` es una medida razonable contra el reconocimiento de procesos ajenos.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué hace `ptrace_scope = 1` y qué hace `hidepid=2`?</summary>
+<summary>Checkpoint: ¿Qué hace <code>ptrace_scope = 1</code> y qué hace <code>hidepid=2</code>?</summary>
 
 <code>ptrace_scope=1</code> solo permite trazar descendientes; <code>hidepid=2</code> oculta procesos de otros usuarios.
 
@@ -140,7 +140,7 @@ Ese conjunto `0xcb` es el que Docker concede por defecto a un contenedor root: s
 Ese desglose se hace con `capsh --decode=0xcb` si está instalado, o a mano bit a bit. El resultado es la lista de lo que el proceso puede hacer; el hardening consiste en quitar de esa lista todo lo que no use.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué dos capacidades faltan en `0xcb` y qué impide cada una?</summary>
+<summary>Checkpoint: ¿Qué dos capacidades faltan en <code>0xcb</code> y qué impide cada una?</summary>
 
 <code>CAP_SYS_PTRACE</code> (trazar procesos ajenos) y <code>CAP_SYS_MODULE</code> (cargar módulos).
 
@@ -173,7 +173,7 @@ Ese `0x160` es el conjunto que MinGW pone por defecto: ASLR, DEP y alta entropí
 Ese campo se lee siempre con `objdump -p` o con un editor de PE; no hace falta ejecutar el binario. Por eso sirve para clasificar muestras o para comprobar si un build tiene las mitigaciones que debería.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué mitigación es cada uno de los bits `0x20`, `0x40` y `0x100`?</summary>
+<summary>Checkpoint: ¿Qué mitigación es cada uno de los bits <code>0x20</code>, <code>0x40</code> y <code>0x100</code>?</summary>
 
 <code>0x20</code> HIGH_ENTROPY_VA, <code>0x40</code> DYNAMIC_BASE (ASLR), <code>0x100</code> NX_COMPAT (DEP).
 

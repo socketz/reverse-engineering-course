@@ -181,7 +181,7 @@ Esa llamada directa es la base de una suite de pruebas: se importa `validar()` y
 Ese `tipo desconocido` es el quinto caso de la lista de rechazos; con la misma llamada se pueden probar el payload de 100 bytes y la trama corta.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué es útil llamar a `validar()` directamente y no solo a través del socket?</summary>
+<summary>Checkpoint: ¿Por qué es útil llamar a <code>validar()</code> directamente y no solo a través del socket?</summary>
 
 Porque se prueba cada regla de forma aislada, sin depender de la red ni de un proceso.
 

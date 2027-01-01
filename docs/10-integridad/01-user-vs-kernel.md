@@ -77,7 +77,7 @@ Ese hash es justo lo que permite comparar contra una lista de binarios esperados
 Ese mismo truco del enlace se usa para verificar la integridad de un binario en ejecución: si el hash en memoria (leído por `/proc/<pid>/exe`) no coincide con el del fichero en disco, el proceso está ejecutando algo distinto de lo que hay en disco.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué el hash de `/proc/<pid>/exe` coincide con el del fichero?</summary>
+<summary>Checkpoint: ¿Por qué el hash de <code>/proc/&lt;pid&gt;/exe</code> coincide con el del fichero?</summary>
 
 Porque <code>/proc/&lt;pid&gt;/exe</code> apunta al fichero real.
 

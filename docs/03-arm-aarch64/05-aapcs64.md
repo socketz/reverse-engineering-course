@@ -58,7 +58,7 @@ Ese límite de 16 bytes es el que decide todo lo demás: por debajo, todo va en 
 La regla se aplica igual a los tipos de punto flotante: una estructura de hasta 16 bytes formada solo por `float` o `double` (HFA, *homogeneous floating-point aggregate*) vuelve en `d0`–`d3` o `v0`–`v3`. Y si la estructura mezcla enteros y flotantes, se parte: los campos enteros van a `x0`/`x1` y los flotantes a sus registros, siempre que no se pase del límite. Esa partición es la causa de que dos compiladores distintos generen código parecido pero no idéntico para la misma estructura.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿En qué registros vuelve una estructura de 16 bytes con dos `long`?</summary>
+<summary>Checkpoint: ¿En qué registros vuelve una estructura de 16 bytes con dos <code>long</code>?</summary>
 
 En <code>x0</code> y <code>x1</code>.
 
@@ -90,7 +90,7 @@ Los tres `int` se empaquetan: dos en `x0` (16 bits… en realidad 32 + 32) y el 
 La regla no es «un campo por registro» sino «los bytes de la estructura se copian a los registros en orden». Por eso una estructura de 12 bytes usa 1,5 registros y una de 16 usa dos completos.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Cuántos registros usa una estructura de 8 bytes con un solo `long`?</summary>
+<summary>Checkpoint: ¿Cuántos registros usa una estructura de 8 bytes con un solo <code>long</code>?</summary>
 
 Uno solo: los 8 bytes caben en un registro.
 
@@ -206,7 +206,7 @@ aarch64-linux-gnu-objdump -d arm_abi | sed -n '/<ext_s>:/,/ret/p' | tail -3
 Y hay un detalle de plataforma: en ARM Linux, `char` sin calificador es **sin signo** por defecto, al contrario que en x86-64. Por eso `char c = -56` en ARM vale 200, y el programa necesitó `signed char` para obtener -56. En un binario ARM, ver `ldrb` donde se esperaba `ldrsb` suele ser eso.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué instrucción usaría el compilador para convertir un `short` con signo a `long`?</summary>
+<summary>Checkpoint: ¿Qué instrucción usaría el compilador para convertir un <code>short</code> con signo a <code>long</code>?</summary>
 
 <code>ldrsh</code>.
 

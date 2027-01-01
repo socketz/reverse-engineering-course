@@ -81,7 +81,7 @@ Cuando un valor se sale del rango, el comportamiento no es un error: es **desbor
 > **Procedencia.** Tamaños y correspondencia con C adaptados de Ed Jorgensen, *x86-64 Assembly Language Programming with Ubuntu*, §2.2 (CC BY-NC-SA 4.0). Traducción y cambios: curso de Reverse Engineering, 2026. https://commons.libretexts.org/book/eng-19854
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `size_t` es de 8 bytes en un binario de 64 bits y no de 4?</summary>
+<summary>Checkpoint: ¿Por qué <code>size_t</code> es de 8 bytes en un binario de 64 bits y no de 4?</summary>
 
 Porque representa un tamaño de memoria y debe cubrir el espacio de direcciones de 64 bits.
 
@@ -108,7 +108,7 @@ Ocho, no cinco. El `int` debe empezar en una dirección múltiplo de 4, así que
 Reordenar campos de mayor a menor tamaño suele ahorrar memoria; en una struct con cientos de miles de elementos, la diferencia es real.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Cuánto ocuparía `struct { char a; char b; int c; }` y por qué?</summary>
+<summary>Checkpoint: ¿Cuánto ocuparía <code>struct { char a; char b; int c; }</code> y por qué?</summary>
 
 Ocho: dos <code>char</code> (2 bytes), 2 de relleno para alinear el <code>int</code>, y 4 del <code>int</code>.
 
@@ -133,7 +133,7 @@ gdb -q -batch ./tipos -ex "b main" -ex run -ex "x/8bx &a"
 Ese detalle tiene consecuencias prácticas: comparar estructuras con `memcmp` es incorrecto, porque compara también el relleno. Y un volcado de memoria que parece contener datos aleatorios puede ser simplemente padding.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué no se puede usar `memcmp` para comparar dos structs inicializadas campo a campo?</summary>
+<summary>Checkpoint: ¿Por qué no se puede usar <code>memcmp</code> para comparar dos structs inicializadas campo a campo?</summary>
 
 Porque el relleno puede contener cualquier valor, y <code>memcmp</code> lo compara también.
 
@@ -162,7 +162,7 @@ La comprobación inversa también sirve: si un volcado de red muestra `00 00 00 
 En reversing, el endianness afecta a cómo se leen las constantes de un listado: `mov eax,0x11223344` es un inmediato legible, pero en memoria aparecerá `44 33 22 11`. Y en un binario de otra arquitectura, el mismo volcado hay que leerlo al revés.
 
 <details class="checkpoint">
-<summary>Checkpoint: Un volcado muestra `01 00 00 00`. ¿Qué entero de 32 bits es en little-endian?</summary>
+<summary>Checkpoint: Un volcado muestra <code>01 00 00 00</code>. ¿Qué entero de 32 bits es en little-endian?</summary>
 
 El entero 1.
 
@@ -189,7 +189,7 @@ El rango con signo de 32 bits va de `−2³¹` a `2³¹−1`; el de 64, de `−2
 > **Procedencia.** Representación de enteros y complemento a dos adaptados de Ed Jorgensen, *x86-64 Assembly Language Programming with Ubuntu*, §3.1 (CC BY-NC-SA 4.0). https://commons.libretexts.org/book/eng-19854
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué valor tiene `0xFFFFFFFF` si se interpreta como `int`? ¿Y como `unsigned`?</summary>
+<summary>Checkpoint: ¿Qué valor tiene <code>0xFFFFFFFF</code> si se interpreta como <code>int</code>? ¿Y como <code>unsigned</code>?</summary>
 
 Como <code>int</code>, −1; como <code>unsigned</code>, 4.294.967.295.
 
@@ -219,7 +219,7 @@ Los valores que no son potencias de dos no se representan exactamente; `0.1` en 
 > **Procedencia.** IEEE 754 y representación de caracteres adaptados de Ed Jorgensen, *x86-64 Assembly Language Programming with Ubuntu*, §3.3 y §3.4 (CC BY-NC-SA 4.0). https://commons.libretexts.org/book/eng-19854
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `0.1 + 0.2` no da exactamente `0.3` en `float`?</summary>
+<summary>Checkpoint: ¿Por qué <code>0.1 + 0.2</code> no da exactamente <code>0.3</code> en <code>float</code>?</summary>
 
 Porque ninguno de los dos se representa de forma exacta en binario y la suma acumula el error de redondeo.
 

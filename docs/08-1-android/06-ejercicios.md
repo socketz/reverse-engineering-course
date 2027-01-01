@@ -85,7 +85,7 @@ Esa diferencia entre «métodos referenciados» y «métodos definidos» importa
 Esa diferencia entre «métodos referenciados» y «métodos definidos» importa en un APK real: un `method_ids_size` de 65.536 es el límite que obliga a usar varios `classes.dex`. Si un APK tiene `classes2.dex`, es por eso, y el análisis tiene que recorrer todos los ficheros, no solo el primero.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué el número de nombres del listado no coincide con `method_ids_size`?</summary>
+<summary>Checkpoint: ¿Por qué el número de nombres del listado no coincide con <code>method_ids_size</code>?</summary>
 
 Porque <code>method_ids_size</code> cuenta referencias (incluidas las de <code>String</code>) y el listado solo definiciones.
 
@@ -113,7 +113,7 @@ Ese offset es lo que se usa para poner un breakpoint en un dispositivo con `frid
 Ese offset es lo que se usa para poner un breakpoint en un dispositivo con `frida` o para leer el código con `objdump` sin necesidad de cargar el APK. Y es también lo que cambia si se recompila el `.so`: un análisis con direcciones fijas se rompe con la primera recompilación.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué dirección tiene `Java_calc_Suma_mezcla` en el `.so`?</summary>
+<summary>Checkpoint: ¿Qué dirección tiene <code>Java_calc_Suma_mezcla</code> en el <code>.so</code>?</summary>
 
 <code>0x2bc</code>.
 

@@ -114,7 +114,7 @@ getconf PAGESIZE
 Por eso `mprotect` redondea a páginas, por eso un desbordamiento que escribe 20 bytes después de un buffer puede tocar otra página, y por eso la granularidad de las protecciones depende del tamaño de página de la arquitectura.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué pasa si se intenta `mprotect` sobre una dirección que no es múltiplo de página?</summary>
+<summary>Checkpoint: ¿Qué pasa si se intenta <code>mprotect</code> sobre una dirección que no es múltiplo de página?</summary>
 
 <code>mprotect</code> falla con <code>EINVAL</code>: la dirección debe estar alineada al tamaño de página.
 
@@ -142,7 +142,7 @@ Eso hace que `fork` sea barato: no copia 256 MB, copia la tabla de páginas. El 
 El copy-on-write también explica un detalle de los depuradores: cuando `gdb` sigue a un proceso hijo, el proceso original y el seguido comparten páginas hasta que uno escribe. Si se modifica una variable en el depurador, el otro no lo ve.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Cuánta memoria física extra necesita un `fork` que no escribe nada?</summary>
+<summary>Checkpoint: ¿Cuánta memoria física extra necesita un <code>fork</code> que no escribe nada?</summary>
 
 Casi ninguna: solo la tabla de páginas; las páginas de datos quedan compartidas hasta que alguien escribe.
 
@@ -172,7 +172,7 @@ Shared_Clean:        148 kB
 Esa es la diferencia que importa al medir memoria real: `Rss` cuenta la página completa en cada proceso, `Pss` la divide, y por eso la suma de `Pss` de todos los procesos se acerca a la memoria realmente ocupada. Un sistema con cien procesos usando libc no tiene cien veces el tamaño de libc en memoria.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `Pss` es menor que `Rss` para una biblioteca compartida?</summary>
+<summary>Checkpoint: ¿Por qué <code>Pss</code> es menor que <code>Rss</code> para una biblioteca compartida?</summary>
 
 Porque las páginas compartidas se reparten entre todos los procesos que las mapean.
 

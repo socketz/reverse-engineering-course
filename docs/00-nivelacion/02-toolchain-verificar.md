@@ -83,7 +83,7 @@ Las cuatro rutas responden. `radare2` está instalado por `dev-env.sh`; `objdump
 Ese `/bin/ls` sirve de sujeto de prueba porque está en todas las distribuciones Linux normales: si `file` y `readelf` lo leen bien, están instalados y saben de ELF.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué dice `file` sobre `/bin/ls` y qué significa «stripped»?</summary>
+<summary>Checkpoint: ¿Qué dice <code>file</code> sobre <code>/bin/ls</code> y qué significa «stripped»?</summary>
 
 Es un ELF x86-64 PIE enlazado dinámicamente y sin tabla de símbolos.
 
@@ -112,7 +112,7 @@ El curso usa `/usr/bin/python3` para los scripts que importan `pefile`, `capston
 Esa discrepancia entre intérpretes se resuelve nombrando la ruta en los comandos que importan módulos, como hace el curso; si no, el error es siempre `ModuleNotFoundError` y parece que el paquete no está.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `python3` y `/usr/bin/python3` no ven los mismos módulos?</summary>
+<summary>Checkpoint: ¿Por qué <code>python3</code> y <code>/usr/bin/python3</code> no ven los mismos módulos?</summary>
 
 Porque son dos instalaciones distintas de Python; los módulos van por versión y por ruta.
 
@@ -145,7 +145,7 @@ Y para Windows, las herramientas equivalentes (x64dbg, WinDbg, PE-bear) viven en
 Esas cadenas cruzadas son las que permiten los laboratorios de PE, ARM y RISC-V en un Linux sin ventanas: se compila para la otra arquitectura y se ejecuta con QEMU de usuario.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué cadena cruzada se usa para generar un `.exe` desde Linux?</summary>
+<summary>Checkpoint: ¿Qué cadena cruzada se usa para generar un <code>.exe</code> desde Linux?</summary>
 
 <code>x86_64-w64-mingw32-gcc</code>.
 

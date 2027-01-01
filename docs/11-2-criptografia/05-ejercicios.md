@@ -155,7 +155,7 @@ Esa clave de 16 bytes corresponde a AES-128; si la clave tuviera 32 sería AES-2
 Esa clave y ese IV están en `binario.c` como `const char`; si el compilador los hubiera puesto en una instrucción `mov` inmediata, `strings` no los vería y habría que mirar el desensamblado.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué la clave se ve con `strings`?</summary>
+<summary>Checkpoint: ¿Por qué la clave se ve con <code>strings</code>?</summary>
 
 Porque está en <code>.rodata</code> en claro y <code>strings</code> muestra imprimibles.
 
@@ -190,7 +190,7 @@ Esa cadena cifrada de 20 bytes se recupera con el script del paso 4 de 11.2/04; 
 Esa diferencia entre 20 bytes cifrados y 20 bytes de texto es exactamente la misma longitud: el cifrado no comprime, solo cambia los bytes.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `strings` no encuentra la cadena de `cadenas`?</summary>
+<summary>Checkpoint: ¿Por qué <code>strings</code> no encuentra la cadena de <code>cadenas</code>?</summary>
 
 Porque está cifrada con la clave derivada.
 

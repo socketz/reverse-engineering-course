@@ -93,7 +93,7 @@ objdump -d -M intel ./calc_o2 | grep -E "<suma>|<resta>|<main>"
 `suma` y `resta` han desaparecido: el compilador las ha integrado en `main`. La suma sigue ahí, disfrazada de `lea esi,[rax+0x3]`, y la resta como `sub rdx,0x7`. Ese es el primer motivo por el que un reversing se hace sobre binarios sin optimizar: con `-O0` las funciones existen y se pueden leer.
 
 <details class="checkpoint">
-<summary>Checkpoint: En el listado de `suma`, ¿qué instrucción marca el final del cuerpo y por qué no hay que guardar `eax` antes de ella?</summary>
+<summary>Checkpoint: En el listado de <code>suma</code>, ¿qué instrucción marca el final del cuerpo y por qué no hay que guardar <code>eax</code> antes de ella?</summary>
 
 <code>ret</code> cierra el cuerpo; <code>eax</code> no se guarda porque es, por convención, el registro donde el llamador espera el resultado.
 
@@ -178,7 +178,7 @@ objdump -d -M intel ./calc | grep -B4 "call.*<resta>"
 `cdqe` extiende el signo de `eax` a `rax`: si el `int` era negativo, los 32 bits altos se rellenan con unos para que el `long` conserve el valor.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Quién rellena `rsi` antes de una llamada: la función llamada o la que llama? ¿Qué pasaría si la función llamada asumiera que ya viene con un valor?</summary>
+<summary>Checkpoint: ¿Quién rellena <code>rsi</code> antes de una llamada: la función llamada o la que llama? ¿Qué pasaría si la función llamada asumiera que ya viene con un valor?</summary>
 
 La que llama. Si la función asumiera un valor, cada llamada tendría que pasar por una preparación distinta y el código no sería reutilizable.
 
@@ -222,7 +222,7 @@ suma_asm32:
 Al llamarla, `edi` contiene `3` (la parte baja del argumento) y `esi` contiene `4`, así que devuelve `7`. El llamador pasó 64 bits; fue la función la que decidió ignorar la mitad alta.
 
 <details class="checkpoint">
-<summary>Checkpoint: Si cambias `lea` por `add` en `suma_asm`, ¿qué dos registros tendrías que tocar y por qué `lea` evita ese problema?</summary>
+<summary>Checkpoint: Si cambias <code>lea</code> por <code>add</code> en <code>suma_asm</code>, ¿qué dos registros tendrías que tocar y por qué <code>lea</code> evita ese problema?</summary>
 
 <code>add</code> escribe en su destino, así que habría que mover <code>rdi</code> a <code>rax</code> y sumar <code>rsi</code>; <code>lea</code> calcula y deja el resultado en <code>rax</code> sin tocar los operandos.
 
@@ -252,7 +252,7 @@ La consecuencia práctica es doble. Un `mov eax, 0xFFFFFFFF` deja `rax` en `0x00
 > **Aviso — el valor se corrompe al pasar por 32 bits.** Si una función devuelve `long` pero el código intermedio usa `eax`, los valores por encima de `0xFFFFFFFF` se truncan. Se detecta comparando el valor antes y después de la llamada, o mirando si el listado usa `movsxd`/`cdqe` antes de operar en 64 bits.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué vale `rax` después de `mov eax, -1`? ¿Y después de `mov rax, -1`?</summary>
+<summary>Checkpoint: ¿Qué vale <code>rax</code> después de <code>mov eax, -1</code>? ¿Y después de <code>mov rax, -1</code>?</summary>
 
 <code>0x00000000ffffffff</code> y <code>0xffffffffffffffff</code>: el primero perdió la mitad alta.
 
@@ -283,7 +283,7 @@ El tercer caso es el interesante: `0x7fffffff` es el mayor `int` positivo. Al su
 > **Aviso — el salto condicional elige la interpretación.** `jg` mira SF y OF (comparación con signo); `ja` mira CF y ZF (sin signo). Usar `ja` donde tocaba `jg` no da error: da una rama equivocada solo con valores negativos. Se detecta probando con un número negativo.
 
 <details class="checkpoint">
-<summary>Checkpoint: Después de `cmp 5,5`, ¿por qué `je` salta y `jne` no, si ninguno de los dos ha leído `eax`?</summary>
+<summary>Checkpoint: Después de <code>cmp 5,5</code>, ¿por qué <code>je</code> salta y <code>jne</code> no, si ninguno de los dos ha leído <code>eax</code>?</summary>
 
 <code>je</code> mira ZF, que vale 1; <code>jne</code> mira el mismo bit invertido. Ninguno necesita el valor original.
 
@@ -315,7 +315,7 @@ objdump -d -M intel ./calc | grep -A5 "call.*<suma>"
 Ese `mov esi,eax` es el punto exacto donde un valor de 32 bits se convierte en argumento de 64. No hay magia: el compilador elige la instrucción según el tipo declarado.
 
 <details class="checkpoint">
-<summary>Checkpoint: Si `suma` devolviera `long` pero `printf` siguiera usando `%d`, ¿qué imprimiría para un valor mayor que dos mil millones?</summary>
+<summary>Checkpoint: Si <code>suma</code> devolviera <code>long</code> pero <code>printf</code> siguiera usando <code>%d</code>, ¿qué imprimiría para un valor mayor que dos mil millones?</summary>
 
 Imprimiría la parte baja interpretada como <code>int</code>, con signo: un número distinto y, probablemente, negativo.
 

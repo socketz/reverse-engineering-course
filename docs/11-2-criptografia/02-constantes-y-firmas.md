@@ -122,7 +122,7 @@ Ese `0x4ab8a0` es la misma dirección para los dos porque la tabla de firmas tie
 Ese `0x4ab8a0` es el mismo para los dos porque el patrón es el mismo; para distinguirlos habría que buscar la tabla de constantes de cada ronda, que sí es distinta, o mirar el tamaño del digest en el código.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `67452301` no basta para distinguir SHA-1 de MD5?</summary>
+<summary>Checkpoint: ¿Por qué <code>67452301</code> no basta para distinguir SHA-1 de MD5?</summary>
 
 Porque comparten el IV inicial; hay que mirar rondas y tamaño del digest.
 
@@ -155,7 +155,7 @@ Ese resultado es también la demostración de que un binario empaquetado no se a
 Ese resultado se puede comprobar con `strings` y con `entropia.py`: el `packer` no tiene cadenas de algoritmos ni secciones de alta entropía, porque su cifrado es un XOR simple.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué no aparece ninguna firma en `packer`?</summary>
+<summary>Checkpoint: ¿Por qué no aparece ninguna firma en <code>packer</code>?</summary>
 
 Porque no usa criptografía y el payload está cifrado.
 
@@ -192,7 +192,7 @@ Ese `len(d)` de 29 bytes es el tamaño del stream comprimido; la cabecera sola n
 Esa cabecera se busca también al revés en un binario: un blob que no es texto pero cuyos dos primeros bytes son `78 9c` es candidato a descomprimirse.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué indica la cabecera `78 9c`?</summary>
+<summary>Checkpoint: ¿Qué indica la cabecera <code>78 9c</code>?</summary>
 
 Que es un stream zlib con compresión por defecto.
 

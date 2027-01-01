@@ -66,7 +66,7 @@ Rust pesa 11 MB porque se compiló con `-g` y lleva DWARF completo; sin `-g` baj
 Para el análisis, un binario de Go se reconoce por ser estático y grande para lo que hace; uno de Rust, por ser PIE dinámico y por sus secciones de depuración. Las dos señales son orientativas y conviene confirmarlas con los símbolos antes de dar el lenguaje por cierto. Ninguno de los dos es una prueba definitiva: hay Rust estático y Go dinámico con `CGO_ENABLED=1`, y los símbolos mandan sobre el tamaño.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `go_demo` es estático y `rust_demo` no?</summary>
+<summary>Checkpoint: ¿Por qué <code>go_demo</code> es estático y <code>rust_demo</code> no?</summary>
 
 Porque Go enlaza su runtime, el planificador y el GC dentro del ejecutable; Rust usa la libc del sistema.
 
@@ -94,7 +94,7 @@ El nombre sigue el esquema Itanium (`_ZN...E`) con el módulo `rust_demo`, el ti
 `nm -C` deshace el mangling y muestra `rust_demo::Punto::suma`. En un binario de Rust real se ven además `core::`, `alloc::` y `std::` por todas partes: son las bibliotecas estándar, compiladas dentro del ejecutable. Que aparezcan nombres como `core::panicking::panic` es una señal de Rust, y también lo es la cadena `panicked at` en `.rodata`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué aporta el hash `17h...` al nombre de una función Rust?</summary>
+<summary>Checkpoint: ¿Qué aporta el hash <code>17h...</code> al nombre de una función Rust?</summary>
 
 Un hash de la firma y del crate que evita colisiones entre versiones.
 
@@ -124,7 +124,7 @@ nm go_demo | grep -m3 "main\.main"
 Go también incluye la ruta del paquete: si el módulo se llama `example.com/calc`, las funciones aparecen como `example.com/calc.Punto.Suma`. Eso da información sobre el origen del binario que Rust no da (Rust solo da el nombre del crate).
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `Punto.Suma` no aparece en `go tool nm`?</summary>
+<summary>Checkpoint: ¿Por qué <code>Punto.Suma</code> no aparece en <code>go tool nm</code>?</summary>
 
 Porque el compilador la inlineó en <code>main</code>; no hay símbolo propio.
 
@@ -160,7 +160,7 @@ go_demo: go1.24.4
 Esa información es oro para el análisis: dice con qué versión de Go se compiló, si se usó CGO, qué módulos y versiones se enlazaron y con qué banderas. En un binario de malware escrito en Go, `go version -m` suele dar la versión exacta y a veces el módulo de origen.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué información guarda `.go.buildinfo`?</summary>
+<summary>Checkpoint: ¿Qué información guarda <code>.go.buildinfo</code>?</summary>
 
 La versión de Go y las opciones de compilación (y los módulos enlazados).
 
@@ -190,7 +190,7 @@ Las dos primeras instrucciones son la comprobación de pila: comparan `SP` con u
 Después viene el prólogo normal (`PUSHQ BP`, `MOVQ SP, BP`, `SUBQ $0x48, SP`). `go tool objdump` muestra la línea de fuente de cada instrucción, lo que hace el listado mucho más legible que `objdump`. La sintaxis es Plan 9: el orden de operandos es origen, destino, y los registros se escriben `AX`, `SP`, `R14`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué hace `CMPQ SP, 0x10(R14)` y por qué solo aparece en Go?</summary>
+<summary>Checkpoint: ¿Qué hace <code>CMPQ SP, 0x10(R14)</code> y por qué solo aparece en Go?</summary>
 
 Compara la pila actual con el límite de la goroutine y salta a <code>runtime.morestack</code> si no hay sitio; solo existe en Go porque sus pilas crecen.
 
@@ -229,7 +229,7 @@ thread '' panicked at :
 Para el revés, un binario de Rust compilado en release pierde las comprobaciones pero conserva los nombres de pánico y, si no se hizo `strip`, los símbolos. Con `strip` los símbolos desaparecen, pero `.gopclntab` de Go **no** se elimina con `strip` porque el runtime lo necesita: por eso un binario de Go sin símbolos sigue mostrando nombres de funciones en las trazas.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué información de Rust sobrevive a un `strip`?</summary>
+<summary>Checkpoint: ¿Qué información de Rust sobrevive a un <code>strip</code>?</summary>
 
 Las cadenas de pánico y los nombres de fichero fuente en <code>.rodata</code>; los símbolos y el DWARF desaparecen.
 

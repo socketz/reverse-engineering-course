@@ -74,7 +74,7 @@ No hay `imul`: `x*3` se hace como `x + x + x` (primero `add eax,eax` = 2x, luego
 Con `-O0` el compilador traduce casi literalmente: cada variable vive en la pila, cada operación usa `eax`/`edx` y el marco se mantiene. Eso hace el listado largo y fácil de leer.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `mul3` no usa `imul` ni con `-O0`?</summary>
+<summary>Checkpoint: ¿Por qué <code>mul3</code> no usa <code>imul</code> ni con <code>-O0</code>?</summary>
 
 Porque sumar dos veces es más corto y más rápido que una multiplicación.
 
@@ -101,7 +101,7 @@ objdump -d -M intel c_opt_o2 | sed -n '/<mul3>:/,/ret/p'
 Ese patrón —`lea` para sumas escaladas— es muy común en código optimizado: `x*5`, `x*9`, `x + y*4` y similares salen así. En x86-64 las escalas permitidas son 1, 2, 4 y 8; para factores como 3 o 5 se combinan dos operandos (`[rdi+rdi*2]`, `[rdi+rdi*4]`).
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué calcula `lea eax,[rdi+rdi*4]`?</summary>
+<summary>Checkpoint: ¿Qué calcula <code>lea eax,[rdi+rdi*4]</code>?</summary>
 
 <code>rdi + rdi*4</code>, es decir, <code>5*rdi</code>.
 
@@ -131,7 +131,7 @@ No. Multiplica por `0xcccccccd` y desplaza 35 bits a la derecha. Es la misma ide
 Al leer código optimizado, ese `imul` con una constante «rara» seguido de `shr` es la firma de una división. Reconocerla evita pensar que hay un hash o una operación criptográfica donde solo hay `x / 10`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué el compilador puede sustituir `x / 10` por una multiplicación?</summary>
+<summary>Checkpoint: ¿Por qué el compilador puede sustituir <code>x / 10</code> por una multiplicación?</summary>
 
 Porque el resultado de <code>x/10</code> es exactamente el de <code>(x * 0xcccccccd) &gt;&gt; 35</code> para todo <code>x</code> de 32 bits sin signo.
 
@@ -173,7 +173,7 @@ Tres llamadas se convierten en `x*8 + 1`, porque `doble(doble(doble(x)))` es `((
 Ese es el *inlining*: el cuerpo de la función se copia en el llamador y, si nadie más la usa, se elimina. En un binario real eso significa que puede haber menos funciones de las que se esperan, y que una misma función puede aparecer duplicada en varios llamadores. Para el revés, el símbolo ausente no es un problema de la herramienta: el código está ahí, expandido.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué el optimizador puede eliminar `doble` pero no `mul3`?</summary>
+<summary>Checkpoint: ¿Por qué el optimizador puede eliminar <code>doble</code> pero no <code>mul3</code>?</summary>
 
 Porque <code>doble</code> es <code>static</code> y solo se llama desde <code>encadena</code>, así que el compilador puede copiarla y borrarla; <code>mul3</code> no es <code>static</code> y su símbolo es visible para otros objetos.
 
@@ -231,7 +231,7 @@ size c_opt c_opt_o2 c_opt_os
 Fíjese en el tamaño del fichero: `c_opt` ocupa 17712 bytes y `c_opt_o2` 18336, aunque `.text` es más pequeño. El ejecutable no crece por el código sino por la alineación de secciones y las tablas de unwind; mirar `ls -l` para comparar optimizaciones engaña.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `-O2` usa un puntero en vez de un índice?</summary>
+<summary>Checkpoint: ¿Por qué <code>-O2</code> usa un puntero en vez de un índice?</summary>
 
 Porque avanzar un puntero evita la escala por 4 en cada vuelta y libera un registro.
 
@@ -268,7 +268,7 @@ objdump -d -M intel c_opt | sed -n '/<_start>:/,/hlt/p'
 `__libc_start_main` es la CRT (*C runtime*): inicializa la libc, ejecuta los constructores de `.init_array`, llama a `main(argc, argv, envp)` y, al volver, ejecuta los destructores y `exit`. Por eso un binario puede tener funciones que se ejecutan antes de `main`: son constructores registrados en `.init_array`, que se vieron en 01/05.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué dirección pasa `_start` a `__libc_start_main` en `rdi`?</summary>
+<summary>Checkpoint: ¿Qué dirección pasa <code>_start</code> a <code>__libc_start_main</code> en <code>rdi</code>?</summary>
 
 La dirección de <code>main</code>, que en este binario es <code>0x4011d1</code>.
 

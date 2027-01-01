@@ -60,7 +60,7 @@ Esa es la función que se va a ofuscar. Se compila con `-O0` para que el compila
 Ese `xor $0x1` es la forma que tiene GCC de escribir `== 0` cuando el valor es 0 o 1: invierte el bit. Con `-O2` la función sería aún más corta, pero se compila con `-O0` para que la ofuscación se vea.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Cuántas instrucciones tiene `es_par` en la versión limpia y qué hace el cuerpo?</summary>
+<summary>Checkpoint: ¿Cuántas instrucciones tiene <code>es_par</code> en la versión limpia y qué hace el cuerpo?</summary>
 
 Nueve; <code>and $0x1</code> y <code>xor $0x1</code>.
 
@@ -130,7 +130,7 @@ Ese patrón —una variable local que se compara con varios valores y decide el 
 Ese `cmpl $0x3,-0x4(%rbp)` repetido es la firma del despachador; un `grep` de `cmpl` sobre el mismo offset lo encuentra en un binario ofuscado.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Dónde está `estado` y qué instrucción lo inicializa?</summary>
+<summary>Checkpoint: ¿Dónde está <code>estado</code> y qué instrucción lo inicializa?</summary>
 
 En <code>-0x4(%rbp)</code>; la instrucción <code>movl $0x0,-0x4(%rbp)</code>.
 
@@ -164,7 +164,7 @@ Ese `volatile` obliga al compilador a generar las escrituras aunque no se usen; 
 Ese `grep` de `basura` en el fuente es la forma de localizar la basura; en el binario se ve como escrituras a una dirección global (`basura` es global) que nadie lee para decidir nada.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `x * 0 == 0` es un predicado opaco y qué rama es código muerto?</summary>
+<summary>Checkpoint: ¿Por qué <code>x * 0 == 0</code> es un predicado opaco y qué rama es código muerto?</summary>
 
 Porque <code>x * 0</code> siempre es 0; la rama <code>else</code> (estado 2) es muerta.
 
@@ -198,7 +198,7 @@ Ese `p estado` tras cada `n` es la forma de reconstruir el flujo sin leer el des
 Ese `estado=1` tras el primer bloque confirma que el predicado `x * 0 == 0` se cumple; si se cambiara a `!= 0`, el estado pasaría a 2 y el resultado sería siempre 0.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué valores toma `estado` al ejecutar `es_par(7)`?</summary>
+<summary>Checkpoint: ¿Qué valores toma <code>estado</code> al ejecutar <code>es_par(7)</code>?</summary>
 
 0, 1 y 3; el 2 nunca.
 

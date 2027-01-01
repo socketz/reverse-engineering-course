@@ -130,7 +130,7 @@ sed -n '/acumula/,/end method/p' build/out/smali/calc/Suma.smali
 El bucle: `const/4 v0, 0x0` y `const/4 v1, 0x0` ponen a cero el acumulador y el índice; `if-ge v1, p0, :cond_0` sale si `v1 >= n`; `add-int v0, v0, v1` suma; `add-int/lit8 v1, v1, 0x1` incrementa; `goto :goto_0` vuelve. Al salir, `return v0` devuelve la suma.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué registro es `p0` en un método estático con `.locals 2`?</summary>
+<summary>Checkpoint: ¿Qué registro es <code>p0</code> en un método estático con <code>.locals 2</code>?</summary>
 
 <code>v2</code>: con dos locales y un parámetro, <code>p0</code> es el tercer registro.
 
@@ -164,7 +164,7 @@ dexdump -d build/classes.dex | sed -n '/acumula/,/return v0/p' | head -16
 Ese listado es el que se usa cuando hay que verificar que un smali corresponde al DEX, o cuando el smali no está disponible.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Cuántas unidades de 16 bits ocupa `acumula` y cuántos registros usa?</summary>
+<summary>Checkpoint: ¿Cuántas unidades de 16 bits ocupa <code>acumula</code> y cuántos registros usa?</summary>
 
 Diez unidades de 16 bits y tres registros.
 
@@ -219,7 +219,7 @@ dexdump -d build/classes.dex | sed -n '/prueba/,/return v2/p' | head -14
 `if-eq v0, v1, :cond_0` salta si son iguales; si no, `const/4 v2, 0x1` y `return v2` devuelven 1. Es el mismo patrón de comparación de 07/01, con la diferencia de que aquí la llamada a `sumaNativo` va al `.so` y la llamada a `suma` se queda en el DEX.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué instrucción recoge el valor devuelto por `invoke-static`?</summary>
+<summary>Checkpoint: ¿Qué instrucción recoge el valor devuelto por <code>invoke-static</code>?</summary>
 
 <code>move-result</code>.
 
@@ -253,7 +253,7 @@ El código es el mismo; cambian los nombres de las etiquetas (`:goto_2` frente a
 Para leer da igual; para reconstruir con `apktool b` conviene usar la salida de `apktool`, porque es la que espera su parser.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué diferencia hay entre `.registers` y `.locals`?</summary>
+<summary>Checkpoint: ¿Qué diferencia hay entre <code>.registers</code> y <code>.locals</code>?</summary>
 
 <code>.registers</code> cuenta todos los registros del marco; <code>.locals</code> solo los locales (los parámetros van aparte).
 

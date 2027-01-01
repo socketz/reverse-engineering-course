@@ -64,7 +64,7 @@ La dirección de `main` no cambia en `maps` porque `calc` no es PIE: su código 
 El número de bits que se aleatorizan importa: en x86-64 la pila usa unos 22 bits de entropía y las bibliotecas unos 28, así que adivinar una dirección a ciegas es caro pero no imposible en procesos que se relanzan muchas veces. Por eso un ataque con ASLR suele necesitar una fuga de direcciones o un proceso que no muera al fallar, como un servidor que atiende peticiones.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué la dirección de `main` no cambia entre las dos ejecuciones?</summary>
+<summary>Checkpoint: ¿Por qué la dirección de <code>main</code> no cambia entre las dos ejecuciones?</summary>
 
 Porque <code>calc</code> no es PIE: su código se carga en una dirección fija y ASLR no lo mueve.
 
@@ -118,7 +118,7 @@ readelf -l ./calc_execstack | grep -A1 GNU_STACK | tail -1
 Con NX, un shellcode en la pila provoca un fallo de segmento al saltar a él. Por eso los exploits modernos usan ROP: en vez de ejecutar código propio, encadenan fragmentos de código existente. El taller T4 muestra el otro lado: un cargador que marca una página como ejecutable con `mprotect`, que es lo que hace un JIT o un packer.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué un shellcode en la pila falla con NX y uno en `.text` no?</summary>
+<summary>Checkpoint: ¿Por qué un shellcode en la pila falla con NX y uno en <code>.text</code> no?</summary>
 
 Porque la pila está marcada como no ejecutable; en <code>.text</code> sí lo es, y ahí es donde vive el código legítimo que ROP reutiliza.
 

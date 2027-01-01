@@ -58,7 +58,7 @@ calc: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, i
 Ese `not stripped` es el hallazgo que cambia el esfuerzo esperado: un binario con símbolos se lee casi como un fuente; uno sin ellos es donde se aplica todo lo de los módulos 01 a 05.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué dice `file` que reduce el trabajo de esta página, y por qué?</summary>
+<summary>Checkpoint: ¿Qué dice <code>file</code> que reduce el trabajo de esta página, y por qué?</summary>
 
 <code>with debug_info, not stripped</code>: hay nombres de funciones y líneas, así que se puede leer como fuente casi.
 
@@ -116,7 +116,7 @@ nm calc | grep -E "suma|resta| main"
 Con tres nombres y dos formatos, la hipótesis se puede escribir: `main` lee un número `n`, llama a `suma(n, algo)` y a `resta(n, algo)`, e imprime los dos resultados con `%d %ld`. Lo que falta es saber los valores `algo`: eso lo dice el listado.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Para qué sirve saber que `suma` es `t` y `main` es `T`?</summary>
+<summary>Checkpoint: ¿Para qué sirve saber que <code>suma</code> es <code>t</code> y <code>main</code> es <code>T</code>?</summary>
 
 La <code>t</code> indica símbolo local (estático, no exportado) y <code>T</code> global; con eso se sabe qué podría llamar otro módulo.
 
@@ -156,7 +156,7 @@ El listado muestra la comparación de `argc` con 1, la llamada a `atoi` y, más 
 La lectura estática no ejecuta nada: se apoya en el listado y en los símbolos. Y no siempre es concluyente: si el binario no tuviera símbolos, habría que anotar las direcciones a mano y seguir el flujo de los registros.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué constante se pasa a `suma` y cuál a `resta`?</summary>
+<summary>Checkpoint: ¿Qué constante se pasa a <code>suma</code> y cuál a <code>resta</code>?</summary>
 
 <code>suma(n, 3)</code> y <code>resta(n, 7)</code>.
 
@@ -187,7 +187,7 @@ rsi            0x3                 3
 El aviso `Error disabling address space randomization: Operation not permitted` es del contenedor: no hay permiso para desactivar ASLR, y no afecta al análisis.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué muestra `bt` y por qué importa?</summary>
+<summary>Checkpoint: ¿Qué muestra <code>bt</code> y por qué importa?</summary>
 
 Qué función llamó a la actual y desde qué línea; confirma que el flujo viene de <code>main</code>.
 
@@ -230,7 +230,7 @@ La verificación final es la ejecución con una entrada que no se usó:
 `strace -e trace=write ./calc 5` muestra algo más que el `printf`: el `write(1, "8 -2\n", 5)` de libc. La diferencia entre `ltrace` y `strace` es la capa que se mira: una función de biblioteca o una syscall.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué se verifica con una entrada nueva en vez de con `./calc 5`?</summary>
+<summary>Checkpoint: ¿Por qué se verifica con una entrada nueva en vez de con <code>./calc 5</code>?</summary>
 
 Porque una predicción con una entrada no usada comprueba que la regla deducida es general y no una casualidad de esa ejecución.
 

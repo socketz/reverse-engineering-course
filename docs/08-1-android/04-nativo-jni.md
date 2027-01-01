@@ -88,7 +88,7 @@ Si la biblioteca no exportara esos dos símbolos —por ejemplo si registrara su
 Un tercer detalle del nombre: si el paquete tuviera un guion bajo (`com.ejemplo_prueba`), se escribe como `_1` para distinguirlo del separador. En un APK real se ven nombres como `Java_com_ejemplo_app_NativeLib_1init`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué nombre tendría el símbolo si el método `mezcla` estuviera sobrecargado con dos versiones `(II)I` e `(JJ)I`?</summary>
+<summary>Checkpoint: ¿Qué nombre tendría el símbolo si el método <code>mezcla</code> estuviera sobrecargado con dos versiones <code>(II)I</code> e <code>(JJ)I</code>?</summary>
 
 <code>Java_calc_Suma_mezcla__II</code> y <code>Java_calc_Suma_mezcla__JJ</code>, o una sola <code>Java_calc_Suma_mezcla</code> si no hay sobrecarga.
 
@@ -124,7 +124,7 @@ Los dos primeros son obligatorios en toda función JNI por diseño del runtime: 
 En un NDK real se usaría `#include <jni.h>` y los tipos serían `jint`, `jobject`, etc. Aquí no hay NDK instalado, así que las cabeceras se sustituyen por `typedef void *` y se declara la función con la firma que espera el runtime. Los parámetros son enteros de 32 bits y no se toca el `JNIEnv`, que es lo único que hace falta para que la función sea invocable.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué toda función JNI recibe `JNIEnv *` como primer argumento?</summary>
+<summary>Checkpoint: ¿Por qué toda función JNI recibe <code>JNIEnv *</code> como primer argumento?</summary>
 
 Porque la función necesita acceder a la API de JNI y al estado del hilo: el entorno es el objeto que da ambas cosas.
 
@@ -157,7 +157,7 @@ aarch64-linux-gnu-objdump -d build/lib/arm64-v8a/libsuma.so | sed -n '/<Java_cal
 Los primeros cuatro `str` del prólogo guardan `x0` y `x1` (`JNIEnv*` y `jclass`) y `w2`, `w3` (los dos enteros de Java). Por eso la multiplicación empieza en `w1` cargado desde `[sp, #12]`, que es `acc`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué dos instrucciones producen `12x` y cómo se llega a `13x`?</summary>
+<summary>Checkpoint: ¿Qué dos instrucciones producen <code>12x</code> y cómo se llega a <code>13x</code>?</summary>
 
 <code>lsl w0, w0, #2</code> sobre <code>3x</code> da <code>12x</code>; <code>add w1, w0, w1</code> le suma <code>x</code> y da <code>13x</code>.
 
@@ -219,7 +219,7 @@ En este laboratorio los enteros evitan esa capa: el smali pasa los caracteres ya
 Un `.so` así suele estar además dividido por ABI: `lib/arm64-v8a`, `lib/armeabi-v7a`, `lib/x86_64`. Analizar uno no es analizar los otros: cada uno tiene su propio código y sus propios símbolos, aunque salgan del mismo fuente.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué función de `JNIEnv` convierte un `jstring` en una cadena C?</summary>
+<summary>Checkpoint: ¿Qué función de <code>JNIEnv</code> convierte un <code>jstring</code> en una cadena C?</summary>
 
 <code>GetStringUTFChars</code>.
 

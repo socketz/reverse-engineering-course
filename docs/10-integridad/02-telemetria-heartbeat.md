@@ -84,7 +84,7 @@ Esa secuencia es lo que permite distinguir un latido nuevo de uno repetido: si e
 Ese `ts` en segundos con decimales es una marca de tiempo local; en un sistema real se usa UTC en ISO 8601 para que no haya ambigüedad entre zonas horarias. El `seq` es lo que da orden: sin él, dos latidos con el mismo `ts` serían indistinguibles.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Para qué sirve el campo `seq` en el latido?</summary>
+<summary>Checkpoint: ¿Para qué sirve el campo <code>seq</code> en el latido?</summary>
 
 Para distinguir un latido nuevo de uno repetido.
 

@@ -50,7 +50,7 @@ Ese proceso es el objetivo del módulo: un binario propio, sin red, sin servidor
 Ese bucle de lectura con `poll` es precisamente lo que permite que el proceso siga imprimiendo su estado aunque no llegue ninguna entrada: si no hay nada en la entrada estándar en 300 ms, vuelve a imprimir el estado. Sin eso, el proceso se quedaría bloqueado en `fgets` y no se vería el efecto de un cambio de memoria hasta que se enviara una tecla.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué hace el comando `d` y cuánto baja la salud?</summary>
+<summary>Checkpoint: ¿Qué hace el comando <code>d</code> y cuánto baja la salud?</summary>
 
 Resta 10 a la salud.
 
@@ -82,7 +82,7 @@ En un juego real el estado no está en globales sino en estructuras del heap, y 
 Ese `volatile` es muy importante: le dice al compilador que la variable puede cambiar por causas externas al propio programa en cualquier momento y que no la guarde en un registro. Sin él, con `-O2`, `salud` podría quedarse en un registro y el cambio en memoria no se vería hasta el siguiente acceso.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿En qué sección están `salud` y `municion` y cuántos bytes las separan?</summary>
+<summary>Checkpoint: ¿En qué sección están <code>salud</code> y <code>municion</code> y cuántos bytes las separan?</summary>
 
 En <code>.data</code>; 4 bytes.
 
@@ -111,7 +111,7 @@ Ese es el motivo principal por el que un trainer no puede limitarse a escribir e
 Ese `Type: DYN` es la marca que identifica a un binario PIE moderno en Linux y también en el Android más actualizado de hoy en día mismo también. Un binario no PIE tendría `EXEC` y cargaría siempre en la misma dirección, lo que haría trivial escribir en `0x4038`. En un sistema moderno casi todo es PIE, y por eso el primer paso de un trainer es encontrar la base. El offset `0x4038`, en cambio, es constante: se ve en `readelf` y no cambia entre ejecuciones.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué es `0x4038`: una dirección absoluta o un offset?</summary>
+<summary>Checkpoint: ¿Qué es <code>0x4038</code>: una dirección absoluta o un offset?</summary>
 
 Un offset dentro del binario.
 
@@ -141,7 +141,7 @@ Esa línea es la que usa el trainer para saber dónde buscar: no recorre toda la
 Ese `00004000` de la cuarta columna es el offset del fichero que se mapea en esa región concreta de memoria: la página que contiene `.data`. Y el `rw-p` dice que la región se puede leer y escribir, que es justo lo que necesita un trainer para cambiar un valor.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué permisos tiene la región que contiene `.data`?</summary>
+<summary>Checkpoint: ¿Qué permisos tiene la región que contiene <code>.data</code>?</summary>
 
 <code>rw-p</code>: lectura, escritura y privada.
 

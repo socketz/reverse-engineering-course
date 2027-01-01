@@ -95,7 +95,7 @@ Los `#include` han desaparecido: el compilador solo ve las declaraciones. Aparec
 `.cfi_startproc` y las `.cfi_*` no son código: describen el marco para que el depurador y el *unwinding* puedan reconstruirlo. Ocupan buena parte del `.s` y desaparecen del binario final (se convierten en `.eh_frame`).
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué el `.s` es mucho más grande que el fuente original?</summary>
+<summary>Checkpoint: ¿Por qué el <code>.s</code> es mucho más grande que el fuente original?</summary>
 
 Porque incluye las directivas de depuración <code>.cfi_*</code> y porque el compilador genera código explícito para cada operación.
 
@@ -128,7 +128,7 @@ El objeto es un ELF incompleto: tiene secciones y símbolos, pero las direccione
 El objeto también contiene una tabla de relocaciones que dice qué hay que parchear al enlazar: las llamadas a `printf` dejan un hueco de 4 bytes que el enlazador rellenará con un desplazamiento a la PLT. Ese mecanismo es el mismo que se estudia en la página de PLT y GOT, pero en su versión previa al enlazado.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué significa que `printf` aparezca como `U` y no como `T`?</summary>
+<summary>Checkpoint: ¿Qué significa que <code>printf</code> aparezca como <code>U</code> y no como <code>T</code>?</summary>
 
 Que está declarado pero no definido en este objeto; su dirección la pondrá el enlazador al unir <code>libc</code>.
 
@@ -214,7 +214,7 @@ Hay una diferencia que sorprende al principio: en el fuente se escribe `.data` y
 El tamaño de `.bss` sí cuenta en memoria: un `resb 1048576` no añade un megabyte al fichero, pero el proceso lo ocupa al arrancar. Esa asimetría se usa en retos de memoria y también aparece en malware que reserva buffers enormes sin engordar la muestra.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `.bss` no engorda el ejecutable?</summary>
+<summary>Checkpoint: ¿Por qué <code>.bss</code> no engorda el ejecutable?</summary>
 
 Porque solo declara un tamaño; el cargador reserva esa memoria y la pone a cero al crear el proceso.
 

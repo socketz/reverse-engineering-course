@@ -58,7 +58,7 @@ Y de paso marca dos cosas que no debería: el proceso `memfd` (que sí es sospec
 Ese `cp` es la evasión más barata que existe: no requiere privilegios, no toca el binario y funciona contra cualquier lista blanca basada en nombres. Por eso un detector serio nunca usa el nombre como identidad.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué el detector por nombre no ve `/workspace/tmp/bash`?</summary>
+<summary>Checkpoint: ¿Por qué el detector por nombre no ve <code>/workspace/tmp/bash</code>?</summary>
 
 Porque su nombre base es <code>bash</code>, que está en la lista blanca de nombres.
 
@@ -122,7 +122,7 @@ El monitor user-mode lo ve como proceso (está en `/proc`), pero no puede hashea
 Ese `memfd_create` está disponible en Linux desde la versión 3.17 y lo usan también los navegadores y los runtimes para cargar código sin fichero. En un anti-cheat, ver `/memfd:` en la ruta de un proceso es una señal fuerte, aunque no siempre sea maliciosa.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué muestra el monitor para un proceso ejecutado desde `memfd`?</summary>
+<summary>Checkpoint: ¿Qué muestra el monitor para un proceso ejecutado desde <code>memfd</code>?</summary>
 
 <code>imagen</code> <code>/memfd:oculto (deleted)</code> y <code>sha256: null</code>.
 

@@ -128,7 +128,7 @@ Fíjese en la diferencia con `pop {fp}` de `suma`: una función que no llama a n
 La convención de llamada de 32 bits (AAPCS32) es la de AArch64 recortada: los cuatro primeros argumentos enteros van en `r0`–`r3`, el resto en la pila; el resultado vuelve en `r0`; `r0`–`r3` y `r12` son volátiles; `r4`–`r11` deben preservarse. La pila debe estar alineada a 8 bytes en los puntos de llamada. Si se compara con SysV x86-64, es la misma idea con menos registros y sin los `rdi`/`rsi` de cuatro letras.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `factorial` guarda `lr` y `suma` no?</summary>
+<summary>Checkpoint: ¿Por qué <code>factorial</code> guarda <code>lr</code> y <code>suma</code> no?</summary>
 
 Porque llama a <code>factorial</code> con <code>bl</code>, que sobrescribe <code>lr</code>; <code>suma</code> no llama a nadie.
 
@@ -156,7 +156,7 @@ Una sola instrucción: `ldr` con base `r0`, índice `r1` y desplazamiento `lsl #
 Lo que sí cambia es el número de registros y el tamaño: ARM32 tiene 16 registros (`r0`–`r15`) y todas las instrucciones ARM miden 4 bytes alineadas a 4. Con Thumb, la mayoría miden 2.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué instrucción de ARM32 hace el mismo trabajo que `ldr w0, [x0, w1, sxtw #2]`?</summary>
+<summary>Checkpoint: ¿Qué instrucción de ARM32 hace el mismo trabajo que <code>ldr w0, [x0, w1, sxtw #2]</code>?</summary>
 
 <code>ldr r0, [r0, r1, lsl #2]</code>.
 
@@ -186,7 +186,7 @@ arm-linux-gnueabihf-objdump -d arm32_thumb | sed -n '/<maximo>:/,/bx.*lr/p' | se
 También se ve la mezcla de tamaños: `cmp r3, r2` es `4293` (16 bits), y en el epílogo `ldr.w r7, [sp], #4` es `f85d 7b04` (32 bits). El `.w` indica instrucción ancha: Thumb-2 puede usar 32 bits cuando una operación no cabe en 16, y el procesador las decodifica sin problema.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué significa el sufijo `.w` en `ldr.w`?</summary>
+<summary>Checkpoint: ¿Qué significa el sufijo <code>.w</code> en <code>ldr.w</code>?</summary>
 
 Que la instrucción es de 32 bits (Thumb-2), no de 16.
 

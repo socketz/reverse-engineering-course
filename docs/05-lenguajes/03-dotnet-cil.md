@@ -64,7 +64,7 @@ cil_demo.exe: PE32 executable for MS Windows 4.00 (console), Intel i386 Mono/.Ne
 Para el análisis, eso cambia el plan por completo: no se desensambla con `objdump` en busca de `mov`/`call`, sino que se lee IL con `monodis`, `ildasm` o un descompilador como ILSpy. `objdump` sobre este fichero da basura porque interpreta el IL como si fuera x86.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `objdump -d` sobre un assembly .NET no muestra código útil?</summary>
+<summary>Checkpoint: ¿Por qué <code>objdump -d</code> sobre un assembly .NET no muestra código útil?</summary>
 
 Porque <code>.text</code> contiene IL y metadatos, no instrucciones x86; el desensamblador las interpreta como si lo fueran.
 
@@ -97,7 +97,7 @@ ImageBase		00400000
 Ese stub es lo que permite que un `.exe` de .NET se ejecute con doble clic en Windows: el cargador de Windows lo trata como un PE normal, salta a `_CorExeMain` y el CLR toma el control. En Linux, `mono` hace el mismo trabajo sin pasar por el stub.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué función de `mscoree.dll` está en la IAT que usa el punto de entrada?</summary>
+<summary>Checkpoint: ¿Qué función de <code>mscoree.dll</code> está en la IAT que usa el punto de entrada?</summary>
 
 <code>_CorExeMain</code>.
 
@@ -178,7 +178,7 @@ monodis cil_demo.exe | sed -n '/method line 5/,/end of method Perro::Ladridos/p'
 `ldc.i4.3` es la forma corta de cargar el entero 3: una instrucción de un byte para los valores de -1 a 8.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué hace `ldstr` y de dónde saca la cadena?</summary>
+<summary>Checkpoint: ¿Qué hace <code>ldstr</code> y de dónde saca la cadena?</summary>
 
 Carga una cadena desde el heap <code>#US</code> de metadatos y la deja en la pila de evaluación.
 
@@ -222,7 +222,7 @@ monodis cil_demo.exe | sed -n '/method line 7/,/end of method Program::Main/p' |
 `callvirt` no significa «virtual» en todos los casos: el compilador lo usa también para métodos no virtuales de clases, porque comprueba que el objeto no sea nulo. `call` se reserva para métodos estáticos y para llamadas explícitas a la implementación base.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué diferencia hay entre `call` y `callvirt` en CIL?</summary>
+<summary>Checkpoint: ¿Qué diferencia hay entre <code>call</code> y <code>callvirt</code> en CIL?</summary>
 
 <code>callvirt</code> hace una llamada virtual y comprueba que el objeto no sea nulo; <code>call</code> llama directamente a una dirección concreta.
 

@@ -46,7 +46,7 @@ Ese pie se lee siempre desde el final mismo del fichero: `len(d) - 44`. No hace 
 Ese `0x4f` y `0x5d` son la clave del formato: con ellos se sabe que el cuerpo ocupa 79 bytes, el índice 93 y el pie 44, y que la suma es 216, el tamaño del fichero. Si esa suma no cuadra, el `.pak` está truncado o tiene bytes de más.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Cuántos bytes ocupa `FPakInfo` y en qué orden están sus campos?</summary>
+<summary>Checkpoint: ¿Cuántos bytes ocupa <code>FPakInfo</code> y en qué orden están sus campos?</summary>
 
 44 bytes: magia (4), versión (4), offset (8), tamaño (8) y SHA-1 (20).
 
@@ -172,7 +172,7 @@ Con el índice real, el mismo par `offset`/`size` sirve para extraer cualquier e
 Ese `.ini` es el ejemplo de por qué la configuración es rentable: una URL de servidor en texto plano, sin desensamblar nada, y una tabla de balance que se puede leer con un editor. En un `.pak` real, la misma extracción da los `.ini` de configuración del proyecto y las tablas de datos.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué dos datos del `.ini` y el `.csv` son los más útiles en un análisis?</summary>
+<summary>Checkpoint: ¿Qué dos datos del <code>.ini</code> y el <code>.csv</code> son los más útiles en un análisis?</summary>
 
 Una URL de servidor y una tabla de balance.
 
@@ -203,7 +203,7 @@ Ese es el mismo patrón que en Unity: el laboratorio reproduce la forma, y adapt
 Ese cálculo de cuerpo, índice y pie es la primera comprobación básica de integridad: si `cuerpo + indice + pie` no es el tamaño del fichero, algo no cuadra. Y sirve para saber cuánto ocupa cada parte antes de intentar leerla.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué tres cosas faltan para abrir un `.pak` real?</summary>
+<summary>Checkpoint: ¿Qué tres cosas faltan para abrir un <code>.pak</code> real?</summary>
 
 Leer el índice serializado, descomprimir entradas y contemplar la versión.
 

@@ -71,6 +71,16 @@ def procesar(texto: str) -> str:
         return m.group(1) + inline(a_markdown(desescapar(cuerpo))) + m.group(3)
 
     texto = BLOQUE.sub(repl, texto)
+
+    def sumario(m: re.Match) -> str:
+        cuerpo = re.sub(
+            r"`([^`]+)`",
+            lambda k: "<code>" + html.escape(k.group(1)) + "</code>",
+            m.group(1),
+        )
+        return "<summary>" + cuerpo + "</summary>"
+
+    texto = re.sub(r"<summary>(.*?)</summary>", sumario, texto)
     return re.sub(r"</details>\n(?=## )", "</details>\n\n", texto)
 
 

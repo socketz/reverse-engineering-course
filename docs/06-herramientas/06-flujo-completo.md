@@ -64,7 +64,7 @@ uso: %s <n>
 Eso es todo lo que se pierde: nombres de funciones y líneas. El código, las cadenas y las llamadas a libc están intactos. Por eso el análisis sigue siendo posible, solo cuesta más.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `atoi` sigue apareciendo en `nm -D calc_strip` aunque `nm` no vea ningún símbolo?</summary>
+<summary>Checkpoint: ¿Por qué <code>atoi</code> sigue apareciendo en <code>nm -D calc_strip</code> aunque <code>nm</code> no vea ningún símbolo?</summary>
 
 Porque <code>.dynsym</code> se conserva: el cargador dinámico necesita resolver las funciones importadas.
 
@@ -93,7 +93,7 @@ El punto de entrada `0x401060` es `_start`, que el enlazador conserva porque `re
 La única diferencia con 06/01 es que el `call` ya no lleva nombre (`__libc_start_main@plt` desaparece porque el enlazador no tiene símbolo para la PLT), pero la entrada `0x403fd8` de la IAT sí conserva el nombre importado. Se puede comprobar con `objdump -R calc_strip | grep libc_start`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué registro lleva la dirección de `main` antes de llamar a `__libc_start_main`?</summary>
+<summary>Checkpoint: ¿Qué registro lleva la dirección de <code>main</code> antes de llamar a <code>__libc_start_main</code>?</summary>
 
 <code>rdi</code>.
 
@@ -125,7 +125,7 @@ rsi            0x7fffadaee018      140736107307032
 En el listado, el prólogo de una función normal. En `gdb`, al parar en esa dirección con `run 5`, `rdi` vale 2: `argc` es 2 porque el programa recibió un argumento, y `rsi` es el puntero a `argv`. Eso confirma que `0x401170` es `main` sin necesidad de símbolos.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué dos registros confirman que `0x401170` es `main` al arrancar el programa?</summary>
+<summary>Checkpoint: ¿Qué dos registros confirman que <code>0x401170</code> es <code>main</code> al arrancar el programa?</summary>
 
 Los primeros dos argumentos de <code>main</code>: <code>argc</code> y <code>argv</code>.
 
@@ -162,7 +162,7 @@ El `objdump` ya no sabe nombrar las funciones y muestra `atoi@plt+0x10a`, una et
 Esa reconstrucción se anota en una tabla mientras se analiza: dirección, nombre propuesto, evidencia. Es lo que en un análisis real se llama *formalizar la hipótesis* y evita confundir funciones más adelante.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué instrucción delata que `0x401146` es una suma?</summary>
+<summary>Checkpoint: ¿Qué instrucción delata que <code>0x401146</code> es una suma?</summary>
 
 <code>add eax,edx</code>.
 
@@ -193,7 +193,7 @@ Ese `in ?? ()` es la señal de que se está depurando a ciegas: todo hay que ded
 Con símbolos, `gdb` mostraría `suma (a=5, b=3)` y la línea del fuente. Sin ellos, solo registros. Por eso el depurador no sustituye al listado: es una forma de confirmar lo que el listado ya sugiere.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `gdb` dice `in ?? ()`?</summary>
+<summary>Checkpoint: ¿Por qué <code>gdb</code> dice <code>in ?? ()</code>?</summary>
 
 Porque el binario no tiene tabla de símbolos ni DWARF.
 
@@ -212,7 +212,7 @@ Lo que se escribe mientras se analiza un binario stripped es una tabla así:
 Esa tabla es el entregable del análisis estático: no un fuente reconstruido, sino un mapa de direcciones con nombres y la razón de cada nombre. Cuando se pasa al depurador, se usan esas direcciones; cuando se pasa a un decompilador, se renombran las funciones con esos nombres. Sin la tabla, cada herramienta inventa sus propios nombres (`sub_401146`) y el análisis se vuelve incoherente entre pasos.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué evidencia sostiene el nombre `resta` para `0x40115a`?</summary>
+<summary>Checkpoint: ¿Qué evidencia sostiene el nombre <code>resta</code> para <code>0x40115a</code>?</summary>
 
 Que la reconstrucción corresponde al comportamiento real y no solo a una lectura plausible del listado.
 
@@ -243,7 +243,7 @@ calc_strip->printf("%d %ld\n", 8, -2)                  = 5
 La conclusión del flujo es que el binario stripped se ha reconstruido por completo: `main` en `0x401170`, `suma` en `0x401146`, `resta` en `0x40115a`, y el comportamiento verificado con entradas nuevas. El coste ha sido mayor que en 06/01, pero el método es el mismo.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué se gana verificando con `ltrace` y con dos ejecuciones extra?</summary>
+<summary>Checkpoint: ¿Qué se gana verificando con <code>ltrace</code> y con dos ejecuciones extra?</summary>
 
 Que en <code>0x40115a</code> hay <code>sub eax,edx</code> con el mismo patrón que la suma, y que <code>ltrace</code> muestra la resta.
 

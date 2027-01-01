@@ -139,7 +139,7 @@ La diferencia es de autoridad: si el cliente hace el `clamp`, el atacante puede 
 Ese estado coherente es el único que un cliente legítimo puede producir jamás en condiciones normales; los otros dos son imposibles por construcción. Por eso la validación de rango es tan barata: no hay que entender el juego, solo comprobar que los números están donde deben. sirve para que el juego no se rompa con valores raros, pero no es una defensa contra un atacante que escribe directamente en memoria. La validación en servidor sí lo es, porque el atacante no controla el servidor.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué la validación en servidor es más fuerte que el `clamp` en cliente?</summary>
+<summary>Checkpoint: ¿Por qué la validación en servidor es más fuerte que el <code>clamp</code> en cliente?</summary>
 
 Porque el cliente puede saltarse su propia comprobación; el servidor no.
 
@@ -171,7 +171,7 @@ El coste de la validación de rango es aún menor: dos comparaciones. Y el de la
 Ese `7.54 ms` es sobre todo el tiempo de arrancar Python y abrir el fichero; el hash de los 480 bytes en sí es una fracción mínima de ese tiempo. En un juego escrito en C++ el coste sería aún menor, porque no habría intérprete que arrancar. el hash de 480 bytes es una fracción mínima. En un juego real, el coste de hashear `.text` cada 30 s es del orden de un milisegundo, y el de comparar rangos es de nanosegundos.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué el coste del hash de `.text` es despreciable en un juego?</summary>
+<summary>Checkpoint: ¿Por qué el coste del hash de <code>.text</code> es despreciable en un juego?</summary>
 
 Porque <code>.text</code> es pequeño y el hash es lineal; hacerlo cada 30 s no se nota.
 
@@ -200,7 +200,7 @@ Para detectar el trainer hacen falta las otras dos: el rango (999 > 100) o el se
 Ese resultado es la demostración práctica de que las detecciones no son intercambiables entre sí y de que hacen falta varias a la vez: la integridad de código no ve escrituras de datos, y el rango no ve parches de código. Un anti-cheat completo necesita las dos, más la validación en servidor.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué el hash de `.text` no detecta el trainer?</summary>
+<summary>Checkpoint: ¿Por qué el hash de <code>.text</code> no detecta el trainer?</summary>
 
 Porque el trainer escribe en <code>.data</code> en memoria y <code>.text</code> no cambia.
 

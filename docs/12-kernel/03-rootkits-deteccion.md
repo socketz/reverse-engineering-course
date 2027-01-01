@@ -86,7 +86,7 @@ Esa coincidencia es la línea base de este sistema. Cualquier diferencia entre l
 Esa segunda vista la llena `sysfs` a partir de los objetos que el kernel crea al cargar cada módulo, y por eso no depende del código que genera la lista de `/proc/modules`: son dos caminos distintos dentro del kernel y por eso se comparan siempre de verdad.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué se filtran los directorios de `/sys/module` por la presencia de `sections`?</summary>
+<summary>Checkpoint: ¿Por qué se filtran los directorios de <code>/sys/module</code> por la presencia de <code>sections</code>?</summary>
 
 Porque <code>sections</code> solo existe mientras el módulo está cargado.
 
@@ -116,7 +116,7 @@ En un sistema real, el ataque es más fino: el módulo se filtra a sí mismo en 
 Ese es el método de trabajo real: no buscar el rootkit por su nombre, sino buscar la discrepancia entre vistas. Un módulo que existe en una vista y no en la otra es una anomalía objetiva y fácilmente comprobable, y desde ahí se investiga.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué significa `ocultos: 1` y por qué delata a un rootkit?</summary>
+<summary>Checkpoint: ¿Qué significa <code>ocultos: 1</code> y por qué delata a un rootkit?</summary>
 
 Que un módulo está en <code>/sys</code> y no en <code>/proc</code>: la lista que debería mostrarlo ha sido manipulada.
 
@@ -150,7 +150,7 @@ La comparación funciona porque son dos fuentes distintas: una la genera el kern
 Ese `fantasma` sirve para descartar falsos positivos y para no confundir una carrera con un ataque: un módulo que el kernel tiene en su lista pero cuyo directorio no existe se explica por una carrera de carga, no por un ocultamiento.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué significa `fantasma` y por qué no es la firma de un rootkit?</summary>
+<summary>Checkpoint: ¿Qué significa <code>fantasma</code> y por qué no es la firma de un rootkit?</summary>
 
 Un módulo en <code>/proc</code> sin directorio en <code>/sys</code>; puede ser una carrera o una manipulación de <code>sysfs</code>, no la firma clásica.
 

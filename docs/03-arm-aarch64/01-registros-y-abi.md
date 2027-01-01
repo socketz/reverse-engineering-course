@@ -75,7 +75,7 @@ qemu-aarch64 -L /usr/aarch64-linux-gnu ./calc_arm_dyn 5
 `-L` es el equivalente a `chroot` para el cargador: busca `/lib/ld-linux-aarch64.so.1` dentro de ese directorio. Sin `-L`, el binario dinámico falla con «No such file or directory» aunque el fichero exista.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué el binario estático no necesita `-L`?</summary>
+<summary>Checkpoint: ¿Por qué el binario estático no necesita <code>-L</code>?</summary>
 
 Porque estático no abre ninguna biblioteca: todo su código y su libc están dentro del ejecutable.
 
@@ -110,7 +110,7 @@ En `main` se ve el patrón: `w0` (argc) y `x1` (argv) se guardan en la pila porq
 `xzr` es un registro que siempre vale cero y que se usa como destino cuando se quiere descartar un resultado; `sp` no es un registro general, tiene restricciones de uso. Y `x29` y `x30` no son «especiales» por hardware: son convención, y el compilador los usa para el marco y el retorno porque la ABI lo dice.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué pasa con la mitad alta de `x0` al escribir en `w0`?</summary>
+<summary>Checkpoint: ¿Qué pasa con la mitad alta de <code>x0</code> al escribir en <code>w0</code>?</summary>
 
 Se ponen a cero: escribir en <code>w0</code> escribe los 32 bits bajos y borra los altos.
 
@@ -197,7 +197,7 @@ El resultado vuelve en `w0` (o `x0` si es de 64 bits). `ret` salta a la direcci�
 Eso hace que una función que llame a otra tenga que salvar `x30` antes, porque el segundo `bl` la sobrescribe. Por eso el prólogo de `main` guarda `x29` y `x30` con `stp`: `x29` es el marco de pila y `x30` el retorno.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué una función que llama a otra debe guardar `x30`?</summary>
+<summary>Checkpoint: ¿Por qué una función que llama a otra debe guardar <code>x30</code>?</summary>
 
 Porque <code>bl</code> sobrescribe <code>x30</code> con la dirección de vuelta de la nueva llamada, y perdería la suya.
 

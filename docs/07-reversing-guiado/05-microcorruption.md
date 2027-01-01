@@ -61,7 +61,7 @@ Al revés de como se escribe: el byte bajo primero. `0x4400` se guarda como `00 
 Eso es la primera fuente de errores en el juego: se escribe una dirección como `0x4a5e` y hay que teclear `5e4a` en el campo de entrada. La calculadora lo hace con `struct.pack("<H", x)` y `struct.unpack("<H", ...)`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Cómo se guardan en memoria los bytes de la dirección `0x4400`?</summary>
+<summary>Checkpoint: ¿Cómo se guardan en memoria los bytes de la dirección <code>0x4400</code>?</summary>
 
 <code>00 44</code>: el byte bajo primero.
 
@@ -88,7 +88,7 @@ Ese es el mecanismo de 07/04 en 16 bits: si un búfer en la pila se desborda, lo
 La simulación no usa la pila real del proceso: mantiene una lista de Python y un contador `sp`, porque lo que le interesa es la regla, no la dirección concreta. En el juego, la pila está en una zona fija de la memoria y el desbordamiento se ve en el panel de memoria: las letras `41` aparecen justo antes de la dirección de retorno.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Cuánto vale `sp` después de dos `push` y un `ret`, partiendo de `0x2400`?</summary>
+<summary>Checkpoint: ¿Cuánto vale <code>sp</code> después de dos <code>push</code> y un <code>ret</code>, partiendo de <code>0x2400</code>?</summary>
 
 <code>0x23fe</code>.
 
@@ -145,7 +145,7 @@ Dieciséis bytes de relleno (`0x41` repetido) y dos de la dirección `0x4400`, q
 La misma idea que en 07/04, con dos diferencias: las direcciones son de 16 bits y el relleno se escribe como palabras (`w(0x4141)` produce dos bytes `41 41`), no como bytes sueltos. Si el relleno tuviera un número impar de bytes, la dirección quedaría desalineada y el `ret` leería una palabra que mezcla relleno y dirección.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué el payload de 18 bytes lleva la dirección como `0044` y no como `4400`?</summary>
+<summary>Checkpoint: ¿Por qué el payload de 18 bytes lleva la dirección como <code>0044</code> y no como <code>4400</code>?</summary>
 
 Porque en little-endian el byte bajo va primero: <code>0x4400</code> se escribe <code>00 44</code>.
 

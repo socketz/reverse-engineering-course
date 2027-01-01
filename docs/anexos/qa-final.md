@@ -194,7 +194,7 @@ OK: navegación sincronizada y enlaces internos correctos
 Repetir las tres instrucciones antes de cada commit es la forma de que la CI no sea la que descubre los errores.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué pasa si se añade una página y no se ejecuta `sync_nav.py`?</summary>
+<summary>Checkpoint: ¿Qué pasa si se añade una página y no se ejecuta <code>sync_nav.py</code>?</summary>
 
 La página queda fuera del menú y <code>check_nav.py</code> falla por cobertura.
 

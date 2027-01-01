@@ -83,7 +83,7 @@ Dos instrucciones: `add x0, x0, x1` y `ret`. Los argumentos llegan en `x0` y `x1
 El ensamblador no necesita declarar el tamaño de la pila porque no la usa. Si la función llamara a otra o usara variables locales, tendría que abrir marco con `stp x29, x30, [sp, #-16]!` y cerrarlo antes de `ret`; el ejemplo de `factorial` en 03/04 muestra ese caso.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué registro devuelve el resultado de una función ARM64 que suma dos `long`?</summary>
+<summary>Checkpoint: ¿Qué registro devuelve el resultado de una función ARM64 que suma dos <code>long</code>?</summary>
 
 <code>x0</code>.
 
@@ -116,7 +116,7 @@ El noveno no lo carga ninguna de esas instrucciones: al entrar está en `[sp]` d
 Esa es la razón de que el compilador reserve `0x40` bytes en `sum9`: los ocho primeros argumentos se guardan en la zona alta del marco y el noveno queda por encima, en el marco del llamador. Si la función tuviera diez argumentos, el décimo estaría en `[sp, #72]`. La regla es siempre la misma: los que no caben en `x0`–`x7` van en la pila, en orden, y el callee los lee con un desplazamiento positivo desde su propio `sp`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿En qué offset del marco de `sum9` está el noveno argumento después del prólogo?</summary>
+<summary>Checkpoint: ¿En qué offset del marco de <code>sum9</code> está el noveno argumento después del prólogo?</summary>
 
 En <code>[sp, #64]</code>.
 
@@ -147,7 +147,7 @@ aarch64-linux-gnu-objdump -d arm_mem_o2 | sed -n '/<leer_indice>:/,/ret/p' | hea
 Las dos escalan el índice por 4 dentro de la propia carga. La diferencia es la extensión de signo explícita en A64 (`sxtw`) y que en A32 el registro es de 32 bits y no hace falta. En A64, si el índice es `int` puede ser negativo; `sxtw` extiende el bit de signo a 64 antes de escalar. En A32 el índice ya es de 32 bits.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué en A32 no hace falta `sxtw`?</summary>
+<summary>Checkpoint: ¿Por qué en A32 no hace falta <code>sxtw</code>?</summary>
 
 Porque el índice ya es un registro de 32 bits y se usa como tal.
 

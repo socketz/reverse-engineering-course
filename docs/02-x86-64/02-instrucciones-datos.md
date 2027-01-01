@@ -68,7 +68,7 @@ El argumento llega en `edi` porque el ABI reserva un registro de 32 bits para ca
 Escribir en `al` no toca los otros 24 bits de `eax`, y eso es intencionado: el valor de un `char` es un byte, y el resto del registro no le importa a nadie hasta que se convierte.
 
 <details class="checkpoint">
-<summary>Checkpoint: Si `edi` trae `0xFFFFFF80` y solo se guarda `al`, ¿qué byte queda en la pila?</summary>
+<summary>Checkpoint: Si <code>edi</code> trae <code>0xFFFFFF80</code> y solo se guarda <code>al</code>, ¿qué byte queda en la pila?</summary>
 
 <code>0x80</code>: el byte bajo se conserva tal cual; los bits altos de <code>edi</code> no se escriben.
 
@@ -116,7 +116,7 @@ objdump -d -M intel ./insn | sed -n '/<direccion_de>:/,/^$/p'
 `mov eax, 0x404040` copia un número; no lee memoria. En cambio `mov eax, [0x404040]` sí la leería. Los corchetes, y solo ellos, deciden.
 
 <details class="checkpoint">
-<summary>Checkpoint: En `mov eax, [rax*4+0x404060]`, ¿cuántas veces se accede a memoria?</summary>
+<summary>Checkpoint: En <code>mov eax, [rax*4+0x404060]</code>, ¿cuántas veces se accede a memoria?</summary>
 
 Una: la que lleva corchetes. El cálculo de la dirección no es un acceso.
 
@@ -151,7 +151,7 @@ $2 = (int *) 0x40406c <arr+12>
 `arr+12` son 12 bytes, es decir, tres `int` de 4. El volcado muestra `10, 20, 30, 40` en hexadecimal. La escala `*4` del listado es exactamente ese 12 dividido entre el índice 3.
 
 <details class="checkpoint">
-<summary>Checkpoint: Si `arr` fuera de `long`, ¿qué escala aparecería en la instrucción: 4 u 8?</summary>
+<summary>Checkpoint: Si <code>arr</code> fuera de <code>long</code>, ¿qué escala aparecería en la instrucción: 4 u 8?</summary>
 
 Aparecería 8, porque cada <code>long</code> ocupa 8 bytes y la escala es el tamaño del elemento.
 
@@ -190,7 +190,7 @@ objdump -d -M intel ./insn | sed -n '/<por_puntero>:/,/^$/p'
 La ventaja de `lea` es que no modifica los flags. Un `imul` sí los tocaría, y el compilador tendría que tenerlo en cuenta para los saltos posteriores.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `lea rdx,[rax*4]` es equivalente a multiplicar por cuatro y no a leer `arr[rax]`?</summary>
+<summary>Checkpoint: ¿Por qué <code>lea rdx,[rax*4]</code> es equivalente a multiplicar por cuatro y no a leer <code>arr[rax]</code>?</summary>
 
 Porque <code>lea</code> solo calcula; para leer <code>arr[rax]</code> haría falta <code>mov</code> con corchetes.
 
@@ -223,7 +223,7 @@ Y en la versión sin signo:
 > **Aviso — el mismo byte da dos números.** Si en el reversing se confunde `movsx` con `movzx`, un valor `0xff` se lee como −1 o como 255 y la comparación posterior cambia de resultado. Se detecta mirando el sufijo de la instrucción (`s` o `z`) y el tipo declarado en el fuente.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué instrucción usarías para convertir un `unsigned char` de `0x80` a `int`, y qué valor daría con la otra?</summary>
+<summary>Checkpoint: ¿Qué instrucción usarías para convertir un <code>unsigned char</code> de <code>0x80</code> a <code>int</code>, y qué valor daría con la otra?</summary>
 
 <code>movzx</code>; con <code>movsx</code> daría −128, porque el bit alto del byte se propagaría.
 
@@ -255,7 +255,7 @@ objdump -d -M intel ./insn_o2 | sed -n '/<por_indice>:/,/^$/p;/<por_puntero>:/,/
 Han desaparecido el prólogo, el epílogo y los derrames a la pila: dos instrucciones por función. `cdqe` se ha convertido en `movsxd`, que hace lo mismo pero permite elegir el registro destino. Y en `por_puntero`, el `lea` y el `add` se han fundido en un solo modo de direccionamiento `[rdi+rsi*4]`.
 
 <details class="checkpoint">
-<summary>Checkpoint: En el binario optimizado, ¿dónde está el valor de retorno de `por_indice`?</summary>
+<summary>Checkpoint: En el binario optimizado, ¿dónde está el valor de retorno de <code>por_indice</code>?</summary>
 
 En <code>eax</code>, que es donde el ABI espera el valor de retorno de una función que devuelve <code>int</code>.
 

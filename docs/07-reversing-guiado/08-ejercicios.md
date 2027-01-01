@@ -46,7 +46,7 @@ Esa misma cuenta, en un reto, es la primera cifra que se anota en la ficha: el r
 Ese paso, en un reto real, se hace con una calculadora a mano o con un script; lo que nunca se hace es probar payloads «a ciegas» cambiando el número de `A`. Con el listado y la cuenta, el primer intento tiene que funcionar.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué se suman 8 bytes al tamaño reservado con `sub rsp,0x20`?</summary>
+<summary>Checkpoint: ¿Por qué se suman 8 bytes al tamaño reservado con <code>sub rsp,0x20</code>?</summary>
 
 Porque el <code>rbp</code> guardado está entre el búfer y la dirección de retorno, y ocupa 8 bytes.
 
@@ -82,7 +82,7 @@ Que la dirección valga lo mismo en cada ejecución depende de que el binario no
 Y si el reto estuviera `stripped` sin DWARF, esa dirección se encontraría mirando qué función carga la dirección de la cadena de la flag y qué funciones llaman a `puts`; es el mismo trabajo que en 06/06, con una dirección menos a mano.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué dirección tiene `win` y por qué es fija?</summary>
+<summary>Checkpoint: ¿Qué dirección tiene <code>win</code> y por qué es fija?</summary>
 
 <code>0x401146</code>; es fija porque el binario es <code>EXEC</code> y no PIE.
 
@@ -117,7 +117,7 @@ Correcto: bienvenido
 Esa inversión supone que la fórmula es reversible. Si en lugar de sumar y multiplicar hubiera un `&` con una máscara que borra bits, la inversión no sería única y habría que probar candidatos carácter a carácter; es lo que se llama fuerza bruta y solo es viable en retos cortos.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué el primer carácter es `0x61`?</summary>
+<summary>Checkpoint: ¿Por qué el primer carácter es <code>0x61</code>?</summary>
 
 Porque el primer byte del objetivo (<code>0x61</code>) es <code>0*7 + 0x61</code> y se despeja directamente.
 

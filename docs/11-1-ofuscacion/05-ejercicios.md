@@ -51,7 +51,7 @@ Ese valor también se puede medir sobre el fichero entero, pero la entropía glo
 Ese cálculo se hace con la frecuencia de cada byte en la sección, no en el fichero; el script `entropia.py` lee el offset y el tamaño de `readelf -SW` y aplica la fórmula. El resultado se interpreta con la escala 0–8: cerca de 8 es aleatorio, cerca de 0 es repetitivo.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué entropía tiene `.rodata` de `packer` y por qué es baja?</summary>
+<summary>Checkpoint: ¿Qué entropía tiene <code>.rodata</code> de <code>packer</code> y por qué es baja?</summary>
 
 1,49; el XOR sobre ceros produce <code>0x5a</code> repetidos.
 
@@ -85,7 +85,7 @@ Ese `32680` de `packer` frente a `15952` de `victima` es otra cuenta útil: el e
 Ese `readelf -SW` da el tamaño en hexadecimal (`0x3e90`), que hay que convertir a decimal para comparar con `ls -l`; el script de Python hace la conversión con `print(0x3e90)`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Cuántos bytes sobran entre `.rodata` y el payload?</summary>
+<summary>Checkpoint: ¿Cuántos bytes sobran entre <code>.rodata</code> y el payload?</summary>
 
 64 bytes.
 
@@ -118,7 +118,7 @@ Ese `0x110d` es un offset dentro de la función `main`; la dirección absoluta e
 Ese `grep -B2 -A2` muestra el contexto: el `xor` va seguido de `mov %al,(%rsp)` y de la llamada a `write`, que es el bucle de descifrado. Ver el contexto es lo que confirma que la constante es la clave y no un valor cualquiera.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿En qué dirección está la instrucción `xor $0x5a,%eax` y cuántas veces aparece?</summary>
+<summary>Checkpoint: ¿En qué dirección está la instrucción <code>xor $0x5a,%eax</code> y cuántas veces aparece?</summary>
 
 En <code>0x110d</code>; una vez.
 
@@ -188,7 +188,7 @@ Ese `estado=1` confirma que el predicado opaco se cumple; si se cambiara a `!= 0
 Ese flujo 0 → 1 → 3 se puede comprobar también con `strace` o con un `printf` en cada caso; `gdb` es la forma de hacerlo sin tocar el código.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué valores toma `estado` al ejecutar `es_par(7)`?</summary>
+<summary>Checkpoint: ¿Qué valores toma <code>estado</code> al ejecutar <code>es_par(7)</code>?</summary>
 
 0, 1 y 3.
 

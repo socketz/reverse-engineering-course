@@ -96,7 +96,7 @@ Solo dos argumentos: destino y origen. Ninguno dice «16». `strcpy` copia hasta
 La función es correcta según su contrato; el error está en usarla con datos de longitud desconocida.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `strncpy` tampoco es una solución perfecta?</summary>
+<summary>Checkpoint: ¿Por qué <code>strncpy</code> tampoco es una solución perfecta?</summary>
 
 Porque sigue sin conocer el tamaño del destino si se le pasa mal el límite, y no garantiza el terminador nulo.
 

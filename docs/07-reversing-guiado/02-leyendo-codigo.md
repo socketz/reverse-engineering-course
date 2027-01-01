@@ -62,7 +62,7 @@ No aparece ninguna clave. `crackme3` guarda solo la tabla de valores esperados d
 Ese es el patrón que se repite en retos y en binarios reales: la cadena que se compara no existe en el fichero, pero existe la tabla contra la que se compara. `strings` encuentra la tabla solo si tiene caracteres imprimibles; aquí son bytes sueltos y no aparece nada útil. La consecuencia práctica es que `strings` deja de ser suficiente y hay que pasar directamente al listado desensamblado del bucle completo paso a paso y con sus datos.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué `strings` ya no encuentra la clave?</summary>
+<summary>Checkpoint: ¿Por qué <code>strings</code> ya no encuentra la clave?</summary>
 
 Porque la clave no está guardada: solo la tabla de acumuladores, que no es la clave.
 
@@ -129,7 +129,7 @@ Ese truncado es parte de la fórmula: `acc` es un `unsigned char`, así que la m
 Ese patrón de tres instrucciones —cargar el acumulador, multiplicarlo por una constante con `shl`/`sub` o `lea`, sumar el carácter y guardarlo— es lo que se busca al leer un bucle de este tipo. Con `-O2` el compilador puede usar `lea eax,[rdx*8]` y restar, o combinar la suma con la carga; con `-O0` se ve paso a paso, que es lo que conviene para aprender la forma.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué dos instrucciones implementan `acc * 7` y por qué funcionan?</summary>
+<summary>Checkpoint: ¿Qué dos instrucciones implementan <code>acc * 7</code> y por qué funcionan?</summary>
 
 <code>shl eax,0x3</code> y <code>sub eax,edx</code>: <code>8x - x = 7x</code>.
 
@@ -201,7 +201,7 @@ Ese detalle es el que se pasa por alto: si se actualizara `acc` con el carácter
 Ese tipo de inversión es la razón de que los retos pidan «leer el código»: no hay un atajo, pero tampoco hace falta fuerza bruta. Si la operación no fuera reversible —por ejemplo, si se perdieran bits con un `&` o un desplazamiento a la derecha— habría que probar caracteres uno a uno, que es lo que se hace con un ataque de fuerza bruta cuando la fórmula no se puede despejar.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Por qué el acumulador se actualiza con `objetivo[i]` y no con el carácter calculado?</summary>
+<summary>Checkpoint: ¿Por qué el acumulador se actualiza con <code>objetivo[i]</code> y no con el carácter calculado?</summary>
 
 Porque el acumulador después de cada vuelta es exactamente <code>objetivo[i]</code>, que es lo que la siguiente vuelta necesita.
 
@@ -249,7 +249,7 @@ Correcto: bienvenido
 El `je` de `main` en `0x401217` salta a «Incorrecto» cuando `valida` devuelve 0. Convertido en dos `nop`, la ejecución sigue al mensaje de éxito. El offset en el fichero es `0x1217`, otra vez `dirección - 0x401000 + 0x1000`.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué instrucción de `main` se parchea y qué byte cambia?</summary>
+<summary>Checkpoint: ¿Qué instrucción de <code>main</code> se parchea y qué byte cambia?</summary>
 
 El <code>je</code> de <code>0x401217</code>; <code>74 11</code> se convierte en <code>90 90</code>.
 

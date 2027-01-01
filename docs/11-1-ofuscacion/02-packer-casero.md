@@ -96,7 +96,7 @@ Ese `15952` se puede contar con `grep -c` sobre la traza, pero es más rápido c
 Ese `write` de un byte es además muy lento: 15.952 llamadas al sistema para 15 KB. Un packer real escribe en bloques de varios kilobytes, y por eso en su traza se ven pocas llamadas `write` de tamaño grande.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Cuántas llamadas `write` se hacen y por qué tantas?</summary>
+<summary>Checkpoint: ¿Cuántas llamadas <code>write</code> se hacen y por qué tantas?</summary>
 
 15.952, una por byte del payload.
 
@@ -125,7 +125,7 @@ Ese `AT_EMPTY_PATH` es la bandera que permite ejecutar un fichero que no tiene n
 Ese `execveat` es también lo que se ve en un EDR cuando un proceso ejecuta algo desde un `memfd`: una llamada a `execveat` con `AT_EMPTY_PATH` sobre un descriptor que no es un fichero normal.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué significa `AT_EMPTY_PATH` en el `execveat`?</summary>
+<summary>Checkpoint: ¿Qué significa <code>AT_EMPTY_PATH</code> en el <code>execveat</code>?</summary>
 
 Que se ejecute el fichero del descriptor, sin ruta en disco.
 
@@ -158,7 +158,7 @@ Ese `COINCIDE` es la prueba directa de que el packer no ha cambiado ni un solo b
 Ese `verificar.py` lee el `payload.h` generado, no el binario `packer`; para verificar el binario habría que extraer los bytes de `.rodata` con `objcopy` o `dd`. Las dos vías dan el mismo resultado si el `payload.h` es el que se compiló.
 
 <details class="checkpoint">
-<summary>Checkpoint: ¿Qué confirma que el SHA-256 del payload descifrado coincida con el de `victima`?</summary>
+<summary>Checkpoint: ¿Qué confirma que el SHA-256 del payload descifrado coincida con el de <code>victima</code>?</summary>
 
 Que el XOR y la longitud son correctos y el payload es idéntico al original.
 
