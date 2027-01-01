@@ -1,18 +1,17 @@
-#!/usr/bin/env python3
-"""Valida secuencia creciente y detecta huecos o replays en la telemetria."""
-import json, sys, time
+import socket
+from protocolo import leer, trama
 
-ruta = sys.argv[1] if len(sys.argv) > 1 else "/workspace/tmp/telemetria.jsonl"
-ultimo = 0
-for linea in open(ruta):
-    e = json.loads(linea)
-    s = e["seq"]
-    if s <= ultimo:
-        print(f"REPLAY rechazado: seq={s} (ultimo={ultimo})")
-        continue
-    if s != ultimo + 1:
-        print(f"HUECO: esperaba {ultimo + 1}, llego {s}")
-    print(f"ACK seq={s}")
-    ultimo = s
-ahora = time.time()
-print(f"ultimo_seq={ultimo} silencio={ahora - e['ts']:.1f}s")
+s = socket.socket()
+s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+s.bind(("127.0.0.1", 50505))
+s.listen(1)
+print("servidor en 127.0.0.1:50505")
+c, _ = s.accept()
+while True:
+    d = c.recv(1024)
+    if not d:
+        break
+    ver, tipo, payload = leer(d)
+    print("recibido", ver, tipo, payload)
+    c.sendall(trama(2, b"ok:" + payload))
+c.close()
