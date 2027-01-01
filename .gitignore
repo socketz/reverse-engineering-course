@@ -128,3 +128,10 @@ labs/ofuscacion/ofuscado_g
 labs/cripto/secreto.aes
 labs/cripto/secreto.xor
 labs/cripto/secreto.zlib
+labs/cripto/binario
+labs/cripto/secreto_fijo.aes
+labs/cripto/a.aes
+labs/cripto/b.aes
+labs/cripto/repetido.txt
+labs/cripto/repetido.ecb
+labs/cripto/repetido.cbc
