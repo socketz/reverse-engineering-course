@@ -83,6 +83,15 @@
     return v0
 .end method
 
+.method public static compruebaEntorno()Z
+    .locals 3
+    const-string v0, "/system/xbin/su"
+    const-string v1, "frida-server"
+    const-string v2, "ro.debuggable"
+    const/4 v0, 0x0
+    return v0
+.end method
+
 .method public static suma(II)I
     .registers 3
     add-int v0, p0, p1
