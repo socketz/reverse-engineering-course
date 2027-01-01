@@ -9,7 +9,7 @@ El código dice **cómo** funciona un juego; los assets dicen **qué** contiene:
 - [01 · Arquitectura de un motor](01-arquitectura-de-motor.md) — **disponible**: código, datos y contenedores.
 - [02 · Unity y AssetBundle](02-unity-assetbundle.md) — **disponible**: cabecera, bloques y extracción.
 - [03 · Unreal `.pak`](03-unreal-pak.md) — **disponible**: pie, hash e índice.
-- 04 · IL2CPP y metadatos — en redacción.
+- [04 · IL2CPP y `global-metadata.dat`](04-il2cpp-metadatos.md) — **disponible**: magia, cabecera y nombres.
 - 05 · Assets como superficie de ataque — en redacción.
 
 ## Objetivos
