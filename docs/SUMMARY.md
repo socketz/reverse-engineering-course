@@ -108,7 +108,7 @@
   * [01 · Codificación, cifrado y hash](11-2-criptografia/01-codificacion-cifrado-hash.md)
   * [02 · Constantes y firmas](11-2-criptografia/02-constantes-y-firmas.md)
   * [03 · Claves embebidas, IV fijo y ECB](11-2-criptografia/03-claves-embebidas-y-modos.md)
-  * [04 · Cripto en malware y protección de software](11-2-criptografia/04-cripto-en-malware-y-proteccion.md)
+  * [04 · Cripto en malware y protección](11-2-criptografia/04-cripto-en-malware-y-proteccion.md)
   * [05 · Ejercicios del módulo 11.2](11-2-criptografia/05-ejercicios.md)
 * [11.3 · Protocolos, netcode y canales encubiertos](11-3-protocolos/index.md)
 * [12 · Avanzado: kernel en Windows y Linux](12-kernel/index.md)
