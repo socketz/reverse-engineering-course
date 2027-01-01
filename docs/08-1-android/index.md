@@ -209,3 +209,12 @@ Java_com_ejemplo_validadora_Licencia_validate(JNIEnv *env, jobject thiz, jstring
 - apktool y OWASP MASTG: **licencias PENDIENTE DE VERIFICAR**.
 - Traducción propia de [ARM: inmediatos y movimiento](../traducciones/rp2350-arm/cap-08.md) (Apache-2.0) para la parte de A32/Thumb.
 - Contenido original del curso bajo CC BY-NC-SA 4.0.
+
+## Mapa del módulo
+
+- [01 · Anatomía de un APK](01-anatomia-apk.md) — **disponible**: manifiesto, DEX, recursos y `.so`.
+- [02 · DEX y smali](02-dex-y-smali.md) — en redacción.
+- [03 · Un reto propio en APK](03-reto-propio.md) — en redacción.
+- [04 · Del DEX al `.so`](04-nativo-jni.md) — en redacción.
+- [05 · Anti-root, anti-debug y pinning](05-protecciones.md) — en redacción.
+- [06 · Ejercicios](06-ejercicios.md) — en redacción.
