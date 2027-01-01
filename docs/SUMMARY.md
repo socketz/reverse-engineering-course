@@ -60,7 +60,7 @@
   * [03 · x64dbg](06-herramientas/03-x64dbg.md)
   * [04 · WinDbg](06-herramientas/04-windbg.md)
   * [05 · radare2 y rizin](06-herramientas/05-radare2.md)
-  * [06 · Flujo completo](06-herramientas/06-flujo-completo.md)
+  * [06 · El flujo completo sobre un binario sin símbolos](06-herramientas/06-flujo-completo.md)
   * [07 · Ejercicios](06-herramientas/07-ejercicios.md)
 * [07 · Reversing guiado](07-reversing-guiado/index.md)
 * [08.1 · Android y apps móviles](08-1-android/index.md)

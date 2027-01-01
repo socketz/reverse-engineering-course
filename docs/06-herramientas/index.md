@@ -217,5 +217,5 @@ sha256sum check | tee check.sha256
 - [03 · x64dbg](03-x64dbg.md) — en redacción.
 - [04 · WinDbg](04-windbg.md) — en redacción.
 - [05 · radare2 y rizin](05-radare2.md) — en redacción.
-- [06 · Flujo completo](06-flujo-completo.md) — en redacción.
+- [06 · Flujo completo](06-flujo-completo.md) — **disponible**: reconstrucción de un binario con `strip`.
 - [07 · Ejercicios](07-ejercicios.md) — en redacción.
