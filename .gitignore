@@ -55,6 +55,8 @@ labs/calc/raw
 labs/calc/int80
 labs/calc/ptrace_detect
 labs/calc/boundary
+labs/calc/hook.so
+labs/calc/hook_write.so
 labs/calc/conv32
 labs/calc/conv_win.exe
 labs/calc/conv_this.exe
