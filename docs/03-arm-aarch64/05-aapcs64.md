@@ -236,7 +236,7 @@ Con eso se puede leer una función que devuelve o recibe estructuras sin perders
 
 - *Procedure Call Standard for the Arm 64-bit Architecture* (AAPCS64), secciones de paso y retorno de tipos compuestos.
 - [Registros y ABI](01-registros-y-abi.md) y [Marcos de pila](04-marcos-de-pila.md).
-- [ABI Win64](../../02-x86-64/05-abi-win64.md) para comparar con Windows.
+- [ABI Win64](../02-x86-64/05-abi-win64.md) para comparar con Windows.
 
 ## Fuentes
 
