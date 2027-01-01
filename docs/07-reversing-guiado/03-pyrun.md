@@ -144,7 +144,7 @@ Más abajo, en el bucle, el reconocimiento es directo:
               STORE_FAST               1 (acc)
 ```
 
-`acc * 13 + ord(ch) & 255`: exactamente el `acc = (acc * 13 + ord(ch)) & 0xff` del fuente. Los nombres `acc` y `ch` aparecen en el propio listado.
+`acc * 13 + ord(ch) & 255`: exactamente el `acc = (acc * 13 + ord(ch)) & 0xff` del fuente. Los nombres `acc` y `ch` aparecen en el propio listado de bytecode.
 
 **Checkpoint.** ¿Qué instrucción corresponde a `!=` y cuál a la suma?**
 
@@ -232,6 +232,8 @@ Un tercer caso son los ejecutables empaquetados: `pyinstaller` o `py2exe` meten 
 Hay un límite que conviene conocer: el bytecode cambia entre versiones de Python. Un `.pyc` de 3.13 no se lee con el `dis` de 3.9, y la solución es tener el intérprete que lo generó o una herramienta que implemente ese formato. En un análisis con varios ficheros de versiones distintas, lo práctico es instalar varios intérpretes en entornos separados antes de empezar.
 
 **Checkpoint.** ¿Qué herramienta de la biblioteca estándar permite leer bytecode de Python?**
+
+Un detalle práctico: `dis.dis` acepta un `code object`, una función o un módulo, no el contenido de un fichero. Por eso hay que hacer `marshal.loads` a mano cuando se parte del `.pyc` y no del fuente.
 
 ## Lo que acabas de aprender
 
