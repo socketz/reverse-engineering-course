@@ -4,6 +4,16 @@
 
 Un anti-cheat de producción y un EDR resuelven el mismo problema: decidir si el sistema está en un estado legítimo, con telemetría incompleta y sin molestar al usuario. Este módulo construye un detector propio, mide sus falsos positivos y estudia las evasiones **para detectarlas**.
 
+## Páginas del módulo
+
+- [01 · User-mode frente a kernel-mode](01-user-vs-kernel.md) — **disponible**: qué ve un monitor.
+- 02 · Telemetría y heartbeat — en redacción.
+- 03 · Hardening en Windows y Linux — en redacción.
+- 04 · Un detector propio — en redacción.
+- 05 · Evasiones y detección — en redacción.
+- 06 · Evaluación y privacidad — en redacción.
+- 07 · Ejercicios — en redacción.
+
 ## Objetivos
 
 1. Comparar arquitecturas user-mode y kernel-mode con sus compromisos.

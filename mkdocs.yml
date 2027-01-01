@@ -160,6 +160,13 @@ nav:
           - "05 · Ejercicios del módulo 09": 09-game-hacking/05-ejercicios.md
       - "10 · Integridad de sistemas y anti-cheat":
           - "Portada": 10-integridad/index.md
+          - "01 · User-mode frente a kernel-mode": 10-integridad/01-user-vs-kernel.md
+          - "02 · Telemetría y heartbeat": 10-integridad/02-telemetria-heartbeat.md
+          - "03 · Hardening en Windows y Linux": 10-integridad/03-hardening-windows-linux.md
+          - "04 · Un detector propio": 10-integridad/04-detector-propio.md
+          - "05 · Evasiones y cómo detectarlas": 10-integridad/05-evasiones-y-deteccion.md
+          - "06 · Evaluación": 10-integridad/06-evaluacion-privacidad.md
+          - "07 · Ejercicios del módulo 10": 10-integridad/07-ejercicios.md
       - "11.1 · Ofuscación y packers":
           - "Portada": 11-1-ofuscacion/index.md
       - "11.2 · Criptografía aplicada al reversing":
