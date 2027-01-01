@@ -49,6 +49,7 @@ Todos los ficheros del laboratorio están en el sitio, uno a uno:
 - [arm_asm.c](../assets/codigo/arm_asm.c) y [arm_asm.S](../assets/codigo/arm_asm.S) — función ARM64 en ensamblador llamada desde C
 - [cpp_demo.cpp](../assets/codigo/cpp_demo.cpp) — clases con métodos virtuales, vtable y RTTI
 - [c_opt.c](../assets/codigo/c_opt.c) — comparación de `-O0`, `-O2` y `-Os` sobre el mismo C
+- [cil_demo.cs](../assets/codigo/cil_demo.cs) — assembly .NET con método virtual para leer con `monodis`
 
 Si prefieres el repositorio completo: https://github.com/socketz/reverse-engineering-course (carpeta `labs/`).
 

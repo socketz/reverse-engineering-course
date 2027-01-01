@@ -75,6 +75,7 @@ labs/calc/arm_abi
 labs/calc/arm32
 labs/calc/arm_asm
 labs/calc/c_opt
+labs/calc/cil_demo.exe
 labs/calc/c_opt_o2
 labs/calc/c_opt_os
 labs/calc/cpp_demo
