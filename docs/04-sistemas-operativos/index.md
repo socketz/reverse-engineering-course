@@ -200,3 +200,14 @@ Un EDR y un anti-cheat viven de esto. Sin telemetría no hay detección, solo fi
 - Documentación del kernel de Linux (`man 7 namespaces`, `man 5 proc`, `man 2 ptrace`).
 - [R06 · La pila del proceso](../traducciones/r06-x86-64/pila-de-proceso.md) — base para entender marcos de llamada e hilos.
 - Contenido original del curso bajo CC BY-NC-SA 4.0.
+
+## Mapa del módulo
+
+- [01 · Procesos](01-procesos.md) — **disponible**: `fork`, `exec`, zombis y `/proc`.
+- [02 · Hilos y sincronización](02-hilos.md) — en redacción.
+- [03 · Memoria virtual](03-memoria-virtual.md) — en redacción.
+- [04 · Llamadas al sistema](04-syscalls.md) — en redacción.
+- [05 · Usuario y kernel](05-user-vs-kernel.md) — en redacción.
+- [06 · Carga de binarios](06-carga-de-binarios.md) — en redacción.
+- [07 · Observabilidad](07-observabilidad.md) — en redacción.
+- [08 · Protecciones](08-protecciones.md) — en redacción.

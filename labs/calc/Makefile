@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -O0 -g -no-pie -fno-pie -Wall
 
-all: calc probe calc_long insn control args frame patterns ejercicios maps stack stack_canary heap heap_overflow
+all: calc probe calc_long insn control args frame patterns ejercicios maps stack stack_canary heap heap_overflow proc exec zombie
 
 calc: calc.c
 	$(CC) $(CFLAGS) calc.c -o calc
@@ -54,5 +54,14 @@ heap: heap.c
 heap_overflow: heap_overflow.c
 	$(CC) $(CFLAGS) heap_overflow.c -o heap_overflow
 
+proc: proc.c
+	$(CC) $(CFLAGS) proc.c -o proc
+
+exec: exec.c
+	$(CC) $(CFLAGS) exec.c -o exec
+
+zombie: zombie.c
+	$(CC) $(CFLAGS) zombie.c -o zombie
+
 clean:
-	rm -f calc probe calc_long insn control control_o2 args args_o2 frame patterns patterns_o2 ejercicios maps maps_pie stack stack_canary heap heap_overflow conv32 conv_win.exe conv_this.exe
+	rm -f calc probe calc_long insn control control_o2 args args_o2 frame patterns patterns_o2 ejercicios maps maps_pie stack stack_canary heap heap_overflow proc exec zombie conv32 conv_win.exe conv_this.exe
