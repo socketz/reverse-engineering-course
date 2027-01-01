@@ -9,7 +9,7 @@ Un anti-cheat de producción y un EDR resuelven el mismo problema: decidir si el
 - [01 · User-mode frente a kernel-mode](01-user-vs-kernel.md) — **disponible**: qué ve un monitor.
 - [02 · Telemetría y heartbeat](02-telemetria-heartbeat.md) — **disponible**: secuencia, replay, hueco y timeout.
 - [03 · Hardening en Windows y Linux](03-hardening-windows-linux.md) — **disponible**: montaje, seccomp y PE.
-- 04 · Un detector propio — en redacción.
+- [04 · Un detector propio](04-detector-propio.md) — **disponible**: reglas, alertas y línea base.
 - 05 · Evasiones y detección — en redacción.
 - 06 · Evaluación y privacidad — en redacción.
 - 07 · Ejercicios — en redacción.
