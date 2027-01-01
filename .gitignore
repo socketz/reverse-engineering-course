@@ -103,3 +103,5 @@ labs/crackme/crackme2
 labs/crackme/crackme3
 labs/crackme/crackme3_patched
 labs/crackme/crackme_patched
+labs/rop/ret2win
+labs/rop/payload

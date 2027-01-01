@@ -131,7 +131,7 @@ nav:
           - "01 · Un crackme propio": 07-reversing-guiado/01-crackme-propio.md
           - "02 · Leyendo el bucle": 07-reversing-guiado/02-leyendo-codigo.md
           - "03 · Python compilado": 07-reversing-guiado/03-pyrun.md
-          - "04 · ROP Emporium": 07-reversing-guiado/04-rop-emporium.md
+          - "04 · ret2win": 07-reversing-guiado/04-rop-emporium.md
           - "05 · Microcorruption": 07-reversing-guiado/05-microcorruption.md
           - "06 · CTF": 07-reversing-guiado/06-ctf.md
           - "07 · El writeup": 07-reversing-guiado/07-writeup.md
