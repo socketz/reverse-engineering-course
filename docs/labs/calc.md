@@ -52,6 +52,7 @@ Todos los ficheros del laboratorio están en el sitio, uno a uno:
 - [cil_demo.cs](../assets/codigo/cil_demo.cs) — assembly .NET con método virtual para leer con `monodis`
 - [JavaDemo.java](../assets/codigo/JavaDemo.java) — clases Java para leer bytecode con `javap`
 - [rust_demo.rs](../assets/codigo/rust_demo.rs) y [go_demo.go](../assets/codigo/go_demo.go) — huellas de Rust y de Go en el binario
+- [mate.c](../assets/codigo/mate.c) y [pinvoke.cs](../assets/codigo/pinvoke.cs) — biblioteca nativa y llamadas desde Python y C#
 
 Si prefieres el repositorio completo: https://github.com/socketz/reverse-engineering-course (carpeta `labs/`).
 

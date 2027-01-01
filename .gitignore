@@ -79,6 +79,8 @@ labs/calc/cil_demo.exe
 labs/calc/*.class
 labs/calc/rust_demo
 labs/calc/go_demo
+labs/calc/libmate.so
+labs/calc/pinvoke.exe
 labs/calc/c_opt_o2
 labs/calc/c_opt_os
 labs/calc/cpp_demo

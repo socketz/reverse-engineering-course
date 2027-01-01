@@ -115,7 +115,7 @@ nav:
           - "03 · .NET y CIL": 05-lenguajes/03-dotnet-cil.md
           - "04 · Java": 05-lenguajes/04-java-bytecode.md
           - "05 · Rust y Go": 05-lenguajes/05-rust-y-go.md
-          - "06 · Marshaling e interop": 05-lenguajes/06-marshaling.md
+          - "06 · Marshaling": 05-lenguajes/06-marshaling.md
           - "07 · Ejercicios": 05-lenguajes/07-ejercicios.md
       - "06 · Herramientas básicas":
           - "Portada": 06-herramientas/index.md
