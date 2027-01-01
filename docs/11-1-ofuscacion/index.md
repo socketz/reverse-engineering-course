@@ -7,7 +7,7 @@ Un binario empaquetado no es un binario imposible: es un binario con una capa de
 ## Páginas del módulo
 
 - [01 · Taxonomía y huellas](01-taxonomia-y-huellas.md) — **disponible**: cadenas, entropía y secciones.
-- 02 · Un packer casero — en redacción.
+- [02 · Un packer casero](02-packer-casero.md) — **disponible**: `memfd`, `fexecve` y verificación.
 - 03 · Desempaquetar — en redacción.
 - 04 · Ofuscación de código — en redacción.
 - 05 · Ejercicios — en redacción.
