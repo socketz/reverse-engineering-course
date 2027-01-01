@@ -195,4 +195,4 @@ Los ejercicios de este módulo usan binarios propios. Para dar el salto a softwa
 - [05 · Microcorruption](05-microcorruption.md) — **disponible**: 16 bits, pila y payloads.
 - [06 · CTF](06-ctf.md) — **disponible**: formatos, triaje, ficha y reglas.
 - [07 · El writeup](07-writeup.md) — **disponible**: estructura, evidencia, mitigación y rúbrica.
-- [08 · Ejercicios](08-ejercicios.md) — en redacción.
+- [08 · Ejercicios](08-ejercicios.md) — **disponible**: cinco cálculos de retos.

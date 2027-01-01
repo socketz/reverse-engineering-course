@@ -70,7 +70,7 @@
   * [05 · Microcorruption](07-reversing-guiado/05-microcorruption.md)
   * [06 · CTF](07-reversing-guiado/06-ctf.md)
   * [07 · El writeup](07-reversing-guiado/07-writeup.md)
-  * [08 · Ejercicios](07-reversing-guiado/08-ejercicios.md)
+  * [08 · Ejercicios del módulo 07](07-reversing-guiado/08-ejercicios.md)
 * [08.1 · Android y apps móviles](08-1-android/index.md)
 * [08.2 · Motores y formatos de assets](08-2-assets/index.md)
 * [09 · Game hacking y anti-cheat: fundamentos](09-game-hacking/index.md)
