@@ -66,9 +66,10 @@ Ese diccionario `entradas` es lo que en un servidor real sería un buffer de ór
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué recibe el servidor del cliente: una posición o una orden?</summary>
 
-Una orden (&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;dx&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;), no una posición.
+Una orden (<code>dx</code>), no una posición.
 
 </details>
+
 ## Paso 2 — El cliente predice
 
 ```bash
@@ -101,6 +102,7 @@ Esa lista `self.prediccion` crece mientras no llega la confirmación; si el serv
 Para que la respuesta sea inmediata sin esperar al servidor.
 
 </details>
+
 ## Paso 3 — Reconciliación y corrección
 
 ```bash
@@ -145,6 +147,7 @@ Ese `reaplicado=2` es la posición que el cliente tendrá tras corregir y reapli
 Porque el servidor aplicó su límite de posición y confirmó 2, mientras el cliente había predicho 3.
 
 </details>
+
 ## Paso 4 — Se verifica con la fórmula
 
 ```bash
@@ -175,9 +178,10 @@ Si el cliente descartara de más, se quedaría atrás; si descartara de menos, r
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué órdenes descarta el cliente al reconciliar?</summary>
 
-Las que el servidor ya ha aplicado (&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;t &amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;= tick_srv - LATENCIA&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;).
+Las que el servidor ya ha aplicado (<code>t &lt;= tick_srv - LATENCIA</code>).
 
 </details>
+
 ## Paso 5 — Capas de una captura
 
 ```bash
@@ -211,6 +215,7 @@ Ese orden de capas se aplica también a la inversa cuando se construye un protoc
 Lo de fuera (longitudes, temporización, tamaños); no el contenido.
 
 </details>
+
 ## Paso 6 — Si el servidor confía en el cliente
 
 ```bash
@@ -240,6 +245,7 @@ Esa diferencia entre recibir una posición y recibir una orden es la que separa 
 Velocidad máxima, límite de posición, órdenes por segundo y coherencia temporal.
 
 </details>
+
 ## Lo que acabas de aprender
 
 El servidor tiene la autoridad y aplica órdenes a su ritmo; el cliente predice para no esperar y reconcilia con la posición real reaplicando las órdenes pendientes. Cuando la predicción se separa de la verdad por una regla del servidor, aparece la corrección y el cliente retrocede.

@@ -54,9 +54,10 @@ Ese `strings -n 8` muestra cadenas de al menos 8 caracteres; la clave (`clave-16
 <details class="checkpoint">
 <summary>Checkpoint: ¿Dónde están la clave y el IV en `binario` y por qué se ven con `strings`?</summary>
 
-En &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.rodata&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;, en claro; &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;strings&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; muestra cualquier cadena imprimible.
+En <code>.rodata</code>, en claro; <code>strings</code> muestra cualquier cadena imprimible.
 
 </details>
+
 ## Paso 2 — ECB filtra patrones
 
 ```bash
@@ -124,6 +125,7 @@ Ese IV de ceros es el que hace que el primer bloque coincida con ECB; con un IV 
 Porque el segundo bloque usa el primero como IV.
 
 </details>
+
 ## Paso 4 — Un IV fijo
 
 ```bash
@@ -156,6 +158,7 @@ Ese `cmp` compara los dos cifrados; si son iguales, el IV fijo hace que el cifra
 Que el mismo texto dé siempre el mismo cifrado y que se filtren patrones.
 
 </details>
+
 ## Paso 5 — Extraer y descifrar
 
 ```bash
@@ -181,9 +184,10 @@ Ese script tiene una expresión regular concreta para esta clave; en un binario 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué hace `descifrar.py` y por qué funciona?</summary>
 
-Lee la clave del binario y descifra con &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;openssl&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+Lee la clave del binario y descifra con <code>openssl</code>.
 
 </details>
+
 ## Paso 6 — Las defensas
 
 ```bash
@@ -218,6 +222,7 @@ Esa rotación de claves se hace por tiempo o por número de mensajes; una clave 
 El IV aleatorio quita el determinismo; AEAD detecta manipulación.
 
 </details>
+
 ## Lo que acabas de aprender
 
 Los tres fallos —clave embebida, IV fijo y ECB— no rompen AES: rompen su uso. La clave se lee con `strings`, ECB repite bloques, un IV fijo hace el cifrado determinista. Y el descifrado se automatiza con un script de veinte líneas.

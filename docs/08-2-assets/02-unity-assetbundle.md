@@ -50,6 +50,7 @@ Ese orden de campos es fijo en la versión 6: magia de 8 bytes, versión de 4, d
 Que el índice de bloques no está comprimido.
 
 </details>
+
 ## Paso 2 — El campo `flags`
 
 ```bash
@@ -82,6 +83,7 @@ Ese campo es también el que explica por qué un parser de laboratorio no abre u
 Sin compresión.
 
 </details>
+
 ## Paso 3 — Extraer los bloques
 
 ```bash
@@ -110,6 +112,7 @@ Ese cálculo de offsets es el mismo que se hace en un ELF con las secciones: una
 84 bytes de datos en total: 46 del primer bloque y 38 del segundo.
 
 </details>
+
 ## Paso 4 — Un fichero truncado
 
 ```bash
@@ -139,6 +142,7 @@ Ese mismo patrón es el que se aplica en el fuzzer de la página 05: se mutan by
 Porque un índice que se sale del fichero provocaría una excepción no controlada.
 
 </details>
+
 ## Paso 5 — Qué le falta al parser para un bundle real
 
 ```bash
@@ -168,6 +172,7 @@ Esa lista es también el plan de trabajo para un bundle real: primero se lee la 
 Descomprimir el índice, descomprimir los bloques y leer el directorio de assets.
 
 </details>
+
 ## Paso 6 — Ética y alcance
 
 ```bash
@@ -194,6 +199,7 @@ Esa regla es la misma que en el resto del curso: solo se analiza lo propio, lo l
 Builds propios y juegos open source.
 
 </details>
+
 ## Lo que acabas de aprender
 
 Un `UnityFS` se lee en tres pasos: cabecera, índice de bloques y cuerpo. El campo `flags` dice si hay compresión y dónde está el índice; el índice da tamaños y offsets; el cuerpo son los datos. Un parser que valida rangos antes de leer convierte ficheros rotos en mensajes, no en tracebacks.

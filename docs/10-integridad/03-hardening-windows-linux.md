@@ -55,6 +55,7 @@ Ese `relatime` es una optimización de rendimiento: no actualiza el tiempo de ac
 <code>nosuid</code> ignora setuid/setgid; <code>nodev</code> ignora dispositivos; <code>noexec</code> impide ejecutar.
 
 </details>
+
 ## Paso 2 — Yama y `hidepid`
 
 ```bash
@@ -83,6 +84,7 @@ Ese `0` de `hidepid` es una decisión de diseño deliberada del contenedor: con 
 <code>ptrace_scope=1</code> solo permite trazar descendientes; <code>hidepid=2</code> oculta procesos de otros usuarios.
 
 </details>
+
 ## Paso 3 — Un filtro seccomp
 
 ```bash
@@ -114,6 +116,7 @@ Ese filtro se puede hacer más fino: permitir solo las syscalls que el programa 
 <code>SIGSYS</code> (31); el código es 128 + 31 = 159.
 
 </details>
+
 ## Paso 4 — Capacidades
 
 ```bash
@@ -142,6 +145,7 @@ Ese desglose se hace con `capsh --decode=0xcb` si está instalado, o a mano bit 
 <code>CAP_SYS_PTRACE</code> (trazar procesos ajenos) y <code>CAP_SYS_MODULE</code> (cargar módulos).
 
 </details>
+
 ## Paso 5 — Las mitigaciones del PE
 
 ```bash
@@ -174,6 +178,7 @@ Ese campo se lee siempre con `objdump -p` o con un editor de PE; no hace falta e
 <code>0x20</code> HIGH_ENTROPY_VA, <code>0x40</code> DYNAMIC_BASE (ASLR), <code>0x100</code> NX_COMPAT (DEP).
 
 </details>
+
 ## Paso 6 — Lo que no se puede verificar aquí
 
 ```bash
@@ -197,9 +202,10 @@ Esa lista de pendientes es también la lista de prácticas para quien tenga una 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué tres cosas de Windows quedan pendientes sin VM?</summary>
 
-Authenticode, &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;SeDebugPrivilege&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; y &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;SetProcessMitigationPolicy&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+Authenticode, <code>SeDebugPrivilege</code> y <code>SetProcessMitigationPolicy</code>.
 
 </details>
+
 ## Lo que acabas de aprender
 
 El hardening de Linux se hace con opciones de montaje (`nosuid`, `nodev`, `noexec`), Yama (`ptrace_scope`), `hidepid`, seccomp y capacidades. El de Windows, con bits del PE (`DYNAMIC_BASE`, `NX_COMPAT`, `HIGH_ENTROPY_VA`, `GUARD_CF`) y con privilegios que se conceden con cuidado.

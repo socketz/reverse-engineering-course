@@ -57,6 +57,7 @@ Ese `ps` muestra tres columnas: `pid`, `comm` (el nombre corto del kernel) y `ar
 <code>memfd:carga</code>; es el nombre del <code>memfd</code>, no el del binario.
 
 </details>
+
 ## Paso 2 — Leer el enlace
 
 ```bash
@@ -87,9 +88,10 @@ Ese `pgrep -x` busca por `comm` exacto; si el nombre tuviera más de 15 caracter
 <details class="checkpoint">
 <summary>Checkpoint: ¿A dónde apunta `/proc/<pid>/exe` en un proceso `memfd`?</summary>
 
-A &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;/memfd:carga&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+A <code>/memfd:carga</code>.
 
 </details>
+
 ## Paso 3 — El volcado
 
 ```bash
@@ -118,9 +120,10 @@ Ese `strings -t x` da el offset en hexadecimal (`0x2004`) y la cadena; con `xxd 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué es el volcado y en qué offset está la cadena?</summary>
 
-Un ELF completo; la cadena está en el offset &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;0x2004&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+Un ELF completo; la cadena está en el offset <code>0x2004</code>.
 
 </details>
+
 ## Paso 4 — La verificación
 
 ```bash
@@ -149,9 +152,10 @@ Ese `cmp` devuelve 0 si los ficheros son iguales y 1 si difieren; en un script, 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos comprobaciones confirman que el volcado es el original?</summary>
 
-El SHA-256 y &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;cmp&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+El SHA-256 y <code>cmp</code>.
 
 </details>
+
 ## Paso 5 — Por qué aquí no hay OEP que buscar
 
 ```bash
@@ -185,6 +189,7 @@ Ese `execveat` con `AT_EMPTY_PATH` es también la razón por la que el volcado f
 Porque el payload es un ELF completo que carga el kernel.
 
 </details>
+
 ## Paso 6 — La defensa
 
 ```bash
@@ -214,6 +219,7 @@ Esa detección se puede implementar en el monitor de 10/01 con una línea: si `c
 <code>execveat</code> con <code>AT_EMPTY_PATH</code> y un <code>comm</code> o <code>/proc/&lt;pid&gt;/exe</code> que empieza por <code>memfd:</code>.
 
 </details>
+
 ## Lo que acabas de aprender
 
 Un payload ejecutado desde `memfd` se recupera leyendo `/proc/<pid>/exe`: el kernel da el ELF descifrado. El volcado se verifica con SHA-256 y `cmp` contra el original, y se analiza como cualquier binario.

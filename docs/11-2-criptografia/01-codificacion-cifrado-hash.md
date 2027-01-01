@@ -58,6 +58,7 @@ Ese `hex` usa dos dígitos por byte, así que el fichero de 22 bytes ocupa 44 ca
 Porque se decodifican sin clave.
 
 </details>
+
 ## Paso 2 — Cifrado XOR con clave repetida
 
 ```bash
@@ -90,6 +91,7 @@ Ese `xxd` muestra el cifrado en hexadecimal; fijarse en que los bytes se repiten
 Porque XOR es su propia inversa.
 
 </details>
+
 ## Paso 3 — Cifrado AES-CBC con `openssl`
 
 ```bash
@@ -127,6 +129,7 @@ Ese `secreto.aes` no lleva cabecera ni IV: con `-K` y `-iv` explícitos, OpenSSL
 32 bytes; el relleno PKCS#7 completa el bloque de 16.
 
 </details>
+
 ## Paso 4 — El hash
 
 ```bash
@@ -159,6 +162,7 @@ Ese `len(h.digest())` devuelve 32 siempre; el `hexdigest()` son 64 caracteres he
 Porque es unidireccional.
 
 </details>
+
 ## Paso 5 — Reconocer en un binario
 
 ```bash
@@ -196,9 +200,10 @@ Ese `find` en Python es la versión manual de `grep -abo`; sirve para buscar cua
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué offset de `libcrypto.so.3` está la S-box de AES?</summary>
 
-En &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;0x47b800&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+En <code>0x47b800</code>.
 
 </details>
+
 ## Paso 6 — La tabla resumen
 
 ```bash
@@ -227,6 +232,7 @@ Codificación: reversible sin clave. Cifrado: reversible con clave. Hash: no rev
 Codificación es reversible sin clave; hash no es reversible.
 
 </details>
+
 ## Lo que acabas de aprender
 
 Codificar no es cifrar y cifrar no es hashear. Base64 y hex se decodifican sin clave; XOR y AES se descifran con clave; SHA-256 no se descifra. Y en un binario, cada algoritmo deja constantes: la S-box de AES, las palabras de SHA-256, las tablas de CRC.

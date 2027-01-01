@@ -150,7 +150,7 @@ Sin `RTLD_NEXT`, un hook que llame a `atoi` se llamaría a sí mismo para siempr
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué pasaría si `hook.so` no llamara a `dlsym(RTLD_NEXT, "atoi")`?</summary>
 
-Entraría en recursión: &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;atoi&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; llamaría a &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;atoi&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; (él mismo) hasta desbordar la pila.
+Entraría en recursión: <code>atoi</code> llamaría a <code>atoi</code> (él mismo) hasta desbordar la pila.
 
 </details>
 

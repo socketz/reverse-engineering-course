@@ -60,6 +60,7 @@ Ese `if len(d) < 7` es una cuenta: 2 de magia, 1 de versión, 1 de tipo, 2 de lo
 Longitud mínima, máximo del payload, tipo en lista blanca y cuota.
 
 </details>
+
 ## Paso 2 — Tipo desconocido
 
 ```bash
@@ -98,6 +99,7 @@ Ese tipo 99 no es un ataque sofisticado: es un byte. Si el servidor lo acepta, e
 Lo procesa como si fuera válido; si el handler no lo contempla, puede fallar o hacer algo inesperado.
 
 </details>
+
 ## Paso 3 — Payload enorme y trama corta
 
 ```bash
@@ -126,6 +128,7 @@ Ese `50 52 01 63` del log es la trama en hex: `PR`, versión 1, tipo 99. Con los
 Para investigar el origen y el tipo de tráfico; los bytes permiten identificar el intento.
 
 </details>
+
 ## Paso 4 — La cuota
 
 ```bash
@@ -155,6 +158,7 @@ Ese estado `ventana` vive en el servidor y no viaja al cliente: es un límite qu
 Con una lista de marcas de tiempo y contando las que caen en la última ventana.
 
 </details>
+
 ## Paso 5 — Lo que falta por validar
 
 ```bash
@@ -185,9 +189,10 @@ Ese `seq` es un contador por sesión que el servidor exige creciente; un número
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué permite un ataque de reenvío y qué campo lo evita?</summary>
 
-Los ataques de reenvío; el campo &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;seq&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; (más un identificador de sesión).
+Los ataques de reenvío; el campo <code>seq</code> (más un identificador de sesión).
 
 </details>
+
 ## Paso 6 — El límite de la defensa
 
 ```bash
@@ -219,6 +224,7 @@ Esa distinción se aplica también al atacante: un cliente que habla un protocol
 Porque el cliente modificado puede descubrir el protocolo; solo el servidor que valida detiene el efecto.
 
 </details>
+
 ## Lo que acabas de aprender
 
 Un servidor que recibe un protocolo binario valida longitud mínima y máxima, tipo en lista blanca y cuota por cliente, y registra cada rechazo con motivo y bytes. Un cliente malo contra tu propio servidor sirve para comprobar que esas reglas existen.

@@ -50,9 +50,10 @@ Ese cambio de modelo de ejecución tiene una consecuencia práctica inmediata: l
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué fichero están los nombres en un juego IL2CPP?</summary>
 
-En &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;global-metadata.dat&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+En <code>global-metadata.dat</code>.
 
 </details>
+
 ## Paso 2 — La magia
 
 ```bash
@@ -79,6 +80,7 @@ Esa magia aparece también en los ficheros de metadatos de juegos comerciales, y
 <code>af 1b b1 fa</code>, que corresponde a <code>0xFAB11BAF</code>.
 
 </details>
+
 ## Paso 3 — La cabecera del laboratorio
 
 ```bash
@@ -110,6 +112,7 @@ Ese formato de longitud más bytes es exactamente el mismo que usa Unreal para s
 Cinco cadenas; la tabla empieza en el offset 16.
 
 </details>
+
 ## Paso 4 — Qué se recupera con los metadatos
 
 ```bash
@@ -143,6 +146,7 @@ Ese trabajo de unir nombre y dirección es justo el que hacen las herramientas l
 La tabla de definiciones de métodos y la de registro de código.
 
 </details>
+
 ## Paso 5 — Código sin nombres, demostrado con `nm`
 
 ```bash
@@ -171,6 +175,7 @@ Ese experimento con `calc` es sin duda la mejor forma de explicar IL2CPP sin Uni
 Porque los nombres solo los usan el enlazador y el analista, no la ejecución.
 
 </details>
+
 ## Paso 6 — Ética y límites
 
 ```bash
@@ -194,9 +199,10 @@ Esa limitación se dice en voz alta: este módulo enseña a leer la cabecera y a
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué parte de IL2CPP se puede practicar en este contenedor y cuál no?</summary>
 
-Se puede practicar la lectura de cabecera y cadenas; no el volcado completo, porque no hay &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;libil2cpp.so&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; real.
+Se puede practicar la lectura de cabecera y cadenas; no el volcado completo, porque no hay <code>libil2cpp.so</code> real.
 
 </details>
+
 ## Lo que acabas de aprender
 
 IL2CPP convierte C# en C++ nativo y separa los nombres en `global-metadata.dat`, que empieza por `0xFAB11BAF`. Los metadatos dan nombres, pero para obtener direcciones hacen falta las tablas de definiciones de métodos y de registro de código. Sin nombres, el binario es código anónimo que se ejecuta igual.

@@ -54,6 +54,7 @@ Esa línea base se guarda como referencia: si un día el mismo sistema da tres a
 Cuatro eventos y cero alertas.
 
 </details>
+
 ## Paso 2 — Las cuatro reglas
 
 ```bash
@@ -94,6 +95,7 @@ Ese `elif` de R4 es importante: solo se evalúa si hay hash, porque un binario s
 R1 borrado, R2 ruta no ejecutable, R3 sin hash, R4 fuera de lista blanca.
 
 </details>
+
 ## Paso 3 — Un binario desconocido
 
 ```bash
@@ -125,6 +127,7 @@ Ese `eventos=5` frente a `eventos=4` de la línea base es el proceso nuevo que a
 Porque la ruta no está en la lista blanca, aunque el binario sea legítimo.
 
 </details>
+
 ## Paso 4 — El binario borrado
 
 ```bash
@@ -153,9 +156,10 @@ Ese `(deleted)` es la marca que pone el kernel en el enlace de `/proc/<pid>/exe`
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos reglas saltan y por qué están relacionadas?</summary>
 
-R1 y R3; el fichero borrado hace que la ruta lleve &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;(deleted)&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; y que no se pueda calcular el hash.
+R1 y R3; el fichero borrado hace que la ruta lleve <code>(deleted)</code> y que no se pueda calcular el hash.
 
 </details>
+
 ## Paso 5 — Falsos positivos
 
 ```bash
@@ -191,6 +195,7 @@ Ese equilibrio entre detección y falsos positivos es el problema central de cua
 Una alerta sobre algo legítimo; se reduce manteniendo la lista blanca al día.
 
 </details>
+
 ## Paso 6 — Los límites del detector
 
 ```bash
@@ -222,6 +227,7 @@ Ese silenciamiento se puede hacer de varias formas: matar el proceso del monitor
 Porque si el monitor se silencia, el servidor detecta la ausencia de latidos.
 
 </details>
+
 ## Lo que acabas de aprender
 
 Un detector son reglas sobre eventos, con una lista blanca y una línea base. R1 detecta ejecutables borrados, R2 rutas no ejecutables, R3 falta de hash y R4 binarios fuera de la lista blanca. La línea base da cero alertas; un binario nuevo legítimo da un falso positivo; un binario borrado da dos alertas verdaderas.

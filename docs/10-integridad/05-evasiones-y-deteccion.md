@@ -60,9 +60,10 @@ Ese `cp` es la evasión más barata que existe: no requiere privilegios, no toca
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el detector por nombre no ve `/workspace/tmp/bash`?</summary>
 
-Porque su nombre base es &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;bash&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;, que está en la lista blanca de nombres.
+Porque su nombre base es <code>bash</code>, que está en la lista blanca de nombres.
 
 </details>
+
 ## Paso 2 — La detección por ruta y por hash
 
 ```bash
@@ -96,6 +97,7 @@ Ese `detector_hash.py` tiene el mismo problema de fondo que la lista de nombres,
 Porque el contenido no cambia al copiar; el hash identifica el binario, no su ubicación.
 
 </details>
+
 ## Paso 3 — Ejecutar desde memoria con `memfd`
 
 ```bash
@@ -125,6 +127,7 @@ Ese `memfd_create` está disponible en Linux desde la versión 3.17 y lo usan ta
 <code>imagen</code> <code>/memfd:oculto (deleted)</code> y <code>sha256: null</code>.
 
 </details>
+
 ## Paso 4 — El silencio del monitor
 
 ```bash
@@ -153,9 +156,10 @@ Ese `silencio=2.2s` es la única evidencia: no hay evento de «monitor muerto»,
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cómo se detecta que el monitor ha sido silenciado?</summary>
 
-Por el tiempo de silencio desde el último latido: si supera el umbral, &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;timeout&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+Por el tiempo de silencio desde el último latido: si supera el umbral, <code>timeout</code>.
 
 </details>
+
 ## Paso 5 — Lo que no se puede demostrar aquí
 
 ```bash
@@ -180,9 +184,10 @@ Esa lista de pendientes es también la lista de lo que un atacante con kernel pu
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué tres evasiones se han demostrado y cuáles quedan como concepto?</summary>
 
-Demostradas: renombrar, &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;memfd&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; y silenciar el monitor. Como concepto: unhooking, rootkits, BYOVD y parcheo en memoria.
+Demostradas: renombrar, <code>memfd</code> y silenciar el monitor. Como concepto: unhooking, rootkits, BYOVD y parcheo en memoria.
 
 </details>
+
 ## Paso 6 — La tabla de evasión y detección
 
 ```bash
@@ -210,9 +215,10 @@ Cada evasión tiene su contramedida, y cada contramedida tiene su coste: el hash
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué contramedida corresponde a cada una de las tres evasiones demostradas?</summary>
 
-Renombrar → hash; &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;memfd&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; → &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;(deleted)&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; y hash nulo; silencio → heartbeat y timeout.
+Renombrar → hash; <code>memfd</code> → <code>(deleted)</code> y hash nulo; silencio → heartbeat y timeout.
 
 </details>
+
 ## Lo que acabas de aprender
 
 El nombre no es identidad: un `cp` evade un detector por nombre. La ruta es mejor, y el hash es mejor que la ruta. Un binario ejecutado desde `memfd` no tiene fichero que hashear, y el monitor lo marca por `(deleted)` y por hash nulo. Y si el monitor se silencia, el heartbeat lo detecta por timeout.

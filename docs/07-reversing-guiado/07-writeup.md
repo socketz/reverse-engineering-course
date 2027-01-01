@@ -70,6 +70,7 @@ El hash importa también cuando se publican retos: dos versiones de un crackme c
 Porque identifica el fichero exacto; un análisis sobre otro build no es reproducible.
 
 </details>
+
 ## Paso 2 — El esqueleto
 
 ```bash
@@ -100,6 +101,7 @@ Ese orden no es rígido, pero tenerlo fijo hace que todos los informes se lean i
 El resumen.
 
 </details>
+
 ## Paso 3 — La evidencia, con direcciones
 
 ```bash
@@ -128,6 +130,7 @@ Una evidencia sin dirección es una opinión («hay un bucle que suma»); con di
 <code>0x401184</code>; <code>shl eax,0x3</code> y <code>sub eax,edx</code>.
 
 </details>
+
 ## Paso 4 — Reproducir la solución
 
 ```bash
@@ -164,6 +167,7 @@ Ese orden —primero el script, después la comprobación— también ayuda al q
 Porque confirma que la clave deducida es la que el binario acepta.
 
 </details>
+
 ## Paso 5 — La mitigación
 
 ```bash
@@ -189,6 +193,7 @@ Esa honestidad es parte del informe técnico escrito. Una mitigación que solo �
 Ninguna de compilación; solo sacar el secreto del cliente o usar un protocolo con servidor.
 
 </details>
+
 ## Paso 6 — La rúbrica
 
 ```bash
@@ -226,6 +231,7 @@ La rúbrica sirve para dos cosas. Para autoevaluarse antes de dar un reto por te
 «Reproducible».
 
 </details>
+
 ## Errores que hacen inútil un informe
 
 Hay cinco formas de estropear un writeup sin escribir nada falso. La primera es no poner la dirección de lo que se afirma: «la función compara con una tabla» no se puede comprobar; «en `0x4011a2` carga la tabla de `0x402008`» sí. La segunda es mezclar la solución con el proceso: un informe que cuenta doce intentos fallidos antes de la clave obliga a leerlo entero para encontrar la respuesta.

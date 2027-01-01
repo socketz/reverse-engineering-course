@@ -62,9 +62,10 @@ La diferencia entre un método normal y uno nativo no está en la forma de la ll
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cómo se distingue en smali un método nativo de uno normal?</summary>
 
-Por la palabra &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;native&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; y la ausencia de cuerpo (ni &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.registers&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; ni &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.locals&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;).
+Por la palabra <code>native</code> y la ausencia de cuerpo (ni <code>.registers</code> ni <code>.locals</code>).
 
 </details>
+
 ## Paso 2 — El símbolo exportado
 
 ```bash
@@ -92,6 +93,7 @@ Un tercer detalle del nombre: si el paquete tuviera un guion bajo (`com.ejemplo_
 <code>Java_calc_Suma_mezcla__II</code> y <code>Java_calc_Suma_mezcla__JJ</code>, o una sola <code>Java_calc_Suma_mezcla</code> si no hay sobrecarga.
 
 </details>
+
 ## Paso 3 — Los dos argumentos que no se ven
 
 ```bash
@@ -127,6 +129,7 @@ En un NDK real se usaría `#include <jni.h>` y los tipos serían `jint`, `jobjec
 Porque la función necesita acceder a la API de JNI y al estado del hilo: el entorno es el objeto que da ambas cosas.
 
 </details>
+
 ## Paso 4 — La función en AArch64
 
 ```bash
@@ -159,6 +162,7 @@ Los primeros cuatro `str` del prólogo guardan `x0` y `x1` (`JNIEnv*` y `jclass`
 <code>lsl w0, w0, #2</code> sobre <code>3x</code> da <code>12x</code>; <code>add w1, w0, w1</code> le suma <code>x</code> y da <code>13x</code>.
 
 </details>
+
 ## Paso 5 — Verificar fuera del móvil
 
 ```bash
@@ -187,9 +191,10 @@ Esa es la verificación posible en este contenedor: la lógica del `.so` se prue
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué la prueba en el host es válida como verificación de la fórmula?</summary>
 
-Porque es el mismo fuente C que se compiló en el &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.so&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;; el AArch64 del &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.so&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; es la traducción de esa misma lógica.
+Porque es el mismo fuente C que se compiló en el <code>.so</code>; el AArch64 del <code>.so</code> es la traducción de esa misma lógica.
 
 </details>
+
 ## Paso 6 — Lo que falta en un `.so` real
 
 ```bash
@@ -219,6 +224,7 @@ Un `.so` así suele estar además dividido por ABI: `lib/arm64-v8a`, `lib/armeab
 <code>GetStringUTFChars</code>.
 
 </details>
+
 ## Lo que acabas de aprender
 
 El puente JNI tiene tres piezas: la declaración `native` en el DEX, el símbolo `Java_...` en el `.so` y los dos argumentos ocultos (`JNIEnv*`, `jclass`/`jobject`). Leer una función nativa es leer ARM64 como en las páginas de 03; verificar su lógica sin dispositivo es posible compilando el mismo fuente para el host.

@@ -67,9 +67,10 @@ En un APK real, si este atributo no está, se aplica la configuración por defec
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué elemento del manifiesto está el atributo y a qué recurso apunta?</summary>
 
-En &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;application&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;, apunta a &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;@xml/network_security_config&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+En <code>&lt;application&gt;</code>, apunta a <code>@xml/network_security_config</code>.
 
 </details>
+
 ## Paso 2 — El `pin-set`
 
 ```bash
@@ -104,6 +105,7 @@ La fecha `expiration` no es decorativa: si el pin caduca y el servidor cambia de
 La clave pública (SPKI), no el certificado.
 
 </details>
+
 ## Paso 3 — Los indicadores en el DEX
 
 ```bash
@@ -127,9 +129,10 @@ Que aparezcan esas cadenas no prueba en absoluto que la app haga la comprobació
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué tres indicadores aparecen en el DEX y qué tipo de comprobación sugiere cada uno?</summary>
 
-La ruta de &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;su&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; (root), el nombre de Frida (instrumentación) y una propiedad de depuración.
+La ruta de <code>su</code> (root), el nombre de Frida (instrumentación) y una propiedad de depuración.
 
 </details>
+
 ## Paso 4 — La comprobación en smali
 
 ```bash
@@ -165,9 +168,10 @@ Ese método es también un recordatorio de que `strings` no basta: las cadenas a
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué devuelve `compruebaEntorno()` y por qué no es una comprobación real?</summary>
 
-Devuelve &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;0&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;; no lee el sistema ni ejecuta nada, solo carga las cadenas.
+Devuelve <code>0</code>; no lee el sistema ni ejecuta nada, solo carga las cadenas.
 
 </details>
+
 ## Paso 5 — Lo que dice el manifiesto sobre depuración
 
 ```bash
@@ -198,6 +202,7 @@ Un APK que no declara `networkSecurityConfig` usa la configuración por defecto,
 Que no se pide explícitamente; el valor efectivo depende de la versión y del build.
 
 </details>
+
 ## Paso 6 — Lo que no se puede verificar aquí
 
 ```bash
@@ -226,6 +231,7 @@ Esa división es la misma que en las páginas de 04 sobre `/proc` y `ptrace`: ha
 Estático: manifiesto, recursos, cadenas y smali. Dinámico: detección de root, Frida, pinning en ejecución.
 
 </details>
+
 ## Lo que acabas de aprender
 
 Las protecciones de una app están repartidas: el manifiesto declara la configuración de red y la depuración, el recurso de pinning fija qué claves se aceptan, y el código contiene las comprobaciones de entorno con sus indicadores. `aapt2`, `apktool` y `strings` las encuentran; leer el código que las usa dice qué hacen.

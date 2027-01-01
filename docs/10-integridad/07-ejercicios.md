@@ -51,6 +51,7 @@ Ese cálculo se hace con una matriz de confusión de cuatro celdas: verdaderos p
 La cobertura sobre los maliciosos; la tasa de FP sobre los legítimos.
 
 </details>
+
 ## Paso 2 — Los bits de `DllCharacteristics`
 
 ```bash
@@ -81,6 +82,7 @@ Ese `0x160` también se puede escribir en binario: `1 0110 0000`, con los bits 5
 32 HIGH_ENTROPY_VA, 64 DYNAMIC_BASE, 256 NX_COMPAT.
 
 </details>
+
 ## Paso 3 — `CapEff` en nombres
 
 ```bash
@@ -111,6 +113,7 @@ Ese `0xcb` también se escribe en binario como `1100 1011`: bits 0, 1, 3, 6 y 7.
 <code>CAP_SYS_MODULE</code> y <code>CAP_SYS_PTRACE</code>.
 
 </details>
+
 ## Paso 4 — `ptrace_scope` y `hidepid`
 
 ```bash
@@ -143,6 +146,7 @@ Ese `1` es el que explica por qué `gdb -p` falla en este contenedor y por qué 
 Que cualquier proceso puede trazar a cualquier otro.
 
 </details>
+
 ## Paso 5 — La secuencia del heartbeat
 
 ```bash
@@ -184,6 +188,7 @@ Ese script de cinco líneas reproduce la lógica del servidor sin ficheros ni re
 <code>REPLAY</code> indica secuencia repetida; <code>HUECO</code> indica secuencia saltada.
 
 </details>
+
 ## Cómo se corrige
 
 Las cinco cuentas se corrigen con la herramienta que las produce. Las métricas se contrastan con el conjunto etiquetado: si `tp+fn` no es el número de maliciosos, hay un caso mal etiquetado. Los bits del PE se contrastan con `objdump -p`; los de `CapEff`, con `capsh --decode`; `ptrace_scope` con la lectura directa del fichero.

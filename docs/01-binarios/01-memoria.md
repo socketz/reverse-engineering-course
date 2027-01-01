@@ -104,7 +104,7 @@ Además de las regiones del ejecutable aparecen otras que no vienen de ningún f
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué significa la `p` final y en qué caso aparecería una `s`?</summary>
 
-La &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;p&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; indica mapeo privado (copy-on-write); la &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;s&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; aparecería en regiones compartidas, como una biblioteca mapeada con &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;MAP_SHARED&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+La <code>p</code> indica mapeo privado (copy-on-write); la <code>s</code> aparecería en regiones compartidas, como una biblioteca mapeada con <code>MAP_SHARED</code>.
 
 </details>
 
@@ -136,7 +136,7 @@ Eso explica por qué un parcheo en caliente requiere cambiar primero los permiso
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué región vive una cadena literal y por qué no se puede modificar?</summary>
 
-En &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.rodata&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;, que se mapea &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;r--p&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;: la página no tiene permiso de escritura, así que el contenido literal es inmutable.
+En <code>.rodata</code>, que se mapea <code>r--p</code>: la página no tiene permiso de escritura, así que el contenido literal es inmutable.
 
 </details>
 
@@ -164,7 +164,7 @@ Ahí se ve la correspondencia: las secciones son la vista del enlazador; las reg
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué región del mapa buscarías una cadena literal del programa, y con qué permisos aparece?</summary>
 
-En la región &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;r--p&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; que contiene &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.rodata&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;, normalmente la segunda o tercera del ejecutable.
+En la región <code>r--p</code> que contiene <code>.rodata</code>, normalmente la segunda o tercera del ejecutable.
 
 </details>
 
@@ -214,7 +214,7 @@ Se puede desactivar por proceso con `setarch -R ./programa`, que es lo que hace 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué componente del sistema decide la base aleatoria de un PIE?</summary>
 
-El cargador dinámico (&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;ld.so&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;) junto con el kernel, que elige la base al mapear el ejecutable.
+El cargador dinámico (<code>ld.so</code>) junto con el kernel, que elige la base al mapear el ejecutable.
 
 </details>
 
@@ -251,7 +251,7 @@ malloc2 0x3d2d82c0
 <details class="checkpoint">
 <summary>Checkpoint: Si una función recursiva sin condición base agota la pila, ¿qué dirección alcanza antes de fallar, y por qué el proceso muere antes de tocar el montón?</summary>
 
-Baja hasta la página de guarda que hay bajo la pila y provoca &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;SIGSEGV&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;; el montón está lejos, en direcciones bajas, así que no llega a tocarlo.
+Baja hasta la página de guarda que hay bajo la pila y provoca <code>SIGSEGV</code>; el montón está lejos, en direcciones bajas, así que no llega a tocarlo.
 
 </details>
 

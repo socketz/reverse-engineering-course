@@ -53,6 +53,7 @@ Ese mensaje se construye sin ningún archivo `.proto`: basta conocer el número 
 <code>0x12 = (2 &lt;&lt; 3) | 2</code>; tipo 2 es length-delimited.
 
 </details>
+
 ## Paso 2 — Decodificar a mano
 
 ```bash
@@ -82,6 +83,7 @@ Esa salida se obtiene también con `protoc --decode_raw < mensaje.bin`, que hace
 <code>tag &gt;&gt; 3</code> da el número; <code>tag &amp; 7</code>, el tipo.
 
 </details>
+
 ## Paso 3 — El varint
 
 ```bash
@@ -111,9 +113,10 @@ Esa prueba con tres valores muestra el corte: 7 cabe en un byte, 150 y 300 neces
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos bytes ocupa 300 en varint y por qué?</summary>
 
-Dos bytes (&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;ac 02&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;), porque 300 no cabe en siete bits.
+Dos bytes (<code>ac 02</code>), porque 300 no cabe en siete bits.
 
 </details>
+
 ## Paso 4 — Reconocer protobuf sin magia
 
 ```bash
@@ -146,6 +149,7 @@ Ese error también es una pista: un byte `0x0d` al principio de un buffer es com
 Porque es un formato posicional; se reconoce por la coherencia de los tags.
 
 </details>
+
 ## Paso 5 — Una tabla FlatBuffers
 
 ```bash
@@ -175,9 +179,10 @@ Ese `08 00 08 00 04 00 00 00` es la vtable en crudo: dos enteros de 16 bits para
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué guarda la vtable y cómo se localiza la tabla desde el byte 0?</summary>
 
-La vtable guarda los desplazamientos de los campos; la tabla se localiza con el &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;uoffset&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; del byte 0.
+La vtable guarda los desplazamientos de los campos; la tabla se localiza con el <code>uoffset</code> del byte 0.
 
 </details>
+
 ## Paso 6 — Los límites de ambos formatos
 
 ```bash
@@ -207,9 +212,10 @@ Esa validación de longitudes es la misma que se hizo con la trama `PR` en 11.3/
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué comprobación necesita un campo protobuf de tipo 2?</summary>
 
-Que &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;i + longitud &amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;= len(buf)&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+Que <code>i + longitud &lt;= len(buf)</code>.
 
 </details>
+
 ## Lo que acabas de aprender
 
 protobuf codifica cada campo con un tag `(número << 3) | tipo` y los enteros con varint; sin esquema se leen números, tipos y valores. FlatBuffers escribe un buffer con un offset raíz, una tabla y una vtable que dice dónde está cada campo.

@@ -51,6 +51,7 @@ Ese `0x4f` y `0x5d` son la clave del formato: con ellos se sabe que el cuerpo oc
 44 bytes: magia (4), versión (4), offset (8), tamaño (8) y SHA-1 (20).
 
 </details>
+
 ## Paso 2 — Validar la magia
 
 ```bash
@@ -81,9 +82,10 @@ Ese orden de validaciones —magia, rangos, hash, entradas— va de lo más bara
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué se valida la magia antes que el SHA-1?</summary>
 
-Porque es lo más barato y descarta ficheros que no son &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.pak&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+Porque es lo más barato y descarta ficheros que no son <code>.pak</code>.
 
 </details>
+
 ## Paso 3 — El SHA-1 del índice
 
 ```bash
@@ -115,6 +117,7 @@ Ese valor de hash SHA-1 es justo el que se recalcula al parchear un `.pak`: si s
 El índice.
 
 </details>
+
 ## Paso 4 — Listar las entradas
 
 ```bash
@@ -139,9 +142,10 @@ Ese recorrido de entradas es el que se usa para inventariar un `.pak`: rutas, ta
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cómo se comprueba que una entrada no se sale del cuerpo?</summary>
 
-Comprobando que &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;offset + size&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; no supera el offset del índice.
+Comprobando que <code>offset + size</code> no supera el offset del índice.
 
 </details>
+
 ## Paso 5 — Extraer una entrada
 
 ```bash
@@ -173,6 +177,7 @@ Ese `.ini` es el ejemplo de por qué la configuración es rentable: una URL de s
 Una URL de servidor y una tabla de balance.
 
 </details>
+
 ## Paso 6 — Qué le falta al parser para un `.pak` real
 
 ```bash
@@ -203,6 +208,7 @@ Ese cálculo de cuerpo, índice y pie es la primera comprobación básica de int
 Leer el índice serializado, descomprimir entradas y contemplar la versión.
 
 </details>
+
 ## Lo que acabas de aprender
 
 El `.pak` se lee desde el final: pie de 44 bytes con magia, versión, offset, tamaño y SHA-1 del índice. Validar magia y hash antes de interpretar el índice evita procesar datos corruptos o manipulados. El índice da la ruta, el offset y el tamaño de cada entrada; con esos datos se extrae cualquiera de ellas.

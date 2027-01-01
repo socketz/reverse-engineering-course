@@ -69,6 +69,7 @@ Ese reparto entre lógica y datos no es exclusivo de los juegos: cualquier aplic
 En los datos; se lee y se cambia sin descompilar.
 
 </details>
+
 ## Paso 2 — La cabecera del bundle, byte a byte
 
 ```bash
@@ -93,9 +94,10 @@ Ese orden exacto —magia, versión, dos cadenas, tamaño y tres enteros— es l
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué offset empieza la versión y cuántos bytes ocupa?</summary>
 
-En el offset &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;0x08&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;; ocupa 4 bytes.
+En el offset <code>0x08</code>; ocupa 4 bytes.
 
 </details>
+
 ## Paso 3 — El índice de bloques
 
 ```bash
@@ -120,9 +122,10 @@ Esa es la estructura que se repite en casi todos los contenedores de assets: cab
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos bytes ocupa cada entrada del índice y por qué?</summary>
 
-10 bytes: dos enteros de 32 bits y un &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;flags&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; de 16.
+10 bytes: dos enteros de 32 bits y un <code>flags</code> de 16.
 
 </details>
+
 ## Paso 4 — El `.pak` y su pie
 
 ```bash
@@ -151,6 +154,7 @@ Ese pie de 44 bytes es también el punto de entrada de cualquier análisis: si u
 Porque el motor puede añadir entradas al final sin reescribir el cuerpo.
 
 </details>
+
 ## Paso 5 — La configuración dentro del contenedor
 
 ```bash
@@ -185,6 +189,7 @@ Ese es precisamente el motivo principal por el que la configuración es lo prime
 Una URL de servidor y una tabla de balance.
 
 </details>
+
 ## Paso 6 — Lo que es real y lo que es del laboratorio
 
 ```bash
@@ -215,9 +220,10 @@ Esa honestidad sobre el laboratorio es parte del método: se aprende la forma co
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos partes del bundle son reales y qué parte está simplificada?</summary>
 
-Reales: la cabecera del bundle y el pie del &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.pak&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;; simplificados: el índice y el cuerpo.
+Reales: la cabecera del bundle y el pie del <code>.pak</code>; simplificados: el índice y el cuerpo.
 
 </details>
+
 ## Lo que acabas de aprender
 
 Un motor separa código, datos y configuración. Los datos viven en contenedores con cabecera, índice y cuerpo; el índice puede estar al principio (UnityFS) o al final (`.pak`). La configuración en claro dentro del contenedor es el punto más rentable del análisis.

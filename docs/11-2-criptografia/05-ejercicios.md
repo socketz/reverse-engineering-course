@@ -55,7 +55,7 @@ Esa dirección es un offset de fichero; en el proceso cargado sería la base de 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántas veces aparece la S-box y en qué offsets?</summary>
 
-Tres veces: &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;0x47b800&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;, &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;0x47b900&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;, &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;0x47ba00&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+Tres veces: <code>0x47b800</code>, <code>0x47b900</code>, <code>0x47ba00</code>.
 
 </details>
 Una cadena base64 en un binario se reconoce por su alfabeto (`A-Z`, `a-z`, `0-9`, `+`, `/`, `=`) y por longitudes múltiplo de 4; si al decodificarla sale texto, ya está resuelta. Esa comprobación se hace en un segundo y evita confundir codificación con cifrado.
@@ -94,6 +94,7 @@ Esa base64 se decodifica con `echo ... | base64 -d`; el hex, con `xxd -r -p`. Si
 32 en base64 y 44 en hex; base64 usa 4 caracteres por 3 bytes y hex dos por byte.
 
 </details>
+
 ## Paso 3 — Bloques repetidos en ECB
 
 ```bash
@@ -125,6 +126,7 @@ Esa cuenta se puede hacer con un script de diez líneas: leer el fichero en bloq
 Que los bloques iguales producen cifrados iguales.
 
 </details>
+
 ## Paso 4 — La clave embebida
 
 ```bash
@@ -155,9 +157,10 @@ Esa clave y ese IV están en `binario.c` como `const char`; si el compilador los
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué la clave se ve con `strings`?</summary>
 
-Porque está en &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.rodata&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; en claro y &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;strings&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; muestra imprimibles.
+Porque está en <code>.rodata</code> en claro y <code>strings</code> muestra imprimibles.
 
 </details>
+
 ## Paso 5 — La cadena cifrada
 
 ```bash
@@ -192,6 +195,7 @@ Esa diferencia entre 20 bytes cifrados y 20 bytes de texto es exactamente la mis
 Porque está cifrada con la clave derivada.
 
 </details>
+
 ## Cómo se corrige
 
 Las cinco cuentas se corrigen con la herramienta que las produce: `firmas.py` para la S-box, `base64`/`hex` para la codificación, `xxd` para los bloques, `strings` para la clave y `objdump` para el bucle de `cadenas`.

@@ -54,6 +54,7 @@ Esa magia de dos bytes (`PR`) es lo primero que se busca en una captura para sab
 Magia, versión, tipo, longitud y payload; el checksum sobre el cuerpo.
 
 </details>
+
 ## Paso 2 — Servidor y cliente
 
 ```bash
@@ -87,6 +88,7 @@ Ese ida y vuelta es la prueba de que el formato es consistente entre las dos par
 <code>(versión, tipo, payload)</code>; el servidor registra <code>recibido 1 1 b&#x27;hola&#x27;</code>.
 
 </details>
+
 ## Paso 3 — Los bytes en el cable
 
 ```bash
@@ -113,9 +115,10 @@ Esa traza también muestra la respuesta del servidor: `PR\1\2\7\0ok:hola\302`, c
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos bytes se envían y qué vale el checksum en octal?</summary>
 
-11 bytes; el checksum es &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;\252&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; (0xaa).
+11 bytes; el checksum es <code>\252</code> (0xaa).
 
 </details>
+
 ## Paso 4 — Parsear a mano
 
 ```bash
@@ -160,6 +163,7 @@ Ese campo de longitud, si el servidor no lo limita de ninguna forma, es también
 <code>checksum invalido</code> y <code>trama incompleta</code>.
 
 </details>
+
 ## Paso 5 — Las preguntas de framing
 
 ```bash
@@ -198,6 +202,7 @@ Esa lista se aplica antes de escribir una sola línea de parser: si no se sabe s
 Las cinco preguntas de framing.
 
 </details>
+
 ## Paso 6 — Validación en el servidor
 
 ```bash
@@ -229,6 +234,7 @@ Esa lista de validaciones se prueba con un cliente «malo» que envía un tipo 9
 Longitud máxima, tipo conocido y forma del payload.
 
 </details>
+
 ## Lo que acabas de aprender
 
 Un protocolo binario se delimita con una cabecera muy concreta: magia, versión, tipo y longitud. El checksum detecta cambios y la longitud permite rechazar tramas incompletas. La captura con `strace` muestra los bytes en el cable y el parser los separa en campos.

@@ -57,6 +57,7 @@ Ese evento mínimo es deliberadamente pequeño: si se añaden campos, hay que ju
 Tiempo, tipo, PID, PPID, imagen, nombre y hash; sirven para saber qué se ejecutó, desde dónde y si es el esperado.
 
 </details>
+
 ## Paso 2 — El latido con secuencia
 
 ```bash
@@ -88,6 +89,7 @@ Ese `ts` en segundos con decimales es una marca de tiempo local; en un sistema r
 Para distinguir un latido nuevo de uno repetido.
 
 </details>
+
 ## Paso 3 — El servidor valida la secuencia
 
 ```bash
@@ -119,6 +121,7 @@ Ese `ACK seq=1` es también exactamente lo que permitiría al emisor reintentar 
 Que el latido es nuevo y cuánto hace que no llega nada.
 
 </details>
+
 ## Paso 4 — Replay y hueco
 
 ```bash
@@ -159,6 +162,7 @@ Ese par de líneas —`REPLAY rechazado` y `HUECO`— es exactamente lo que se b
 El replay repite una secuencia ya vista; el hueco salta una secuencia que no llegó.
 
 </details>
+
 ## Paso 5 — El timeout
 
 ```bash
@@ -186,6 +190,7 @@ Ese umbral de 1 s es una decisión de diseño: demasiado bajo da falsos positivo
 Porque el servidor espera latidos y deja de recibirlos: la ausencia indica cliente caído o silenciado.
 
 </details>
+
 ## Paso 6 — El pipeline completo
 
 ```bash
@@ -219,6 +224,7 @@ Esa etapa de retención se diseña con la ley en la mano: qué datos se guardan,
 Guardar lo mínimo necesario con base legal; sin ella el detector acumula datos personales.
 
 </details>
+
 ## Lo que acabas de aprender
 
 La telemetría mínima es un evento JSON con tiempo, tipo, proceso, ruta y hash. El heartbeat añade una secuencia creciente que permite detectar replays y huecos, y un tiempo de silencio que permite detectar timeouts. La ausencia de señal es una señal.

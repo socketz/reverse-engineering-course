@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Convierte el Markdown dentro de los checkpoints a HTML.
+"""Normaliza el HTML de los checkpoints (idempotente).
 
 GitBook renderiza <details> de forma nativa, pero MkDocs (python-markdown)
-no procesa Markdown dentro de HTML sin md_in_html y en la práctica lo escapa.
-Para que la respuesta se vea igual en los dos sitios, se escribe ya en HTML.
+escapa el Markdown que haya dentro de un bloque HTML. Por eso la respuesta se
+escribe ya en HTML (<code>, <strong>, <a>).
+
+El script acepta el cuerpo tal como esté (Markdown, HTML o HTML escapado
+varias veces), lo devuelve a Markdown y lo vuelve a escribir en HTML una sola
+vez. Asi se puede ejecutar tantas veces como haga falta sin acumular &amp;.
 
 Uso: python3 scripts/render_checkpoints.py [--dry]
 """
@@ -18,22 +22,40 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 
 BLOQUE = re.compile(
-    r"(<details class=\"checkpoint\">\n<summary>[^\n]*</summary>\n\n)(.*?)(\n\n</details>)",
+    r'(<details class="checkpoint">\n<summary>[^\n]*</summary>\n\n)(.*?)(\n\n</details>)',
     re.S,
 )
 
 
-def inline(texto: str) -> str:
-    # enlaces antes que nada
-    texto = re.sub(
+def desescapar(texto: str) -> str:
+    """Deshace tantas capas de escape como haya (hasta 12)."""
+    for _ in range(12):
+        nuevo = html.unescape(texto)
+        if nuevo == texto:
+            break
+        texto = nuevo
+    return texto
+
+
+def a_markdown(texto: str) -> str:
+    """Devuelve las etiquetas que genera este script a su Markdown original."""
+    texto = re.sub(r"<code[^>]*>(.*?)</code>", lambda m: "`" + html.unescape(m.group(1)) + "`", texto, flags=re.S)
+    texto = re.sub(r'<a href="([^"]+)">(.*?)</a>', r"[\2](\1)", texto, flags=re.S)
+    texto = re.sub(r"<strong>(.*?)</strong>", r"**\1**", texto, flags=re.S)
+    texto = re.sub(r"<em>(.*?)</em>", r"*\1*", texto, flags=re.S)
+    return html.unescape(texto)
+
+
+def inline(md: str) -> str:
+    md = re.sub(
         r"\[([^\]]+)\]\(([^)]+)\)",
         lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>',
-        texto,
+        md,
     )
-    trozos = re.split(r"(`[^`]+`)", texto)
+    trozos = re.split(r"(`[^`]+`)", md)
     salida = []
-    for i, t in enumerate(trozos):
-        if t.startswith("`") and t.endswith("`"):
+    for t in trozos:
+        if t.startswith("`") and t.endswith("`") and len(t) > 1:
             salida.append("<code>" + html.escape(t[1:-1]) + "</code>")
         else:
             t = html.escape(t)
@@ -46,11 +68,10 @@ def inline(texto: str) -> str:
 def procesar(texto: str) -> str:
     def repl(m: re.Match) -> str:
         cuerpo = m.group(2).strip()
-        if cuerpo.startswith("<"):
-            return m.group(0)
-        return m.group(1) + inline(cuerpo) + m.group(3)
+        return m.group(1) + inline(a_markdown(desescapar(cuerpo))) + m.group(3)
 
-    return BLOQUE.sub(repl, texto)
+    texto = BLOQUE.sub(repl, texto)
+    return re.sub(r"</details>\n(?=## )", "</details>\n\n", texto)
 
 
 def main() -> int:
@@ -65,7 +86,7 @@ def main() -> int:
             cambiados += 1
             if not dry:
                 p.write_text(nuevo, encoding="utf-8")
-    print(f"paginas con respuestas en HTML: {cambiados}")
+    print(f"paginas normalizadas: {cambiados}")
     return 0
 
 

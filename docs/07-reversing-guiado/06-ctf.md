@@ -72,9 +72,10 @@ Hay un tercer formato, menos común en iniciación: los CTF de **ataque y defens
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué es una flag y cómo se valida su formato?</summary>
 
-Una cadena con el formato &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;flag{...}&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;; se valida con una expresión regular antes de enviarla.
+Una cadena con el formato <code>flag{...}</code>; se valida con una expresión regular antes de enviarla.
 
 </details>
+
 ## Paso 2 — Triaje automático del adjunto
 
 ```bash
@@ -107,6 +108,7 @@ Ese triaje se hace a mano con `file`, `readelf`, `nm` y `strings`, que es exacta
 <code>fgets</code> y <code>printf</code>.
 
 </details>
+
 ## Paso 3 — La ficha del reto
 
 ```bash
@@ -138,6 +140,7 @@ El campo «hallazgos» es la tabla de evidencia de 07/07 en versión corta: dire
 Porque permite detectar que el adjunto es el mismo si se vuelve a descargar.
 
 </details>
+
 ## Paso 4 — Comprobar la hora y el límite
 
 ```bash
@@ -162,6 +165,7 @@ Esa es una razón más para tener la ficha con el límite anotado: el marcador p
 Porque los CTF usan UTC y así no hay confusiones de zona horaria.
 
 </details>
+
 ## Paso 5 — Reglas que no se saltan
 
 ```bash
@@ -190,6 +194,7 @@ Una regla que no está escrita pero se aprende a la primera: no se comparte el a
 Porque revela la solución antes de que los demás puedan intentarlo.
 
 </details>
+
 ## Paso 6 — Dónde practicar
 
 ```bash
@@ -217,6 +222,7 @@ Conviene también mirar CTFtime para ver calendario y puntuaciones de eventos: n
 ROP Emporium.
 
 </details>
+
 ## Lo que acabas de aprender
 
 Un CTF es un formato con reglas: flags que se validan, categorías que ordenan el esfuerzo, reloj en UTC y límites de alcance. La preparación es la de siempre en versión corta: una ficha con el enunciado, un triaje automático del adjunto, una hora de inicio anotada y la evidencia recogida mientras se trabaja.

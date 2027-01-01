@@ -67,6 +67,7 @@ Ese `payload[]` está declarado en `payload.h`, que se genera con Python a parti
 <code>memfd_create</code> (fichero anónimo), <code>write</code> (escribir el payload) y <code>fexecve</code> (ejecutarlo).
 
 </details>
+
 ## Paso 2 — La traza
 
 ```bash
@@ -100,6 +101,7 @@ Ese `write` de un byte es además muy lento: 15.952 llamadas al sistema para 15 
 15.952, una por byte del payload.
 
 </details>
+
 ## Paso 3 — El `execveat`
 
 ```bash
@@ -128,6 +130,7 @@ Ese `execveat` es también lo que se ve en un EDR cuando un proceso ejecuta algo
 Que se ejecute el fichero del descriptor, sin ruta en disco.
 
 </details>
+
 ## Paso 4 — Verificar el payload
 
 ```bash
@@ -160,6 +163,7 @@ Ese `verificar.py` lee el `payload.h` generado, no el binario `packer`; para ver
 Que el XOR y la longitud son correctos y el payload es idéntico al original.
 
 </details>
+
 ## Paso 5 — La clave en el desensamblado
 
 ```bash
@@ -187,9 +191,10 @@ Ese `grep` sobre `objdump -d` es la forma rápida de encontrar la clave; tambié
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué instrucción está la clave XOR y por qué es un punto débil?</summary>
 
-En &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;0x110d&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; (&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;xor $0x5a,%eax&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;); la clave está en claro en el código.
+En <code>0x110d</code> (<code>xor $0x5a,%eax</code>); la clave está en claro en el código.
 
 </details>
+
 ## Paso 6 — Por qué el stub es lo analizable
 
 ```bash
@@ -219,6 +224,7 @@ Ese orden —stub primero, payload después— es el que sigue cualquier herrami
 Porque el payload está cifrado y el stub es código legible.
 
 </details>
+
 ## Lo que acabas de aprender
 
 El `packer` son tres llamadas: `memfd_create`, `write` en bucle y `fexecve` (`execveat` con `AT_EMPTY_PATH`). El payload descifrado coincide byte a byte con `victima` (SHA-256 `f2a26b13…`), y la clave `0x5a` está en el stub, en `xor $0x5a,%eax`.

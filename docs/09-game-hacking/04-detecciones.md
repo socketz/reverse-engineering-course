@@ -55,6 +55,7 @@ Esa división en tres familias es la que usa cualquier anti-cheat real, aunque e
 Integridad: parches; rango: valores imposibles; servidor: estados imposibles.
 
 </details>
+
 ## Paso 2 — El hash de `.text`
 
 ```bash
@@ -83,6 +84,7 @@ Ese detalle de fichero contra memoria es la clave de todo el paso 6 y conviene t
 Sobre el fichero, no sobre la memoria.
 
 </details>
+
 ## Paso 3 — Un parche en `.text`
 
 ```bash
@@ -110,9 +112,10 @@ Ese `ALTERADO` es la única salida posible que da el script cuando el hash no co
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuánto cambia el hash al modificar un solo byte?</summary>
 
-Cambia por completo: de &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;b28c43…&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; a &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;a4390b…&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+Cambia por completo: de <code>b28c43…</code> a <code>a4390b…</code>.
 
 </details>
+
 ## Paso 4 — El rango en cliente y servidor
 
 ```bash
@@ -141,6 +144,7 @@ Ese estado coherente es el único que un cliente legítimo puede producir jamás
 Porque el cliente puede saltarse su propia comprobación; el servidor no.
 
 </details>
+
 ## Paso 5 — El coste
 
 ```bash
@@ -169,9 +173,10 @@ Ese `7.54 ms` es sobre todo el tiempo de arrancar Python y abrir el fichero; el 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el coste del hash de `.text` es despreciable en un juego?</summary>
 
-Porque &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.text&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; es pequeño y el hash es lineal; hacerlo cada 30 s no se nota.
+Porque <code>.text</code> es pequeño y el hash es lineal; hacerlo cada 30 s no se nota.
 
 </details>
+
 ## Paso 6 — El límite: el trainer no toca `.text`
 
 ```bash
@@ -197,9 +202,10 @@ Ese resultado es la demostración práctica de que las detecciones no son interc
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el hash de `.text` no detecta el trainer?</summary>
 
-Porque el trainer escribe en &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.data&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; en memoria y &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.text&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; no cambia.
+Porque el trainer escribe en <code>.data</code> en memoria y <code>.text</code> no cambia.
 
 </details>
+
 ## Lo que acabas de aprender
 
 Tres detecciones, tres señales distintas: el hash de `.text` ve parches en disco; el rango ve valores imposibles en memoria; el servidor ve estados que el cliente no debería poder producir nunca. Cada una tiene un coste bajo y un límite claro.

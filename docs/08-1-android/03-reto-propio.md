@@ -82,6 +82,7 @@ Ese `.locals 6` dice que el método usa seis registros locales (`v0`–`v5`) y q
 <code>String.length()</code>; el resultado se recoge en <code>v0</code>.
 
 </details>
+
 ## Paso 2 — El bucle, instrucción a instrucción
 
 ```bash
@@ -129,6 +130,7 @@ Eso es exactamente `acc = (acc * 13 + c) & 0xff` comparado con `OBJ[i]`. La tabl
 <code>and-int/lit16 v2, v2, 0xff</code>.
 
 </details>
+
 ## Paso 3 — La tabla en `<clinit>`
 
 ```bash
@@ -158,6 +160,7 @@ La tabla también se puede ver con `dexdump` en el bloque de datos, pero el smal
 <code>fill-array-data</code>.
 
 </details>
+
 ## Paso 4 — Resolver la clave
 
 ```bash
@@ -192,6 +195,7 @@ Ese detalle de que `acc` se actualice con el valor de la tabla es el mismo que e
 Porque la tabla tiene seis elementos y la longitud se comprueba contra 6.
 
 </details>
+
 ## Paso 5 — Parchear el `if-ne`
 
 ```bash
@@ -225,6 +229,7 @@ Ese parche es de una sola línea en smali: es exactamente la ventaja de trabajar
 <code>if-ne v2, v4, :cond_1</code>; sin ella, el bucle termina y devuelve <code>true</code>.
 
 </details>
+
 ## Paso 6 — Verificar el parche
 
 ```bash
@@ -257,6 +262,7 @@ Ese `grep -c` es la prueba: si el DEX reconstruido no tuviera el cambio, el cont
 Porque el smali editado no es el APK: hay que comprobar que el DEX reconstruido contiene el cambio.
 
 </details>
+
 ## Lo que acabas de aprender
 
 Un reto en APK se lee igual que uno en C: buscar la función que valida, leer la comprobación, localizar la tabla y despejar la fórmula. La diferencia es el ensamblador: registros `v`/`p`, `invoke-virtual` con `move-result`, `if-ne` con etiquetas y `fill-array-data` para las tablas. El parcheo se hace en smali y se reconstruye con `apktool b --use-aapt2`.

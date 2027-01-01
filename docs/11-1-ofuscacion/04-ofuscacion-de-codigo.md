@@ -62,9 +62,10 @@ Ese `xor $0x1` es la forma que tiene GCC de escribir `== 0` cuando el valor es 0
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántas instrucciones tiene `es_par` en la versión limpia y qué hace el cuerpo?</summary>
 
-Nueve; &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;and $0x1&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; y &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;xor $0x1&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+Nueve; <code>and $0x1</code> y <code>xor $0x1</code>.
 
 </details>
+
 ## Paso 2 — La versión ofuscada
 
 ```bash
@@ -96,6 +97,7 @@ Ese `44` se mide con `wc -l` sobre el desensamblado de la función; el número e
 Convertir el flujo lineal en una máquina de estados; añade 35 líneas.
 
 </details>
+
 ## Paso 3 — El despachador
 
 ```bash
@@ -130,9 +132,10 @@ Ese `cmpl $0x3,-0x4(%rbp)` repetido es la firma del despachador; un `grep` de `c
 <details class="checkpoint">
 <summary>Checkpoint: ¿Dónde está `estado` y qué instrucción lo inicializa?</summary>
 
-En &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;-0x4(%rbp)&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;; la instrucción &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;movl $0x0,-0x4(%rbp)&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+En <code>-0x4(%rbp)</code>; la instrucción <code>movl $0x0,-0x4(%rbp)</code>.
 
 </details>
+
 ## Paso 4 — El predicado opaco y la basura
 
 ```bash
@@ -163,9 +166,10 @@ Ese `grep` de `basura` en el fuente es la forma de localizar la basura; en el bi
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `x * 0 == 0` es un predicado opaco y qué rama es código muerto?</summary>
 
-Porque &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;x * 0&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; siempre es 0; la rama &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;else&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; (estado 2) es muerta.
+Porque <code>x * 0</code> siempre es 0; la rama <code>else</code> (estado 2) es muerta.
 
 </details>
+
 ## Paso 5 — Seguir la función con `gdb`
 
 ```bash
@@ -199,6 +203,7 @@ Ese `estado=1` tras el primer bloque confirma que el predicado `x * 0 == 0` se c
 0, 1 y 3; el 2 nunca.
 
 </details>
+
 ## Paso 6 — Simplificar
 
 ```bash
@@ -234,6 +239,7 @@ Ese trabajo de simplificación se puede comprobar comparando las dos versiones c
 Demostrar el predicado, eliminar la rama muerta, ignorar la basura y encadenar bloques.
 
 </details>
+
 ## Lo que acabas de aprender
 
 La ofuscación de código no cambia la semántica: la hace difícil de leer. El flattening convierte el flujo en una máquina de estados; el predicado opaco oculta ramas muertas; la basura ocupa espacio sin efecto. `gdb` confirma qué ramas se ejecutan y cuáles no.

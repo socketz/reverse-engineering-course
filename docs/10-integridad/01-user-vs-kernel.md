@@ -50,6 +50,7 @@ Ese `sha256` se calcula en cada vuelta del monitor, así que el coste crece con 
 <code>pid</code>, <code>ppid</code>, <code>imagen</code>, <code>comm</code> y <code>sha256</code>; salen de <code>/proc/&lt;pid&gt;/exe</code>, <code>comm</code>, <code>status</code> y del hash del ejecutable.
 
 </details>
+
 ## Paso 2 — El hash del ejecutable
 
 ```bash
@@ -78,9 +79,10 @@ Ese mismo truco del enlace se usa para verificar la integridad de un binario en 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el hash de `/proc/<pid>/exe` coincide con el del fichero?</summary>
 
-Porque &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;/proc/&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;pid&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;/exe&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; apunta al fichero real.
+Porque <code>/proc/&lt;pid&gt;/exe</code> apunta al fichero real.
 
 </details>
+
 ## Paso 3 — El binario borrado
 
 ```bash
@@ -111,6 +113,7 @@ Ese caso del binario borrado es muy frecuente en malware y en cheats: se copia e
 <code>(deleted)</code> y <code>sha256: null</code>.
 
 </details>
+
 ## Paso 4 — Namespaces: el alcance del monitor
 
 ```bash
@@ -141,6 +144,7 @@ Ese namespace es también la razón principal por la que un anti-cheat dentro de
 Porque el contenedor tiene su propio namespace de PID con solo 5 procesos.
 
 </details>
+
 ## Paso 5 — Lo que ve el kernel
 
 ```bash
@@ -172,6 +176,7 @@ Ese valor `0xcb` es exactamente el mismo que ya apareció en la página 04/05 de
 <code>CAP_SYS_MODULE</code>; sin ella no se pueden cargar módulos de kernel.
 
 </details>
+
 ## Paso 6 — La comparación
 
 ```bash
@@ -204,6 +209,7 @@ La decisión no es en absoluto «kernel es mejor»: es un compromiso con ventaja
 Porque su superficie de ataque es el kernel entero y un fallo suyo tumba el sistema.
 
 </details>
+
 ## Lo que acabas de aprender
 
 Un monitor user-mode lee `/proc`, enumera procesos, hashea ejecutables y emite eventos JSON con la información mínima para saber qué corre y desde dónde. Ve su namespace, pierde los binarios borrados y no puede cargar módulos. Un componente de kernel ve todo el sistema, pero su fallo es del sistema y su telemetría es sensible.

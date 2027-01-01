@@ -55,6 +55,7 @@ Ese bucle de lectura con `poll` es precisamente lo que permite que el proceso si
 Resta 10 a la salud.
 
 </details>
+
 ## Paso 2 — Dónde vive el estado
 
 ```bash
@@ -83,9 +84,10 @@ Ese `volatile` es muy importante: le dice al compilador que la variable puede ca
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué sección están `salud` y `municion` y cuántos bytes las separan?</summary>
 
-En &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.data&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;; 4 bytes.
+En <code>.data</code>; 4 bytes.
 
 </details>
+
 ## Paso 3 — PIE y ASLR: por qué la dirección cambia
 
 ```bash
@@ -114,6 +116,7 @@ Ese `Type: DYN` es la marca que identifica a un binario PIE moderno en Linux y t
 Un offset dentro del binario.
 
 </details>
+
 ## Paso 4 — El mapa de memoria
 
 ```bash
@@ -143,6 +146,7 @@ Ese `00004000` de la cuarta columna es el offset del fichero que se mapea en esa
 <code>rw-p</code>: lectura, escritura y privada.
 
 </details>
+
 ## Paso 5 — La frontera, con ejemplos
 
 ```bash
@@ -179,6 +183,7 @@ Esa tabla es exactamente la misma que abre el módulo y se repite en cada págin
 El objetivo y el permiso.
 
 </details>
+
 ## Paso 6 — El mapa del módulo
 
 ```bash
@@ -204,6 +209,7 @@ Los dos programas del módulo: `objetivo.c` (el proceso con salud y munición) y
 <code>objetivo.c</code> (proceso con estado) y <code>trainer.c</code> (lectura y escritura de memoria).
 
 </details>
+
 ## Lo que acabas de aprender
 
 El estado de un juego son valores en memoria; en el laboratorio, dos globales `volatile int` en `.data` a 4 bytes de distancia. El binario es PIE, así que la dirección real es base + offset y cambia con ASLR. `/proc/<pid>/maps` da la base de la región de datos.

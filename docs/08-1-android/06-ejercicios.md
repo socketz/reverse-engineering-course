@@ -61,6 +61,7 @@ Ese `checksum` y esa `signature` son lo que se recalcula al parchear un DEX: si 
 Once métodos y treinta cadenas.
 
 </details>
+
 ## Paso 2 — Contar métodos
 
 ```bash
@@ -86,9 +87,10 @@ Esa diferencia entre «métodos referenciados» y «métodos definidos» importa
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el número de nombres del listado no coincide con `method_ids_size`?</summary>
 
-Porque &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;method_ids_size&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; cuenta referencias (incluidas las de &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;String&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;) y el listado solo definiciones.
+Porque <code>method_ids_size</code> cuenta referencias (incluidas las de <code>String</code>) y el listado solo definiciones.
 
 </details>
+
 ## Paso 3 — El símbolo JNI
 
 ```bash
@@ -116,6 +118,7 @@ Ese offset es lo que se usa para poner un breakpoint en un dispositivo con `frid
 <code>0x2bc</code>.
 
 </details>
+
 ## Paso 4 — El pin decodificado
 
 ```bash
@@ -145,6 +148,7 @@ Ese cálculo de 32 bytes es el que permite saber si un pin es el correcto o si l
 32 bytes; SHA-256.
 
 </details>
+
 ## Paso 5 — El offset de una cadena
 
 ```bash
@@ -172,6 +176,7 @@ Ese offset sirve para localizar la cadena en un editor hexadecimal y para compro
 Un offset de fichero se cuenta desde el inicio del fichero; una dirección virtual es la que usa el proceso al cargar el binario.
 
 </details>
+
 ## Cómo se corrige
 
 Las cinco cuentas se corrigen con la herramienta que las produce. La cabecera del DEX se lee con `dexdump -f` y se contrasta con `ls -l build/classes.dex`: `file_size` tiene que coincidir con el tamaño del fichero. Si no coincide, el DEX está truncado o se está mirando otro fichero. El número de métodos se contrasta contando los bloques `.method` del smali con `grep -c "^.method"`: debe dar el mismo 9 que el listado.

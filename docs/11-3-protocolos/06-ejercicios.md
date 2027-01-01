@@ -54,7 +54,7 @@ Ese `leer()` lanza `ValueError` si la magia no es `PR`, si la trama está incomp
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué campo de la trama dice cuántos bytes tiene el payload?</summary>
 
-El campo de longitud (&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;04 00&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;, little-endian).
+El campo de longitud (<code>04 00</code>, little-endian).
 
 </details>
 Ese separado por pares es la forma de leer cualquier binario; en protobuf, además, hay que ir mirando el bit alto de cada byte para saber si el varint sigue y cuándo termina: mientras el bit alto sea 1, hay más bytes detrás en la misma cadena de bytes.
@@ -87,6 +87,7 @@ Ese `12 04 68 6f 6c 61` del mensaje es el campo 2: tag `0x12`, longitud 4 y `hol
 Dos bytes; 150 no cabe en los siete bits de un solo byte.
 
 </details>
+
 ## Paso 3 — Leer una vtable
 
 ```bash
@@ -113,6 +114,7 @@ Ese `08 00 08 00 04 00 00 00` es la vtable: tamaño de vtable 8 (cuatro entradas
 <code>vtable = tabla - soffset</code>, donde el <code>soffset</code> está en los cuatro primeros bytes de la tabla.
 
 </details>
+
 ## Paso 4 — La corrección del netcode
 
 ```bash
@@ -154,6 +156,7 @@ Ese bucle recortado es una versión de cinco ticks del de 11.3/03: basta ver que
 Porque el servidor frena en el tick 5: la orden del tick 3 llega con latencia 2.
 
 </details>
+
 ## Paso 5 — Un ataque rechazado
 
 ```bash
@@ -183,6 +186,7 @@ Ese `tipo desconocido` es el quinto caso de la lista de rechazos; con la misma l
 Porque se prueba cada regla de forma aislada, sin depender de la red ni de un proceso.
 
 </details>
+
 ## Cómo se corrige cada prueba
 
 Cada prueba se compara con su salida literal: si el parseo de la trama no da `(1, 1, b'hola')`, el hex o el checksum están mal; si protobuf no da los tres campos, el tag o el varint no se han calculado con la regla correcta; si FlatBuffers no da 42, el `soffset` o el `uoffset` se han leído con el tamaño equivocado.

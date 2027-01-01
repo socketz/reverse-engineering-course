@@ -58,6 +58,7 @@ Ese 2,5 % de código es una proporción habitual en un binario pequeño con bibl
 <code>0x38</code>; <code>.text</code> mide <code>0x1e0</code> (480 bytes).
 
 </details>
+
 ## Paso 2 — Los candidatos del escaneo
 
 ```bash
@@ -88,9 +89,10 @@ Ese escaneo se puede hacer más fino: limitar el rango a la región de `objetivo
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos candidatos hay y en qué tres regiones están?</summary>
 
-Cuatro: &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;objetivo&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;, &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;libc&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; y dos en la pila.
+Cuatro: <code>objetivo</code>, <code>libc</code> y dos en la pila.
 
 </details>
+
 ## Paso 3 — El hash de `.text`
 
 ```bash
@@ -121,6 +123,7 @@ Ese par de hashes también sirve para comparar dos builds: si el hash de `.text`
 <code>b28c43…</code> original y <code>a4390b…</code> parcheado.
 
 </details>
+
 ## Paso 4 — El rango que delata el 999
 
 ```bash
@@ -151,6 +154,7 @@ Ese rechazo se puede registrar para estadística: cuántos estados imposibles ll
 Porque 999 es mayor que el máximo permitido (100).
 
 </details>
+
 ## Paso 5 — El coste del hash
 
 ```bash
@@ -181,9 +185,10 @@ Ese coste se puede reducir más: hashear solo al arrancar y después comparar un
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el coste de hashear `.text` es despreciable en un juego?</summary>
 
-Porque &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.text&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; es pequeño y el hash es lineal; hacerlo cada 30 s no se nota.
+Porque <code>.text</code> es pequeño y el hash es lineal; hacerlo cada 30 s no se nota.
 
 </details>
+
 ## Cómo se corrige
 
 Las cinco cuentas se corrigen con la herramienta que las produce. El offset se contrasta con `readelf -sW` y con `maps`: `0x4038 - 0x4000 = 0x38`. Los candidatos se contrastan con `scan2.py`: tras tres búsquedas y filtro por región queda uno. El hash se contrasta con `sha256sum` sobre la sección extraída con `dd`.

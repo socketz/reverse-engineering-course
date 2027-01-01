@@ -59,6 +59,7 @@ Ese `0x5afa0858f000` es la base aleatoria de esta ejecución concreta; en la sig
 <code>0x64</code> (100) en <code>0x5afa08593038</code>.
 
 </details>
+
 ## Paso 2 — `gdb -p` no puede adjuntarse
 
 ```bash
@@ -88,9 +89,10 @@ Ese `1` de `ptrace_scope` se puede cambiar como root escribiendo en `/proc/sys/k
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `gdb -p` falla y por qué el trainer hace `fork`?</summary>
 
-Porque Yama solo permite trazar descendientes y el proceso no tiene &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;CAP_SYS_PTRACE&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;; el trainer hace &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;fork&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; para ser padre.
+Porque Yama solo permite trazar descendientes y el proceso no tiene <code>CAP_SYS_PTRACE</code>; el trainer hace <code>fork</code> para ser padre.
 
 </details>
+
 ## Paso 3 — Escanear a ciegas
 
 ```bash
@@ -119,9 +121,10 @@ Ese escáner recorre todas las regiones `rw-p` de menos de 64 MB y lee cuatro by
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos candidatos aparecen y en qué tres regiones?</summary>
 
-Cuatro: ejecutable, &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;libc&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; y dos en la pila.
+Cuatro: ejecutable, <code>libc</code> y dos en la pila.
 
 </details>
+
 ## Paso 4 — Reducir candidatos cambiando el valor
 
 ```bash
@@ -152,6 +155,7 @@ Ese filtro por región es justo lo que separa un escáner de un trainer de verda
 Porque esa posición de la pila también recibe el valor de la salud en alguna llamada.
 
 </details>
+
 ## Paso 5 — Del valor al offset
 
 ```bash
@@ -183,6 +187,7 @@ Ese cálculo de offset es el mismo que se hace con `readelf` para cualquier secc
 El desplazamiento desde la base del módulo.
 
 </details>
+
 ## Paso 6 — Por qué un juego real es más difícil
 
 ```bash
@@ -210,6 +215,7 @@ Esa lista es también la razón por la que existen los pointer scans: encontrar 
 Estado en el heap, cadena de punteros y valores duplicados.
 
 </details>
+
 ## Lo que acabas de aprender
 
 Un valor en memoria se localiza con `gdb` cuando se es padre del proceso y con un escáner de `/proc/<pid>/mem` cuando no. La primera búsqueda da falsos positivos; cambiando el valor y repitiendo la búsqueda se reducen a unos pocos, y filtrando por la región del módulo queda uno.

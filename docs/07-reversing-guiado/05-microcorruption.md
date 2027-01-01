@@ -66,6 +66,7 @@ Eso es la primera fuente de errores en el juego: se escribe una dirección como 
 <code>00 44</code>: el byte bajo primero.
 
 </details>
+
 ## Paso 2 — La pila y `ret`
 
 ```bash
@@ -92,6 +93,7 @@ La simulación no usa la pila real del proceso: mantiene una lista de Python y u
 <code>0x23fe</code>.
 
 </details>
+
 ## Paso 3 — Registros y flags del procesador
 
 ```bash
@@ -113,9 +115,10 @@ Los registros `r0`–`r3` son especiales en el procesador del juego (`pc`, `sp`,
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué flag se pone cuando el resultado de una operación es cero?</summary>
 
-El flag &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;Z&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+El flag <code>Z</code>.
 
 </details>
+
 ## Paso 4 — Construir un payload de palabras
 
 ```bash
@@ -144,9 +147,10 @@ La misma idea que en 07/04, con dos diferencias: las direcciones son de 16 bits 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el payload de 18 bytes lleva la dirección como `0044` y no como `4400`?</summary>
 
-Porque en little-endian el byte bajo va primero: &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;0x4400&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; se escribe &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;00 44&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+Porque en little-endian el byte bajo va primero: <code>0x4400</code> se escribe <code>00 44</code>.
 
 </details>
+
 ## Paso 5 — Cómo se juega cada nivel
 
 ```bash
@@ -171,6 +175,7 @@ Los primeros niveles del juego son `ret2win` en 16 bits: un `ret` que se sobresc
 La función que valida o la que abre el candado.
 
 </details>
+
 ## Paso 6 — Límites de este laboratorio
 
 ```bash
@@ -195,6 +200,7 @@ Por eso esta página no incluye capturas del juego ni soluciones de niveles conc
 Se ha verificado la aritmética de 16 bits, la pila y los payloads; el juego no.
 
 </details>
+
 ## Qué se aprende en cada tramo
 
 Los niveles del juego van en dificultad creciente y cada tramo introduce una idea. Los primeros (los «tutorial») enseñan a leer el desensamblador y a sobrescribir el retorno con la dirección de `unlock`: es el ret2win de 07/04 en 16 bits. Los siguientes añaden una contraseña que se compara y hay que encontrar dónde se guarda, lo que es el `strcmp` de 07/01 otra vez pero en memoria.

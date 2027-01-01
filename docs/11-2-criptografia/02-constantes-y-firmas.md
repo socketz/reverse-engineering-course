@@ -63,6 +63,7 @@ Esas firmas se sacan de la especificación de cada algoritmo: los primeros bytes
 Porque se guardan como palabras de 32 bits en little-endian.
 
 </details>
+
 ## Paso 2 — Buscar en `libcrypto`
 
 ```bash
@@ -92,9 +93,10 @@ Ese resultado se puede contrastar con `grep -abo` sobre el binario: `grep -abo $
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántas veces aparece la S-box de AES y en qué offsets?</summary>
 
-Tres veces: &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;0x47b800&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;, &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;0x47b900&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;, &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;0x47ba00&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+Tres veces: <code>0x47b800</code>, <code>0x47b900</code>, <code>0x47ba00</code>.
 
 </details>
+
 ## Paso 3 — La ambigüedad de `67452301`
 
 ```bash
@@ -125,6 +127,7 @@ Ese `0x4ab8a0` es el mismo para los dos porque el patrón es el mismo; para dist
 Porque comparten el IV inicial; hay que mirar rondas y tamaño del digest.
 
 </details>
+
 ## Paso 4 — Buscar en el `packer`
 
 ```bash
@@ -157,6 +160,7 @@ Ese resultado se puede comprobar con `strings` y con `entropia.py`: el `packer` 
 Porque no usa criptografía y el payload está cifrado.
 
 </details>
+
 ## Paso 5 — Cabeceras de compresión
 
 ```bash
@@ -193,6 +197,7 @@ Esa cabecera se busca también al revés en un binario: un blob que no es texto 
 Que es un stream zlib con compresión por defecto.
 
 </details>
+
 ## Paso 6 — Cuando la constante no está
 
 ```bash
@@ -230,6 +235,7 @@ Ese array de 256 bytes es la forma más común: lo tienen AES, RC4 y las tablas 
 S-box, tabla CRC o RC4.
 
 </details>
+
 ## Lo que acabas de aprender
 
 Reconocer criptografía en un binario es, en la mayoría de los casos, buscar constantes: S-box de AES, IV de SHA y MD5, cabeceras zlib. La constante es un indicio; la estructura es la prueba. Y hay que buscar siempre en los dos órdenes de bytes, porque una palabra de 32 bits se guarda al revés. Y en un binario empaquetado, la ausencia de constantes obliga a desempaquetar antes de buscar cualquier cosa.

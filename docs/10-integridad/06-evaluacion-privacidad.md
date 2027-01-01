@@ -59,6 +59,7 @@ Ese `HASHES and "223fe..."` del primer caso es un resto de edición: la expresi�
 Siete casos; tres legítimos.
 
 </details>
+
 ## Paso 2 — Aplicar las reglas
 
 ```bash
@@ -95,6 +96,7 @@ Ese `R5` es la regla más nueva y la que más falsos positivos genera, porque cu
 <code>/usr/bin/head</code>, marcado por R5 (hash desconocido).
 
 </details>
+
 ## Paso 3 — Cobertura y falsos positivos
 
 ```bash
@@ -125,6 +127,7 @@ Ese 0,33 se calcula sobre los legítimos: `fp / (fp + tn)`. Si se calculara sobr
 Todos los maliciosos detectados y uno de cada tres legítimos marcado.
 
 </details>
+
 ## Paso 4 — Corregir el falso positivo
 
 ```bash
@@ -157,9 +160,10 @@ Ese riesgo de «living off the land» es real: si la lista blanca incluye `bash`
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cómo se corrige el falso positivo y qué riesgo tiene esa corrección?</summary>
 
-Añadiendo el hash de &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;head&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; a la lista; el riesgo es que un atacante use binarios legítimos.
+Añadiendo el hash de <code>head</code> a la lista; el riesgo es que un atacante use binarios legítimos.
 
 </details>
+
 ## Paso 5 — El presupuesto de privacidad
 
 ```bash
@@ -195,9 +199,10 @@ Ese riesgo se puede mitigar con pseudonimización: guardar un hash del usuario e
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué campo tiene mayor riesgo y por qué?</summary>
 
-El &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;usuario&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;, porque identifica a una persona.
+El <code>usuario</code>, porque identifica a una persona.
 
 </details>
+
 ## Paso 6 — Decidir: expulsar, revisar o no actuar
 
 ```bash
@@ -234,6 +239,7 @@ Esa escala de acciones se define antes de tener alertas, no caso por caso: qué 
 Porque R4 es un falso positivo probable y salud 999 es una prueba directa de manipulación.
 
 </details>
+
 ## Lo que acabas de aprender
 
 Un detector se evalúa con un conjunto etiquetado: cobertura y tasa de falsos positivos. El falso positivo de `head` venía de una lista de hashes incompleta y se corrigió añadiendo el hash. La privacidad es un presupuesto: cada campo tiene un riesgo y una retención.

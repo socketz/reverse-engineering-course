@@ -92,6 +92,7 @@ Ese `.source` es una comodidad del compilador: no cambia el bytecode, pero da el
 <code>.source</code>.
 
 </details>
+
 ## Paso 2 — Registros `v` y parámetros `p`
 
 ```bash
@@ -134,6 +135,7 @@ El bucle: `const/4 v0, 0x0` y `const/4 v1, 0x0` ponen a cero el acumulador y el 
 <code>v2</code>: con dos locales y un parámetro, <code>p0</code> es el tercer registro.
 
 </details>
+
 ## Paso 3 — El mismo bucle en `dexdump`
 
 ```bash
@@ -167,6 +169,7 @@ Ese listado es el que se usa cuando hay que verificar que un smali corresponde a
 Diez unidades de 16 bits y tres registros.
 
 </details>
+
 ## Paso 4 — Llamadas: `invoke-static` y `move-result`
 
 ```bash
@@ -221,6 +224,7 @@ dexdump -d build/classes.dex | sed -n '/prueba/,/return v2/p' | head -14
 <code>move-result</code>.
 
 </details>
+
 ## Paso 5 — `apktool` frente a `baksmali`
 
 ```bash
@@ -254,6 +258,7 @@ Para leer da igual; para reconstruir con `apktool b` conviene usar la salida de 
 <code>.registers</code> cuenta todos los registros del marco; <code>.locals</code> solo los locales (los parámetros van aparte).
 
 </details>
+
 ## Paso 6 — De smali a la lógica
 
 ```bash
@@ -284,6 +289,7 @@ Ese mapa se hace con un `grep` y se anota en la ficha del reto: qué métodos so
 <code>prueba</code> depende de <code>sumaNativo</code> (nativo); <code>acumula</code> y <code>suma</code> son DEX puro.
 
 </details>
+
 ## Lo que acabas de aprender
 
 El smali es un ensamblador de registros: `.locals` o `.registers` declaran el marco, `p0`–`pN` son los parámetros, `v0`–`vN` las locales, las etiquetas marcan destinos de salto y `invoke-*` llama con `move-result` para recoger el valor. `dexdump -d` muestra el mismo código con offsets y unidades de 16 bits; `baksmali` y `apktool` dan el mismo smali con etiquetas distintas.

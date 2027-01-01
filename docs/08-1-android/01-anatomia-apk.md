@@ -73,9 +73,10 @@ En un APK real esa lista es mucho más larga: `classes2.dex`, `classes3.dex`, `r
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `AndroidManifest.xml` no se lee con `cat`?</summary>
 
-Porque es XML compilado (AXML) y los bytes no son texto; hay que decodificarlo con &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;aapt2&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; o &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;apktool&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+Porque es XML compilado (AXML) y los bytes no son texto; hay que decodificarlo con <code>aapt2</code> o <code>apktool</code>.
 
 </details>
+
 ## Paso 2 — Identidad y manifiesto con `aapt2`
 
 ```bash
@@ -107,6 +108,7 @@ El hash identifica el APK; `badging` da lo esencial del manifiesto en una línea
 <code>com.example.suma.MainActivity</code>; SDK mínimo 24.
 
 </details>
+
 ## Paso 3 — El manifiesto binario en detalle
 
 ```bash
@@ -136,9 +138,10 @@ Para el análisis, ahí se buscan los permisos, los servicios y receptores expor
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué son los números entre paréntesis en los atributos del manifiesto?</summary>
 
-Los identificadores de recurso de Android (ID del atributo en &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;android.R.attr&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;).
+Los identificadores de recurso de Android (ID del atributo en <code>android.R.attr</code>).
 
 </details>
+
 ## Paso 4 — `apktool`: el APK desmontado
 
 ```bash
@@ -184,6 +187,7 @@ Ese es el punto de partida para leer o modificar una app: se trabaja sobre `buil
 <code>smali/</code>.
 
 </details>
+
 ## Paso 5 — El DEX
 
 ```bash
@@ -211,9 +215,10 @@ Ese `-d` es importante: sin él, `dexdump` muestra solo la estructura de las cla
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos métodos tiene la clase `calc.Suma` y cuáles son?</summary>
 
-Cuatro: &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;clinit&amp;amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;, &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;main&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;, &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;suma&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; y &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;sumaNativo&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+Cuatro: <code>&lt;clinit&gt;</code>, <code>main</code>, <code>suma</code> y <code>sumaNativo</code>.
 
 </details>
+
 ## Paso 6 — El nativo
 
 ```bash
@@ -244,6 +249,7 @@ Ese símbolo es también la respuesta a «¿dónde está la lógica?»: si el m�
 <code>Java_calc_Suma_sumaNativo</code>.
 
 </details>
+
 ## Lo que acabas de aprender
 
 Un APK se abre en cuatro pasos: `unzip -l` para ver capas, `aapt2` para el manifiesto y los SDK, `apktool` para trabajarlo como proyecto legible y `dexdump`/`nm` para el DEX y el nativo. El manifiesto dice qué actividad arranca y qué permisos pide; el DEX dice qué clases hay en Java; el `.so` dice qué funciones nativas existen y a qué método JNI corresponden.

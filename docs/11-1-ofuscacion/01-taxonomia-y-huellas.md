@@ -63,6 +63,7 @@ Esa tabla se puede memorizar con una pregunta: ¿el binario original se puede re
 El compresor se deshace; el protector se rodea.
 
 </details>
+
 ## Paso 2 — El original y el empaquetado
 
 ```bash
@@ -100,9 +101,10 @@ Ese `payload.h` se genera con Python a partir de `victima`; el `packer` no lee e
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué hace `packer` con el payload antes de ejecutarlo?</summary>
 
-Lo descifra en un &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;memfd&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; y lo ejecuta con &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;fexecve&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+Lo descifra en un <code>memfd</code> y lo ejecuta con <code>fexecve</code>.
 
 </details>
+
 ## Paso 3 — Las cadenas desaparecen
 
 ```bash
@@ -133,6 +135,7 @@ Ese `strings -n 8` busca secuencias de al menos 8 bytes imprimibles; con `-n 4` 
 Porque los bytes cifrados con XOR dejan de ser imprimibles.
 
 </details>
+
 ## Paso 4 — La entropía
 
 ```bash
@@ -164,9 +167,10 @@ Ese cálculo se hace con la fórmula de Shannon sobre la frecuencia de cada byte
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué la entropía de `.rodata` baja con XOR y sube con gzip?</summary>
 
-Porque el XOR sobre ceros produce &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;0x5a&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; repetidos; gzip produce bytes casi aleatorios.
+Porque el XOR sobre ceros produce <code>0x5a</code> repetidos; gzip produce bytes casi aleatorios.
 
 </details>
+
 ## Paso 5 — El tamaño de las secciones
 
 ```bash
@@ -197,6 +201,7 @@ Ese tamaño desproporcionado se ve también con `readelf -SW`: `.rodata` pasa de
 16.016 bytes; el payload cifrado más cabecera.
 
 </details>
+
 ## Paso 6 — Lo que un packer real añade
 
 ```bash
@@ -226,6 +231,7 @@ Ese `memfd` es también lo que hace que el proceso aparezca como `/memfd:carga (
 Comprimir, añadir stub y reconstruir la IAT.
 
 </details>
+
 ## Lo que acabas de aprender
 
 Empaquetar es, en esencia, poner una capa delante del binario original que hay que quitar, deshacer o rodear antes de poder ver el original tal como se escribió originalmente por su autor en su día mismo, sin más ni menos. Un XOR simple oculta cadenas pero no sube la entropía; un compresor sí. Un `packer` que ejecuta desde `memfd` no deja fichero en disco y se detecta por `(deleted)` y por hash nulo.

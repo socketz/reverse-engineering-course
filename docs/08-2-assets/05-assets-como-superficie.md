@@ -46,6 +46,7 @@ Esa lista de fallos es la misma que se estudia en las páginas de 10 para binari
 Porque los tamaños que declara el fichero deciden cuánta memoria se reserva y cuánto se copia.
 
 </details>
+
 ## Paso 2 — El fuzzer por mutación
 
 ```bash
@@ -83,9 +84,10 @@ Ese fuzzer es deliberadamente tonto: no entiende el formato en absoluto, solo mu
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué condición cuenta el fuzzer como fallo y por qué la semilla es fija?</summary>
 
-Un &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;Traceback&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; en la salida de error; la semilla fija hace reproducible el conjunto de casos.
+Un <code>Traceback</code> en la salida de error; la semilla fija hace reproducible el conjunto de casos.
 
 </details>
+
 ## Paso 3 — El parser vulnerable
 
 ```bash
@@ -115,6 +117,7 @@ Ese resultado es la prueba directa de que el parser confiaba ciegamente en el co
 El contador de bloques; el parser lo usa para recorrer el índice sin comprobar que cabe.
 
 </details>
+
 ## Paso 4 — La corrección
 
 ```bash
@@ -142,6 +145,7 @@ Ese es el ciclo completo de trabajo: fuzzear, encontrar, corregir y volver a fuz
 <code>n &gt; 1024</code> y <code>4 + 10 * n &gt; len(info)</code>; quedan cero tracebacks.
 
 </details>
+
 ## Paso 5 — El `.pak`, que ya estaba validado
 
 ```bash
@@ -183,6 +187,7 @@ Ese cero es un buen resultado, aunque no constituye una garantía absoluta: el f
 Porque valida magia, rangos y SHA-1 antes de leer.
 
 </details>
+
 ## Paso 6 — Reglas de validación y ética
 
 ```bash
@@ -216,6 +221,7 @@ Esa lista de reglas se puede convertir fácilmente en una checklist de revisión
 Longitud contra tamaño del fichero y offset+longitud contra el límite.
 
 </details>
+
 ## Lo que acabas de aprender
 
 Un parser de assets es superficie de ataque porque lee datos que el atacante controla. El fuzzer por mutación encuentra fallos baratos: 22 de 500 casos rompían el parser sin validación. La corrección es validar contadores, longitudes y rangos antes de leer o reservar, y volver a fuzzear para confirmar.

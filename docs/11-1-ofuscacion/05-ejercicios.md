@@ -53,9 +53,10 @@ Ese cálculo se hace con la frecuencia de cada byte en la sección, no en el fic
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué entropía tiene `.rodata` de `packer` y por qué es baja?</summary>
 
-1,49; el XOR sobre ceros produce &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;0x5a&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; repetidos.
+1,49; el XOR sobre ceros produce <code>0x5a</code> repetidos.
 
 </details>
+
 ## Paso 2 — El tamaño del payload
 
 ```bash
@@ -89,6 +90,7 @@ Ese `readelf -SW` da el tamaño en hexadecimal (`0x3e90`), que hay que convertir
 64 bytes.
 
 </details>
+
 ## Paso 3 — La clave XOR
 
 ```bash
@@ -118,9 +120,10 @@ Ese `grep -B2 -A2` muestra el contexto: el `xor` va seguido de `mov %al,(%rsp)` 
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué dirección está la instrucción `xor $0x5a,%eax` y cuántas veces aparece?</summary>
 
-En &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;0x110d&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;; una vez.
+En <code>0x110d</code>; una vez.
 
 </details>
+
 ## Paso 4 — Líneas de la función limpia y la ofuscada
 
 ```bash
@@ -154,6 +157,7 @@ Esa proporción de casi cinco veces es la medida de la ofuscación en este ejemp
 9 y 44; casi cinco veces más.
 
 </details>
+
 ## Paso 5 — El estado en `gdb`
 
 ```bash
@@ -189,6 +193,7 @@ Ese flujo 0 → 1 → 3 se puede comprobar también con `strace` o con un `print
 0, 1 y 3.
 
 </details>
+
 ## Cómo se corrige
 
 Las cinco cuentas se corrigen con la herramienta que las produce. La entropía se contrasta con la fórmula de Shannon; el tamaño, con `readelf -SW` y `ls -l`; la clave, con `objdump -d` y `grep`; las líneas, con `wc -l` sobre el desensamblado; y el estado, con `gdb`.
