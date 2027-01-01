@@ -100,4 +100,6 @@ labs/payload/payload_blob.h
 labs/android/build/
 labs/crackme/crackme
 labs/crackme/crackme2
+labs/crackme/crackme3
+labs/crackme/crackme3_patched
 labs/crackme/crackme_patched

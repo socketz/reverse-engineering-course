@@ -189,7 +189,7 @@ Los ejercicios de este módulo usan binarios propios. Para dar el salto a softwa
 ## Mapa del módulo
 
 - [01 · Crackme propio](01-crackme-propio.md) — **disponible**: `strings`, `strcmp`, XOR y parcheo.
-- [02 · Leyendo código](02-leyendo-codigo.md) — en redacción.
+- [02 · Leyendo código](02-leyendo-codigo.md) — **disponible**: acumulador, tabla e inversión.
 - [03 · Retos de Python](03-pyrun.md) — en redacción.
 - [04 · ROP Emporium](04-rop-emporium.md) — en redacción.
 - [05 · Microcorruption](05-microcorruption.md) — en redacción.

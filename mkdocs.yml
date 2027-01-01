@@ -129,7 +129,7 @@ nav:
       - "07 · Reversing guiado":
           - "Portada": 07-reversing-guiado/index.md
           - "01 · Un crackme propio": 07-reversing-guiado/01-crackme-propio.md
-          - "02 · Leyendo código": 07-reversing-guiado/02-leyendo-codigo.md
+          - "02 · Leyendo el bucle": 07-reversing-guiado/02-leyendo-codigo.md
           - "03 · Retos de Python": 07-reversing-guiado/03-pyrun.md
           - "04 · ROP Emporium": 07-reversing-guiado/04-rop-emporium.md
           - "05 · Microcorruption": 07-reversing-guiado/05-microcorruption.md
