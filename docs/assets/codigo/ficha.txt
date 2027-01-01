@@ -1,0 +1,8 @@
+reto      :
+evento    :
+categoria :
+adjuntos  : (sha256)
+tiempo    : inicio / limite
+objetivo  :
+hallazgos :
+flag      :

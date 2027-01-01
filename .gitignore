@@ -107,3 +107,4 @@ labs/rop/ret2win
 labs/rop/payload
 labs/crackme/crackme3_protegido
 labs/micro/__pycache__/
+labs/ctf/__pycache__/
