@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -O0 -g -no-pie -fno-pie -Wall
 
-all: calc probe calc_long insn control args frame patterns ejercicios maps stack stack_canary heap heap_overflow proc exec zombie threads vmem raw
+all: calc probe calc_long insn control args frame patterns ejercicios maps stack stack_canary heap heap_overflow proc exec zombie threads vmem raw int80 ptrace_detect boundary
 
 calc: calc.c
 	$(CC) $(CFLAGS) calc.c -o calc
@@ -75,5 +75,14 @@ vmem: vmem.c
 raw: raw.c
 	$(CC) $(CFLAGS) raw.c -o raw
 
+int80: int80.c
+	$(CC) $(CFLAGS) int80.c -o int80
+
+ptrace_detect: ptrace_detect.c
+	$(CC) $(CFLAGS) ptrace_detect.c -o ptrace_detect
+
+boundary: boundary.c
+	$(CC) $(CFLAGS) boundary.c -o boundary
+
 clean:
-	rm -f calc probe calc_long insn control control_o2 args args_o2 frame patterns patterns_o2 ejercicios maps maps_pie stack stack_canary heap heap_overflow proc exec zombie threads threads_tsan vmem raw conv32 conv_win.exe conv_this.exe
+	rm -f calc probe calc_long insn control control_o2 args args_o2 frame patterns patterns_o2 ejercicios maps maps_pie stack stack_canary heap heap_overflow proc exec zombie threads threads_tsan vmem raw int80 ptrace_detect boundary conv32 conv_win.exe conv_this.exe

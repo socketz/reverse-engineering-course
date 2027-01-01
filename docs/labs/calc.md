@@ -36,6 +36,7 @@ Todos los ficheros del laboratorio están en el sitio, uno a uno:
 - [threads.c](../assets/codigo/threads.c) — hilos, carreras y mutex
 - [vmem.c](../assets/codigo/vmem.c) — memoria virtual, RSS y copy-on-write
 - [raw.c](../assets/codigo/raw.c) — syscalls con `syscall()` y con la instrucción `syscall`
+- [int80.c](../assets/codigo/int80.c), [ptrace_detect.c](../assets/codigo/ptrace_detect.c), [boundary.c](../assets/codigo/boundary.c) — frontera usuario/kernel
 
 Si prefieres el repositorio completo: https://github.com/socketz/reverse-engineering-course (carpeta `labs/`).
 

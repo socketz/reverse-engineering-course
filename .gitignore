@@ -52,6 +52,9 @@ labs/calc/threads
 labs/calc/threads_tsan
 labs/calc/vmem
 labs/calc/raw
+labs/calc/int80
+labs/calc/ptrace_detect
+labs/calc/boundary
 labs/calc/conv32
 labs/calc/conv_win.exe
 labs/calc/conv_this.exe
