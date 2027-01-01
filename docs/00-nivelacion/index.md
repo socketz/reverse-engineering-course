@@ -20,7 +20,7 @@ Solo se analiza **lo propio, lo libre o lo autorizado por escrito**. Las VMs no 
 
 ## 2. Las dos máquinas
 
-Montaje paso a paso, verificación del aislamiento y snapshots: [El laboratorio: dos VM, red aislada y snapshot](01-laboratorio-dos-vm.md).
+Montaje paso a paso, verificación del aislamiento y snapshots: [El laboratorio: dos VM, red aislada y snapshot](01-laboratorio-dos-vm.md). Comprobación de las herramientas instaladas: [Toolchain: verificar que está lo que se necesita](02-toolchain-verificar.md).
 
 | | VM-A | VM-B |
 |---|---|---|
