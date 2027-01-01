@@ -48,7 +48,7 @@
   * [08 · Protecciones](04-sistemas-operativos/08-protecciones.md)
 * [05 · Lenguajes para reversing](05-lenguajes/index.md)
   * [01 · C++ en el binario](05-lenguajes/01-cpp-para-reversing.md)
-  * [02 · C, CRT y optimización](05-lenguajes/02-c-y-optimizacion.md)
+  * [02 · C, la CRT y el efecto de `-O2`](05-lenguajes/02-c-y-optimizacion.md)
   * [03 · .NET y CIL](05-lenguajes/03-dotnet-cil.md)
   * [04 · Java y Dalvik](05-lenguajes/04-java-bytecode.md)
   * [05 · Rust y Go](05-lenguajes/05-rust-y-go.md)
