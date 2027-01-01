@@ -113,7 +113,7 @@
 * [11.3 · Protocolos, netcode y canales encubiertos](11-3-protocolos/index.md)
   * [01 · Framing de un protocolo binario](11-3-protocolos/01-framing.md)
   * [02 · protobuf y FlatBuffers sin esquema](11-3-protocolos/02-protobuf-flatbuffers.md)
-  * [03 · Capas de red y netcode](11-3-protocolos/03-capas-y-netcode.md)
+  * [03 · Capas de red, predicción y reconciliación](11-3-protocolos/03-capas-y-netcode.md)
   * [04 · Validación en servidor](11-3-protocolos/04-validacion-servidor.md)
   * [05 · Canal encubierto por tiempo](11-3-protocolos/05-canal-encubierto.md)
 * [12 · Avanzado: kernel en Windows y Linux](12-kernel/index.md)
