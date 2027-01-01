@@ -9,6 +9,7 @@
 ## Núcleo
 
 * [00 · Nivelación, laboratorio y ética](00-nivelacion/index.md)
+  * [01 · El laboratorio](00-nivelacion/01-laboratorio-dos-vm.md)
 * [01 · Fundamentos comunes de binarios](01-binarios/index.md)
   * [01 · El mapa de memoria de un proceso](01-binarios/01-memoria.md)
   * [02 · Tipos, alineación y endianness](01-binarios/02-tipos-y-endianness.md)

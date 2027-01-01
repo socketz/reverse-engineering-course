@@ -20,6 +20,8 @@ Solo se analiza **lo propio, lo libre o lo autorizado por escrito**. Las VMs no 
 
 ## 2. Las dos máquinas
 
+Montaje paso a paso, verificación del aislamiento y snapshots: [El laboratorio: dos VM, red aislada y snapshot](01-laboratorio-dos-vm.md).
+
 | | VM-A | VM-B |
 |---|---|---|
 | Sistema | Ubuntu 24.04 LTS | Windows 11 (evaluación, 90 días) |
