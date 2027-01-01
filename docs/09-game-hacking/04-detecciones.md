@@ -110,7 +110,7 @@ Ese `ALTERADO` es la única salida posible que da el script cuando el hash no co
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuánto cambia el hash al modificar un solo byte?</summary>
 
-Cambia por completo: de &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;b28c43…&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; a &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;a4390b…&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt;.
+Cambia por completo: de &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;b28c43…&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt; a &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;a4390b…&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt;.
 
 </details>
 ## Paso 4 — El rango en cliente y servidor
@@ -169,7 +169,7 @@ Ese `7.54 ms` es sobre todo el tiempo de arrancar Python y abrir el fichero; el 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el coste del hash de `.text` es despreciable en un juego?</summary>
 
-Porque &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;.text&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; es pequeño y el hash es lineal; hacerlo cada 30 s no se nota.
+Porque &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;.text&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt; es pequeño y el hash es lineal; hacerlo cada 30 s no se nota.
 
 </details>
 ## Paso 6 — El límite: el trainer no toca `.text`
@@ -197,7 +197,7 @@ Ese resultado es la demostración práctica de que las detecciones no son interc
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el hash de `.text` no detecta el trainer?</summary>
 
-Porque el trainer escribe en &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;.data&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; en memoria y &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;.text&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; no cambia.
+Porque el trainer escribe en &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;.data&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt; en memoria y &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;.text&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt; no cambia.
 
 </details>
 ## Lo que acabas de aprender

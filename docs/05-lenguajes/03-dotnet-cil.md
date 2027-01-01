@@ -66,7 +66,7 @@ Para el análisis, eso cambia el plan por completo: no se desensambla con `objdu
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `objdump -d` sobre un assembly .NET no muestra código útil?</summary>
 
-Porque &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;.text&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; contiene IL y metadatos, no instrucciones x86; el desensamblador las interpreta como si lo fueran.
+Porque &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;.text&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt; contiene IL y metadatos, no instrucciones x86; el desensamblador las interpreta como si lo fueran.
 
 </details>
 
@@ -134,7 +134,7 @@ En un assembly ofuscado los nombres pueden ser `a`, `b`, `c`, pero los tokens y 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos métodos tiene el assembly y cuántos son constructores?</summary>
 
-Siete métodos, tres de ellos constructores (&amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;.ctor&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; de &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;Animal&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt;, &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;Perro&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; y &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;Program&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt;).
+Siete métodos, tres de ellos constructores (&amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;.ctor&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt; de &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;Animal&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt;, &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;Perro&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt; y &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;Program&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt;).
 
 </details>
 
@@ -180,7 +180,7 @@ monodis cil_demo.exe | sed -n '/method line 5/,/end of method Perro::Ladridos/p'
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué hace `ldstr` y de dónde saca la cadena?</summary>
 
-Carga una cadena desde el heap &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;#US&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; de metadatos y la deja en la pila de evaluación.
+Carga una cadena desde el heap &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;#US&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt; de metadatos y la deja en la pila de evaluación.
 
 </details>
 
@@ -259,7 +259,7 @@ Y hay dos casos en los que el IL no está: **NativeAOT** compila el assembly a c
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cómo se distingue un assembly .NET de un binario NativeAOT?</summary>
 
-Porque el gestionado importa &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;mscoree.dll&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; y tiene CLR header; el NativeAOT no.
+Porque el gestionado importa &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;mscoree.dll&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt; y tiene CLR header; el NativeAOT no.
 
 </details>
 

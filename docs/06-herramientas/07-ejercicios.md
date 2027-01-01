@@ -72,7 +72,7 @@ Ese paso sirve para cualquier dirección constante que aparezca en un listado: s
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué hace `x/s 0x402004` y por qué funciona también en un binario sin símbolos?</summary>
 
-Lee memoria como cadena terminada en nulo; la cadena está en &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;.rodata&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; y la dirección no depende de símbolos.
+Lee memoria como cadena terminada en nulo; la cadena está en &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;.rodata&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt; y la dirección no depende de símbolos.
 
 </details>
 
@@ -126,7 +126,7 @@ Ese mismo cruce sirve para el análisis defensivo: si un binario tiene una entra
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dirección salta la PLT de `atoi` tras resolverse?</summary>
 
-La que está en &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;0x404010&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt;, que el cargador rellena al resolver el símbolo.
+La que está en &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;0x404010&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt;, que el cargador rellena al resolver el símbolo.
 
 </details>
 
@@ -156,7 +156,7 @@ Ese valor de `rbx` es la prueba de que la llamada a `resta` ya ocurrió antes: e
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué es el valor `-2` de `rbx` y en qué llamada se calculó?</summary>
 
-El resultado de &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;resta(5,7)&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt;; lo calculó la llamada a &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;resta&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; en &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;0x4011d0&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt;.
+El resultado de &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;resta(5,7)&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt;; lo calculó la llamada a &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;resta&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt; en &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;0x4011d0&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt;.
 
 </details>
 

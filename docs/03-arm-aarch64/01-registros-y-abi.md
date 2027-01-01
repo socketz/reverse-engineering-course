@@ -112,7 +112,7 @@ En `main` se ve el patrón: `w0` (argc) y `x1` (argv) se guardan en la pila porq
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué pasa con la mitad alta de `x0` al escribir en `w0`?</summary>
 
-Se ponen a cero: escribir en &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;w0&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; escribe los 32 bits bajos y borra los altos.
+Se ponen a cero: escribir en &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;w0&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt; escribe los 32 bits bajos y borra los altos.
 
 </details>
 
@@ -199,7 +199,7 @@ Eso hace que una función que llame a otra tenga que salvar `x30` antes, porque 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué una función que llama a otra debe guardar `x30`?</summary>
 
-Porque &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;bl&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; sobrescribe &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;x30&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; con la dirección de vuelta de la nueva llamada, y perdería la suya.
+Porque &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;bl&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt; sobrescribe &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;x30&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt; con la dirección de vuelta de la nueva llamada, y perdería la suya.
 
 </details>
 

@@ -54,7 +54,7 @@ Ese `leer()` lanza `ValueError` si la magia no es `PR`, si la trama está incomp
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué campo de la trama dice cuántos bytes tiene el payload?</summary>
 
-El campo de longitud (&amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;04 00&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt;, little-endian).
+El campo de longitud (&amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;04 00&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt;, little-endian).
 
 </details>
 Ese separado por pares es la forma de leer cualquier binario; en protobuf, además, hay que ir mirando el bit alto de cada byte para saber si el varint sigue y cuándo termina: mientras el bit alto sea 1, hay más bytes detrás en la misma cadena de bytes.

@@ -91,7 +91,7 @@ Cada sección tiene dirección, tamaño y permisos (`AX` ejecutable, `WA` escrib
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `.rodata` y `.text` pueden acabar en segmentos distintos aunque ambas sean de solo lectura?</summary>
 
-Porque los permisos se agrupan por página: &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;.text&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; es ejecutable y &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;.rodata&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; no, así que van en segmentos distintos aunque ambas sean de solo lectura.
+Porque los permisos se agrupan por página: &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;.text&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt; es ejecutable y &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;.rodata&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt; no, así que van en segmentos distintos aunque ambas sean de solo lectura.
 
 </details>
 
@@ -164,7 +164,7 @@ objdump -s -j .got.plt ./calc
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dirección contiene la GOT de `printf` después de la primera llamada?</summary>
 
-La dirección real de &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;printf&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; en &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;libc.so.6&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt;, escrita por el resolutor.
+La dirección real de &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;printf&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt; en &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;libc.so.6&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt;, escrita por el resolutor.
 
 </details>
 
@@ -192,7 +192,7 @@ Se puede desactivar con `LD_BIND_NOW=1` o con el flag de enlazado `-z now`; en e
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué diferencia hay entre `-z lazy` y `-z now` en el momento en que se escribe la GOT?</summary>
 
-Con &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;-z lazy&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; se escribe en la primera llamada; con &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;-z now&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; se escribe al arrancar, antes de &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;main&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt;.
+Con &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;-z lazy&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt; se escribe en la primera llamada; con &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;-z now&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt; se escribe al arrancar, antes de &amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;gt;main&amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;gt;.
 
 </details>
 

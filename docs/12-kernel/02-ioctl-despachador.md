@@ -121,7 +121,7 @@ Esa diferencia de importaciones, que se ve con `objdump -p`, es la primera pista
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cómo se distingue un `.sys` de un `.exe` por sus importaciones?</summary>
 
-El &amp;amp;amp;lt;code&amp;amp;amp;gt;.sys&amp;amp;amp;lt;/code&amp;amp;amp;gt; importa &amp;amp;amp;lt;code&amp;amp;amp;gt;ntoskrnl.exe&amp;amp;amp;lt;/code&amp;amp;amp;gt;; el &amp;amp;amp;lt;code&amp;amp;amp;gt;.exe&amp;amp;amp;lt;/code&amp;amp;amp;gt; importa &amp;amp;amp;lt;code&amp;amp;amp;gt;KERNEL32.dll&amp;amp;amp;lt;/code&amp;amp;amp;gt; y &amp;amp;amp;lt;code&amp;amp;amp;gt;msvcrt.dll&amp;amp;amp;lt;/code&amp;amp;amp;gt;.
+El &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;.sys&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; importa &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;ntoskrnl.exe&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;; el &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;.exe&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; importa &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;KERNEL32.dll&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; y &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;msvcrt.dll&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;.
 
 </details>
 
@@ -227,7 +227,7 @@ En el código de esta página la comprobación de longitud está; el análogo de
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos protecciones añadiría a este despachador para convertirlo en un driver real?</summary>
 
-Validar el tamaño con &amp;amp;amp;lt;code&amp;amp;amp;gt;ProbeForRead&amp;amp;amp;lt;/code&amp;amp;amp;gt;/&amp;amp;amp;lt;code&amp;amp;amp;gt;ProbeForWrite&amp;amp;amp;lt;/code&amp;amp;amp;gt; y restringir el acceso al dispositivo.
+Validar el tamaño con &amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;ProbeForRead&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt;/&amp;amp;amp;amp;lt;code&amp;amp;amp;amp;gt;ProbeForWrite&amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;gt; y restringir el acceso al dispositivo.
 
 </details>
 

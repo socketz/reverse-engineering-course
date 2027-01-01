@@ -125,6 +125,7 @@
   * [05 · Ejercicios del módulo 12](12-kernel/05-ejercicios.md)
 * [13 · Malware, patch diffing y arquitecturas alternativas](13-malware-diffing/index.md)
   * [01 · Patch diffing](13-malware-diffing/01-patch-diffing.md)
+  * [02 · RISC-V](13-malware-diffing/02-riscv.md)
   * [04 · Ejecución simbólica](13-malware-diffing/04-automatizacion.md)
 * [T0 · Taller T0](taller-t0/index.md)
 * [Capstone](capstone/index.md)

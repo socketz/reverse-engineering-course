@@ -149,3 +149,5 @@ labs/kernel/ioctl_demo.exe
 labs/kernel/bpf_demo.o
 labs/diffing/v1
 labs/diffing/v2
+labs/arch/rs
+labs/arch/rs_x86

@@ -57,7 +57,7 @@ Esa lista es la vista oficial y, como toda vista oficial, es también la que un 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué significa que la dirección aparezca a cero y qué control lo decide?</summary>
 
-Que el kernel oculta las direcciones; lo decide &amp;amp;lt;code&amp;amp;gt;kptr_restrict&amp;amp;lt;/code&amp;amp;gt;.
+Que el kernel oculta las direcciones; lo decide &amp;amp;amp;lt;code&amp;amp;amp;gt;kptr_restrict&amp;amp;amp;lt;/code&amp;amp;amp;gt;.
 
 </details>
 
@@ -88,7 +88,7 @@ Esa segunda vista la llena `sysfs` a partir de los objetos que el kernel crea al
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué se filtran los directorios de `/sys/module` por la presencia de `sections`?</summary>
 
-Porque &amp;amp;lt;code&amp;amp;gt;sections&amp;amp;lt;/code&amp;amp;gt; solo existe mientras el módulo está cargado.
+Porque &amp;amp;amp;lt;code&amp;amp;amp;gt;sections&amp;amp;amp;lt;/code&amp;amp;amp;gt; solo existe mientras el módulo está cargado.
 
 </details>
 
@@ -118,7 +118,7 @@ Ese es el método de trabajo real: no buscar el rootkit por su nombre, sino busc
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué significa `ocultos: 1` y por qué delata a un rootkit?</summary>
 
-Que un módulo está en &amp;amp;lt;code&amp;amp;gt;/sys&amp;amp;lt;/code&amp;amp;gt; y no en &amp;amp;lt;code&amp;amp;gt;/proc&amp;amp;lt;/code&amp;amp;gt;: la lista que debería mostrarlo ha sido manipulada.
+Que un módulo está en &amp;amp;amp;lt;code&amp;amp;amp;gt;/sys&amp;amp;amp;lt;/code&amp;amp;amp;gt; y no en &amp;amp;amp;lt;code&amp;amp;amp;gt;/proc&amp;amp;amp;lt;/code&amp;amp;amp;gt;: la lista que debería mostrarlo ha sido manipulada.
 
 </details>
 
@@ -152,7 +152,7 @@ Ese `fantasma` sirve para descartar falsos positivos y para no confundir una car
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué significa `fantasma` y por qué no es la firma de un rootkit?</summary>
 
-Un módulo en &amp;amp;lt;code&amp;amp;gt;/proc&amp;amp;lt;/code&amp;amp;gt; sin directorio en &amp;amp;lt;code&amp;amp;gt;/sys&amp;amp;lt;/code&amp;amp;gt;; puede ser una carrera o una manipulación de &amp;amp;lt;code&amp;amp;gt;sysfs&amp;amp;lt;/code&amp;amp;gt;, no la firma clásica.
+Un módulo en &amp;amp;amp;lt;code&amp;amp;amp;gt;/proc&amp;amp;amp;lt;/code&amp;amp;amp;gt; sin directorio en &amp;amp;amp;lt;code&amp;amp;amp;gt;/sys&amp;amp;amp;lt;/code&amp;amp;amp;gt;; puede ser una carrera o una manipulación de &amp;amp;amp;lt;code&amp;amp;amp;gt;sysfs&amp;amp;amp;lt;/code&amp;amp;amp;gt;, no la firma clásica.
 
 </details>
 
