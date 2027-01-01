@@ -194,5 +194,5 @@ Los ejercicios de este módulo usan binarios propios. Para dar el salto a softwa
 - [04 · ROP Emporium](04-rop-emporium.md) — **disponible**: `ret2win` propio y la cadena ROP.
 - [05 · Microcorruption](05-microcorruption.md) — en redacción.
 - [06 · CTF](06-ctf.md) — en redacción.
-- [07 · El writeup](07-writeup.md) — en redacción.
+- [07 · El writeup](07-writeup.md) — **disponible**: estructura, evidencia, mitigación y rúbrica.
 - [08 · Ejercicios](08-ejercicios.md) — en redacción.
