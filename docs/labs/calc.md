@@ -47,6 +47,7 @@ Todos los ficheros del laboratorio están en el sitio, uno a uno:
 - [arm_abi.c](../assets/codigo/arm_abi.c) — estructuras por valor, retorno con `x8` y extensión de signo
 - [arm32.c](../assets/codigo/arm32.c) — ARM32 y Thumb, con ejecución condicional e `it` blocks
 - [arm_asm.c](../assets/codigo/arm_asm.c) y [arm_asm.S](../assets/codigo/arm_asm.S) — función ARM64 en ensamblador llamada desde C
+- [cpp_demo.cpp](../assets/codigo/cpp_demo.cpp) — clases con métodos virtuales, vtable y RTTI
 
 Si prefieres el repositorio completo: https://github.com/socketz/reverse-engineering-course (carpeta `labs/`).
 

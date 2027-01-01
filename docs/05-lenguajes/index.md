@@ -205,3 +205,13 @@ Cada frontera es un buen sitio para poner un breakpoint: los datos cambian de re
 - Documentación de Rust (`rustc` book) y de Go (`go tool nm`, `runtime`).
 - [R14 JavaRush](https://javarush.com/) — **descartado**: plataforma en ruso y centrada en Java/Python; no se usa.
 - Contenido original del curso bajo CC BY-NC-SA 4.0.
+
+## Mapa del módulo
+
+- [01 · C++ en el binario](01-cpp-para-reversing.md) — **disponible**: mangling, vtables y RTTI.
+- [02 · C, CRT y optimización](02-c-y-optimizacion.md) — en redacción.
+- [03 · .NET y CIL](03-dotnet-cil.md) — en redacción.
+- [04 · Java y Dalvik](04-java-bytecode.md) — en redacción.
+- [05 · Rust y Go](05-rust-y-go.md) — en redacción.
+- [06 · Marshaling e interop](06-marshaling.md) — en redacción.
+- [07 · Ejercicios](07-ejercicios.md) — en redacción.
