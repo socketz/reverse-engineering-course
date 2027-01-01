@@ -67,4 +67,4 @@ En **GitHub Pages** el bloque lleva tres botones: *Comprobar* (abre la respuesta
 
 En **GitBook** el bloque es un *Expandable* nativo: se abre con el mismo click. GitBook no ejecuta JavaScript propio, así que allí no hay botones ni marcador; los checkpoints se marcan a mano.
 
-La propuesta para evaluar los checkpoints de forma interactiva en GitBook está en desarrollo: un cuestionario propio alojado en GitHub Pages que se incrusta o se enlaza desde cada módulo y guarda el progreso en el mismo navegador.
+El marcador «Checkpoints» enlaza con el **cuestionario** (`assets/interactivo/reto.html`), una página propia que muestra las 536 preguntas, corrige tu respuesta comparando palabras clave, enseña la respuesta esperada y guarda el progreso en el mismo navegador. Permite exportar e importar el progreso en un JSON, así que sirve para pasar los aciertos de un equipo a otro. En GitBook se enlaza desde esta página: <https://socketz.github.io/reverse-engineering-course/assets/interactivo/reto.html>.

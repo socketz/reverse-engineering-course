@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuestionario del curso de reverse engineering</title>
+<style>
+  :root { --fg:#1c1c1e; --muted:#6b7280; --bg:#f7f7f8; --card:#fff; --pri:#3b5bdb; --ok:#2e7d32; --no:#c62828; --line:#e5e7eb; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e5e7eb; --muted:#9ca3af; --bg:#111318; --card:#1b1e26; --line:#2a2f3a; --pri:#7c93f8; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--fg); line-height:1.5; }
+  header { padding:1rem 1.2rem; background:var(--card); border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:.8rem; align-items:center; justify-content:space-between; }
+  h1 { font-size:1.05rem; margin:0; }
+  main { max-width:860px; margin:0 auto; padding:1.2rem; }
+  .barra { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin-bottom:1rem; }
+  select, button, textarea { font:inherit; color:inherit; }
+  select { padding:.4rem .6rem; border-radius:6px; border:1px solid var(--line); background:var(--card); max-width:100%; }
+  button { padding:.4rem .8rem; border-radius:6px; border:1px solid var(--line); background:var(--card); cursor:pointer; }
+  button.pri { background:var(--pri); border-color:var(--pri); color:#fff; }
+  button.ok { border-color:var(--ok); }
+  button.no { border-color:var(--no); }
+  button:disabled { opacity:.45; cursor:default; }
+  .tarjeta { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:1.1rem 1.2rem; }
+  .meta { color:var(--muted); font-size:.82rem; margin-bottom:.4rem; }
+  .pregunta { font-weight:600; font-size:1.05rem; margin:.2rem 0 .9rem; }
+  textarea { width:100%; min-height:5.5rem; padding:.6rem; border-radius:8px; border:1px solid var(--line); background:var(--bg); resize:vertical; }
+  .acciones { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.7rem; }
+  .resultado { margin-top:.9rem; border-left:3px solid var(--pri); padding:.5rem .8rem; background:var(--bg); border-radius:4px; display:none; }
+  .resultado.ver { display:block; }
+  .resultado .veredicto { font-weight:700; }
+  .resultado.ok { border-color:var(--ok); }
+  .resultado.no { border-color:var(--no); }
+  .esperada { margin-top:.4rem; font-size:.92rem; }
+  .stats { font-size:.85rem; color:var(--muted); }
+  .stats b { color:var(--fg); }
+  a { color:var(--pri); }
+  footer { max-width:860px; margin:0 auto; padding:0 1.2rem 2rem; font-size:.82rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Cuestionario · Reverse engineering en castellano</h1>
+  <div class="stats" id="stats">cargando…</div>
+</header>
+<main>
+  <div class="barra">
+    <label for="sel">Página:</label>
+    <select id="sel"></select>
+    <label><input type="checkbox" id="soloPen"> solo pendientes</label>
+    <button id="reset">Reiniciar progreso</button>
+    <button id="exportar">Exportar progreso</button>
+    <button id="importar">Importar</button>
+    <input type="file" id="fichero" accept="application/json" hidden>
+  </div>
+
+  <div class="tarjeta">
+    <div class="meta" id="meta">—</div>
+    <div class="pregunta" id="pregunta">Cargando banco de preguntas…</div>
+    <textarea id="respuesta" placeholder="Escribe tu respuesta antes de comprobar…"></textarea>
+    <div class="acciones">
+      <button class="pri" id="comprobar">Comprobar</button>
+      <button id="ver">Ver respuesta</button>
+      <button id="saltar">Saltar</button>
+    </div>
+    <div class="resultado" id="resultado">
+      <div class="veredicto" id="veredicto"></div>
+      <div class="esperada" id="esperada"></div>
+      <div class="acciones">
+        <button class="ok" id="contarOk">Contar como acierto</button>
+        <button class="no" id="contarNo">Repasar</button>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>
+  El banco de preguntas se genera desde las páginas con <code>scripts/exportar_checkpoints.py</code>.
+  El progreso se guarda en este navegador (localStorage); expórtalo para pasarlo a otro equipo.
+  Las preguntas son de respuesta abierta: la corrección automática compara palabras clave y tú tienes la última palabra.
+</footer>
+
+<script>
+"use strict";
+var CLAVE = "reverse-engineering-course:reto";
+var BASE = location.pathname.replace(/assets\/interactivo\/reto\.html$/, "");
+var DATA = null, lista = [], idx = 0, prog = {};
+
+var $ = function (id) { return document.getElementById(id); };
+
+function cargarProgreso() {
+  try { return JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch (e) { return {}; }
+}
+function guardar() {
+  try { localStorage.setItem(CLAVE, JSON.stringify(prog)); } catch (e) {}
+}
+
+var VACIAS = new Set(["para","como","que","con","por","una","uno","los","las","del","sus","esta","este","son","entre","sobre","cuando","donde","porque","pero","mas","muy","todo","toda","todos","todas","hay","sin","tambien","solo","otro","otra","desde","hasta","segun","cada","mismo","misma","asi","aqui","alli","entonces","siempre","nunca","poco","mucho","bien","mal","hace","hacen","tiene","tienen","puede","pueden"]);
+
+function palabras(texto) {
+  var norm = texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return norm.split(/[^a-z0-9]+/).filter(function (w) { return w.length > 3 && !VACIAS.has(w); });
+}
+
+function nota(resp, esperada) {
+  var r = new Set(palabras(resp)), e = palabras(esperada);
+  if (!e.length) return 0;
+  var hits = 0;
+  e.forEach(function (w) { if (r.has(w)) hits++; });
+  return hits / e.length;
+}
+
+function pintarStats() {
+  var ok = 0, no = 0;
+  Object.keys(prog).forEach(function (k) { if (prog[k] === "ok") ok++; else if (prog[k] === "no") no++; });
+  $("stats").innerHTML = "Dominados <b>" + ok + "</b> · a repasar <b>" + no + "</b> · total <b>" + (DATA ? DATA.total : 0) + "</b>";
+}
+
+function filtrar() {
+  var sel = $("sel").value, pend = $("soloPen").checked;
+  lista = [];
+  DATA.paginas.forEach(function (pg) {
+    if (sel !== "*" && pg.id !== sel) return;
+    pg.items.forEach(function (it) {
+      if (pend && prog[it.id] === "ok") return;
+      lista.push({ item: it, pagina: pg });
+    });
+  });
+  idx = 0;
+  pintar();
+}
+
+function pintar() {
+  var r = $("resultado"); r.className = "resultado";
+  $("respuesta").value = "";
+  $("comprobar").disabled = false;
+  if (!lista.length) {
+    $("meta").textContent = "—";
+    $("pregunta").textContent = "No quedan preguntas pendientes en esta página.";
+    return;
+  }
+  var it = lista[idx].item, pg = lista[idx].pagina;
+  $("meta").innerHTML = "Página " + (idx + 1) + " de " + lista.length + " · <a target=\"_blank\" rel=\"noopener\" href=\"" + BASE + pg.ruta + "\">" + pg.titulo + "</a>"
+    + (prog[it.id] === "ok" ? " · dominado" : prog[it.id] === "no" ? " · a repasar" : "");
+  $("pregunta").textContent = it.pregunta;
+}
+
+function mostrarResultado(veredicto, clase, esperada) {
+  var r = $("resultado");
+  r.className = "resultado ver " + (clase || "");
+  $("veredicto").textContent = veredicto;
+  $("esperada").innerHTML = esperada ? "<strong>Respuesta esperada:</strong> " + esperada : "";
+  $("comprobar").disabled = true;
+}
+
+function comprobar() {
+  if (!lista.length) return;
+  var it = lista[idx].item;
+  var s = nota($("respuesta").value, it.respuesta);
+  var txt = s >= 0.7 ? "Muy cerca: has cubierto " + Math.round(s * 100) + " % de las ideas clave."
+          : s >= 0.4 ? "Parcial: " + Math.round(s * 100) + " % de las ideas clave."
+          : "Repasa: solo " + Math.round(s * 100) + " % de las ideas clave.";
+  mostrarResultado(txt, s >= 0.4 ? "ok" : "no", it.respuesta);
+}
+
+function marcar(v) {
+  if (!lista.length) return;
+  var it = lista[idx].item;
+  prog[it.id] = v;
+  guardar(); pintarStats();
+  siguiente();
+}
+
+function siguiente() {
+  if (idx + 1 < lista.length) { idx++; pintar(); }
+  else { idx = 0; filtrar(); }
+}
+
+function iniciar() {
+  prog = cargarProgreso();
+  fetch(BASE + "assets/interactivo/preguntas.json")
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      DATA = d;
+      var sel = $("sel");
+      sel.innerHTML = '<option value="*">Todas las páginas (' + d.total + ')</option>';
+      d.paginas.forEach(function (pg) {
+        var o = document.createElement("option");
+        o.value = pg.id; o.textContent = pg.titulo + " (" + pg.items.length + ")";
+        sel.appendChild(o);
+      });
+      pintarStats();
+      filtrar();
+    })
+    .catch(function (e) {
+      $("pregunta").textContent = "No se ha podido cargar preguntas.json: " + e;
+    });
+
+  $("sel").addEventListener("change", filtrar);
+  $("soloPen").addEventListener("change", filtrar);
+  $("comprobar").addEventListener("click", comprobar);
+  $("ver").addEventListener("click", function () {
+    if (!lista.length) return;
+    mostrarResultado("Respuesta esperada:", "", lista[idx].item.respuesta);
+  });
+  $("saltar").addEventListener("click", siguiente);
+  $("contarOk").addEventListener("click", function () { marcar("ok"); });
+  $("contarNo").addEventListener("click", function () { marcar("no"); });
+  $("reset").addEventListener("click", function () {
+    if (confirm("¿Borrar todo el progreso guardado en este navegador?")) { prog = {}; guardar(); pintarStats(); filtrar(); }
+  });
+  $("exportar").addEventListener("click", function () {
+    var blob = new Blob([JSON.stringify(prog, null, 1)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "progreso-reverse-engineering.json";
+    a.click(); URL.revokeObjectURL(a.href);
+  });
+  $("importar").addEventListener("click", function () { $("fichero").click(); });
+  $("fichero").addEventListener("change", function (ev) {
+    var f = ev.target.files[0]; if (!f) return;
+    var fr = new FileReader();
+    fr.onload = function () {
+      try { prog = JSON.parse(fr.result); guardar(); pintarStats(); filtrar(); }
+      catch (e) { alert("Fichero de progreso inválido"); }
+    };
+    fr.readAsText(f);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", iniciar);
+</script>
+</body>
+</html>

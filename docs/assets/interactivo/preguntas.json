@@ -1,0 +1,3322 @@
+{
+ "total": 536,
+ "paginas": [
+  {
+   "id": "01-binarios--01-memoria",
+   "ruta": "/01-binarios/01-memoria/",
+   "titulo": "El mapa de memoria de un proceso",
+   "items": [
+    {
+     "id": "01-binarios/01-memoria.md#1",
+     "pregunta": "¿Por qué el montón no está pegado a las variables globales?",
+     "respuesta": "Porque entre ambos queda espacio para que crezcan; pegarlos desperdiciaría el hueco central."
+    },
+    {
+     "id": "01-binarios/01-memoria.md#2",
+     "pregunta": "¿Qué significa la `p` final y en qué caso aparecería una `s`?",
+     "respuesta": "La p indica mapeo privado (copy-on-write); la s aparecería en regiones compartidas, como una biblioteca mapeada con MAP_SHARED."
+    },
+    {
+     "id": "01-binarios/01-memoria.md#3",
+     "pregunta": "¿En qué región vive una cadena literal y por qué no se puede modificar?",
+     "respuesta": "En .rodata, que se mapea r--p: la página no tiene permiso de escritura, así que el contenido literal es inmutable."
+    },
+    {
+     "id": "01-binarios/01-memoria.md#4",
+     "pregunta": "¿En qué región del mapa buscarías una cadena literal del programa, y con qué permisos aparece?",
+     "respuesta": "En la región r--p que contiene .rodata, normalmente la segunda o tercera del ejecutable."
+    },
+    {
+     "id": "01-binarios/01-memoria.md#5",
+     "pregunta": "¿Qué componente del sistema decide la base aleatoria de un PIE?",
+     "respuesta": "El cargador dinámico (ld.so) junto con el kernel, que elige la base al mapear el ejecutable."
+    },
+    {
+     "id": "01-binarios/01-memoria.md#6",
+     "pregunta": "Si una función recursiva sin condición base agota la pila, ¿qué dirección alcanza antes de fallar, y por qué el proceso muere antes de tocar el montón?",
+     "respuesta": "Baja hasta la página de guarda que hay bajo la pila y provoca SIGSEGV; el montón está lejos, en direcciones bajas, así que no llega a tocarlo."
+    }
+   ]
+  },
+  {
+   "id": "01-binarios--02-tipos-y-endianness",
+   "ruta": "/01-binarios/02-tipos-y-endianness/",
+   "titulo": "Tipos, alineación y endianness",
+   "items": [
+    {
+     "id": "01-binarios/02-tipos-y-endianness.md#1",
+     "pregunta": "¿Por qué `size_t` es de 8 bytes en un binario de 64 bits y no de 4?",
+     "respuesta": "Porque representa un tamaño de memoria y debe cubrir el espacio de direcciones de 64 bits."
+    },
+    {
+     "id": "01-binarios/02-tipos-y-endianness.md#2",
+     "pregunta": "¿Cuánto ocuparía `struct { char a; char b; int c; }` y por qué?",
+     "respuesta": "Ocho: dos char (2 bytes), 2 de relleno para alinear el int, y 4 del int."
+    },
+    {
+     "id": "01-binarios/02-tipos-y-endianness.md#3",
+     "pregunta": "¿Por qué no se puede usar `memcmp` para comparar dos structs inicializadas campo a campo?",
+     "respuesta": "Porque el relleno puede contener cualquier valor, y memcmp lo compara también."
+    },
+    {
+     "id": "01-binarios/02-tipos-y-endianness.md#4",
+     "pregunta": "Un volcado muestra `01 00 00 00`. ¿Qué entero de 32 bits es en little-endian?",
+     "respuesta": "El entero 1."
+    },
+    {
+     "id": "01-binarios/02-tipos-y-endianness.md#5",
+     "pregunta": "¿Qué valor tiene `0xFFFFFFFF` si se interpreta como `int`? ¿Y como `unsigned`?",
+     "respuesta": "Como int, −1; como unsigned, 4.294.967.295."
+    },
+    {
+     "id": "01-binarios/02-tipos-y-endianness.md#6",
+     "pregunta": "¿Por qué `0.1 + 0.2` no da exactamente `0.3` en `float`?",
+     "respuesta": "Porque ninguno de los dos se representa de forma exacta en binario y la suma acumula el error de redondeo."
+    }
+   ]
+  },
+  {
+   "id": "01-binarios--03-stack",
+   "ruta": "/01-binarios/03-stack/",
+   "titulo": "La pila y el desbordamiento controlado",
+   "items": [
+    {
+     "id": "01-binarios/03-stack.md#1",
+     "pregunta": "¿Cuántos bytes hay entre el inicio del buffer y la dirección de retorno?",
+     "respuesta": "24 bytes: 16 del buffer y 8 del rbp guardado."
+    },
+    {
+     "id": "01-binarios/03-stack.md#2",
+     "pregunta": "¿Por qué `strncpy` tampoco es una solución perfecta?",
+     "respuesta": "Porque sigue sin conocer el tamaño del destino si se le pasa mal el límite, y no garantiza el terminador nulo."
+    },
+    {
+     "id": "01-binarios/03-stack.md#3",
+     "pregunta": "¿Por qué el programa alcanza a imprimir la cadena si ya está corrompido?",
+     "respuesta": "Porque la corrupción ocurre en el ret del epílogo, después de la llamada a printf."
+    },
+    {
+     "id": "01-binarios/03-stack.md#4",
+     "pregunta": "¿Por qué el mensaje aparece después de imprimir la cadena y no antes?",
+     "respuesta": "Porque el canario se comprueba al salir de la función, y la impresión ocurre antes."
+    },
+    {
+     "id": "01-binarios/03-stack.md#5",
+     "pregunta": "¿Qué haría falta para que el buffer fuera ejecutable, y qué política lo impide?",
+     "respuesta": "Cambiar los permisos de la página con mprotect; lo impide la política W^X."
+    },
+    {
+     "id": "01-binarios/03-stack.md#6",
+     "pregunta": "¿Cuál de las cuatro defensas actúa en tiempo de compilación y cuáles en tiempo de ejecución?",
+     "respuesta": "El canario se inserta al compilar; NX, ASLR y RELRO actúan al cargar y ejecutar."
+    }
+   ]
+  },
+  {
+   "id": "01-binarios--04-heap",
+   "ruta": "/01-binarios/04-heap/",
+   "titulo": "El montón: `malloc`, chunks y lo que hay entre ellos",
+   "items": [
+    {
+     "id": "01-binarios/04-heap.md#1",
+     "pregunta": "¿Cuántos bytes hay entre el inicio de los datos de `a` y el inicio de los datos de `b`?",
+     "respuesta": "32 bytes: 16 de datos redondeados más 16 de cabecera del bloque siguiente."
+    },
+    {
+     "id": "01-binarios/04-heap.md#2",
+     "pregunta": "¿Qué valdría `size` si el bloque anterior estuviera libre?",
+     "respuesta": "0x20: sin el bit PREV_INUSE."
+    },
+    {
+     "id": "01-binarios/04-heap.md#3",
+     "pregunta": "¿Por qué `free` no devuelve la memoria al sistema operativo?",
+     "respuesta": "Porque el bloque queda en la tcache del proceso, disponible para la siguiente reserva; devolverlo al kernel costaría una llamada al sistema."
+    },
+    {
+     "id": "01-binarios/04-heap.md#4",
+     "pregunta": "¿Por qué el programa imprime la dirección de `b` antes de morir?",
+     "respuesta": "Porque la impresión ocurre antes de los free, que es cuando glibc detecta la incoherencia."
+    },
+    {
+     "id": "01-binarios/04-heap.md#5",
+     "pregunta": "¿Qué comprobación detecta un `free` del mismo puntero dos veces?",
+     "respuesta": "La comprobación de la clave (key) del tcache, que se escribe al liberar y se limpia al reutilizar."
+    },
+    {
+     "id": "01-binarios/04-heap.md#6",
+     "pregunta": "¿Qué hace `MALLOC_CHECK_=3` que no haga ya glibc 2.41 por defecto?",
+     "respuesta": "Detecta la corrupción del montón al liberar y aborta con un mensaje; en glibc 2.41 ese comportamiento ya es el de por defecto, así que no añade nada nuevo."
+    },
+    {
+     "id": "01-binarios/04-heap.md#7",
+     "pregunta": "¿Qué dos cosas puede hacer un atacante con un *use-after-free* que no puede hacer con un desbordamiento de pila?",
+     "respuesta": "Leer y escribir memoria ya liberada, y a través de ella obtener una escritura arbitraria; la pila solo ofrece sobrescribir la dirección de retorno."
+    }
+   ]
+  },
+  {
+   "id": "01-binarios--05-elf",
+   "ruta": "/01-binarios/05-elf/",
+   "titulo": "PLT, GOT e IAT: cómo llama un binario a una función que no está dentro",
+   "items": [
+    {
+     "id": "01-binarios/05-elf.md#1",
+     "pregunta": "Si el binario fuera PIE, ¿qué valor esperarías en `Type` y qué cambiaría en el punto de entrada?",
+     "respuesta": "Type: DYN (shared object) y un punto de entrada relativo, que el cargador suma a la base elegida."
+    },
+    {
+     "id": "01-binarios/05-elf.md#2",
+     "pregunta": "¿Por qué `.rodata` y `.text` pueden acabar en segmentos distintos aunque ambas sean de solo lectura?",
+     "respuesta": "Porque los permisos se agrupan por página: .text es ejecutable y .rodata no, así que van en segmentos distintos aunque ambas sean de solo lectura."
+    },
+    {
+     "id": "01-binarios/05-elf.md#3",
+     "pregunta": "¿Cuántos huecos necesita un binario que llama a cinco funciones de libc?",
+     "respuesta": "Cinco, uno por símbolo importado; más las entradas propias de la GOT."
+    },
+    {
+     "id": "01-binarios/05-elf.md#4",
+     "pregunta": "¿Qué dirección contiene la GOT de `printf` después de la primera llamada?",
+     "respuesta": "La dirección real de printf en libc.so.6, escrita por el resolutor."
+    },
+    {
+     "id": "01-binarios/05-elf.md#5",
+     "pregunta": "¿Qué diferencia hay entre `-z lazy` y `-z now` en el momento en que se escribe la GOT?",
+     "respuesta": "Con -z lazy se escribe en la primera llamada; con -z now se escribe al arrancar, antes de main."
+    },
+    {
+     "id": "01-binarios/05-elf.md#6",
+     "pregunta": "¿Por qué en Windows no hace falta un `push` de índice antes de resolver, como en la PLT?",
+     "respuesta": "Porque el cargador conoce todas las direcciones al arrancar y las escribe en la IAT; no hace falta resolver en la primera llamada."
+    }
+   ]
+  },
+  {
+   "id": "01-binarios--06-pe",
+   "ruta": "/01-binarios/06-pe/",
+   "titulo": "El formato PE: cabecera, secciones e IAT",
+   "items": [
+    {
+     "id": "01-binarios/06-pe.md#1",
+     "pregunta": "¿Cuál es la dirección virtual del punto de entrada y cómo la has calculado?",
+     "respuesta": "0x1400013f0: ImageBase + AddressOfEntryPoint."
+    },
+    {
+     "id": "01-binarios/06-pe.md#2",
+     "pregunta": "¿Qué sección de un PE contiene las cadenas literales?",
+     "respuesta": ".rdata, que es de solo lectura."
+    },
+    {
+     "id": "01-binarios/06-pe.md#3",
+     "pregunta": "¿Cuántas entradas tiene la IAT de `KERNEL32.dll` como mínimo, y de qué depende el número?",
+     "respuesta": "El número de funciones importadas de esa DLL; cada una ocupa 8 bytes."
+    },
+    {
+     "id": "01-binarios/06-pe.md#4",
+     "pregunta": "¿Qué diferencia hay entre `call *0xbfd3(%rip)` y `call 0x1400013f0`?",
+     "respuesta": "call *0xbfd3(%rip) lee la dirección de la IAT y salta a ella; call 0x1400013f0 salta a una dirección fija conocida al compilar."
+    },
+    {
+     "id": "01-binarios/06-pe.md#5",
+     "pregunta": "¿Qué sección habría que recorrer si el ejecutable se cargara en `0x150000000`?",
+     "respuesta": ".reloc, que lista las posiciones a ajustar."
+    },
+    {
+     "id": "01-binarios/06-pe.md#6",
+     "pregunta": "Si se pone un breakpoint en `main` en un depurador de Windows, ¿qué se ha ejecutado antes?",
+     "respuesta": "El runtime de mingw: inicialización de la biblioteca C y preparación de argc/argv."
+    }
+   ]
+  },
+  {
+   "id": "01-binarios--07-compilacion",
+   "ruta": "/01-binarios/07-compilacion/",
+   "titulo": "De fuente a ejecutable: las cuatro etapas",
+   "items": [
+    {
+     "id": "01-binarios/07-compilacion.md#1",
+     "pregunta": "¿Qué dos operaciones hace el preprocesador además de incluir ficheros?",
+     "respuesta": "Expandir macros y eliminar comentarios."
+    },
+    {
+     "id": "01-binarios/07-compilacion.md#2",
+     "pregunta": "¿Por qué el `.s` es mucho más grande que el fuente original?",
+     "respuesta": "Porque incluye las directivas de depuración .cfi_* y porque el compilador genera código explícito para cada operación."
+    },
+    {
+     "id": "01-binarios/07-compilacion.md#3",
+     "pregunta": "¿Qué significa que `printf` aparezca como `U` y no como `T`?",
+     "respuesta": "Que está declarado pero no definido en este objeto; su dirección la pondrá el enlazador al unir libc."
+    },
+    {
+     "id": "01-binarios/07-compilacion.md#4",
+     "pregunta": "¿Qué ventaja de seguridad tiene un PIE y qué coste paga?",
+     "respuesta": "Ventaja: el binario se carga en una base aleatoria y complica los exploits con direcciones fijas. Coste: reubicaciones al cargar y direcciones que cambian entre ejecuciones."
+    },
+    {
+     "id": "01-binarios/07-compilacion.md#5",
+     "pregunta": "¿Por qué `.bss` no engorda el ejecutable?",
+     "respuesta": "Porque solo declara un tamaño; el cargador reserva esa memoria y la pone a cero al crear el proceso."
+    },
+    {
+     "id": "01-binarios/07-compilacion.md#6",
+     "pregunta": "¿Qué información se pierde además de los nombres de función?",
+     "respuesta": "Los nombres de variables estáticas, los tipos y la relación entre direcciones y líneas de código."
+    }
+   ]
+  },
+  {
+   "id": "01-binarios--08-ejercicios",
+   "ruta": "/01-binarios/08-ejercicios/",
+   "titulo": "Ejercicios del módulo 01: cinco cálculos resueltos",
+   "items": [
+    {
+     "id": "01-binarios/08-ejercicios.md#1",
+     "pregunta": "¿En qué dirección está la segunda cadena, la del formato de `printf`?",
+     "respuesta": "0x402011: .rodata + 0x11."
+    },
+    {
+     "id": "01-binarios/08-ejercicios.md#2",
+     "pregunta": "¿Cuál sería la dirección de `arr[7]` y cuántos bytes ocupa el array completo?",
+     "respuesta": "0x40407c; el array ocupa 32 bytes (8 int)."
+    },
+    {
+     "id": "01-binarios/08-ejercicios.md#3",
+     "pregunta": "¿Qué `size` tendría un `malloc(1)`?",
+     "respuesta": "0x21, igual que 16 bytes: el mínimo de un chunk es 32 bytes de bloque."
+    },
+    {
+     "id": "01-binarios/08-ejercicios.md#4",
+     "pregunta": "¿En qué región cae una dirección `0x401234`?",
+     "respuesta": "En .text, la región r-xp que empieza en 0x401000."
+    },
+    {
+     "id": "01-binarios/08-ejercicios.md#5",
+     "pregunta": "¿Qué dirección tiene la primera entrada de la IAT de `KERNEL32.dll`, en la RVA `0xd1d0`?",
+     "respuesta": "0x14000d1d0."
+    }
+   ]
+  },
+  {
+   "id": "02-x86-64--01-registros-y-flags",
+   "ruta": "/02-x86-64/01-registros-y-flags/",
+   "titulo": "Registros y flags: cómo viajan los datos dentro de un binario",
+   "items": [
+    {
+     "id": "02-x86-64/01-registros-y-flags.md#1",
+     "pregunta": "En el listado de `suma`, ¿qué instrucción marca el final del cuerpo y por qué no hay que guardar `eax` antes de ella?",
+     "respuesta": "ret cierra el cuerpo; eax no se guarda porque es, por convención, el registro donde el llamador espera el resultado."
+    },
+    {
+     "id": "02-x86-64/01-registros-y-flags.md#2",
+     "pregunta": "¿Quién rellena `rsi` antes de una llamada: la función llamada o la que llama? ¿Qué pasaría si la función llamada asumiera que ya viene con un valor?",
+     "respuesta": "La que llama. Si la función asumiera un valor, cada llamada tendría que pasar por una preparación distinta y el código no sería reutilizable."
+    },
+    {
+     "id": "02-x86-64/01-registros-y-flags.md#3",
+     "pregunta": "Si cambias `lea` por `add` en `suma_asm`, ¿qué dos registros tendrías que tocar y por qué `lea` evita ese problema?",
+     "respuesta": "add escribe en su destino, así que habría que mover rdi a rax y sumar rsi; lea calcula y deja el resultado en rax sin tocar los operandos."
+    },
+    {
+     "id": "02-x86-64/01-registros-y-flags.md#4",
+     "pregunta": "¿Qué vale `rax` después de `mov eax, -1`? ¿Y después de `mov rax, -1`?",
+     "respuesta": "0x00000000ffffffff y 0xffffffffffffffff: el primero perdió la mitad alta."
+    },
+    {
+     "id": "02-x86-64/01-registros-y-flags.md#5",
+     "pregunta": "Después de `cmp 5,5`, ¿por qué `je` salta y `jne` no, si ninguno de los dos ha leído `eax`?",
+     "respuesta": "je mira ZF, que vale 1; jne mira el mismo bit invertido. Ninguno necesita el valor original."
+    },
+    {
+     "id": "02-x86-64/01-registros-y-flags.md#6",
+     "pregunta": "Si `suma` devolviera `long` pero `printf` siguiera usando `%d`, ¿qué imprimiría para un valor mayor que dos mil millones?",
+     "respuesta": "Imprimiría la parte baja interpretada como int, con signo: un número distinto y, probablemente, negativo."
+    }
+   ]
+  },
+  {
+   "id": "02-x86-64--02-instrucciones-datos",
+   "ruta": "/02-x86-64/02-instrucciones-datos/",
+   "titulo": "Instrucciones de datos: `mov`, `lea` y corchetes",
+   "items": [
+    {
+     "id": "02-x86-64/02-instrucciones-datos.md#1",
+     "pregunta": "Si `edi` trae `0xFFFFFF80` y solo se guarda `al`, ¿qué byte queda en la pila?",
+     "respuesta": "0x80: el byte bajo se conserva tal cual; los bits altos de edi no se escriben."
+    },
+    {
+     "id": "02-x86-64/02-instrucciones-datos.md#2",
+     "pregunta": "En `mov eax, [rax*4+0x404060]`, ¿cuántas veces se accede a memoria?",
+     "respuesta": "Una: la que lleva corchetes. El cálculo de la dirección no es un acceso."
+    },
+    {
+     "id": "02-x86-64/02-instrucciones-datos.md#3",
+     "pregunta": "Si `arr` fuera de `long`, ¿qué escala aparecería en la instrucción: 4 u 8?",
+     "respuesta": "Aparecería 8, porque cada long ocupa 8 bytes y la escala es el tamaño del elemento."
+    },
+    {
+     "id": "02-x86-64/02-instrucciones-datos.md#4",
+     "pregunta": "¿Por qué `lea rdx,[rax*4]` es equivalente a multiplicar por cuatro y no a leer `arr[rax]`?",
+     "respuesta": "Porque lea solo calcula; para leer arr[rax] haría falta mov con corchetes."
+    },
+    {
+     "id": "02-x86-64/02-instrucciones-datos.md#5",
+     "pregunta": "¿Qué instrucción usarías para convertir un `unsigned char` de `0x80` a `int`, y qué valor daría con la otra?",
+     "respuesta": "movzx; con movsx daría −128, porque el bit alto del byte se propagaría."
+    },
+    {
+     "id": "02-x86-64/02-instrucciones-datos.md#6",
+     "pregunta": "En el binario optimizado, ¿dónde está el valor de retorno de `por_indice`?",
+     "respuesta": "En eax, que es donde el ABI espera el valor de retorno de una función que devuelve int."
+    }
+   ]
+  },
+  {
+   "id": "02-x86-64--03-instrucciones-control",
+   "ruta": "/02-x86-64/03-instrucciones-control/",
+   "titulo": "Instrucciones de control: `cmp`, saltos, bucles y `switch`",
+   "items": [
+    {
+     "id": "02-x86-64/03-instrucciones-control.md#1",
+     "pregunta": "¿Por qué hay un `jmp` incondicional en `40113b` si el `if` ya tiene su salto?",
+     "respuesta": "Porque el bloque del return a termina y debe saltar por encima del return b; sin él, ejecutaría los dos."
+    },
+    {
+     "id": "02-x86-64/03-instrucciones-control.md#2",
+     "pregunta": "Si `a` y `b` fueran `unsigned`, ¿qué bandera cambiaría de significado y por qué `jle` dejaría de ser correcto?",
+     "respuesta": "CF deja de significar «préstamo» y pasa a ser el acarreo de una resta sin signo; jle usa SF y OF, que no describen la comparación sin signo."
+    },
+    {
+     "id": "02-x86-64/03-instrucciones-control.md#3",
+     "pregunta": "Si `n` vale 0, ¿cuántas veces se ejecuta el `add` de `40115c`?",
+     "respuesta": "Ninguna: el jmp inicial lleva a la condición antes de entrar al cuerpo."
+    },
+    {
+     "id": "02-x86-64/03-instrucciones-control.md#4",
+     "pregunta": "¿Por qué el compilador compara dos veces el mismo valor (`cmp ...,0x3` seguido de `je` y de `jg`)?",
+     "respuesta": "Porque -O0 genera la comprobación de igualdad y, sin optimizar, no reutiliza las banderas para la de orden."
+    },
+    {
+     "id": "02-x86-64/03-instrucciones-control.md#5",
+     "pregunta": "¿Por qué la tabla empieza en `0x402008` y no en `0x402000`?",
+     "respuesta": "Porque hay ocho bytes de relleno antes de la primera entrada; el índice 0 debe apuntar a la entrada 0, y la base real es 0x402008."
+    },
+    {
+     "id": "02-x86-64/03-instrucciones-control.md#6",
+     "pregunta": "Si `suma` hiciera `pop` de un valor sin `push` previo, ¿qué dirección usaría el `ret`?",
+     "respuesta": "La que hubiera en la cima en ese momento, que no sería la de vuelta: el programa saltaría a una dirección arbitraria."
+    }
+   ]
+  },
+  {
+   "id": "02-x86-64--04-abi-sysv",
+   "ruta": "/02-x86-64/04-abi-sysv/",
+   "titulo": "ABI SysV: cómo se pasan los argumentos en Linux",
+   "items": [
+    {
+     "id": "02-x86-64/04-abi-sysv.md#1",
+     "pregunta": "Si una función recibe un `int` como tercer argumento, ¿en qué registro llega y con qué ancho se escribe?",
+     "respuesta": "En edx, con 32 bits; el valor se escribe en la mitad baja del registro."
+    },
+    {
+     "id": "02-x86-64/04-abi-sysv.md#2",
+     "pregunta": "Dentro de `sum8`, ¿cuál es la dirección del octavo argumento respecto a `rbp`?",
+     "respuesta": "En [rbp+24]: el séptimo en [rbp+16] y el octavo 8 bytes más arriba."
+    },
+    {
+     "id": "02-x86-64/04-abi-sysv.md#3",
+     "pregunta": "¿Por qué el `sub rsp,8` aparece después de los `push` y no antes?",
+     "respuesta": "Porque los push cambian la alineación; el ajuste se calcula al final, cuando ya se sabe cuántos registros se han preservado."
+    },
+    {
+     "id": "02-x86-64/04-abi-sysv.md#4",
+     "pregunta": "¿Qué pasa si una función usa la red zone y después llama a `printf`?",
+     "respuesta": "printf haría su propio call, que empuja la dirección de retorno sobre esos bytes y destruye el valor temporal."
+    },
+    {
+     "id": "02-x86-64/04-abi-sysv.md#5",
+     "pregunta": "Si guardas un contador en `r10` y llamas a `printf`, ¿qué le pasa al contador?",
+     "respuesta": "Se pierde: r10 es caller-saved y printf puede usarlo libremente."
+    },
+    {
+     "id": "02-x86-64/04-abi-sysv.md#6",
+     "pregunta": "¿Dónde buscarías el valor de retorno de una función que devuelve una `struct` de 32 bytes?",
+     "respuesta": "En la memoria reservada por el llamador, cuya dirección se pasa como argumento oculto en rdi."
+    }
+   ]
+  },
+  {
+   "id": "02-x86-64--05-abi-win64",
+   "ruta": "/02-x86-64/05-abi-win64/",
+   "titulo": "ABI Win64: cuatro registros, sombra y otro prólogo",
+   "items": [
+    {
+     "id": "02-x86-64/05-abi-win64.md#1",
+     "pregunta": "¿En qué registro viaja el tercer argumento en Windows? ¿Y en Linux?",
+     "respuesta": "En r8d en Windows; en rdx en Linux."
+    },
+    {
+     "id": "02-x86-64/05-abi-win64.md#2",
+     "pregunta": "¿Cuántos bytes reserva el llamador para el shadow space y para qué sirven exactamente?",
+     "respuesta": "32 bytes, cuatro huecos de 8, para que la función pueda volcar rcx, rdx, r8 y r9 si los necesita."
+    },
+    {
+     "id": "02-x86-64/05-abi-win64.md#3",
+     "pregunta": "¿Cuál es el primer argumento que, en Windows, va a la pila?",
+     "respuesta": "El quinto: los cuatro primeros van en registros."
+    },
+    {
+     "id": "02-x86-64/05-abi-win64.md#4",
+     "pregunta": "Si un payload para Windows usa `rsi` para guardar un valor entre llamadas, ¿qué debe hacer antes y después?",
+     "respuesta": "Guardarlo en la pila o en otro registro callee-saved antes de llamar, y restaurarlo después."
+    },
+    {
+     "id": "02-x86-64/05-abi-win64.md#5",
+     "pregunta": "¿Qué dos bibliotecas aparecen en el PE y cuál es su equivalente Linux?",
+     "respuesta": "No funciona: la llamada usa otra tabla de servicios y otra convención."
+    }
+   ]
+  },
+  {
+   "id": "02-x86-64--06-marcos-de-pila",
+   "ruta": "/02-x86-64/06-marcos-de-pila/",
+   "titulo": "Marcos de pila: el mapa de una llamada",
+   "items": [
+    {
+     "id": "02-x86-64/06-marcos-de-pila.md#1",
+     "pregunta": "Si la función llamara a `printf`, ¿podría seguir usando la red zone?",
+     "respuesta": "No: la llamada empujaría la dirección de retorno sobre esos bytes y los destruiría. Tendría que reservar con sub rsp."
+    },
+    {
+     "id": "02-x86-64/06-marcos-de-pila.md#2",
+     "pregunta": "¿Por qué `[rbp-0x8]` es la primera local y no `[rbp-0x4]`?",
+     "respuesta": "Porque cada local es un long de 8 bytes; las locales se empaquetan desde rbp-0x8 hacia abajo en bloques de 8."
+    },
+    {
+     "id": "02-x86-64/06-marcos-de-pila.md#3",
+     "pregunta": "¿Cuál es el desplazamiento del noveno argumento?",
+     "respuesta": "[rbp+0x20]."
+    },
+    {
+     "id": "02-x86-64/06-marcos-de-pila.md#4",
+     "pregunta": "¿Por qué la dirección de vuelta está en `[rbp+8]` y no en `[rbp+16]`?",
+     "respuesta": "Porque el call empuja la dirección de retorno justo después del rbp guardado, y cada hueco es de 8 bytes."
+    },
+    {
+     "id": "02-x86-64/06-marcos-de-pila.md#5",
+     "pregunta": "¿Qué dos cosas debe restaurar un epílogo para que el `ret` funcione?",
+     "respuesta": "rsp y rbp: sin ellos, ret leería una dirección equivocada."
+    },
+    {
+     "id": "02-x86-64/06-marcos-de-pila.md#6",
+     "pregunta": "En el volcado, ¿qué dirección ocupa el octavo argumento y por qué está por encima de la de retorno?",
+     "respuesta": "En [rbp+0x30]: los argumentos más allá del sexto se pasan en la pila del llamador, por encima de la dirección de retorno."
+    }
+   ]
+  },
+  {
+   "id": "02-x86-64--07-c-a-asm",
+   "ruta": "/02-x86-64/07-c-a-asm/",
+   "titulo": "De C a ensamblador: `if`, bucles, `struct` y punteros",
+   "items": [
+    {
+     "id": "02-x86-64/07-c-a-asm.md#1",
+     "pregunta": "¿Qué diferencia habría en el listado si la condición fuera `||` en lugar de `&&`?",
+     "respuesta": "Los saltos irían al bloque del return en vez de al else: un || salta cuando sí se cumple la condición."
+    },
+    {
+     "id": "02-x86-64/07-c-a-asm.md#2",
+     "pregunta": "¿Cuántos `jmp` al epílogo tiene `max3` y por qué?",
+     "respuesta": "Dos: uno por cada rama que devuelve un valor distinto del último."
+    },
+    {
+     "id": "02-x86-64/07-c-a-asm.md#3",
+     "pregunta": "Si `p` fuera `long *`, ¿qué cambiaría en el `lea`?",
+     "respuesta": "La escala sería 8, porque cada long ocupa 8 bytes."
+    },
+    {
+     "id": "02-x86-64/07-c-a-asm.md#4",
+     "pregunta": "¿Cuál sería el desplazamiento de `y` si `x` fuera `char` y `y` fuera `int`?",
+     "respuesta": "0x4: el char ocupa 1 byte y el int se alinea a 4, así que hay 3 bytes de relleno."
+    },
+    {
+     "id": "02-x86-64/07-c-a-asm.md#5",
+     "pregunta": "¿Qué diferencia hay entre `call 401146 ` y `call rcx` en cuanto a cuándo se conoce el destino?",
+     "respuesta": "call 401146 conoce el destino al compilar; call rcx lo resuelve en ejecución."
+    },
+    {
+     "id": "02-x86-64/07-c-a-asm.md#6",
+     "pregunta": "Si un binario optimizado no tiene `cmp` seguido de `jcc`, ¿cómo se reconoce una decisión?",
+     "respuesta": "Por los cmov, por los setcc o por el cálculo aritmético directo sin ramas."
+    }
+   ]
+  },
+  {
+   "id": "02-x86-64--08-32-bits",
+   "ruta": "/02-x86-64/08-32-bits/",
+   "titulo": "Convenciones de 32 bits: `cdecl`, `stdcall`, `fastcall` y `thiscall`",
+   "items": [
+    {
+     "id": "02-x86-64/08-32-bits.md#1",
+     "pregunta": "¿Por qué `printf` necesita `cdecl` y no podría usar `stdcall`?",
+     "respuesta": "Porque el número de argumentos no se conoce al compilar; con stdcall la función no sabría cuánto limpiar."
+    },
+    {
+     "id": "02-x86-64/08-32-bits.md#2",
+     "pregunta": "¿Qué instrucción falta en el llamador de una función `stdcall` que sí está en `cdecl`?",
+     "respuesta": "El add esp,N."
+    },
+    {
+     "id": "02-x86-64/08-32-bits.md#3",
+     "pregunta": "¿Qué pasaría si el llamador pasara tres argumentos a una función `fastcall` de dos?",
+     "respuesta": "El tercero acabaría en la pila y la función lo descartaría con ret, pero el llamador también lo descartaría: doble limpieza y pila desalineada."
+    },
+    {
+     "id": "02-x86-64/08-32-bits.md#4",
+     "pregunta": "¿Cómo distinguirías un método `thiscall` de una función `stdcall` con tres argumentos?",
+     "respuesta": "Por el nombre decorado y por el uso de ecx como puntero, no como valor entero."
+    },
+    {
+     "id": "02-x86-64/08-32-bits.md#5",
+     "pregunta": "¿Cómo se distingue un `sub esp` de preparación de un `add esp` de limpieza?",
+     "respuesta": "stdcall, porque 0x10 son 16 bytes, cuatro argumentos de 4."
+    },
+    {
+     "id": "02-x86-64/08-32-bits.md#6",
+     "pregunta": "¿Qué indica el `@8` de `_s2@8` y por qué el enlazador lo usa?",
+     "respuesta": "La pila queda con 8 bytes de más por llamada, y el programa falla al volver de main o en la siguiente llamada."
+    }
+   ]
+  },
+  {
+   "id": "02-x86-64--09-ejercicios",
+   "ruta": "/02-x86-64/09-ejercicios/",
+   "titulo": "Ejercicios: cinco listados resueltos",
+   "items": [
+    {
+     "id": "02-x86-64/09-ejercicios.md#1",
+     "pregunta": "¿Qué devolvería `not eax; and eax,1` para `x = 3`?",
+     "respuesta": "x = 3 es impar: not deja el bit 0 a 0 y and devuelve 0."
+    },
+    {
+     "id": "02-x86-64/09-ejercicios.md#2",
+     "pregunta": "¿Qué cambiaría si `n` fuera `unsigned`?",
+     "respuesta": "Cambiaría el salto: jg pasaría a ja, y el decremento seguiría igual."
+    },
+    {
+     "id": "02-x86-64/09-ejercicios.md#3",
+     "pregunta": "¿Por qué `sar` y no `shr` después de la multiplicación?",
+     "respuesta": "Porque n es int con signo y la división debe redondear hacia cero; shr rellenaría con ceros y daría mal los negativos."
+    },
+    {
+     "id": "02-x86-64/09-ejercicios.md#4",
+     "pregunta": "¿Qué pasaría si el compilador guardara `n` en `rcx` en lugar de `rbx`?",
+     "respuesta": "Se perdería: rcx es caller-saved y la llamada recursiva puede sobrescribirlo."
+    },
+    {
+     "id": "02-x86-64/09-ejercicios.md#5",
+     "pregunta": "¿Por qué `movzx` y no `mov eax,[rax]`?",
+     "respuesta": "Porque movzx carga un byte y limpia el resto; mov eax,[rax] cargaría cuatro bytes y leería fuera de la cadena."
+    }
+   ]
+  },
+  {
+   "id": "03-arm-aarch64--01-registros-y-abi",
+   "ruta": "/03-arm-aarch64/01-registros-y-abi/",
+   "titulo": "ARM64: registros, argumentos y convención de llamada",
+   "items": [
+    {
+     "id": "03-arm-aarch64/01-registros-y-abi.md#1",
+     "pregunta": "¿Por qué el binario estático no necesita `-L`?",
+     "respuesta": "Porque estático no abre ninguna biblioteca: todo su código y su libc están dentro del ejecutable."
+    },
+    {
+     "id": "03-arm-aarch64/01-registros-y-abi.md#2",
+     "pregunta": "¿Qué pasa con la mitad alta de `x0` al escribir en `w0`?",
+     "respuesta": "Se ponen a cero: escribir en w0 escribe los 32 bits bajos y borra los altos."
+    },
+    {
+     "id": "03-arm-aarch64/01-registros-y-abi.md#3",
+     "pregunta": "¿Cuántos argumentos de tipo entero pasan por registro en ARM64 y en x86-64?",
+     "respuesta": "Ocho por registro en ARM64 y seis en x86-64 SysV."
+    },
+    {
+     "id": "03-arm-aarch64/01-registros-y-abi.md#4",
+     "pregunta": "¿Por qué una función que llama a otra debe guardar `x30`?",
+     "respuesta": "Porque bl sobrescribe x30 con la dirección de vuelta de la nueva llamada, y perdería la suya."
+    },
+    {
+     "id": "03-arm-aarch64/01-registros-y-abi.md#5",
+     "pregunta": "¿Qué registros debe salvar una función ARM64 antes de usarlos?",
+     "respuesta": "x19–x28, y también x29 y x30 si los modifica."
+    },
+    {
+     "id": "03-arm-aarch64/01-registros-y-abi.md#6",
+     "pregunta": "¿Cuántos argumentos van en registro en Windows x64 frente a ARM64?",
+     "respuesta": "Cuatro en Windows x64 (con shadow space) y ocho en ARM64."
+    }
+   ]
+  },
+  {
+   "id": "03-arm-aarch64--02-instrucciones",
+   "ruta": "/03-arm-aarch64/02-instrucciones/",
+   "titulo": "ARM64: comparaciones, flags y selección sin saltos",
+   "items": [
+    {
+     "id": "03-arm-aarch64/02-instrucciones.md#1",
+     "pregunta": "¿Qué devuelve `cset w0, gt` si `w1` es menor que `w0`?",
+     "respuesta": "0: la condición gt no se cumple."
+    },
+    {
+     "id": "03-arm-aarch64/02-instrucciones.md#2",
+     "pregunta": "¿Qué valor de `nzcv` deja `cmp` de dos números iguales?",
+     "respuesta": "0x60000000: Z y C a 1."
+    },
+    {
+     "id": "03-arm-aarch64/02-instrucciones.md#3",
+     "pregunta": "¿Qué diferencia hay entre `sub` y `subs`?",
+     "respuesta": "sub no toca los flags; subs los actualiza."
+    },
+    {
+     "id": "03-arm-aarch64/02-instrucciones.md#4",
+     "pregunta": "¿Por qué `csel` es más rápido que un salto condicional en un procesador con predicción?",
+     "respuesta": "Porque no hay que predecir una rama ni vaciar el pipeline si la predicción falla."
+    },
+    {
+     "id": "03-arm-aarch64/02-instrucciones.md#5",
+     "pregunta": "¿Qué diferencia hay entre `b.gt` y `b.hi`?",
+     "respuesta": "b.gt compara con signo; b.hi compara sin signo (mayor)."
+    },
+    {
+     "id": "03-arm-aarch64/02-instrucciones.md#6",
+     "pregunta": "¿Qué instrucción de x86-64 equivale a `csel`?",
+     "respuesta": "cmovcc."
+    }
+   ]
+  },
+  {
+   "id": "03-arm-aarch64--03-cargas-y-almacenamientos",
+   "ruta": "/03-arm-aarch64/03-cargas-y-almacenamientos/",
+   "titulo": "ARM64: cargas, almacenamientos y direccionamiento",
+   "items": [
+    {
+     "id": "03-arm-aarch64/03-cargas-y-almacenamientos.md#1",
+     "pregunta": "¿Por qué `mover_punto` no necesita prólogo ni epílogo?",
+     "respuesta": "Porque no llama a nada ni usa la pila: solo usa registros volátiles y vuelve con ret."
+    },
+    {
+     "id": "03-arm-aarch64/03-cargas-y-almacenamientos.md#2",
+     "pregunta": "¿Qué instrucción aparecería en lugar de `lsl #2` para un array de `long`?",
+     "respuesta": "lsl x0, x0, #3."
+    },
+    {
+     "id": "03-arm-aarch64/03-cargas-y-almacenamientos.md#3",
+     "pregunta": "¿Qué diferencia hay entre `[x2], #4` y `[x2, #4]!`?",
+     "respuesta": "[x2], #4 suma después de cargar; [x2, #4]! suma antes y usa la dirección nueva."
+    },
+    {
+     "id": "03-arm-aarch64/03-cargas-y-almacenamientos.md#4",
+     "pregunta": "¿En qué offset estaría `z` en una estructura `int x; char c; long z;`?",
+     "respuesta": "En el offset 16: 4 de x, 1 de c, 3 de relleno y 8 de z."
+    },
+    {
+     "id": "03-arm-aarch64/03-cargas-y-almacenamientos.md#5",
+     "pregunta": "¿Por qué `adrp` no puede sumar el desplazamiento completo en una sola instrucción?",
+     "respuesta": "Porque el desplazamiento de adrp es de 21 bits con signo y se aplica a la página, no al byte."
+    },
+    {
+     "id": "03-arm-aarch64/03-cargas-y-almacenamientos.md#6",
+     "pregunta": "¿Qué significa `sxtw #2` en `[x0, w1, sxtw #2]`?",
+     "respuesta": "Que w1 es un índice de 32 bits con signo, extendido a 64 y multiplicado por 4."
+    }
+   ]
+  },
+  {
+   "id": "03-arm-aarch64--04-marcos-de-pila",
+   "ruta": "/03-arm-aarch64/04-marcos-de-pila/",
+   "titulo": "ARM64: marcos de pila, prólogos y canario",
+   "items": [
+    {
+     "id": "03-arm-aarch64/04-marcos-de-pila.md#1",
+     "pregunta": "¿Qué dos registros guarda el prólogo y en qué orden?",
+     "respuesta": "x29 y x30, en ese orden, con stp."
+    },
+    {
+     "id": "03-arm-aarch64/04-marcos-de-pila.md#2",
+     "pregunta": "¿Qué contiene `[sp]` en el primer marco de una función que acaba de entrar?",
+     "respuesta": "El x29 del llamador, que es el puntero al marco anterior."
+    },
+    {
+     "id": "03-arm-aarch64/04-marcos-de-pila.md#3",
+     "pregunta": "¿Por qué `suma_local` no guarda `x30`?",
+     "respuesta": "Porque no llama a ninguna función: no hay bl que sobrescriba x30."
+    },
+    {
+     "id": "03-arm-aarch64/04-marcos-de-pila.md#4",
+     "pregunta": "¿Qué pasaría si `factorial` no guardara `x30` antes de su `bl`?",
+     "respuesta": "La segunda llamada sobrescribiría x30 y al volver saltaría a la dirección de la primera, en un bucle o en un sitio incorrecto."
+    },
+    {
+     "id": "03-arm-aarch64/04-marcos-de-pila.md#5",
+     "pregunta": "¿Dónde se guarda el canario en ARM64 Linux y cómo se comprueba?",
+     "respuesta": "En una variable global inicializada por el cargador; se compara con subs y se llama a __stack_chk_fail si difiere."
+    },
+    {
+     "id": "03-arm-aarch64/04-marcos-de-pila.md#6",
+     "pregunta": "¿Por qué el binario con canario muere con `SIGABRT` y no con `SIGSEGV`?",
+     "respuesta": "Porque el canario se comprueba antes de ret y __stack_chk_fail llama a abort, que envía SIGABRT."
+    }
+   ]
+  },
+  {
+   "id": "03-arm-aarch64--05-aapcs64",
+   "ruta": "/03-arm-aarch64/05-aapcs64/",
+   "titulo": "ARM64: AAPCS64, estructuras y extensión de argumentos",
+   "items": [
+    {
+     "id": "03-arm-aarch64/05-aapcs64.md#1",
+     "pregunta": "¿En qué registros vuelve una estructura de 16 bytes con dos `long`?",
+     "respuesta": "En x0 y x1."
+    },
+    {
+     "id": "03-arm-aarch64/05-aapcs64.md#2",
+     "pregunta": "¿Cuántos registros usa una estructura de 8 bytes con un solo `long`?",
+     "respuesta": "Uno solo: los 8 bytes caben en un registro."
+    },
+    {
+     "id": "03-arm-aarch64/05-aapcs64.md#3",
+     "pregunta": "¿Qué registro usa AAPCS64 para el puntero de retorno de una estructura grande?",
+     "respuesta": "x8."
+    },
+    {
+     "id": "03-arm-aarch64/05-aapcs64.md#4",
+     "pregunta": "¿Por qué la función llamada no puede modificar la estructura original aunque reciba un puntero?",
+     "respuesta": "Porque el puntero apunta a una copia que hizo el llamador, no al original."
+    },
+    {
+     "id": "03-arm-aarch64/05-aapcs64.md#5",
+     "pregunta": "¿Qué instrucción usaría el compilador para convertir un `short` con signo a `long`?",
+     "respuesta": "ldrsh."
+    },
+    {
+     "id": "03-arm-aarch64/05-aapcs64.md#6",
+     "pregunta": "¿Cuál es el límite de tamaño para devolver una estructura en registros en ARM64 y en Windows x64?",
+     "respuesta": "16 bytes en ARM64; 8 bytes en Windows x64."
+    }
+   ]
+  },
+  {
+   "id": "03-arm-aarch64--06-a32-y-thumb",
+   "ruta": "/03-arm-aarch64/06-a32-y-thumb/",
+   "titulo": "ARM32, Thumb y la era anterior a AArch64",
+   "items": [
+    {
+     "id": "03-arm-aarch64/06-a32-y-thumb.md#1",
+     "pregunta": "¿Cómo sabe el procesador si la dirección a la que salta es ARM o Thumb?",
+     "respuesta": "Por el bit 0 de la dirección: 0 es ARM, 1 es Thumb."
+    },
+    {
+     "id": "03-arm-aarch64/06-a32-y-thumb.md#2",
+     "pregunta": "¿Qué instrucción ARM32 se ejecuta si la condición del sufijo es falsa?",
+     "respuesta": "Se convierte en una instrucción que no hace nada (el procesador la ejecuta como no-op)."
+    },
+    {
+     "id": "03-arm-aarch64/06-a32-y-thumb.md#3",
+     "pregunta": "¿Por qué `factorial` guarda `lr` y `suma` no?",
+     "respuesta": "Porque llama a factorial con bl, que sobrescribe lr; suma no llama a nadie."
+    },
+    {
+     "id": "03-arm-aarch64/06-a32-y-thumb.md#4",
+     "pregunta": "¿Qué instrucción de ARM32 hace el mismo trabajo que `ldr w0, [x0, w1, sxtw #2]`?",
+     "respuesta": "ldr r0, [r0, r1, lsl #2]."
+    },
+    {
+     "id": "03-arm-aarch64/06-a32-y-thumb.md#5",
+     "pregunta": "¿Qué significa el sufijo `.w` en `ldr.w`?",
+     "respuesta": "Que la instrucción es de 32 bits (Thumb-2), no de 16."
+    },
+    {
+     "id": "03-arm-aarch64/06-a32-y-thumb.md#6",
+     "pregunta": "¿Cómo se reconoce un listado A64 frente a uno ARM32 de un vistazo?",
+     "respuesta": "Por los nombres: movge/push {r4, lr}/bx lr son 32 bits ARM; ret, x0 y csel son A64."
+    }
+   ]
+  },
+  {
+   "id": "03-arm-aarch64--07-android",
+   "ruta": "/03-arm-aarch64/07-android/",
+   "titulo": "Android: un APK por dentro, del manifest al `.so`",
+   "items": [
+    {
+     "id": "03-arm-aarch64/07-android.md#1",
+     "pregunta": "¿En qué se diferencia el manifest de un APK de un XML normal?",
+     "respuesta": "Está compilado en formato binario (AXML) y apktool lo reconstruye como XML; el ZIP no guarda texto."
+    },
+    {
+     "id": "03-arm-aarch64/07-android.md#2",
+     "pregunta": "¿Qué significa `Lcalc/Suma;` y por qué termina en `;`?",
+     "respuesta": "Es el descriptor de la clase calc.Suma; el ; cierra el nombre en la sintaxis de descriptors de la JVM."
+    },
+    {
+     "id": "03-arm-aarch64/07-android.md#3",
+     "pregunta": "¿Cuántos registros usa `suma` y por qué no son dos si la función tiene dos parámetros?",
+     "respuesta": "Tres: dos parámetros (p0, p1) y una local (v0) para el resultado."
+    },
+    {
+     "id": "03-arm-aarch64/07-android.md#4",
+     "pregunta": "¿Qué dos argumentos recibe toda función JNI además de los parámetros de Java?",
+     "respuesta": "JNIEnv * y el jclass/jobject sobre el que se invoca."
+    },
+    {
+     "id": "03-arm-aarch64/07-android.md#5",
+     "pregunta": "¿Por qué un `.so` podría no tener ningún símbolo `Java_*` y aun así llamarse desde Java?",
+     "respuesta": "Porque registra sus funciones en JNI_OnLoad con RegisterNatives y no exporta símbolos Java_*."
+    },
+    {
+     "id": "03-arm-aarch64/07-android.md#6",
+     "pregunta": "¿Qué herramienta hace falta para leer un método ofuscado en Java cuando solo se tiene el APK?",
+     "respuesta": "Un descompilador como jadx, o leer el smali; en este entorno no hay jadx."
+    }
+   ]
+  },
+  {
+   "id": "03-arm-aarch64--08-ejercicios",
+   "ruta": "/03-arm-aarch64/08-ejercicios/",
+   "titulo": "Ejercicios del módulo 03: cinco cálculos en ARM64",
+   "items": [
+    {
+     "id": "03-arm-aarch64/08-ejercicios.md#1",
+     "pregunta": "¿Por qué 16 caracteres más el nulo no activan el canario?",
+     "respuesta": "Porque el nulo del terminador cae en el byte de relleno posterior al búfer y no alcanza el canario."
+    },
+    {
+     "id": "03-arm-aarch64/08-ejercicios.md#2",
+     "pregunta": "¿Qué registro devuelve el resultado de una función ARM64 que suma dos `long`?",
+     "respuesta": "x0."
+    },
+    {
+     "id": "03-arm-aarch64/08-ejercicios.md#3",
+     "pregunta": "¿En qué offset del marco de `sum9` está el noveno argumento después del prólogo?",
+     "respuesta": "En [sp, #64]."
+    },
+    {
+     "id": "03-arm-aarch64/08-ejercicios.md#4",
+     "pregunta": "¿Por qué en A32 no hace falta `sxtw`?",
+     "respuesta": "Porque el índice ya es un registro de 32 bits y se usa como tal."
+    },
+    {
+     "id": "03-arm-aarch64/08-ejercicios.md#5",
+     "pregunta": "¿Qué dos argumentos van antes de los parámetros de Java en una función JNI?",
+     "respuesta": "JNIEnv * y el jobject/jclass."
+    }
+   ]
+  },
+  {
+   "id": "04-sistemas-operativos--01-procesos",
+   "ruta": "/04-sistemas-operativos/01-procesos/",
+   "titulo": "Procesos: `fork`, `exec` y lo que hay en `/proc`",
+   "items": [
+    {
+     "id": "04-sistemas-operativos/01-procesos.md#1",
+     "pregunta": "¿Qué devuelve `fork` en el padre y qué devuelve en el hijo?",
+     "respuesta": "El PID del hijo; el hijo recibe 0."
+    },
+    {
+     "id": "04-sistemas-operativos/01-procesos.md#2",
+     "pregunta": "¿Qué diferencia hay entre `S` y `D` en el campo `State`?",
+     "respuesta": "S es suspensión interrumpible (espera una señal o un evento); D es espera no interrumpible (E/S), y un proceso en D no responde ni a SIGKILL hasta que termina la operación."
+    },
+    {
+     "id": "04-sistemas-operativos/01-procesos.md#3",
+     "pregunta": "¿Qué ocurre con los descriptores de fichero abiertos tras un `exec`?",
+     "respuesta": "Los descriptores siguen abiertos salvo que se marquen como close-on-exec."
+    },
+    {
+     "id": "04-sistemas-operativos/01-procesos.md#4",
+     "pregunta": "¿Por qué un zombi no se puede matar con `kill -9`?",
+     "respuesta": "Porque ya está muerto: solo queda su entrada para que el padre lea el estado; hay que recolectarlo con wait."
+    },
+    {
+     "id": "04-sistemas-operativos/01-procesos.md#5",
+     "pregunta": "¿Qué proceso es el padre de todos los procesos en un sistema Linux típico?",
+     "respuesta": "systemd (PID 1) o init en sistemas sin systemd."
+    },
+    {
+     "id": "04-sistemas-operativos/01-procesos.md#6",
+     "pregunta": "¿Qué código de salida deja un proceso terminado con `kill -9`?",
+     "respuesta": "137 = 128 + 9."
+    }
+   ]
+  },
+  {
+   "id": "04-sistemas-operativos--02-hilos",
+   "ruta": "/04-sistemas-operativos/02-hilos/",
+   "titulo": "Hilos: dos ejecuciones a la vez y una variable compartida",
+   "items": [
+    {
+     "id": "04-sistemas-operativos/02-hilos.md#1",
+     "pregunta": "¿Qué comparte un hilo con el proceso y qué tiene propio?",
+     "respuesta": "Comparte espacio de direcciones, descriptores y variables globales; tiene su propia pila, su TLS y su estado en el planificador."
+    },
+    {
+     "id": "04-sistemas-operativos/02-hilos.md#2",
+     "pregunta": "¿Por qué el resultado cambia entre ejecuciones?",
+     "respuesta": "Porque el entrelazado de lecturas y escrituras depende del planificador y del momento."
+    },
+    {
+     "id": "04-sistemas-operativos/02-hilos.md#3",
+     "pregunta": "¿Por qué un mutex no es necesario si cada hilo escribe en su propia variable?",
+     "respuesta": "Porque cada hilo escribe en su propia copia; no hay dato compartido que proteger."
+    },
+    {
+     "id": "04-sistemas-operativos/02-hilos.md#4",
+     "pregunta": "¿Por qué el resultado puede ser correcto y aun así haber carrera?",
+     "respuesta": "Porque la carrera puede no manifestarse en una ejecución concreta; la herramienta la detecta por el historial de accesos."
+    },
+    {
+     "id": "04-sistemas-operativos/02-hilos.md#5",
+     "pregunta": "¿Por qué el canario de pila se guarda en TLS y no en una variable global?",
+     "respuesta": "Porque el canario debe ser distinto por hilo; si fuera global, un hilo podría leer el de otro."
+    },
+    {
+     "id": "04-sistemas-operativos/02-hilos.md#6",
+     "pregunta": "¿Qué diferencia hay entre el `PID` y el `TID` de una línea de `ps -T`?",
+     "respuesta": "El TEB, accesible por gs:[0x30] en x86-64."
+    }
+   ]
+  },
+  {
+   "id": "04-sistemas-operativos--03-memoria-virtual",
+   "ruta": "/04-sistemas-operativos/03-memoria-virtual/",
+   "titulo": "Memoria virtual: reservar no es usar",
+   "items": [
+    {
+     "id": "04-sistemas-operativos/03-memoria-virtual.md#1",
+     "pregunta": "¿Qué estructura del kernel guarda la correspondencia entre una dirección virtual y su página física?",
+     "respuesta": "La tabla de páginas del proceso."
+    },
+    {
+     "id": "04-sistemas-operativos/03-memoria-virtual.md#2",
+     "pregunta": "¿Cuántas páginas toca el bucle si se escribe un byte cada 8192 bytes?",
+     "respuesta": "32.768 páginas, la mitad."
+    },
+    {
+     "id": "04-sistemas-operativos/03-memoria-virtual.md#3",
+     "pregunta": "¿Qué pasa si se intenta `mprotect` sobre una dirección que no es múltiplo de página?",
+     "respuesta": "mprotect falla con EINVAL: la dirección debe estar alineada al tamaño de página."
+    },
+    {
+     "id": "04-sistemas-operativos/03-memoria-virtual.md#4",
+     "pregunta": "¿Cuánta memoria física extra necesita un `fork` que no escribe nada?",
+     "respuesta": "Casi ninguna: solo la tabla de páginas; las páginas de datos quedan compartidas hasta que alguien escribe."
+    },
+    {
+     "id": "04-sistemas-operativos/03-memoria-virtual.md#5",
+     "pregunta": "¿Por qué `Pss` es menor que `Rss` para una biblioteca compartida?",
+     "respuesta": "Porque las páginas compartidas se reparten entre todos los procesos que las mapean."
+    },
+    {
+     "id": "04-sistemas-operativos/03-memoria-virtual.md#6",
+     "pregunta": "¿Cuántas páginas de 4 kB equivalen a una de 2 MB?",
+     "respuesta": "512 páginas de 4 kB."
+    }
+   ]
+  },
+  {
+   "id": "04-sistemas-operativos--04-syscalls",
+   "ruta": "/04-sistemas-operativos/04-syscalls/",
+   "titulo": "Llamadas al sistema: la frontera con el kernel",
+   "items": [
+    {
+     "id": "04-sistemas-operativos/04-syscalls.md#1",
+     "pregunta": "¿Qué proceso abre `/etc/ld.so.cache`: `calc` o el kernel?",
+     "respuesta": "El propio proceso calc, a través del cargador dinámico."
+    },
+    {
+     "id": "04-sistemas-operativos/04-syscalls.md#2",
+     "pregunta": "¿Por qué `calc` hace `mmap` si no reserva memoria en su código?",
+     "respuesta": "Porque la libc mapea su código y sus datos al arrancar, y reserva el montón con mmap."
+    },
+    {
+     "id": "04-sistemas-operativos/04-syscalls.md#3",
+     "pregunta": "¿Por qué el cuarto argumento de una syscall va en `r10` y no en `rcx`?",
+     "respuesta": "Porque syscall guarda en rcx la dirección de retorno y en r11 los flags, así que el argumento 4 se pasa en r10."
+    },
+    {
+     "id": "04-sistemas-operativos/04-syscalls.md#4",
+     "pregunta": "¿Qué ventaja tiene usar `syscall()` en vez de `syscall` en asm?",
+     "respuesta": "Ventaja: es portable y el compilador conoce los clobbers; desventaja: pasa por libc. En asm no hay traducción de errores."
+    },
+    {
+     "id": "04-sistemas-operativos/04-syscalls.md#5",
+     "pregunta": "¿Qué dos registros garantiza el kernel que cambian tras `syscall`?",
+     "respuesta": "rcx (dirección de retorno) y r11 (flags)."
+    },
+    {
+     "id": "04-sistemas-operativos/04-syscalls.md#6",
+     "pregunta": "¿Por qué un rootkit prefiere llamar a `NtWriteFile` que a `WriteFile`?",
+     "respuesta": "Porque WriteFile es Win32 y puede estar hooked; NtWriteFile está más abajo y el hook intermedio se salta."
+    }
+   ]
+  },
+  {
+   "id": "04-sistemas-operativos--05-user-vs-kernel",
+   "ruta": "/04-sistemas-operativos/05-user-vs-kernel/",
+   "titulo": "Usuario y kernel: la frontera que no se cruza por accidente",
+   "items": [
+    {
+     "id": "04-sistemas-operativos/05-user-vs-kernel.md#1",
+     "pregunta": "¿Qué vale `cs & 3` dentro de una rutina del kernel?",
+     "respuesta": "0: el kernel corre en el anillo 0."
+    },
+    {
+     "id": "04-sistemas-operativos/05-user-vs-kernel.md#2",
+     "pregunta": "¿Por qué los punteros de una llamada por `int 0x80` deben caber en 32 bits?",
+     "respuesta": "Porque int 0x80 usa la convención i386, donde los punteros son de 32 bits: el kernel los trunca al leerlos."
+    },
+    {
+     "id": "04-sistemas-operativos/05-user-vs-kernel.md#3",
+     "pregunta": "¿Por qué `ptrace_scope=1` no impide `strace ./programa` pero sí impide engancharse a un proceso en marcha?",
+     "respuesta": "Porque strace es el padre del proceso y cae dentro de la regla; un proceso ya en marcha tiene otro padre."
+    },
+    {
+     "id": "04-sistemas-operativos/05-user-vs-kernel.md#4",
+     "pregunta": "¿Por qué `ioctl(1, TIOCGWINSZ)` devuelve `ENOTTY` en vez de `EPERM`?",
+     "respuesta": "Porque el descriptor no es un terminal: es un error de tipo de dispositivo, no de permisos."
+    },
+    {
+     "id": "04-sistemas-operativos/05-user-vs-kernel.md#5",
+     "pregunta": "¿Qué capacidad le falta a este proceso para que `iopl(3)` funcione?",
+     "respuesta": "CAP_SYS_RAWIO."
+    },
+    {
+     "id": "04-sistemas-operativos/05-user-vs-kernel.md#6",
+     "pregunta": "¿Qué proceso puede trazar a otro con `ptrace_scope=1`?",
+     "respuesta": "El proceso padre (o alguien con CAP_SYS_PTRACE)."
+    }
+   ]
+  },
+  {
+   "id": "04-sistemas-operativos--06-carga-de-binarios",
+   "ruta": "/04-sistemas-operativos/06-carga-de-binarios/",
+   "titulo": "Carga de binarios: el cargador, `LD_DEBUG` y `LD_PRELOAD`",
+   "items": [
+    {
+     "id": "04-sistemas-operativos/06-carga-de-binarios.md#1",
+     "pregunta": "¿Qué diferencia hay entre el `NEEDED` y lo que resuelve `ldd`?",
+     "respuesta": "NEEDED es el nombre que pide el binario; ldd es lo que ese nombre resuelve en el sistema concreto."
+    },
+    {
+     "id": "04-sistemas-operativos/06-carga-de-binarios.md#2",
+     "pregunta": "¿Qué comando genera `/etc/ld.so.cache` y cuándo hace falta ejecutarlo?",
+     "respuesta": "ldconfig; hace falta ejecutarlo tras añadir una librería a los directorios de ld.so.conf."
+    },
+    {
+     "id": "04-sistemas-operativos/06-carga-de-binarios.md#3",
+     "pregunta": "¿Por qué el primer `printf` tarda más que el segundo?",
+     "respuesta": "Porque la primera llamada pasa por la PLT y resuelve el símbolo; las siguientes van directamente a la dirección ya guardada en la GOT."
+    },
+    {
+     "id": "04-sistemas-operativos/06-carga-de-binarios.md#4",
+     "pregunta": "¿Qué pasaría si `hook.so` no llamara a `dlsym(RTLD_NEXT, \"atoi\")`?",
+     "respuesta": "Entraría en recursión: atoi llamaría a atoi (él mismo) hasta desbordar la pila."
+    },
+    {
+     "id": "04-sistemas-operativos/06-carga-de-binarios.md#5",
+     "pregunta": "¿Por qué una llamada interna de libc no se interpone aunque haya un símbolo con el mismo nombre?",
+     "respuesta": "Porque la llamada se resolvió en tiempo de enlace contra la propia biblioteca, sin pasar por la tabla de símbolos externos."
+    },
+    {
+     "id": "04-sistemas-operativos/06-carga-de-binarios.md#6",
+     "pregunta": "¿Qué diferencia hay entre RELRO parcial y total?",
+     "respuesta": "La parcial protege solo la parte de datos de la GOT antes de que se resuelvan todas; la total la protege entera desde el arranque."
+    }
+   ]
+  },
+  {
+   "id": "04-sistemas-operativos--07-observabilidad",
+   "ruta": "/04-sistemas-operativos/07-observabilidad/",
+   "titulo": "Observabilidad: mirar un proceso desde fuera",
+   "items": [
+    {
+     "id": "04-sistemas-operativos/07-observabilidad.md#1",
+     "pregunta": "¿Por qué `cmdline` se lee con `tr` y no directamente con `cat`?",
+     "respuesta": "Porque los argumentos están separados por bytes nulos y cat los imprimiría como caracteres invisibles; tr los convierte en espacios."
+    },
+    {
+     "id": "04-sistemas-operativos/07-observabilidad.md#2",
+     "pregunta": "¿Por qué los descriptores 5 y 6 muestran el mismo número entre corchetes?",
+     "respuesta": "Porque son los dos extremos de la misma tubería: comparten inodo, y el número entre corchetes es ese inodo."
+    },
+    {
+     "id": "04-sistemas-operativos/07-observabilidad.md#3",
+     "pregunta": "¿Qué significa `wchan` vacío o `0`?",
+     "respuesta": "Que el proceso está ejecutando código de usuario en ese instante, no bloqueado en el kernel."
+    },
+    {
+     "id": "04-sistemas-operativos/07-observabilidad.md#4",
+     "pregunta": "¿Qué diferencia hay entre `rchar` y `read_bytes` en `/proc//io`?",
+     "respuesta": "rchar cuenta bytes pasados por read, aunque vengan de caché; read_bytes cuenta los que se leyeron del disco."
+    },
+    {
+     "id": "04-sistemas-operativos/07-observabilidad.md#5",
+     "pregunta": "¿Por qué `Anonymous` es mucho menor que el `mmap` pedido?",
+     "respuesta": "Porque solo se asignan páginas físicas de las que se tocan; el resto del mmap sigue reservado sin memoria detrás."
+    },
+    {
+     "id": "04-sistemas-operativos/07-observabilidad.md#6",
+     "pregunta": "¿Qué fichero de `/proc` habría que consultar para encontrar el socket sin usar `ss`?",
+     "respuesta": "/proc/net/tcp (y /proc/net/unix para sockets locales), cruzando el inodo con /proc/<pid>/fd."
+    }
+   ]
+  },
+  {
+   "id": "04-sistemas-operativos--08-protecciones",
+   "ruta": "/04-sistemas-operativos/08-protecciones/",
+   "titulo": "Protecciones: ASLR, PIE, NX, canario y Fortify",
+   "items": [
+    {
+     "id": "04-sistemas-operativos/08-protecciones.md#1",
+     "pregunta": "¿Por qué la dirección de `main` no cambia entre las dos ejecuciones?",
+     "respuesta": "Porque calc no es PIE: su código se carga en una dirección fija y ASLR no lo mueve."
+    },
+    {
+     "id": "04-sistemas-operativos/08-protecciones.md#2",
+     "pregunta": "¿Qué información necesita un exploit para saltar a una función en un binario PIE?",
+     "respuesta": "Una dirección de una función o de la base del binario, obtenida con una fuga."
+    },
+    {
+     "id": "04-sistemas-operativos/08-protecciones.md#3",
+     "pregunta": "¿Por qué un shellcode en la pila falla con NX y uno en `.text` no?",
+     "respuesta": "Porque la pila está marcada como no ejecutable; en .text sí lo es, y ahí es donde vive el código legítimo que ROP reutiliza."
+    },
+    {
+     "id": "04-sistemas-operativos/08-protecciones.md#4",
+     "pregunta": "¿Por qué el byte menos significativo del canario es siempre cero?",
+     "respuesta": "Para que una copia de cadena que se detenga en el nulo no lo sobrescriba por completo."
+    },
+    {
+     "id": "04-sistemas-operativos/08-protecciones.md#5",
+     "pregunta": "¿Por qué Fortify necesita optimización para funcionar?",
+     "respuesta": "Porque necesita conocer el tamaño de los objetos en tiempo de compilación, y eso solo lo sabe el optimizador."
+    },
+    {
+     "id": "04-sistemas-operativos/08-protecciones.md#6",
+     "pregunta": "¿Qué protección falta en todos los binarios del ejemplo y cómo se activaría?",
+     "respuesta": "bind_now (RELRO total); se activa con -Wl,-z,now."
+    }
+   ]
+  },
+  {
+   "id": "05-lenguajes--01-cpp-para-reversing",
+   "ruta": "/05-lenguajes/01-cpp-para-reversing/",
+   "titulo": "C++ en el binario: mangling, vtables y RTTI",
+   "items": [
+    {
+     "id": "05-lenguajes/01-cpp-para-reversing.md#1",
+     "pregunta": "¿Qué significa la `K` en `_ZNK5Perro6nombreEv`?",
+     "respuesta": "Que el método es const."
+    },
+    {
+     "id": "05-lenguajes/01-cpp-para-reversing.md#2",
+     "pregunta": "¿Cuántos bytes ocupa la vtable de `Perro` y por qué?",
+     "respuesta": "48 bytes: seis entradas de 8 bytes."
+    },
+    {
+     "id": "05-lenguajes/01-cpp-para-reversing.md#3",
+     "pregunta": "¿Qué valor tiene el offset del slot de `nombre` desde el vptr y por qué no es `0x10`?",
+     "respuesta": "0x10 es el slot de nombre contando desde el inicio de la vtable; desde el vptr (que apunta 16 bytes más allá) hay que sumar 0x10 para nombre y 0x18 para ladridos."
+    },
+    {
+     "id": "05-lenguajes/01-cpp-para-reversing.md#4",
+     "pregunta": "¿Por qué el compilador puede resolver `patas()` directamente y `nombre()` no?",
+     "respuesta": "Porque no es virtual: no puede ser redefinida por una subclase, así que su destino se conoce al compilar."
+    },
+    {
+     "id": "05-lenguajes/01-cpp-para-reversing.md#5",
+     "pregunta": "¿Qué devuelve `typeid(*a).name()` y por qué no es simplemente `Perro`?",
+     "respuesta": "El nombre mangleado de la clase, 5Perro, con la longitud delante."
+    },
+    {
+     "id": "05-lenguajes/01-cpp-para-reversing.md#6",
+     "pregunta": "¿Qué dos argumentos recibe `operator delete(void*, unsigned long)` y por qué el segundo?",
+     "respuesta": "El puntero y el tamaño del bloque; el segundo es el tamaño que se reservó, para que una implementación de delete con tamaño pueda liberar sin consultar metadatos."
+    }
+   ]
+  },
+  {
+   "id": "05-lenguajes--02-c-y-optimizacion",
+   "ruta": "/05-lenguajes/02-c-y-optimizacion/",
+   "titulo": "C, la CRT y el efecto de `-O2`",
+   "items": [
+    {
+     "id": "05-lenguajes/02-c-y-optimizacion.md#1",
+     "pregunta": "¿Por qué `mul3` no usa `imul` ni con `-O0`?",
+     "respuesta": "Porque sumar dos veces es más corto y más rápido que una multiplicación."
+    },
+    {
+     "id": "05-lenguajes/02-c-y-optimizacion.md#2",
+     "pregunta": "¿Qué calcula `lea eax,[rdi+rdi*4]`?",
+     "respuesta": "rdi + rdi*4, es decir, 5*rdi."
+    },
+    {
+     "id": "05-lenguajes/02-c-y-optimizacion.md#3",
+     "pregunta": "¿Por qué el compilador puede sustituir `x / 10` por una multiplicación?",
+     "respuesta": "Porque el resultado de x/10 es exactamente el de (x * 0xcccccccd) >> 35 para todo x de 32 bits sin signo."
+    },
+    {
+     "id": "05-lenguajes/02-c-y-optimizacion.md#4",
+     "pregunta": "¿Por qué el optimizador puede eliminar `doble` pero no `mul3`?",
+     "respuesta": "Porque doble es static y solo se llama desde encadena, así que el compilador puede copiarla y borrarla; mul3 no es static y su símbolo es visible para otros objetos."
+    },
+    {
+     "id": "05-lenguajes/02-c-y-optimizacion.md#5",
+     "pregunta": "¿Por qué `-O2` usa un puntero en vez de un índice?",
+     "respuesta": "Porque avanzar un puntero evita la escala por 4 en cada vuelta y libera un registro."
+    },
+    {
+     "id": "05-lenguajes/02-c-y-optimizacion.md#6",
+     "pregunta": "¿Qué dirección pasa `_start` a `__libc_start_main` en `rdi`?",
+     "respuesta": "La dirección de main, que en este binario es 0x4011d1."
+    }
+   ]
+  },
+  {
+   "id": "05-lenguajes--03-dotnet-cil",
+   "ruta": "/05-lenguajes/03-dotnet-cil/",
+   "titulo": ".NET y CIL: un PE que no es código nativo",
+   "items": [
+    {
+     "id": "05-lenguajes/03-dotnet-cil.md#1",
+     "pregunta": "¿Por qué `objdump -d` sobre un assembly .NET no muestra código útil?",
+     "respuesta": "Porque .text contiene IL y metadatos, no instrucciones x86; el desensamblador las interpreta como si lo fueran."
+    },
+    {
+     "id": "05-lenguajes/03-dotnet-cil.md#2",
+     "pregunta": "¿Qué función de `mscoree.dll` está en la IAT que usa el punto de entrada?",
+     "respuesta": "_CorExeMain."
+    },
+    {
+     "id": "05-lenguajes/03-dotnet-cil.md#3",
+     "pregunta": "¿Cuántos métodos tiene el assembly y cuántos son constructores?",
+     "respuesta": "Siete métodos, tres de ellos constructores (.ctor de Animal, Perro y Program)."
+    },
+    {
+     "id": "05-lenguajes/03-dotnet-cil.md#4",
+     "pregunta": "¿Qué hace `ldstr` y de dónde saca la cadena?",
+     "respuesta": "Carga una cadena desde el heap #US de metadatos y la deja en la pila de evaluación."
+    },
+    {
+     "id": "05-lenguajes/03-dotnet-cil.md#5",
+     "pregunta": "¿Qué diferencia hay entre `call` y `callvirt` en CIL?",
+     "respuesta": "callvirt hace una llamada virtual y comprueba que el objeto no sea nulo; call llama directamente a una dirección concreta."
+    },
+    {
+     "id": "05-lenguajes/03-dotnet-cil.md#6",
+     "pregunta": "¿Cómo se distingue un assembly .NET de un binario NativeAOT?",
+     "respuesta": "Porque el gestionado importa mscoree.dll y tiene CLR header; el NativeAOT no."
+    }
+   ]
+  },
+  {
+   "id": "05-lenguajes--04-java-bytecode",
+   "ruta": "/05-lenguajes/04-java-bytecode/",
+   "titulo": "Java: bytecode, constant pool y `javap`",
+   "items": [
+    {
+     "id": "05-lenguajes/04-java-bytecode.md#1",
+     "pregunta": "¿Qué significa `major version: 65`?",
+     "respuesta": "Que el .class fue compilado para Java 21 (versión mayor 65)."
+    },
+    {
+     "id": "05-lenguajes/04-java-bytecode.md#2",
+     "pregunta": "¿Qué hace `ldc` y qué recibe como operando?",
+     "respuesta": "Carga una constante de la tabla de constantes en la pila de operandos; el operando es el índice de la entrada."
+    },
+    {
+     "id": "05-lenguajes/04-java-bytecode.md#3",
+     "pregunta": "¿Por qué `strings Perro.class` encuentra `perro` si el bytecode solo tiene `ldc #7`?",
+     "respuesta": "Porque la cadena está en la tabla de constantes como Utf8 y strings la lee del fichero."
+    },
+    {
+     "id": "05-lenguajes/04-java-bytecode.md#4",
+     "pregunta": "¿Qué diferencia hay entre `invokespecial` e `invokevirtual`?",
+     "respuesta": "invokespecial llama sin despacho virtual (constructores, privados, super); invokevirtual despacha según la clase real del objeto."
+    },
+    {
+     "id": "05-lenguajes/04-java-bytecode.md#5",
+     "pregunta": "¿Qué instrucción se usa para llamar a un método estático?",
+     "respuesta": "invokestatic."
+    },
+    {
+     "id": "05-lenguajes/04-java-bytecode.md#6",
+     "pregunta": "¿Qué diferencia hay entre el bytecode JVM y el `dex` en cuanto a máquina?",
+     "respuesta": "La JVM es una máquina de pila; Dalvik es una máquina de registros."
+    }
+   ]
+  },
+  {
+   "id": "05-lenguajes--05-rust-y-go",
+   "ruta": "/05-lenguajes/05-rust-y-go/",
+   "titulo": "Rust y Go: dos formas de dejar huella",
+   "items": [
+    {
+     "id": "05-lenguajes/05-rust-y-go.md#1",
+     "pregunta": "¿Por qué `go_demo` es estático y `rust_demo` no?",
+     "respuesta": "Porque Go enlaza su runtime, el planificador y el GC dentro del ejecutable; Rust usa la libc del sistema."
+    },
+    {
+     "id": "05-lenguajes/05-rust-y-go.md#2",
+     "pregunta": "¿Qué aporta el hash `17h...` al nombre de una función Rust?",
+     "respuesta": "Un hash de la firma y del crate que evita colisiones entre versiones."
+    },
+    {
+     "id": "05-lenguajes/05-rust-y-go.md#3",
+     "pregunta": "¿Por qué `Punto.Suma` no aparece en `go tool nm`?",
+     "respuesta": "Porque el compilador la inlineó en main; no hay símbolo propio."
+    },
+    {
+     "id": "05-lenguajes/05-rust-y-go.md#4",
+     "pregunta": "¿Qué información guarda `.go.buildinfo`?",
+     "respuesta": "La versión de Go y las opciones de compilación (y los módulos enlazados)."
+    },
+    {
+     "id": "05-lenguajes/05-rust-y-go.md#5",
+     "pregunta": "¿Qué hace `CMPQ SP, 0x10(R14)` y por qué solo aparece en Go?",
+     "respuesta": "Compara la pila actual con el límite de la goroutine y salta a runtime.morestack si no hay sitio; solo existe en Go porque sus pilas crecen."
+    },
+    {
+     "id": "05-lenguajes/05-rust-y-go.md#6",
+     "pregunta": "¿Qué información de Rust sobrevive a un `strip`?",
+     "respuesta": "Las cadenas de pánico y los nombres de fichero fuente en .rodata; los símbolos y el DWARF desaparecen."
+    }
+   ]
+  },
+  {
+   "id": "05-lenguajes--06-marshaling",
+   "ruta": "/05-lenguajes/06-marshaling/",
+   "titulo": "Marshaling: el puente entre lenguajes como punto de interrupción",
+   "items": [
+    {
+     "id": "05-lenguajes/06-marshaling.md#1",
+     "pregunta": "¿Qué significa la `T` en la salida de `nm -D`?",
+     "respuesta": "Que el símbolo es global de código (texto)."
+    },
+    {
+     "id": "05-lenguajes/06-marshaling.md#2",
+     "pregunta": "¿Qué tipo de retorno asume `ctypes` si no se declara?",
+     "respuesta": "c_int."
+    },
+    {
+     "id": "05-lenguajes/06-marshaling.md#3",
+     "pregunta": "¿Por qué el resultado sin `restype` es negativo?",
+     "respuesta": "Porque los 32 bits bajos del puntero, leídos como entero con signo, tienen el bit alto a 1."
+    },
+    {
+     "id": "05-lenguajes/06-marshaling.md#4",
+     "pregunta": "¿Qué objeto de `ctypes` se usa para pasar un array de enteros a C?",
+     "respuesta": "(ctypes.c_int * n)()."
+    },
+    {
+     "id": "05-lenguajes/06-marshaling.md#5",
+     "pregunta": "¿Qué pasa si la descripción de la estructura en Python no coincide con la de C?",
+     "respuesta": "Que p.x lee el valor del campo que esté en ese offset en la descripción de C; los campos quedan cambiados sin aviso."
+    },
+    {
+     "id": "05-lenguajes/06-marshaling.md#6",
+     "pregunta": "¿Qué información da `pinvokeimpl` en el IL?",
+     "respuesta": "La biblioteca, la función y la convención de llamada."
+    }
+   ]
+  },
+  {
+   "id": "05-lenguajes--07-ejercicios",
+   "ruta": "/05-lenguajes/07-ejercicios/",
+   "titulo": "Ejercicios del módulo 05: cinco cálculos entre lenguajes",
+   "items": [
+    {
+     "id": "05-lenguajes/07-ejercicios.md#1",
+     "pregunta": "¿Por qué `c++filt` deja el hash en el nombre de Rust?",
+     "respuesta": "Porque el demangler de C++ no conoce la convención de Rust y trata el hash como un identificador más."
+    },
+    {
+     "id": "05-lenguajes/07-ejercicios.md#2",
+     "pregunta": "¿Cuántos bytes ocupa un objeto de una clase con vptr y dos `int`?",
+     "respuesta": "16 bytes: 8 del vptr y 8 de los dos int."
+    },
+    {
+     "id": "05-lenguajes/07-ejercicios.md#3",
+     "pregunta": "¿Por qué hay cinco `call rdx` si en el fuente hay tres llamadas virtuales?",
+     "respuesta": "Porque los dos delete llaman a los destructores virtuales a través de la vtable."
+    },
+    {
+     "id": "05-lenguajes/07-ejercicios.md#4",
+     "pregunta": "¿Qué tipo de entrada es `#7` y a cuál apunta?",
+     "respuesta": "Un String que apunta a la entrada Utf8 con el texto."
+    },
+    {
+     "id": "05-lenguajes/07-ejercicios.md#5",
+     "pregunta": "¿Qué prefijo lleva todo símbolo JNI y qué separa el paquete de la clase?",
+     "respuesta": "El prefijo Java_ y el guion bajo entre paquete y clase."
+    }
+   ]
+  },
+  {
+   "id": "06-herramientas--01-flujo-de-trabajo",
+   "ruta": "/06-herramientas/01-flujo-de-trabajo/",
+   "titulo": "Triaje y flujo: estático, dinámico, verificación",
+   "items": [
+    {
+     "id": "06-herramientas/01-flujo-de-trabajo.md#1",
+     "pregunta": "¿Qué dice `file` que reduce el trabajo de esta página, y por qué?",
+     "respuesta": "with debug_info, not stripped: hay nombres de funciones y líneas, así que se puede leer como fuente casi."
+    },
+    {
+     "id": "06-herramientas/01-flujo-de-trabajo.md#2",
+     "pregunta": "¿Qué función importada indica que el programa lee un número de la línea de comandos?",
+     "respuesta": "atoi."
+    },
+    {
+     "id": "06-herramientas/01-flujo-de-trabajo.md#3",
+     "pregunta": "¿Para qué sirve saber que `suma` es `t` y `main` es `T`?",
+     "respuesta": "La t indica símbolo local (estático, no exportado) y T global; con eso se sabe qué podría llamar otro módulo."
+    },
+    {
+     "id": "06-herramientas/01-flujo-de-trabajo.md#4",
+     "pregunta": "¿Qué constante se pasa a `suma` y cuál a `resta`?",
+     "respuesta": "suma(n, 3) y resta(n, 7)."
+    },
+    {
+     "id": "06-herramientas/01-flujo-de-trabajo.md#5",
+     "pregunta": "¿Qué muestra `bt` y por qué importa?",
+     "respuesta": "Qué función llamó a la actual y desde qué línea; confirma que el flujo viene de main."
+    },
+    {
+     "id": "06-herramientas/01-flujo-de-trabajo.md#6",
+     "pregunta": "¿Por qué se verifica con una entrada nueva en vez de con `./calc 5`?",
+     "respuesta": "Porque una predicción con una entrada no usada comprueba que la regla deducida es general y no una casualidad de esa ejecución."
+    }
+   ]
+  },
+  {
+   "id": "06-herramientas--05-radare2",
+   "ruta": "/06-herramientas/05-radare2/",
+   "titulo": "radare2: análisis, referencias y depuración desde la terminal",
+   "items": [
+    {
+     "id": "06-herramientas/05-radare2.md#1",
+     "pregunta": "¿Qué prefijo usa `radare2` para una función con nombre de DWARF y qué prefijo usa sin nombres?",
+     "respuesta": "dbg. con nombres de DWARF y fcn.<dirección> sin ellos."
+    },
+    {
+     "id": "06-herramientas/05-radare2.md#2",
+     "pregunta": "¿De dónde saca `pdf` los nombres `argc` y `argv`?",
+     "respuesta": "De la información de depuración (DWARF) del binario."
+    },
+    {
+     "id": "06-herramientas/05-radare2.md#3",
+     "pregunta": "¿Qué hace `axt @ 0x402004` y qué información da la línea que devuelve?",
+     "respuesta": "Da las referencias a esa dirección; la línea muestra la función, la dirección de la instrucción y la operación que la usa."
+    },
+    {
+     "id": "06-herramientas/05-radare2.md#4",
+     "pregunta": "¿Cómo deduce `radare2` que `0x401170` es `main` en un binario stripped?",
+     "respuesta": "Por la llamada desde entry0, que radare2 sigue al analizar."
+    },
+    {
+     "id": "06-herramientas/05-radare2.md#5",
+     "pregunta": "¿Qué comando de `r2` equivale a `b *dirección` de `gdb`?",
+     "respuesta": "db 0x401146."
+    },
+    {
+     "id": "06-herramientas/05-radare2.md#6",
+     "pregunta": "¿Qué comando lista las cadenas con su dirección?",
+     "respuesta": "izz."
+    }
+   ]
+  },
+  {
+   "id": "06-herramientas--06-flujo-completo",
+   "ruta": "/06-herramientas/06-flujo-completo/",
+   "titulo": "El flujo completo sobre un binario sin símbolos",
+   "items": [
+    {
+     "id": "06-herramientas/06-flujo-completo.md#1",
+     "pregunta": "¿Por qué `atoi` sigue apareciendo en `nm -D calc_strip` aunque `nm` no vea ningún símbolo?",
+     "respuesta": "Porque .dynsym se conserva: el cargador dinámico necesita resolver las funciones importadas."
+    },
+    {
+     "id": "06-herramientas/06-flujo-completo.md#2",
+     "pregunta": "¿Qué registro lleva la dirección de `main` antes de llamar a `__libc_start_main`?",
+     "respuesta": "rdi."
+    },
+    {
+     "id": "06-herramientas/06-flujo-completo.md#3",
+     "pregunta": "¿Qué dos registros confirman que `0x401170` es `main` al arrancar el programa?",
+     "respuesta": "Los primeros dos argumentos de main: argc y argv."
+    },
+    {
+     "id": "06-herramientas/06-flujo-completo.md#4",
+     "pregunta": "¿Qué instrucción delata que `0x401146` es una suma?",
+     "respuesta": "add eax,edx."
+    },
+    {
+     "id": "06-herramientas/06-flujo-completo.md#5",
+     "pregunta": "¿Por qué `gdb` dice `in ?? ()`?",
+     "respuesta": "Porque el binario no tiene tabla de símbolos ni DWARF."
+    },
+    {
+     "id": "06-herramientas/06-flujo-completo.md#6",
+     "pregunta": "¿Qué evidencia sostiene el nombre `resta` para `0x40115a`?",
+     "respuesta": "Que la reconstrucción corresponde al comportamiento real y no solo a una lectura plausible del listado."
+    },
+    {
+     "id": "06-herramientas/06-flujo-completo.md#7",
+     "pregunta": "¿Qué se gana verificando con `ltrace` y con dos ejecuciones extra?",
+     "respuesta": "Que en 0x40115a hay sub eax,edx con el mismo patrón que la suma, y que ltrace muestra la resta."
+    }
+   ]
+  },
+  {
+   "id": "06-herramientas--07-ejercicios",
+   "ruta": "/06-herramientas/07-ejercicios/",
+   "titulo": "Ejercicios del módulo 06: cinco cálculos con las herramientas",
+   "items": [
+    {
+     "id": "06-herramientas/07-ejercicios.md#1",
+     "pregunta": "¿Qué registro usa `_start` para pasar la dirección de `main` a `__libc_start_main`?",
+     "respuesta": "rdi."
+    },
+    {
+     "id": "06-herramientas/07-ejercicios.md#2",
+     "pregunta": "¿Qué hace `x/s 0x402004` y por qué funciona también en un binario sin símbolos?",
+     "respuesta": "Lee memoria como cadena terminada en nulo; la cadena está en .rodata y la dirección no depende de símbolos."
+    },
+    {
+     "id": "06-herramientas/07-ejercicios.md#3",
+     "pregunta": "¿Qué instrucción usa la cadena `\"%d %ld\\n\"` y en qué dirección está?",
+     "respuesta": "mov edi, 0x402011 en 0x4011ec."
+    },
+    {
+     "id": "06-herramientas/07-ejercicios.md#4",
+     "pregunta": "¿Qué dirección salta la PLT de `atoi` tras resolverse?",
+     "respuesta": "La que está en 0x404010, que el cargador rellena al resolver el símbolo."
+    },
+    {
+     "id": "06-herramientas/07-ejercicios.md#5",
+     "pregunta": "¿Qué es el valor `-2` de `rbx` y en qué llamada se calculó?",
+     "respuesta": "El resultado de resta(5,7); lo calculó la llamada a resta en 0x4011d0."
+    }
+   ]
+  },
+  {
+   "id": "07-reversing-guiado--01-crackme-propio",
+   "ruta": "/07-reversing-guiado/01-crackme-propio/",
+   "titulo": "Un crackme propio: de `strings` a la clave cifrada",
+   "items": [
+    {
+     "id": "07-reversing-guiado/01-crackme-propio.md#1",
+     "pregunta": "¿Por qué `strings` ve la clave y el código no la oculta?",
+     "respuesta": "Porque está guardada como cadena literal en .rodata y strings lee esa sección."
+    },
+    {
+     "id": "07-reversing-guiado/01-crackme-propio.md#2",
+     "pregunta": "¿Qué dirección carga `clave` en `rsi` y qué hay ahí?",
+     "respuesta": "La dirección 0x402040, que contiene \"s3cr3t!\"."
+    },
+    {
+     "id": "07-reversing-guiado/01-crackme-propio.md#3",
+     "pregunta": "¿Por qué `rdi` contiene `\"prueba\"` y no `\"s3cr3t!\"`?",
+     "respuesta": "Porque strcmp se llama como strcmp(entrada, esperada) y el usuario pasó \"prueba\"."
+    },
+    {
+     "id": "07-reversing-guiado/01-crackme-propio.md#4",
+     "pregunta": "¿Qué dos comprobaciones hace `valida` antes de comparar cada byte?",
+     "respuesta": "La longitud (7) y el XOR de cada byte antes de comparar."
+    },
+    {
+     "id": "07-reversing-guiado/01-crackme-propio.md#5",
+     "pregunta": "¿Por qué aplicar el mismo XOR dos veces devuelve el valor original?",
+     "respuesta": "Porque XOR es su propia inversa: (x ^ k) ^ k = x."
+    },
+    {
+     "id": "07-reversing-guiado/01-crackme-propio.md#6",
+     "pregunta": "¿Por qué el offset del byte en el fichero no es `0x4011b7`?",
+     "respuesta": "Porque la dirección virtual de .text (0x401000) se carga en el offset 0x1000 del fichero."
+    }
+   ]
+  },
+  {
+   "id": "07-reversing-guiado--02-leyendo-codigo",
+   "ruta": "/07-reversing-guiado/02-leyendo-codigo/",
+   "titulo": "Leyendo el bucle: un crackme con acumulador",
+   "items": [
+    {
+     "id": "07-reversing-guiado/02-leyendo-codigo.md#1",
+     "pregunta": "¿Por qué `strings` ya no encuentra la clave?",
+     "respuesta": "Porque la clave no está guardada: solo la tabla de acumuladores, que no es la clave."
+    },
+    {
+     "id": "07-reversing-guiado/02-leyendo-codigo.md#2",
+     "pregunta": "¿Cuántos caracteres debe tener la clave y de dónde sale ese número?",
+     "respuesta": "Nueve caracteres; sale de sizeof objetivo, la tabla de 9 bytes."
+    },
+    {
+     "id": "07-reversing-guiado/02-leyendo-codigo.md#3",
+     "pregunta": "¿Qué dos instrucciones implementan `acc * 7` y por qué funcionan?",
+     "respuesta": "shl eax,0x3 y sub eax,edx: 8x - x = 7x."
+    },
+    {
+     "id": "07-reversing-guiado/02-leyendo-codigo.md#4",
+     "pregunta": "¿En qué dirección está la tabla y cuántos bytes tiene?",
+     "respuesta": "En 0x402008, nueve bytes."
+    },
+    {
+     "id": "07-reversing-guiado/02-leyendo-codigo.md#5",
+     "pregunta": "¿Por qué el acumulador se actualiza con `objetivo[i]` y no con el carácter calculado?",
+     "respuesta": "Porque el acumulador después de cada vuelta es exactamente objetivo[i], que es lo que la siguiente vuelta necesita."
+    },
+    {
+     "id": "07-reversing-guiado/02-leyendo-codigo.md#6",
+     "pregunta": "¿Qué instrucción de `main` se parchea y qué byte cambia?",
+     "respuesta": "El je de 0x401217; 74 11 se convierte en 90 90."
+    }
+   ]
+  },
+  {
+   "id": "07-reversing-guiado--03-pyrun",
+   "ruta": "/07-reversing-guiado/03-pyrun/",
+   "titulo": "Python compilado: `.pyc`, bytecode y `dis`",
+   "items": [
+    {
+     "id": "07-reversing-guiado/03-pyrun.md#1",
+     "pregunta": "¿Qué contiene la cabecera de 16 bytes además de la magia?",
+     "respuesta": "Los flags, el mtime del fuente y el tamaño del .py, 12 bytes además de la magia."
+    },
+    {
+     "id": "07-reversing-guiado/03-pyrun.md#2",
+     "pregunta": "¿Por qué `strings` ve `OBJETIVO` y `Correcto` en un `.pyc`?",
+     "respuesta": "Porque el bytecode usa LOAD_GLOBAL OBJETIVO con el nombre y marshal guarda los nombres como texto."
+    },
+    {
+     "id": "07-reversing-guiado/03-pyrun.md#3",
+     "pregunta": "¿Qué instrucción corresponde a `!=` y cuál a la suma?",
+     "respuesta": "COMPARE_OP con bool(!=); BINARY_OP 0 (+)."
+    },
+    {
+     "id": "07-reversing-guiado/03-pyrun.md#4",
+     "pregunta": "¿Dónde están los bytes de la constante objetivo y en qué forma?",
+     "respuesta": "En co_consts, como una tupla de seis enteros; la lista se construye al ejecutar."
+    },
+    {
+     "id": "07-reversing-guiado/03-pyrun.md#5",
+     "pregunta": "¿Por qué el acumulador se actualiza con el valor de la tabla y no con el carácter?",
+     "respuesta": "Porque el acumulador tras cada vuelta es exactamente objetivo[i]."
+    },
+    {
+     "id": "07-reversing-guiado/03-pyrun.md#6",
+     "pregunta": "¿Qué herramienta de la biblioteca estándar permite leer bytecode de Python?",
+     "respuesta": "dis."
+    }
+   ]
+  },
+  {
+   "id": "07-reversing-guiado--04-rop-emporium",
+   "ruta": "/07-reversing-guiado/04-rop-emporium/",
+   "titulo": "ret2win: del desbordamiento al control de `rip`",
+   "items": [
+    {
+     "id": "07-reversing-guiado/04-rop-emporium.md#1",
+     "pregunta": "¿Qué tres protecciones se están comprobando en este paso?",
+     "respuesta": "No PIE (direcciones fijas), sin canario y NX en la pila."
+    },
+    {
+     "id": "07-reversing-guiado/04-rop-emporium.md#2",
+     "pregunta": "¿Por qué `win` no necesita argumentos para imprimir la flag?",
+     "respuesta": "Porque ya tiene la cadena dentro del código y la única función que llama es puts."
+    },
+    {
+     "id": "07-reversing-guiado/04-rop-emporium.md#3",
+     "pregunta": "¿Por qué se suman 8 bytes al tamaño del búfer para calcular la distancia?",
+     "respuesta": "Porque entre el búfer y el retorno está el rbp guardado, 8 bytes."
+    },
+    {
+     "id": "07-reversing-guiado/04-rop-emporium.md#4",
+     "pregunta": "¿Por qué `rbp` vale `0x4141414141414141` al llegar al `ret`?",
+     "respuesta": "Porque los A han sobrescrito el rbp guardado y leave lo ha restaurado desde la pila."
+    },
+    {
+     "id": "07-reversing-guiado/04-rop-emporium.md#5",
+     "pregunta": "¿Cuántos bytes tiene el payload y qué parte es la dirección de `win`?",
+     "respuesta": "48 bytes: 40 de relleno y 8 de la dirección de win."
+    },
+    {
+     "id": "07-reversing-guiado/04-rop-emporium.md#6",
+     "pregunta": "¿Por qué el proceso muere con `SIGSEGV` después de imprimir la flag?",
+     "respuesta": "Porque win termina con ret y la siguiente palabra de la pila no es una dirección válida."
+    }
+   ]
+  },
+  {
+   "id": "07-reversing-guiado--05-microcorruption",
+   "ruta": "/07-reversing-guiado/05-microcorruption/",
+   "titulo": "Microcorruption: un CTF de 16 bits en el navegador",
+   "items": [
+    {
+     "id": "07-reversing-guiado/05-microcorruption.md#1",
+     "pregunta": "¿Cómo se guardan en memoria los bytes de la dirección `0x4400`?",
+     "respuesta": "00 44: el byte bajo primero."
+    },
+    {
+     "id": "07-reversing-guiado/05-microcorruption.md#2",
+     "pregunta": "¿Cuánto vale `sp` después de dos `push` y un `ret`, partiendo de `0x2400`?",
+     "respuesta": "0x23fe."
+    },
+    {
+     "id": "07-reversing-guiado/05-microcorruption.md#3",
+     "pregunta": "¿Qué flag se pone cuando el resultado de una operación es cero?",
+     "respuesta": "El flag Z."
+    },
+    {
+     "id": "07-reversing-guiado/05-microcorruption.md#4",
+     "pregunta": "¿Por qué el payload de 18 bytes lleva la dirección como `0044` y no como `4400`?",
+     "respuesta": "Porque en little-endian el byte bajo va primero: 0x4400 se escribe 00 44."
+    },
+    {
+     "id": "07-reversing-guiado/05-microcorruption.md#5",
+     "pregunta": "¿Qué se busca primero en el desensamblador del juego?",
+     "respuesta": "La función que valida o la que abre el candado."
+    },
+    {
+     "id": "07-reversing-guiado/05-microcorruption.md#6",
+     "pregunta": "¿Qué parte de este laboratorio se ha verificado con comandos y qué parte no?",
+     "respuesta": "Se ha verificado la aritmética de 16 bits, la pila y los payloads; el juego no."
+    }
+   ]
+  },
+  {
+   "id": "07-reversing-guiado--06-ctf",
+   "ruta": "/07-reversing-guiado/06-ctf/",
+   "titulo": "CTF: formatos, preparación y reglas del juego",
+   "items": [
+    {
+     "id": "07-reversing-guiado/06-ctf.md#1",
+     "pregunta": "¿Qué es una flag y cómo se valida su formato?",
+     "respuesta": "Una cadena con el formato flag{...}; se valida con una expresión regular antes de enviarla."
+    },
+    {
+     "id": "07-reversing-guiado/06-ctf.md#2",
+     "pregunta": "¿Qué dos importaciones del triaje hacen pensar en un desbordamiento?",
+     "respuesta": "fgets y printf."
+    },
+    {
+     "id": "07-reversing-guiado/06-ctf.md#3",
+     "pregunta": "¿Por qué se anota el hash del adjunto en la ficha?",
+     "respuesta": "Porque permite detectar que el adjunto es el mismo si se vuelve a descargar."
+    },
+    {
+     "id": "07-reversing-guiado/06-ctf.md#4",
+     "pregunta": "¿Por qué se usa UTC en lugar de la hora local?",
+     "respuesta": "Porque los CTF usan UTC y así no hay confusiones de zona horaria."
+    },
+    {
+     "id": "07-reversing-guiado/06-ctf.md#5",
+     "pregunta": "¿Por qué un writeup antes del cierre del evento puede ser un problema?",
+     "respuesta": "Porque revela la solución antes de que los demás puedan intentarlo."
+    },
+    {
+     "id": "07-reversing-guiado/06-ctf.md#6",
+     "pregunta": "¿Qué plataforma del anexo corresponde a los retos de ROP?",
+     "respuesta": "ROP Emporium."
+    }
+   ]
+  },
+  {
+   "id": "07-reversing-guiado--07-writeup",
+   "ruta": "/07-reversing-guiado/07-writeup/",
+   "titulo": "El writeup: documentar el reto y la mitigación",
+   "items": [
+    {
+     "id": "07-reversing-guiado/07-writeup.md#1",
+     "pregunta": "¿Por qué el hash es parte del entorno y no un detalle?",
+     "respuesta": "Porque identifica el fichero exacto; un análisis sobre otro build no es reproducible."
+    },
+    {
+     "id": "07-reversing-guiado/07-writeup.md#2",
+     "pregunta": "¿Qué sección permite a quien no va a leer los pasos entender el resultado?",
+     "respuesta": "El resumen."
+    },
+    {
+     "id": "07-reversing-guiado/07-writeup.md#3",
+     "pregunta": "¿Qué dirección se cita para la multiplicación por 7 y qué instrucciones la forman?",
+     "respuesta": "0x401184; shl eax,0x3 y sub eax,edx."
+    },
+    {
+     "id": "07-reversing-guiado/07-writeup.md#4",
+     "pregunta": "¿Por qué se incluye el comando de verificación además del script?",
+     "respuesta": "Porque confirma que la clave deducida es la que el binario acepta."
+    },
+    {
+     "id": "07-reversing-guiado/07-writeup.md#5",
+     "pregunta": "¿Qué mitigación impide de verdad recuperar la clave en un crackme?",
+     "respuesta": "Ninguna de compilación; solo sacar el secreto del cliente o usar un protocolo con servidor."
+    },
+    {
+     "id": "07-reversing-guiado/07-writeup.md#6",
+     "pregunta": "¿Qué criterio exige que otra persona pueda repetir el análisis?",
+     "respuesta": "«Reproducible»."
+    }
+   ]
+  },
+  {
+   "id": "07-reversing-guiado--08-ejercicios",
+   "ruta": "/07-reversing-guiado/08-ejercicios/",
+   "titulo": "Ejercicios del módulo 07: cinco cálculos de retos",
+   "items": [
+    {
+     "id": "07-reversing-guiado/08-ejercicios.md#1",
+     "pregunta": "¿Por qué se suman 8 bytes al tamaño reservado con `sub rsp,0x20`?",
+     "respuesta": "Porque el rbp guardado está entre el búfer y la dirección de retorno, y ocupa 8 bytes."
+    },
+    {
+     "id": "07-reversing-guiado/08-ejercicios.md#2",
+     "pregunta": "¿Qué dirección tiene `win` y por qué es fija?",
+     "respuesta": "0x401146; es fija porque el binario es EXEC y no PIE."
+    },
+    {
+     "id": "07-reversing-guiado/08-ejercicios.md#3",
+     "pregunta": "¿Por qué el primer carácter es `0x61`?",
+     "respuesta": "Porque el primer byte del objetivo (0x61) es 0*7 + 0x61 y se despeja directamente."
+    },
+    {
+     "id": "07-reversing-guiado/08-ejercicios.md#4",
+     "pregunta": "¿Cuántos caracteres tiene la clave y de dónde sale el número?",
+     "respuesta": "Siete; longitud de la tabla y cmp rax,0x7."
+    },
+    {
+     "id": "07-reversing-guiado/08-ejercicios.md#5",
+     "pregunta": "¿Qué propiedad del hash lo hace útil para identificar un fichero?",
+     "respuesta": "Porque cambia con cada byte del contenido y no depende del nombre."
+    }
+   ]
+  },
+  {
+   "id": "08-1-android--01-anatomia-apk",
+   "ruta": "/08-1-android/01-anatomia-apk/",
+   "titulo": "Anatomía de un APK: manifiesto, DEX, recursos y nativo",
+   "items": [
+    {
+     "id": "08-1-android/01-anatomia-apk.md#1",
+     "pregunta": "¿Por qué `AndroidManifest.xml` no se lee con `cat`?",
+     "respuesta": "Porque es XML compilado (AXML) y los bytes no son texto; hay que decodificarlo con aapt2 o apktool."
+    },
+    {
+     "id": "08-1-android/01-anatomia-apk.md#2",
+     "pregunta": "¿Qué actividad se abre al arrancar el APK y qué SDK mínimo declara?",
+     "respuesta": "com.example.suma.MainActivity; SDK mínimo 24."
+    },
+    {
+     "id": "08-1-android/01-anatomia-apk.md#3",
+     "pregunta": "¿Qué son los números entre paréntesis en los atributos del manifiesto?",
+     "respuesta": "Los identificadores de recurso de Android (ID del atributo en android.R.attr)."
+    },
+    {
+     "id": "08-1-android/01-anatomia-apk.md#4",
+     "pregunta": "¿Qué carpeta de `apktool` contiene el bytecode en forma de ensamblador?",
+     "respuesta": "smali/."
+    },
+    {
+     "id": "08-1-android/01-anatomia-apk.md#5",
+     "pregunta": "¿Cuántos métodos tiene la clase `calc.Suma` y cuáles son?",
+     "respuesta": "Cuatro: <clinit>, main, suma y sumaNativo."
+    },
+    {
+     "id": "08-1-android/01-anatomia-apk.md#6",
+     "pregunta": "¿Qué nombre espera JNI para un método `sumaNativo` de la clase `calc.Suma`?",
+     "respuesta": "Java_calc_Suma_sumaNativo."
+    }
+   ]
+  },
+  {
+   "id": "08-1-android--02-dex-y-smali",
+   "ruta": "/08-1-android/02-dex-y-smali/",
+   "titulo": "DEX y smali: leer bytecode de Android",
+   "items": [
+    {
+     "id": "08-1-android/02-dex-y-smali.md#1",
+     "pregunta": "¿Qué directiva indica el fichero Java del que salió la clase?",
+     "respuesta": ".source."
+    },
+    {
+     "id": "08-1-android/02-dex-y-smali.md#2",
+     "pregunta": "¿Qué registro es `p0` en un método estático con `.locals 2`?",
+     "respuesta": "v2: con dos locales y un parámetro, p0 es el tercer registro."
+    },
+    {
+     "id": "08-1-android/02-dex-y-smali.md#3",
+     "pregunta": "¿Cuántas unidades de 16 bits ocupa `acumula` y cuántos registros usa?",
+     "respuesta": "Diez unidades de 16 bits y tres registros."
+    },
+    {
+     "id": "08-1-android/02-dex-y-smali.md#4",
+     "pregunta": "¿Qué instrucción recoge el valor devuelto por `invoke-static`?",
+     "respuesta": "move-result."
+    },
+    {
+     "id": "08-1-android/02-dex-y-smali.md#5",
+     "pregunta": "¿Qué diferencia hay entre `.registers` y `.locals`?",
+     "respuesta": ".registers cuenta todos los registros del marco; .locals solo los locales (los parámetros van aparte)."
+    },
+    {
+     "id": "08-1-android/02-dex-y-smali.md#6",
+     "pregunta": "¿Qué método de la clase depende del código nativo y cuál no?",
+     "respuesta": "prueba depende de sumaNativo (nativo); acumula y suma son DEX puro."
+    }
+   ]
+  },
+  {
+   "id": "08-1-android--03-reto-propio",
+   "ruta": "/08-1-android/03-reto-propio/",
+   "titulo": "Un reto propio en APK: clave en smali y parcheo con `apktool b`",
+   "items": [
+    {
+     "id": "08-1-android/03-reto-propio.md#1",
+     "pregunta": "¿Qué método de `String` se llama y qué registro recoge el resultado?",
+     "respuesta": "String.length(); el resultado se recoge en v0."
+    },
+    {
+     "id": "08-1-android/03-reto-propio.md#2",
+     "pregunta": "¿Qué instrucción trunca el acumulador a 8 bits?",
+     "respuesta": "and-int/lit16 v2, v2, 0xff."
+    },
+    {
+     "id": "08-1-android/03-reto-propio.md#3",
+     "pregunta": "¿Qué instrucción rellena el array con los valores de `:array_0`?",
+     "respuesta": "fill-array-data."
+    },
+    {
+     "id": "08-1-android/03-reto-propio.md#4",
+     "pregunta": "¿Por qué la clave tiene seis caracteres?",
+     "respuesta": "Porque la tabla tiene seis elementos y la longitud se comprueba contra 6."
+    },
+    {
+     "id": "08-1-android/03-reto-propio.md#5",
+     "pregunta": "¿Qué instrucción se elimina y qué efecto tiene sobre el retorno de `valida`?",
+     "respuesta": "if-ne v2, v4, :cond_1; sin ella, el bucle termina y devuelve true."
+    },
+    {
+     "id": "08-1-android/03-reto-propio.md#6",
+     "pregunta": "¿Por qué se desmonta el APK parcheado en vez de fiarse del smali editado?",
+     "respuesta": "Porque el smali editado no es el APK: hay que comprobar que el DEX reconstruido contiene el cambio."
+    }
+   ]
+  },
+  {
+   "id": "08-1-android--04-nativo-jni",
+   "ruta": "/08-1-android/04-nativo-jni/",
+   "titulo": "Del DEX al `.so`: el puente JNI",
+   "items": [
+    {
+     "id": "08-1-android/04-nativo-jni.md#1",
+     "pregunta": "¿Cómo se distingue en smali un método nativo de uno normal?",
+     "respuesta": "Por la palabra native y la ausencia de cuerpo (ni .registers ni .locals)."
+    },
+    {
+     "id": "08-1-android/04-nativo-jni.md#2",
+     "pregunta": "¿Qué nombre tendría el símbolo si el método `mezcla` estuviera sobrecargado con dos versiones `(II)I` e `(JJ)I`?",
+     "respuesta": "Java_calc_Suma_mezcla__II y Java_calc_Suma_mezcla__JJ, o una sola Java_calc_Suma_mezcla si no hay sobrecarga."
+    },
+    {
+     "id": "08-1-android/04-nativo-jni.md#3",
+     "pregunta": "¿Por qué toda función JNI recibe `JNIEnv *` como primer argumento?",
+     "respuesta": "Porque la función necesita acceder a la API de JNI y al estado del hilo: el entorno es el objeto que da ambas cosas."
+    },
+    {
+     "id": "08-1-android/04-nativo-jni.md#4",
+     "pregunta": "¿Qué dos instrucciones producen `12x` y cómo se llega a `13x`?",
+     "respuesta": "lsl w0, w0, #2 sobre 3x da 12x; add w1, w0, w1 le suma x y da 13x."
+    },
+    {
+     "id": "08-1-android/04-nativo-jni.md#5",
+     "pregunta": "¿Por qué la prueba en el host es válida como verificación de la fórmula?",
+     "respuesta": "Porque es el mismo fuente C que se compiló en el .so; el AArch64 del .so es la traducción de esa misma lógica."
+    },
+    {
+     "id": "08-1-android/04-nativo-jni.md#6",
+     "pregunta": "¿Qué función de `JNIEnv` convierte un `jstring` en una cadena C?",
+     "respuesta": "GetStringUTFChars."
+    }
+   ]
+  },
+  {
+   "id": "08-1-android--05-protecciones",
+   "ruta": "/08-1-android/05-protecciones/",
+   "titulo": "Protecciones: anti-root, anti-debug y certificate pinning",
+   "items": [
+    {
+     "id": "08-1-android/05-protecciones.md#1",
+     "pregunta": "¿En qué elemento del manifiesto está el atributo y a qué recurso apunta?",
+     "respuesta": "En <application>, apunta a @xml/network_security_config."
+    },
+    {
+     "id": "08-1-android/05-protecciones.md#2",
+     "pregunta": "¿Qué hashea el pin: el certificado o la clave pública?",
+     "respuesta": "La clave pública (SPKI), no el certificado."
+    },
+    {
+     "id": "08-1-android/05-protecciones.md#3",
+     "pregunta": "¿Qué tres indicadores aparecen en el DEX y qué tipo de comprobación sugiere cada uno?",
+     "respuesta": "La ruta de su (root), el nombre de Frida (instrumentación) y una propiedad de depuración."
+    },
+    {
+     "id": "08-1-android/05-protecciones.md#4",
+     "pregunta": "¿Qué devuelve `compruebaEntorno()` y por qué no es una comprobación real?",
+     "respuesta": "Devuelve 0; no lee el sistema ni ejecuta nada, solo carga las cadenas."
+    },
+    {
+     "id": "08-1-android/05-protecciones.md#5",
+     "pregunta": "¿Qué significa que `debuggable` no aparezca en el manifiesto?",
+     "respuesta": "Que no se pide explícitamente; el valor efectivo depende de la versión y del build."
+    },
+    {
+     "id": "08-1-android/05-protecciones.md#6",
+     "pregunta": "¿Qué se puede verificar estáticamente y qué necesita un dispositivo?",
+     "respuesta": "Estático: manifiesto, recursos, cadenas y smali. Dinámico: detección de root, Frida, pinning en ejecución."
+    }
+   ]
+  },
+  {
+   "id": "08-1-android--06-ejercicios",
+   "ruta": "/08-1-android/06-ejercicios/",
+   "titulo": "Ejercicios del módulo 08.1: cinco cuentas sobre un APK",
+   "items": [
+    {
+     "id": "08-1-android/06-ejercicios.md#1",
+     "pregunta": "¿Cuántos métodos y cuántas cadenas declara la cabecera?",
+     "respuesta": "Once métodos y treinta cadenas."
+    },
+    {
+     "id": "08-1-android/06-ejercicios.md#2",
+     "pregunta": "¿Por qué el número de nombres del listado no coincide con `method_ids_size`?",
+     "respuesta": "Porque method_ids_size cuenta referencias (incluidas las de String) y el listado solo definiciones."
+    },
+    {
+     "id": "08-1-android/06-ejercicios.md#3",
+     "pregunta": "¿Qué dirección tiene `Java_calc_Suma_mezcla` en el `.so`?",
+     "respuesta": "0x2bc."
+    },
+    {
+     "id": "08-1-android/06-ejercicios.md#4",
+     "pregunta": "¿Cuántos bytes tiene el pin decodificado y qué algoritmo es?",
+     "respuesta": "32 bytes; SHA-256."
+    },
+    {
+     "id": "08-1-android/06-ejercicios.md#5",
+     "pregunta": "¿Qué diferencia hay entre un offset de fichero en un DEX y una dirección virtual en un ELF?",
+     "respuesta": "Un offset de fichero se cuenta desde el inicio del fichero; una dirección virtual es la que usa el proceso al cargar el binario."
+    }
+   ]
+  },
+  {
+   "id": "08-2-assets--01-arquitectura-de-motor",
+   "ruta": "/08-2-assets/01-arquitectura-de-motor/",
+   "titulo": "Arquitectura de un motor: dónde vive cada dato",
+   "items": [
+    {
+     "id": "08-2-assets/01-arquitectura-de-motor.md#1",
+     "pregunta": "¿En cuál de las tres capas está el balance de un arma y por qué es rentable?",
+     "respuesta": "En los datos; se lee y se cambia sin descompilar."
+    },
+    {
+     "id": "08-2-assets/01-arquitectura-de-motor.md#2",
+     "pregunta": "¿En qué offset empieza la versión y cuántos bytes ocupa?",
+     "respuesta": "En el offset 0x08; ocupa 4 bytes."
+    },
+    {
+     "id": "08-2-assets/01-arquitectura-de-motor.md#3",
+     "pregunta": "¿Cuántos bytes ocupa cada entrada del índice y por qué?",
+     "respuesta": "10 bytes: dos enteros de 32 bits y un flags de 16."
+    },
+    {
+     "id": "08-2-assets/01-arquitectura-de-motor.md#4",
+     "pregunta": "¿Por qué el índice de un `.pak` está al final y no al principio?",
+     "respuesta": "Porque el motor puede añadir entradas al final sin reescribir el cuerpo."
+    },
+    {
+     "id": "08-2-assets/01-arquitectura-de-motor.md#5",
+     "pregunta": "¿Qué dos datos rentables aparecen en el `.ini` y el `.csv` del laboratorio?",
+     "respuesta": "Una URL de servidor y una tabla de balance."
+    },
+    {
+     "id": "08-2-assets/01-arquitectura-de-motor.md#6",
+     "pregunta": "¿Qué dos partes del bundle son reales y qué parte está simplificada?",
+     "respuesta": "Reales: la cabecera del bundle y el pie del .pak; simplificados: el índice y el cuerpo."
+    }
+   ]
+  },
+  {
+   "id": "08-2-assets--02-unity-assetbundle",
+   "ruta": "/08-2-assets/02-unity-assetbundle/",
+   "titulo": "Unity y AssetBundle: cabecera, bloques y extracción",
+   "items": [
+    {
+     "id": "08-2-assets/02-unity-assetbundle.md#1",
+     "pregunta": "¿Qué significa que `blocksInfo` tenga el mismo valor comprimido y sin comprimir?",
+     "respuesta": "Que el índice de bloques no está comprimido."
+    },
+    {
+     "id": "08-2-assets/02-unity-assetbundle.md#2",
+     "pregunta": "¿Qué algoritmo indica el valor 0 en los bits bajos de `flags`?",
+     "respuesta": "Sin compresión."
+    },
+    {
+     "id": "08-2-assets/02-unity-assetbundle.md#3",
+     "pregunta": "¿Cuántos bytes se extraen y de qué dos bloques vienen?",
+     "respuesta": "84 bytes de datos en total: 46 del primer bloque y 38 del segundo."
+    },
+    {
+     "id": "08-2-assets/02-unity-assetbundle.md#4",
+     "pregunta": "¿Por qué el parser comprueba el rango antes de leer el índice?",
+     "respuesta": "Porque un índice que se sale del fichero provocaría una excepción no controlada."
+    },
+    {
+     "id": "08-2-assets/02-unity-assetbundle.md#5",
+     "pregunta": "¿Qué tres piezas faltan para abrir un bundle real?",
+     "respuesta": "Descomprimir el índice, descomprimir los bloques y leer el directorio de assets."
+    },
+    {
+     "id": "08-2-assets/02-unity-assetbundle.md#6",
+     "pregunta": "¿Qué dos fuentes de bundles son legales para practicar?",
+     "respuesta": "Builds propios y juegos open source."
+    }
+   ]
+  },
+  {
+   "id": "08-2-assets--03-unreal-pak",
+   "ruta": "/08-2-assets/03-unreal-pak/",
+   "titulo": "Unreal: el formato `.pak` y su índice al final",
+   "items": [
+    {
+     "id": "08-2-assets/03-unreal-pak.md#1",
+     "pregunta": "¿Cuántos bytes ocupa `FPakInfo` y en qué orden están sus campos?",
+     "respuesta": "44 bytes: magia (4), versión (4), offset (8), tamaño (8) y SHA-1 (20)."
+    },
+    {
+     "id": "08-2-assets/03-unreal-pak.md#2",
+     "pregunta": "¿Por qué se valida la magia antes que el SHA-1?",
+     "respuesta": "Porque es lo más barato y descarta ficheros que no son .pak."
+    },
+    {
+     "id": "08-2-assets/03-unreal-pak.md#3",
+     "pregunta": "¿Qué cubre el SHA-1 del pie: el cuerpo, el índice o el fichero entero?",
+     "respuesta": "El índice."
+    },
+    {
+     "id": "08-2-assets/03-unreal-pak.md#4",
+     "pregunta": "¿Cómo se comprueba que una entrada no se sale del cuerpo?",
+     "respuesta": "Comprobando que offset + size no supera el offset del índice."
+    },
+    {
+     "id": "08-2-assets/03-unreal-pak.md#5",
+     "pregunta": "¿Qué dos datos del `.ini` y el `.csv` son los más útiles en un análisis?",
+     "respuesta": "Una URL de servidor y una tabla de balance."
+    },
+    {
+     "id": "08-2-assets/03-unreal-pak.md#6",
+     "pregunta": "¿Qué tres cosas faltan para abrir un `.pak` real?",
+     "respuesta": "Leer el índice serializado, descomprimir entradas y contemplar la versión."
+    }
+   ]
+  },
+  {
+   "id": "08-2-assets--04-il2cpp-metadatos",
+   "ruta": "/08-2-assets/04-il2cpp-metadatos/",
+   "titulo": "IL2CPP y `global-metadata.dat`: código sin nombres",
+   "items": [
+    {
+     "id": "08-2-assets/04-il2cpp-metadatos.md#1",
+     "pregunta": "¿En qué fichero están los nombres en un juego IL2CPP?",
+     "respuesta": "En global-metadata.dat."
+    },
+    {
+     "id": "08-2-assets/04-il2cpp-metadatos.md#2",
+     "pregunta": "¿Qué bytes tiene la magia en el fichero y a qué valor corresponde?",
+     "respuesta": "af 1b b1 fa, que corresponde a 0xFAB11BAF."
+    },
+    {
+     "id": "08-2-assets/04-il2cpp-metadatos.md#3",
+     "pregunta": "¿Cuántas cadenas declara la cabecera y en qué offset empieza la tabla?",
+     "respuesta": "Cinco cadenas; la tabla empieza en el offset 16."
+    },
+    {
+     "id": "08-2-assets/04-il2cpp-metadatos.md#4",
+     "pregunta": "¿Qué dos tablas, además de los nombres, hacen falta para unir nombre y dirección?",
+     "respuesta": "La tabla de definiciones de métodos y la de registro de código."
+    },
+    {
+     "id": "08-2-assets/04-il2cpp-metadatos.md#5",
+     "pregunta": "¿Por qué un binario sin símbolos se ejecuta igual?",
+     "respuesta": "Porque los nombres solo los usan el enlazador y el analista, no la ejecución."
+    },
+    {
+     "id": "08-2-assets/04-il2cpp-metadatos.md#6",
+     "pregunta": "¿Qué parte de IL2CPP se puede practicar en este contenedor y cuál no?",
+     "respuesta": "Se puede practicar la lectura de cabecera y cadenas; no el volcado completo, porque no hay libil2cpp.so real."
+    }
+   ]
+  },
+  {
+   "id": "08-2-assets--05-assets-como-superficie",
+   "ruta": "/08-2-assets/05-assets-como-superficie/",
+   "titulo": "Assets como superficie de ataque: fuzzear tu parser",
+   "items": [
+    {
+     "id": "08-2-assets/05-assets-como-superficie.md#1",
+     "pregunta": "¿Por qué un parser de assets es más peligroso que un lector de configuración?",
+     "respuesta": "Porque los tamaños que declara el fichero deciden cuánta memoria se reserva y cuánto se copia."
+    },
+    {
+     "id": "08-2-assets/05-assets-como-superficie.md#2",
+     "pregunta": "¿Qué condición cuenta el fuzzer como fallo y por qué la semilla es fija?",
+     "respuesta": "Un Traceback en la salida de error; la semilla fija hace reproducible el conjunto de casos."
+    },
+    {
+     "id": "08-2-assets/05-assets-como-superficie.md#3",
+     "pregunta": "¿Qué campo del fichero provoca el fallo y qué hace el parser con él?",
+     "respuesta": "El contador de bloques; el parser lo usa para recorrer el índice sin comprobar que cabe."
+    },
+    {
+     "id": "08-2-assets/05-assets-como-superficie.md#4",
+     "pregunta": "¿Qué dos comprobaciones se añaden y cuántos tracebacks quedan?",
+     "respuesta": "n > 1024 y 4 + 10 * n > len(info); quedan cero tracebacks."
+    },
+    {
+     "id": "08-2-assets/05-assets-como-superficie.md#5",
+     "pregunta": "¿Por qué el parser del `.pak` no falla con las mutaciones?",
+     "respuesta": "Porque valida magia, rangos y SHA-1 antes de leer."
+    },
+    {
+     "id": "08-2-assets/05-assets-como-superficie.md#6",
+     "pregunta": "¿Qué dos reglas han aparecido en el fuzzing de esta página?",
+     "respuesta": "Longitud contra tamaño del fichero y offset+longitud contra el límite."
+    }
+   ]
+  },
+  {
+   "id": "09-game-hacking--01-frontera-legal",
+   "ruta": "/09-game-hacking/01-frontera-legal/",
+   "titulo": "La frontera: modding, cheating e investigación",
+   "items": [
+    {
+     "id": "09-game-hacking/01-frontera-legal.md#1",
+     "pregunta": "¿Qué hace el comando `d` y cuánto baja la salud?",
+     "respuesta": "Resta 10 a la salud."
+    },
+    {
+     "id": "09-game-hacking/01-frontera-legal.md#2",
+     "pregunta": "¿En qué sección están `salud` y `municion` y cuántos bytes las separan?",
+     "respuesta": "En .data; 4 bytes."
+    },
+    {
+     "id": "09-game-hacking/01-frontera-legal.md#3",
+     "pregunta": "¿Qué es `0x4038`: una dirección absoluta o un offset?",
+     "respuesta": "Un offset dentro del binario."
+    },
+    {
+     "id": "09-game-hacking/01-frontera-legal.md#4",
+     "pregunta": "¿Qué permisos tiene la región que contiene `.data`?",
+     "respuesta": "rw-p: lectura, escritura y privada."
+    },
+    {
+     "id": "09-game-hacking/01-frontera-legal.md#5",
+     "pregunta": "¿Qué dos cosas, además de la técnica, deciden si es legítimo?",
+     "respuesta": "El objetivo y el permiso."
+    },
+    {
+     "id": "09-game-hacking/01-frontera-legal.md#6",
+     "pregunta": "¿Qué dos programas forman el laboratorio y qué hace cada uno?",
+     "respuesta": "objetivo.c (proceso con estado) y trainer.c (lectura y escritura de memoria)."
+    }
+   ]
+  },
+  {
+   "id": "09-game-hacking--02-estado-en-memoria",
+   "ruta": "/09-game-hacking/02-estado-en-memoria/",
+   "titulo": "Estado en memoria: `gdb`, `/proc/<pid>/mem` y el artefacto de los falsos positivos",
+   "items": [
+    {
+     "id": "09-game-hacking/02-estado-en-memoria.md#1",
+     "pregunta": "¿Qué valor tiene `salud` en memoria y en qué dirección?",
+     "respuesta": "0x64 (100) en 0x5afa08593038."
+    },
+    {
+     "id": "09-game-hacking/02-estado-en-memoria.md#2",
+     "pregunta": "¿Por qué `gdb -p` falla y por qué el trainer hace `fork`?",
+     "respuesta": "Porque Yama solo permite trazar descendientes y el proceso no tiene CAP_SYS_PTRACE; el trainer hace fork para ser padre."
+    },
+    {
+     "id": "09-game-hacking/02-estado-en-memoria.md#3",
+     "pregunta": "¿Cuántos candidatos aparecen y en qué tres regiones?",
+     "respuesta": "Cuatro: ejecutable, libc y dos en la pila."
+    },
+    {
+     "id": "09-game-hacking/02-estado-en-memoria.md#4",
+     "pregunta": "¿Por qué el candidato de la pila sobrevive a la intersección?",
+     "respuesta": "Porque esa posición de la pila también recibe el valor de la salud en alguna llamada."
+    },
+    {
+     "id": "09-game-hacking/02-estado-en-memoria.md#5",
+     "pregunta": "¿Qué offset se guarda en un trainer: la dirección absoluta o el desplazamiento desde la base?",
+     "respuesta": "El desplazamiento desde la base del módulo."
+    },
+    {
+     "id": "09-game-hacking/02-estado-en-memoria.md#6",
+     "pregunta": "¿Qué tres diferencias hacen más difícil un juego real?",
+     "respuesta": "Estado en el heap, cadena de punteros y valores duplicados."
+    }
+   ]
+  },
+  {
+   "id": "09-game-hacking--03-trainer-lectura-escritura",
+   "ruta": "/09-game-hacking/03-trainer-lectura-escritura/",
+   "titulo": "Trainer: leer y escribir con `/proc/<pid>/mem`",
+   "items": [
+    {
+     "id": "09-game-hacking/03-trainer-lectura-escritura.md#1",
+     "pregunta": "¿Cuántos pipes se crean y qué lleva cada uno?",
+     "respuesta": "Dos: uno lleva la entrada al hijo y otro trae su salida."
+    },
+    {
+     "id": "09-game-hacking/03-trainer-lectura-escritura.md#2",
+     "pregunta": "¿Qué dos condiciones debe cumplir una línea de `maps` para ser elegida?",
+     "respuesta": "Que contenga objetivo y tenga permisos rw-p."
+    },
+    {
+     "id": "09-game-hacking/03-trainer-lectura-escritura.md#3",
+     "pregunta": "¿Por qué se busca de 4 en 4 y no byte a byte?",
+     "respuesta": "Porque un int está alineado a 4 y buscar en offsets no alineados da falsos positivos."
+    },
+    {
+     "id": "09-game-hacking/03-trainer-lectura-escritura.md#4",
+     "pregunta": "¿Qué valor se escribe y cómo se comprueba que ha funcionado?",
+     "respuesta": "Se escribe 999; se comprueba leyendo la línea siguiente del hijo (salud=999)."
+    },
+    {
+     "id": "09-game-hacking/03-trainer-lectura-escritura.md#5",
+     "pregunta": "¿Cuál es la señal más barata de que la salud ha sido manipulada?",
+     "respuesta": "Un valor fuera de rango (999 > 100)."
+    },
+    {
+     "id": "09-game-hacking/03-trainer-lectura-escritura.md#6",
+     "pregunta": "¿Qué hace un `clamp` y por qué es la defensa mínima?",
+     "respuesta": "Limita el valor a 0..100 en cada operación; es barato y neutraliza valores imposibles."
+    }
+   ]
+  },
+  {
+   "id": "09-game-hacking--04-detecciones",
+   "ruta": "/09-game-hacking/04-detecciones/",
+   "titulo": "Detecciones: integridad, rango y validación en servidor",
+   "items": [
+    {
+     "id": "09-game-hacking/04-detecciones.md#1",
+     "pregunta": "¿Qué detecta cada una de las tres familias?",
+     "respuesta": "Integridad: parches; rango: valores imposibles; servidor: estados imposibles."
+    },
+    {
+     "id": "09-game-hacking/04-detecciones.md#2",
+     "pregunta": "¿Sobre qué se calcula el hash: el fichero o la memoria del proceso?",
+     "respuesta": "Sobre el fichero, no sobre la memoria."
+    },
+    {
+     "id": "09-game-hacking/04-detecciones.md#3",
+     "pregunta": "¿Cuánto cambia el hash al modificar un solo byte?",
+     "respuesta": "Cambia por completo: de b28c43… a a4390b…."
+    },
+    {
+     "id": "09-game-hacking/04-detecciones.md#4",
+     "pregunta": "¿Por qué la validación en servidor es más fuerte que el `clamp` en cliente?",
+     "respuesta": "Porque el cliente puede saltarse su propia comprobación; el servidor no."
+    },
+    {
+     "id": "09-game-hacking/04-detecciones.md#5",
+     "pregunta": "¿Por qué el coste del hash de `.text` es despreciable en un juego?",
+     "respuesta": "Porque .text es pequeño y el hash es lineal; hacerlo cada 30 s no se nota."
+    },
+    {
+     "id": "09-game-hacking/04-detecciones.md#6",
+     "pregunta": "¿Por qué el hash de `.text` no detecta el trainer?",
+     "respuesta": "Porque el trainer escribe en .data en memoria y .text no cambia."
+    }
+   ]
+  },
+  {
+   "id": "09-game-hacking--05-ejercicios",
+   "ruta": "/09-game-hacking/05-ejercicios/",
+   "titulo": "Ejercicios del módulo 09: cinco cuentas sobre el trainer",
+   "items": [
+    {
+     "id": "09-game-hacking/05-ejercicios.md#1",
+     "pregunta": "¿Qué offset tiene `salud` dentro de la región y cuántos bytes mide `.text`?",
+     "respuesta": "0x38; .text mide 0x1e0 (480 bytes)."
+    },
+    {
+     "id": "09-game-hacking/05-ejercicios.md#2",
+     "pregunta": "¿Cuántos candidatos hay y en qué tres regiones están?",
+     "respuesta": "Cuatro: objetivo, libc y dos en la pila."
+    },
+    {
+     "id": "09-game-hacking/05-ejercicios.md#3",
+     "pregunta": "¿Qué dos valores tiene el hash de `.text`: el original y el parcheado?",
+     "respuesta": "b28c43… original y a4390b… parcheado."
+    },
+    {
+     "id": "09-game-hacking/05-ejercicios.md#4",
+     "pregunta": "¿Por qué el estado con salud 999 se rechaza?",
+     "respuesta": "Porque 999 es mayor que el máximo permitido (100)."
+    },
+    {
+     "id": "09-game-hacking/05-ejercicios.md#5",
+     "pregunta": "¿Por qué el coste de hashear `.text` es despreciable en un juego?",
+     "respuesta": "Porque .text es pequeño y el hash es lineal; hacerlo cada 30 s no se nota."
+    }
+   ]
+  },
+  {
+   "id": "10-integridad--01-user-vs-kernel",
+   "ruta": "/10-integridad/01-user-vs-kernel/",
+   "titulo": "User-mode frente a kernel-mode: qué ve un monitor",
+   "items": [
+    {
+     "id": "10-integridad/01-user-vs-kernel.md#1",
+     "pregunta": "¿Qué cinco campos incluye cada evento y de dónde sale cada uno?",
+     "respuesta": "pid, ppid, imagen, comm y sha256; salen de /proc/<pid>/exe, comm, status y del hash del ejecutable."
+    },
+    {
+     "id": "10-integridad/01-user-vs-kernel.md#2",
+     "pregunta": "¿Por qué el hash de `/proc//exe` coincide con el del fichero?",
+     "respuesta": "Porque /proc/<pid>/exe apunta al fichero real."
+    },
+    {
+     "id": "10-integridad/01-user-vs-kernel.md#3",
+     "pregunta": "¿Qué muestra el monitor cuando el ejecutable ha sido borrado?",
+     "respuesta": "(deleted) y sha256: null."
+    },
+    {
+     "id": "10-integridad/01-user-vs-kernel.md#4",
+     "pregunta": "¿Por qué el monitor ve solo 5 procesos en este contenedor?",
+     "respuesta": "Porque el contenedor tiene su propio namespace de PID con solo 5 procesos."
+    },
+    {
+     "id": "10-integridad/01-user-vs-kernel.md#5",
+     "pregunta": "¿Qué capacidad falta para cargar un módulo y qué implica?",
+     "respuesta": "CAP_SYS_MODULE; sin ella no se pueden cargar módulos de kernel."
+    },
+    {
+     "id": "10-integridad/01-user-vs-kernel.md#6",
+     "pregunta": "¿Por qué un anti-cheat de kernel no es «más seguro» por definición?",
+     "respuesta": "Porque su superficie de ataque es el kernel entero y un fallo suyo tumba el sistema."
+    }
+   ]
+  },
+  {
+   "id": "10-integridad--02-telemetria-heartbeat",
+   "ruta": "/10-integridad/02-telemetria-heartbeat/",
+   "titulo": "Telemetría y heartbeat: la ausencia también es señal",
+   "items": [
+    {
+     "id": "10-integridad/02-telemetria-heartbeat.md#1",
+     "pregunta": "¿Qué campos lleva el evento mínimo y para qué sirve cada uno?",
+     "respuesta": "Tiempo, tipo, PID, PPID, imagen, nombre y hash; sirven para saber qué se ejecutó, desde dónde y si es el esperado."
+    },
+    {
+     "id": "10-integridad/02-telemetria-heartbeat.md#2",
+     "pregunta": "¿Para qué sirve el campo `seq` en el latido?",
+     "respuesta": "Para distinguir un latido nuevo de uno repetido."
+    },
+    {
+     "id": "10-integridad/02-telemetria-heartbeat.md#3",
+     "pregunta": "¿Qué dos cosas confirma el servidor con cada latido?",
+     "respuesta": "Que el latido es nuevo y cuánto hace que no llega nada."
+    },
+    {
+     "id": "10-integridad/02-telemetria-heartbeat.md#4",
+     "pregunta": "¿Qué diferencia hay entre un replay y un hueco?",
+     "respuesta": "El replay repite una secuencia ya vista; el hueco salta una secuencia que no llegó."
+    },
+    {
+     "id": "10-integridad/02-telemetria-heartbeat.md#5",
+     "pregunta": "¿Por qué el silencio es una señal de manipulación?",
+     "respuesta": "Porque el servidor espera latidos y deja de recibirlos: la ausencia indica cliente caído o silenciado."
+    },
+    {
+     "id": "10-integridad/02-telemetria-heartbeat.md#6",
+     "pregunta": "¿Qué hace la etapa de retención y por qué importa?",
+     "respuesta": "Guardar lo mínimo necesario con base legal; sin ella el detector acumula datos personales."
+    }
+   ]
+  },
+  {
+   "id": "10-integridad--03-hardening-windows-linux",
+   "ruta": "/10-integridad/03-hardening-windows-linux/",
+   "titulo": "Hardening en Windows y Linux: opciones de montaje, seccomp y mitigaciones del PE",
+   "items": [
+    {
+     "id": "10-integridad/03-hardening-windows-linux.md#1",
+     "pregunta": "¿Qué impide cada una de las opciones `nosuid`, `nodev` y `noexec`?",
+     "respuesta": "nosuid ignora setuid/setgid; nodev ignora dispositivos; noexec impide ejecutar."
+    },
+    {
+     "id": "10-integridad/03-hardening-windows-linux.md#2",
+     "pregunta": "¿Qué hace `ptrace_scope = 1` y qué hace `hidepid=2`?",
+     "respuesta": "ptrace_scope=1 solo permite trazar descendientes; hidepid=2 oculta procesos de otros usuarios."
+    },
+    {
+     "id": "10-integridad/03-hardening-windows-linux.md#3",
+     "pregunta": "¿Qué señal mata el proceso y por qué el código de salida es 159?",
+     "respuesta": "SIGSYS (31); el código es 128 + 31 = 159."
+    },
+    {
+     "id": "10-integridad/03-hardening-windows-linux.md#4",
+     "pregunta": "¿Qué dos capacidades faltan en `0xcb` y qué impide cada una?",
+     "respuesta": "CAP_SYS_PTRACE (trazar procesos ajenos) y CAP_SYS_MODULE (cargar módulos)."
+    },
+    {
+     "id": "10-integridad/03-hardening-windows-linux.md#5",
+     "pregunta": "¿Qué mitigación es cada uno de los bits `0x20`, `0x40` y `0x100`?",
+     "respuesta": "0x20 HIGH_ENTROPY_VA, 0x40 DYNAMIC_BASE (ASLR), 0x100 NX_COMPAT (DEP)."
+    },
+    {
+     "id": "10-integridad/03-hardening-windows-linux.md#6",
+     "pregunta": "¿Qué tres cosas de Windows quedan pendientes sin VM?",
+     "respuesta": "Authenticode, SeDebugPrivilege y SetProcessMitigationPolicy."
+    }
+   ]
+  },
+  {
+   "id": "10-integridad--04-detector-propio",
+   "ruta": "/10-integridad/04-detector-propio/",
+   "titulo": "Un detector propio: reglas, alertas y falsos positivos",
+   "items": [
+    {
+     "id": "10-integridad/04-detector-propio.md#1",
+     "pregunta": "¿Cuántos eventos y cuántas alertas da la línea base?",
+     "respuesta": "Cuatro eventos y cero alertas."
+    },
+    {
+     "id": "10-integridad/04-detector-propio.md#2",
+     "pregunta": "¿Qué detecta cada una de las cuatro reglas?",
+     "respuesta": "R1 borrado, R2 ruta no ejecutable, R3 sin hash, R4 fuera de lista blanca."
+    },
+    {
+     "id": "10-integridad/04-detector-propio.md#3",
+     "pregunta": "¿Por qué salta R4 con un binario legítimo?",
+     "respuesta": "Porque la ruta no está en la lista blanca, aunque el binario sea legítimo."
+    },
+    {
+     "id": "10-integridad/04-detector-propio.md#4",
+     "pregunta": "¿Qué dos reglas saltan y por qué están relacionadas?",
+     "respuesta": "R1 y R3; el fichero borrado hace que la ruta lleve (deleted) y que no se pueda calcular el hash."
+    },
+    {
+     "id": "10-integridad/04-detector-propio.md#5",
+     "pregunta": "¿Qué es un falso positivo y cómo se reduce?",
+     "respuesta": "Una alerta sobre algo legítimo; se reduce manteniendo la lista blanca al día."
+    },
+    {
+     "id": "10-integridad/04-detector-propio.md#6",
+     "pregunta": "¿Por qué el heartbeat es necesario si el detector se puede silenciar?",
+     "respuesta": "Porque si el monitor se silencia, el servidor detecta la ausencia de latidos."
+    }
+   ]
+  },
+  {
+   "id": "10-integridad--05-evasiones-y-deteccion",
+   "ruta": "/10-integridad/05-evasiones-y-deteccion/",
+   "titulo": "Evasiones y cómo detectarlas: nombre, `memfd` y silencio",
+   "items": [
+    {
+     "id": "10-integridad/05-evasiones-y-deteccion.md#1",
+     "pregunta": "¿Por qué el detector por nombre no ve `/workspace/tmp/bash`?",
+     "respuesta": "Porque su nombre base es bash, que está en la lista blanca de nombres."
+    },
+    {
+     "id": "10-integridad/05-evasiones-y-deteccion.md#2",
+     "pregunta": "¿Por qué el hash es mejor identidad que la ruta?",
+     "respuesta": "Porque el contenido no cambia al copiar; el hash identifica el binario, no su ubicación."
+    },
+    {
+     "id": "10-integridad/05-evasiones-y-deteccion.md#3",
+     "pregunta": "¿Qué muestra el monitor para un proceso ejecutado desde `memfd`?",
+     "respuesta": "imagen /memfd:oculto (deleted) y sha256: null."
+    },
+    {
+     "id": "10-integridad/05-evasiones-y-deteccion.md#4",
+     "pregunta": "¿Cómo se detecta que el monitor ha sido silenciado?",
+     "respuesta": "Por el tiempo de silencio desde el último latido: si supera el umbral, timeout."
+    },
+    {
+     "id": "10-integridad/05-evasiones-y-deteccion.md#5",
+     "pregunta": "¿Qué tres evasiones se han demostrado y cuáles quedan como concepto?",
+     "respuesta": "Demostradas: renombrar, memfd y silenciar el monitor. Como concepto: unhooking, rootkits, BYOVD y parcheo en memoria."
+    },
+    {
+     "id": "10-integridad/05-evasiones-y-deteccion.md#6",
+     "pregunta": "¿Qué contramedida corresponde a cada una de las tres evasiones demostradas?",
+     "respuesta": "Renombrar → hash; memfd → (deleted) y hash nulo; silencio → heartbeat y timeout."
+    }
+   ]
+  },
+  {
+   "id": "10-integridad--06-evaluacion-privacidad",
+   "ruta": "/10-integridad/06-evaluacion-privacidad/",
+   "titulo": "Evaluación: cobertura, falsos positivos y presupuesto de privacidad",
+   "items": [
+    {
+     "id": "10-integridad/06-evaluacion-privacidad.md#1",
+     "pregunta": "¿Cuántos casos hay y cuántos son legítimos?",
+     "respuesta": "Siete casos; tres legítimos."
+    },
+    {
+     "id": "10-integridad/06-evaluacion-privacidad.md#2",
+     "pregunta": "¿Qué caso es el falso positivo y qué regla lo marca?",
+     "respuesta": "/usr/bin/head, marcado por R5 (hash desconocido)."
+    },
+    {
+     "id": "10-integridad/06-evaluacion-privacidad.md#3",
+     "pregunta": "¿Qué significa cobertura 1,00 y FP 0,33?",
+     "respuesta": "Todos los maliciosos detectados y uno de cada tres legítimos marcado."
+    },
+    {
+     "id": "10-integridad/06-evaluacion-privacidad.md#4",
+     "pregunta": "¿Cómo se corrige el falso positivo y qué riesgo tiene esa corrección?",
+     "respuesta": "Añadiendo el hash de head a la lista; el riesgo es que un atacante use binarios legítimos."
+    },
+    {
+     "id": "10-integridad/06-evaluacion-privacidad.md#5",
+     "pregunta": "¿Qué campo tiene mayor riesgo y por qué?",
+     "respuesta": "El usuario, porque identifica a una persona."
+    },
+    {
+     "id": "10-integridad/06-evaluacion-privacidad.md#6",
+     "pregunta": "¿Por qué R4 no justifica expulsar y salud 999 sí?",
+     "respuesta": "Porque R4 es un falso positivo probable y salud 999 es una prueba directa de manipulación."
+    }
+   ]
+  },
+  {
+   "id": "10-integridad--07-ejercicios",
+   "ruta": "/10-integridad/07-ejercicios/",
+   "titulo": "Ejercicios del módulo 10: cinco cuentas sobre el detector",
+   "items": [
+    {
+     "id": "10-integridad/07-ejercicios.md#1",
+     "pregunta": "¿Sobre qué conjunto se calcula la cobertura y sobre cuál la tasa de FP?",
+     "respuesta": "La cobertura sobre los maliciosos; la tasa de FP sobre los legítimos."
+    },
+    {
+     "id": "10-integridad/07-ejercicios.md#2",
+     "pregunta": "¿Qué mitigación es cada uno de los bits 32, 64 y 256?",
+     "respuesta": "32 HIGH_ENTROPY_VA, 64 DYNAMIC_BASE, 256 NX_COMPAT."
+    },
+    {
+     "id": "10-integridad/07-ejercicios.md#3",
+     "pregunta": "¿Qué dos capacidades importantes faltan en `0xcb`?",
+     "respuesta": "CAP_SYS_MODULE y CAP_SYS_PTRACE."
+    },
+    {
+     "id": "10-integridad/07-ejercicios.md#4",
+     "pregunta": "¿Qué permite `ptrace_scope = 0` que no permite `1`?",
+     "respuesta": "Que cualquier proceso puede trazar a cualquier otro."
+    },
+    {
+     "id": "10-integridad/07-ejercicios.md#5",
+     "pregunta": "¿Qué indica un `REPLAY` y qué indica un `HUECO`?",
+     "respuesta": "REPLAY indica secuencia repetida; HUECO indica secuencia saltada."
+    }
+   ]
+  },
+  {
+   "id": "11-1-ofuscacion--01-taxonomia-y-huellas",
+   "ruta": "/11-1-ofuscacion/01-taxonomia-y-huellas/",
+   "titulo": "Taxonomía y huellas: comprimido, ofuscado y cifrado no son lo mismo",
+   "items": [
+    {
+     "id": "11-1-ofuscacion/01-taxonomia-y-huellas.md#1",
+     "pregunta": "¿Qué diferencia hay entre un compresor y un protector?",
+     "respuesta": "El compresor se deshace; el protector se rodea."
+    },
+    {
+     "id": "11-1-ofuscacion/01-taxonomia-y-huellas.md#2",
+     "pregunta": "¿Qué hace `packer` con el payload antes de ejecutarlo?",
+     "respuesta": "Lo descifra en un memfd y lo ejecuta con fexecve."
+    },
+    {
+     "id": "11-1-ofuscacion/01-taxonomia-y-huellas.md#3",
+     "pregunta": "¿Por qué `strings` no encuentra la clave en `packer`?",
+     "respuesta": "Porque los bytes cifrados con XOR dejan de ser imprimibles."
+    },
+    {
+     "id": "11-1-ofuscacion/01-taxonomia-y-huellas.md#4",
+     "pregunta": "¿Por qué la entropía de `.rodata` baja con XOR y sube con gzip?",
+     "respuesta": "Porque el XOR sobre ceros produce 0x5a repetidos; gzip produce bytes casi aleatorios."
+    },
+    {
+     "id": "11-1-ofuscacion/01-taxonomia-y-huellas.md#5",
+     "pregunta": "¿Cuánto mide `.rodata` de `packer` y qué contiene?",
+     "respuesta": "16.016 bytes; el payload cifrado más cabecera."
+    },
+    {
+     "id": "11-1-ofuscacion/01-taxonomia-y-huellas.md#6",
+     "pregunta": "¿Qué tres cosas hace UPX que este `packer` no hace?",
+     "respuesta": "Comprimir, añadir stub y reconstruir la IAT."
+    }
+   ]
+  },
+  {
+   "id": "11-1-ofuscacion--02-packer-casero",
+   "ruta": "/11-1-ofuscacion/02-packer-casero/",
+   "titulo": "Un packer casero: XOR, `memfd` y `fexecve`",
+   "items": [
+    {
+     "id": "11-1-ofuscacion/02-packer-casero.md#1",
+     "pregunta": "¿Qué tres llamadas al sistema hace el stub y para qué sirve cada una?",
+     "respuesta": "memfd_create (fichero anónimo), write (escribir el payload) y fexecve (ejecutarlo)."
+    },
+    {
+     "id": "11-1-ofuscacion/02-packer-casero.md#2",
+     "pregunta": "¿Cuántas llamadas `write` se hacen y por qué tantas?",
+     "respuesta": "15.952, una por byte del payload."
+    },
+    {
+     "id": "11-1-ofuscacion/02-packer-casero.md#3",
+     "pregunta": "¿Qué significa `AT_EMPTY_PATH` en el `execveat`?",
+     "respuesta": "Que se ejecute el fichero del descriptor, sin ruta en disco."
+    },
+    {
+     "id": "11-1-ofuscacion/02-packer-casero.md#4",
+     "pregunta": "¿Qué confirma que el SHA-256 del payload descifrado coincida con el de `victima`?",
+     "respuesta": "Que el XOR y la longitud son correctos y el payload es idéntico al original."
+    },
+    {
+     "id": "11-1-ofuscacion/02-packer-casero.md#5",
+     "pregunta": "¿En qué instrucción está la clave XOR y por qué es un punto débil?",
+     "respuesta": "En 0x110d (xor $0x5a,%eax); la clave está en claro en el código."
+    },
+    {
+     "id": "11-1-ofuscacion/02-packer-casero.md#6",
+     "pregunta": "¿Por qué el análisis empieza por el stub y no por el payload?",
+     "respuesta": "Porque el payload está cifrado y el stub es código legible."
+    }
+   ]
+  },
+  {
+   "id": "11-1-ofuscacion--03-desempaquetar",
+   "ruta": "/11-1-ofuscacion/03-desempaquetar/",
+   "titulo": "Desempaquetar: volcar el `memfd` y comparar con el original",
+   "items": [
+    {
+     "id": "11-1-ofuscacion/03-desempaquetar.md#1",
+     "pregunta": "¿Qué nombre tiene el proceso y por qué no es `victima_larga`?",
+     "respuesta": "memfd:carga; es el nombre del memfd, no el del binario."
+    },
+    {
+     "id": "11-1-ofuscacion/03-desempaquetar.md#2",
+     "pregunta": "¿A dónde apunta `/proc//exe` en un proceso `memfd`?",
+     "respuesta": "A /memfd:carga."
+    },
+    {
+     "id": "11-1-ofuscacion/03-desempaquetar.md#3",
+     "pregunta": "¿Qué es el volcado y en qué offset está la cadena?",
+     "respuesta": "Un ELF completo; la cadena está en el offset 0x2004."
+    },
+    {
+     "id": "11-1-ofuscacion/03-desempaquetar.md#4",
+     "pregunta": "¿Qué dos comprobaciones confirman que el volcado es el original?",
+     "respuesta": "El SHA-256 y cmp."
+    },
+    {
+     "id": "11-1-ofuscacion/03-desempaquetar.md#5",
+     "pregunta": "¿Por qué este `packer` no necesita encontrar un OEP?",
+     "respuesta": "Porque el payload es un ELF completo que carga el kernel."
+    },
+    {
+     "id": "11-1-ofuscacion/03-desempaquetar.md#6",
+     "pregunta": "¿Qué dos señales delatan un proceso ejecutado desde `memfd`?",
+     "respuesta": "execveat con AT_EMPTY_PATH y un comm o /proc/<pid>/exe que empieza por memfd:."
+    }
+   ]
+  },
+  {
+   "id": "11-1-ofuscacion--04-ofuscacion-de-codigo",
+   "ruta": "/11-1-ofuscacion/04-ofuscacion-de-codigo/",
+   "titulo": "Ofuscación de código: flattening, predicados opacos y código basura",
+   "items": [
+    {
+     "id": "11-1-ofuscacion/04-ofuscacion-de-codigo.md#1",
+     "pregunta": "¿Cuántas instrucciones tiene `es_par` en la versión limpia y qué hace el cuerpo?",
+     "respuesta": "Nueve; and $0x1 y xor $0x1."
+    },
+    {
+     "id": "11-1-ofuscacion/04-ofuscacion-de-codigo.md#2",
+     "pregunta": "¿Qué es flattening y cuántas líneas añade en este ejemplo?",
+     "respuesta": "Convertir el flujo lineal en una máquina de estados; añade 35 líneas."
+    },
+    {
+     "id": "11-1-ofuscacion/04-ofuscacion-de-codigo.md#3",
+     "pregunta": "¿Dónde está `estado` y qué instrucción lo inicializa?",
+     "respuesta": "En -0x4(%rbp); la instrucción movl $0x0,-0x4(%rbp)."
+    },
+    {
+     "id": "11-1-ofuscacion/04-ofuscacion-de-codigo.md#4",
+     "pregunta": "¿Por qué `x * 0 == 0` es un predicado opaco y qué rama es código muerto?",
+     "respuesta": "Porque x * 0 siempre es 0; la rama else (estado 2) es muerta."
+    },
+    {
+     "id": "11-1-ofuscacion/04-ofuscacion-de-codigo.md#5",
+     "pregunta": "¿Qué valores toma `estado` al ejecutar `es_par(7)`?",
+     "respuesta": "0, 1 y 3; el 2 nunca."
+    },
+    {
+     "id": "11-1-ofuscacion/04-ofuscacion-de-codigo.md#6",
+     "pregunta": "¿Qué tres pasos convierten la función ofuscada en la limpia?",
+     "respuesta": "Demostrar el predicado, eliminar la rama muerta, ignorar la basura y encadenar bloques."
+    }
+   ]
+  },
+  {
+   "id": "11-1-ofuscacion--05-ejercicios",
+   "ruta": "/11-1-ofuscacion/05-ejercicios/",
+   "titulo": "Ejercicios del módulo 11.1: cinco cuentas sobre el empaquetado",
+   "items": [
+    {
+     "id": "11-1-ofuscacion/05-ejercicios.md#1",
+     "pregunta": "¿Qué entropía tiene `.rodata` de `packer` y por qué es baja?",
+     "respuesta": "1,49; el XOR sobre ceros produce 0x5a repetidos."
+    },
+    {
+     "id": "11-1-ofuscacion/05-ejercicios.md#2",
+     "pregunta": "¿Cuántos bytes sobran entre `.rodata` y el payload?",
+     "respuesta": "64 bytes."
+    },
+    {
+     "id": "11-1-ofuscacion/05-ejercicios.md#3",
+     "pregunta": "¿En qué dirección está la instrucción `xor $0x5a,%eax` y cuántas veces aparece?",
+     "respuesta": "En 0x110d; una vez."
+    },
+    {
+     "id": "11-1-ofuscacion/05-ejercicios.md#4",
+     "pregunta": "¿Cuántas líneas tiene cada versión y cuántas veces más es la ofuscada?",
+     "respuesta": "9 y 44; casi cinco veces más."
+    },
+    {
+     "id": "11-1-ofuscacion/05-ejercicios.md#5",
+     "pregunta": "¿Qué valores toma `estado` al ejecutar `es_par(7)`?",
+     "respuesta": "0, 1 y 3."
+    }
+   ]
+  },
+  {
+   "id": "11-2-criptografia--01-codificacion-cifrado-hash",
+   "ruta": "/11-2-criptografia/01-codificacion-cifrado-hash/",
+   "titulo": "Codificación, cifrado y hash: tres cosas que se confunden",
+   "items": [
+    {
+     "id": "11-2-criptografia/01-codificacion-cifrado-hash.md#1",
+     "pregunta": "¿Por qué base64 y hex no son cifrado?",
+     "respuesta": "Porque se decodifican sin clave."
+    },
+    {
+     "id": "11-2-criptografia/01-codificacion-cifrado-hash.md#2",
+     "pregunta": "¿Por qué la misma función sirve para cifrar y descifrar con XOR?",
+     "respuesta": "Porque XOR es su propia inversa."
+    },
+    {
+     "id": "11-2-criptografia/01-codificacion-cifrado-hash.md#3",
+     "pregunta": "¿Cuántos bytes ocupa el cifrado y por qué no coincide con el texto?",
+     "respuesta": "32 bytes; el relleno PKCS#7 completa el bloque de 16."
+    },
+    {
+     "id": "11-2-criptografia/01-codificacion-cifrado-hash.md#4",
+     "pregunta": "¿Por qué un hash no se puede descifrar?",
+     "respuesta": "Porque es unidireccional."
+    },
+    {
+     "id": "11-2-criptografia/01-codificacion-cifrado-hash.md#5",
+     "pregunta": "¿En qué offset de `libcrypto.so.3` está la S-box de AES?",
+     "respuesta": "En 0x47b800."
+    },
+    {
+     "id": "11-2-criptografia/01-codificacion-cifrado-hash.md#6",
+     "pregunta": "¿Qué fila es reversible sin clave y cuál no es reversible?",
+     "respuesta": "Codificación es reversible sin clave; hash no es reversible."
+    }
+   ]
+  },
+  {
+   "id": "11-2-criptografia--02-constantes-y-firmas",
+   "ruta": "/11-2-criptografia/02-constantes-y-firmas/",
+   "titulo": "Constantes y firmas: reconocer algoritmos por sus bytes",
+   "items": [
+    {
+     "id": "11-2-criptografia/02-constantes-y-firmas.md#1",
+     "pregunta": "¿Por qué las constantes de SHA se buscan en orden invertido?",
+     "respuesta": "Porque se guardan como palabras de 32 bits en little-endian."
+    },
+    {
+     "id": "11-2-criptografia/02-constantes-y-firmas.md#2",
+     "pregunta": "¿Cuántas veces aparece la S-box de AES y en qué offsets?",
+     "respuesta": "Tres veces: 0x47b800, 0x47b900, 0x47ba00."
+    },
+    {
+     "id": "11-2-criptografia/02-constantes-y-firmas.md#3",
+     "pregunta": "¿Por qué `67452301` no basta para distinguir SHA-1 de MD5?",
+     "respuesta": "Porque comparten el IV inicial; hay que mirar rondas y tamaño del digest."
+    },
+    {
+     "id": "11-2-criptografia/02-constantes-y-firmas.md#4",
+     "pregunta": "¿Por qué no aparece ninguna firma en `packer`?",
+     "respuesta": "Porque no usa criptografía y el payload está cifrado."
+    },
+    {
+     "id": "11-2-criptografia/02-constantes-y-firmas.md#5",
+     "pregunta": "¿Qué indica la cabecera `78 9c`?",
+     "respuesta": "Que es un stream zlib con compresión por defecto."
+    },
+    {
+     "id": "11-2-criptografia/02-constantes-y-firmas.md#6",
+     "pregunta": "¿Qué estructura sugiere un array de 256 bytes?",
+     "respuesta": "S-box, tabla CRC o RC4."
+    }
+   ]
+  },
+  {
+   "id": "11-2-criptografia--03-claves-embebidas-y-modos",
+   "ruta": "/11-2-criptografia/03-claves-embebidas-y-modos/",
+   "titulo": "Claves embebidas, IV fijo y ECB: cómo se rompe el uso",
+   "items": [
+    {
+     "id": "11-2-criptografia/03-claves-embebidas-y-modos.md#1",
+     "pregunta": "¿Dónde están la clave y el IV en `binario` y por qué se ven con `strings`?",
+     "respuesta": "En .rodata, en claro; strings muestra cualquier cadena imprimible."
+    },
+    {
+     "id": "11-2-criptografia/03-claves-embebidas-y-modos.md#2",
+     "pregunta": "¿Por qué los dos bloques de `repetido.ecb` son idénticos?",
+     "respuesta": "Porque ECB cifra cada bloque de forma independiente."
+    },
+    {
+     "id": "11-2-criptografia/03-claves-embebidas-y-modos.md#3",
+     "pregunta": "¿Por qué el segundo bloque de CBC es distinto del primero?",
+     "respuesta": "Porque el segundo bloque usa el primero como IV."
+    },
+    {
+     "id": "11-2-criptografia/03-claves-embebidas-y-modos.md#4",
+     "pregunta": "¿Qué permite un IV fijo que no permite un IV aleatorio?",
+     "respuesta": "Que el mismo texto dé siempre el mismo cifrado y que se filtren patrones."
+    },
+    {
+     "id": "11-2-criptografia/03-claves-embebidas-y-modos.md#5",
+     "pregunta": "¿Qué hace `descifrar.py` y por qué funciona?",
+     "respuesta": "Lee la clave del binario y descifra con openssl."
+    },
+    {
+     "id": "11-2-criptografia/03-claves-embebidas-y-modos.md#6",
+     "pregunta": "¿Por qué un IV aleatorio y AEAD son defensas contra los fallos de esta página?",
+     "respuesta": "El IV aleatorio quita el determinismo; AEAD detecta manipulación."
+    }
+   ]
+  },
+  {
+   "id": "11-2-criptografia--04-cripto-en-malware-y-proteccion",
+   "ruta": "/11-2-criptografia/04-cripto-en-malware-y-proteccion/",
+   "titulo": "Cripto en malware y protección: cadenas cifradas",
+   "items": [
+    {
+     "id": "11-2-criptografia/04-cripto-en-malware-y-proteccion.md#1",
+     "pregunta": "¿Por qué una clave derivada se ve menos que una clave fija?",
+     "respuesta": "Porque la clave de cada byte se deriva del anterior con k*31+7."
+    },
+    {
+     "id": "11-2-criptografia/04-cripto-en-malware-y-proteccion.md#2",
+     "pregunta": "¿Cómo se calcula `k * 31` en el desensamblado?",
+     "respuesta": "Con shl $0x5 (por 32) y sub %edx (resta k)."
+    },
+    {
+     "id": "11-2-criptografia/04-cripto-en-malware-y-proteccion.md#3",
+     "pregunta": "¿Dónde se inicializa `k` y con qué valor?",
+     "respuesta": "En movb $0x37,-0x1(%rbp), con 0x37."
+    },
+    {
+     "id": "11-2-criptografia/04-cripto-en-malware-y-proteccion.md#4",
+     "pregunta": "¿De dónde saca el script los bytes cifrados y la semilla?",
+     "respuesta": "Del array enc[] del fuente y de la constante 0x37; en un binario, de .rodata y del desensamblado."
+    },
+    {
+     "id": "11-2-criptografia/04-cripto-en-malware-y-proteccion.md#5",
+     "pregunta": "¿Por qué se lee `.rodata` con `objdump -s` y no con `strings`?",
+     "respuesta": "Porque .rodata contiene los bytes cifrados, no texto; strings solo muestra imprimibles."
+    },
+    {
+     "id": "11-2-criptografia/04-cripto-en-malware-y-proteccion.md#6",
+     "pregunta": "¿Por qué una licencia firmada no se puede falsificar aunque el binario verifique la firma?",
+     "respuesta": "Porque la clave privada no está en el binario; solo la pública."
+    }
+   ]
+  },
+  {
+   "id": "11-2-criptografia--05-ejercicios",
+   "ruta": "/11-2-criptografia/05-ejercicios/",
+   "titulo": "Ejercicios del módulo 11.2: cinco cuentas sobre criptografía",
+   "items": [
+    {
+     "id": "11-2-criptografia/05-ejercicios.md#1",
+     "pregunta": "¿Cuántas veces aparece la S-box y en qué offsets?",
+     "respuesta": "Tres veces: 0x47b800, 0x47b900, 0x47ba00."
+    },
+    {
+     "id": "11-2-criptografia/05-ejercicios.md#2",
+     "pregunta": "¿Cuántos caracteres ocupa cada codificación y por qué?",
+     "respuesta": "32 en base64 y 44 en hex; base64 usa 4 caracteres por 3 bytes y hex dos por byte."
+    },
+    {
+     "id": "11-2-criptografia/05-ejercicios.md#3",
+     "pregunta": "¿Qué delata ECB en un cifrado y por qué?",
+     "respuesta": "Que los bloques iguales producen cifrados iguales."
+    },
+    {
+     "id": "11-2-criptografia/05-ejercicios.md#4",
+     "pregunta": "¿Por qué la clave se ve con `strings`?",
+     "respuesta": "Porque está en .rodata en claro y strings muestra imprimibles."
+    },
+    {
+     "id": "11-2-criptografia/05-ejercicios.md#5",
+     "pregunta": "¿Por qué `strings` no encuentra la cadena de `cadenas`?",
+     "respuesta": "Porque está cifrada con la clave derivada."
+    }
+   ]
+  },
+  {
+   "id": "11-3-protocolos--01-framing",
+   "ruta": "/11-3-protocolos/01-framing/",
+   "titulo": "Framing de un protocolo binario: cabecera, longitud y checksum",
+   "items": [
+    {
+     "id": "11-3-protocolos/01-framing.md#1",
+     "pregunta": "¿Qué campos forman la trama y sobre qué se calcula el checksum?",
+     "respuesta": "Magia, versión, tipo, longitud y payload; el checksum sobre el cuerpo."
+    },
+    {
+     "id": "11-3-protocolos/01-framing.md#2",
+     "pregunta": "¿Qué devuelve `leer()` y qué registra el servidor?",
+     "respuesta": "(versión, tipo, payload); el servidor registra recibido 1 1 b'hola'."
+    },
+    {
+     "id": "11-3-protocolos/01-framing.md#3",
+     "pregunta": "¿Cuántos bytes se envían y qué vale el checksum en octal?",
+     "respuesta": "11 bytes; el checksum es \\252 (0xaa)."
+    },
+    {
+     "id": "11-3-protocolos/01-framing.md#4",
+     "pregunta": "¿Qué error da un checksum cambiado y qué error da una longitud imposible?",
+     "respuesta": "checksum invalido y trama incompleta."
+    },
+    {
+     "id": "11-3-protocolos/01-framing.md#5",
+     "pregunta": "¿Cuáles son las cinco preguntas de framing?",
+     "respuesta": "Las cinco preguntas de framing."
+    },
+    {
+     "id": "11-3-protocolos/01-framing.md#6",
+     "pregunta": "¿Qué tres validaciones añadiría el servidor a la del checksum?",
+     "respuesta": "Longitud máxima, tipo conocido y forma del payload."
+    }
+   ]
+  },
+  {
+   "id": "11-3-protocolos--02-protobuf-flatbuffers",
+   "ruta": "/11-3-protocolos/02-protobuf-flatbuffers/",
+   "titulo": "protobuf y FlatBuffers sin esquema",
+   "items": [
+    {
+     "id": "11-3-protocolos/02-protobuf-flatbuffers.md#1",
+     "pregunta": "¿Qué bytes forman el tag del campo 2 y por qué?",
+     "respuesta": "0x12 = (2 << 3) | 2; tipo 2 es length-delimited."
+    },
+    {
+     "id": "11-3-protocolos/02-protobuf-flatbuffers.md#2",
+     "pregunta": "¿Cómo se separan el número de campo y el wire type?",
+     "respuesta": "tag >> 3 da el número; tag & 7, el tipo."
+    },
+    {
+     "id": "11-3-protocolos/02-protobuf-flatbuffers.md#3",
+     "pregunta": "¿Cuántos bytes ocupa 300 en varint y por qué?",
+     "respuesta": "Dos bytes (ac 02), porque 300 no cabe en siete bits."
+    },
+    {
+     "id": "11-3-protocolos/02-protobuf-flatbuffers.md#4",
+     "pregunta": "¿Por qué protobuf no tiene magia y cómo se reconoce?",
+     "respuesta": "Porque es un formato posicional; se reconoce por la coherencia de los tags."
+    },
+    {
+     "id": "11-3-protocolos/02-protobuf-flatbuffers.md#5",
+     "pregunta": "¿Qué guarda la vtable y cómo se localiza la tabla desde el byte 0?",
+     "respuesta": "La vtable guarda los desplazamientos de los campos; la tabla se localiza con el uoffset del byte 0."
+    },
+    {
+     "id": "11-3-protocolos/02-protobuf-flatbuffers.md#6",
+     "pregunta": "¿Qué comprobación necesita un campo protobuf de tipo 2?",
+     "respuesta": "Que i + longitud <= len(buf)."
+    }
+   ]
+  },
+  {
+   "id": "11-3-protocolos--03-capas-y-netcode",
+   "ruta": "/11-3-protocolos/03-capas-y-netcode/",
+   "titulo": "Capas de red, predicción y reconciliación",
+   "items": [
+    {
+     "id": "11-3-protocolos/03-capas-y-netcode.md#1",
+     "pregunta": "¿Qué recibe el servidor del cliente: una posición o una orden?",
+     "respuesta": "Una orden (dx), no una posición."
+    },
+    {
+     "id": "11-3-protocolos/03-capas-y-netcode.md#2",
+     "pregunta": "¿Por qué el cliente aplica la orden antes de que responda el servidor?",
+     "respuesta": "Para que la respuesta sea inmediata sin esperar al servidor."
+    },
+    {
+     "id": "11-3-protocolos/03-capas-y-netcode.md#3",
+     "pregunta": "¿Por qué en el tick 5 hay corrección y en el 4 no?",
+     "respuesta": "Porque el servidor aplicó su límite de posición y confirmó 2, mientras el cliente había predicho 3."
+    },
+    {
+     "id": "11-3-protocolos/03-capas-y-netcode.md#4",
+     "pregunta": "¿Qué órdenes descarta el cliente al reconciliar?",
+     "respuesta": "Las que el servidor ya ha aplicado (t <= tick_srv - LATENCIA)."
+    },
+    {
+     "id": "11-3-protocolos/03-capas-y-netcode.md#5",
+     "pregunta": "¿Qué se puede ver de una capa TLS y qué no?",
+     "respuesta": "Lo de fuera (longitudes, temporización, tamaños); no el contenido."
+    },
+    {
+     "id": "11-3-protocolos/03-capas-y-netcode.md#6",
+     "pregunta": "¿Qué valida el servidor si no confía en la posición del cliente?",
+     "respuesta": "Velocidad máxima, límite de posición, órdenes por segundo y coherencia temporal."
+    }
+   ]
+  },
+  {
+   "id": "11-3-protocolos--04-validacion-servidor",
+   "ruta": "/11-3-protocolos/04-validacion-servidor/",
+   "titulo": "Validación en servidor: cliente malo y endurecimiento",
+   "items": [
+    {
+     "id": "11-3-protocolos/04-validacion-servidor.md#1",
+     "pregunta": "¿Qué cuatro cosas valida `validar()` y en qué orden?",
+     "respuesta": "Longitud mínima, máximo del payload, tipo en lista blanca y cuota."
+    },
+    {
+     "id": "11-3-protocolos/04-validacion-servidor.md#2",
+     "pregunta": "¿Qué pasa si el servidor no valida el tipo y el cliente manda 99?",
+     "respuesta": "Lo procesa como si fuera válido; si el handler no lo contempla, puede fallar o hacer algo inesperado."
+    },
+    {
+     "id": "11-3-protocolos/04-validacion-servidor.md#3",
+     "pregunta": "¿Por qué se registran los primeros bytes del rechazo?",
+     "respuesta": "Para investigar el origen y el tipo de tráfico; los bytes permiten identificar el intento."
+    },
+    {
+     "id": "11-3-protocolos/04-validacion-servidor.md#4",
+     "pregunta": "¿Cómo se implementa una cuota de N por segundo?",
+     "respuesta": "Con una lista de marcas de tiempo y contando las que caen en la última ventana."
+    },
+    {
+     "id": "11-3-protocolos/04-validacion-servidor.md#5",
+     "pregunta": "¿Qué permite un ataque de reenvío y qué campo lo evita?",
+     "respuesta": "Los ataques de reenvío; el campo seq (más un identificador de sesión)."
+    },
+    {
+     "id": "11-3-protocolos/04-validacion-servidor.md#6",
+     "pregunta": "¿Por qué ofuscar el protocolo es un parche y no una defensa?",
+     "respuesta": "Porque el cliente modificado puede descubrir el protocolo; solo el servidor que valida detiene el efecto."
+    }
+   ]
+  },
+  {
+   "id": "11-3-protocolos--05-ejercicios",
+   "ruta": "/11-3-protocolos/05-ejercicios/",
+   "titulo": "Ejercicios del módulo 11.3: cinco pruebas de protocolo",
+   "items": [
+    {
+     "id": "11-3-protocolos/05-ejercicios.md#1",
+     "pregunta": "¿Qué campo de la trama dice cuántos bytes tiene el payload?",
+     "respuesta": "El campo de longitud (04 00, little-endian)."
+    },
+    {
+     "id": "11-3-protocolos/05-ejercicios.md#2",
+     "pregunta": "¿Cuántos bytes ocupa el varint 150 y por qué no ocupa uno?",
+     "respuesta": "Dos bytes; 150 no cabe en los siete bits de un solo byte."
+    },
+    {
+     "id": "11-3-protocolos/05-ejercicios.md#3",
+     "pregunta": "¿Cómo se calcula la posición de la vtable desde la tabla?",
+     "respuesta": "vtable = tabla - soffset, donde el soffset está en los cuatro primeros bytes de la tabla."
+    },
+    {
+     "id": "11-3-protocolos/05-ejercicios.md#4",
+     "pregunta": "¿Por qué la corrección salta en el tick 5 en este bucle?",
+     "respuesta": "Porque el servidor frena en el tick 5: la orden del tick 3 llega con latencia 2."
+    },
+    {
+     "id": "11-3-protocolos/05-ejercicios.md#5",
+     "pregunta": "¿Por qué es útil llamar a `validar()` directamente y no solo a través del socket?",
+     "respuesta": "Porque se prueba cada regla de forma aislada, sin depender de la red ni de un proceso."
+    }
+   ]
+  },
+  {
+   "id": "13-malware-diffing--04-automatizacion",
+   "ruta": "/13-malware-diffing/04-automatizacion/",
+   "titulo": "Ejecución simbólica: resolver en vez de probar",
+   "items": [
+    {
+     "id": "13-malware-diffing/04-automatizacion.md#1",
+     "pregunta": "¿Cuántas entradas hay que probar en el peor caso para un `int` sin signo?",
+     "respuesta": "4.294.967.296, si no hay información que permita descartar antes."
+    },
+    {
+     "id": "13-malware-diffing/04-automatizacion.md#2",
+     "pregunta": "¿Qué cambia si la condición exigiera que el PIN tuviera 10 dígitos?",
+     "respuesta": "El coste deja de ser lineal en un rango pequeño y pasa a ser inabordable; hace falta otra vía."
+    },
+    {
+     "id": "13-malware-diffing/04-automatizacion.md#3",
+     "pregunta": "¿Por qué el solver devuelve 5344 y no otro número que también cumpla?",
+     "respuesta": "Porque el solver devuelve el primer modelo que encuentra, y 5344 es el menor que cumple."
+    },
+    {
+     "id": "13-malware-diffing/04-automatizacion.md#4",
+     "pregunta": "¿Por qué `Int` y `BitVec` dan soluciones distintas para las mismas condiciones?",
+     "respuesta": "Porque Int es aritmética matemática sin desbordamiento y BitVec reproduce los 32 bits con wrap-around y resto truncado."
+    },
+    {
+     "id": "13-malware-diffing/04-automatizacion.md#5",
+     "pregunta": "¿Qué diferencia hay entre `unsat` y que el solver tarde demasiado?",
+     "respuesta": "unsat es una respuesta demostrada; «tarda demasiado» es no saber."
+    },
+    {
+     "id": "13-malware-diffing/04-automatizacion.md#6",
+     "pregunta": "¿Por qué el tiempo del solver no escala con el tamaño del rango de entrada?",
+     "respuesta": "Porque strcmp genera una restricción por byte, lineal; un hash genera millones de operaciones no invertibles."
+    },
+    {
+     "id": "13-malware-diffing/04-automatizacion.md#7",
+     "pregunta": "¿Por qué un `strcmp` contra una cadena desconocida es un buen objetivo y un `SHA-256` no?",
+     "respuesta": "Porque el solver razona sobre la fórmula y no enumera las entradas: el coste depende de la estructura de las restricciones, no del tamaño del dominio."
+    }
+   ]
+  }
+ ]
+}

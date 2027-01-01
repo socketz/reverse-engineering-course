@@ -29,11 +29,16 @@
     });
     var badge = document.querySelector(".quiz-progreso");
     if (!badge) {
-      badge = document.createElement("div");
+      badge = document.createElement("a");
       badge.className = "quiz-progreso";
+      var raiz = location.origin + "/" + location.pathname.split("/")[1] + "/";
+      badge.href = raiz + "assets/interactivo/reto.html";
+      badge.title = "Abrir el cuestionario con corrección automática y progreso";
+      badge.style.color = "#fff";
+      badge.style.textDecoration = "none";
       document.body.appendChild(badge);
     }
-    badge.textContent = "Checkpoints: " + hechos + "/" + total;
+    badge.textContent = "Checkpoints: " + hechos + "/" + total + "\nCuestionario \u2197";
   }
 
   function montar(det, i) {
