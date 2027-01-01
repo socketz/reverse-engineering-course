@@ -35,6 +35,7 @@ Todos los ficheros del laboratorio están en el sitio, uno a uno:
 - [proc.c](../assets/codigo/proc.c), [exec.c](../assets/codigo/exec.c), [zombie.c](../assets/codigo/zombie.c) — procesos
 - [threads.c](../assets/codigo/threads.c) — hilos, carreras y mutex
 - [vmem.c](../assets/codigo/vmem.c) — memoria virtual, RSS y copy-on-write
+- [raw.c](../assets/codigo/raw.c) — syscalls con `syscall()` y con la instrucción `syscall`
 
 Si prefieres el repositorio completo: https://github.com/socketz/reverse-engineering-course (carpeta `labs/`).
 

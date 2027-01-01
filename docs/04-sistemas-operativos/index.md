@@ -206,7 +206,7 @@ Un EDR y un anti-cheat viven de esto. Sin telemetría no hay detección, solo fi
 - [01 · Procesos](01-procesos.md) — **disponible**: `fork`, `exec`, zombis y `/proc`.
 - [02 · Hilos y sincronización](02-hilos.md) — **disponible**: pthreads, carreras, mutex y TSan.
 - [03 · Memoria virtual](03-memoria-virtual.md) — **disponible**: paginación, COW y `smaps`.
-- [04 · Llamadas al sistema](04-syscalls.md) — en redacción.
+- [04 · Llamadas al sistema](04-syscalls.md) — **disponible**: `strace`, `syscall()` y asm.
 - [05 · Usuario y kernel](05-user-vs-kernel.md) — en redacción.
 - [06 · Carga de binarios](06-carga-de-binarios.md) — en redacción.
 - [07 · Observabilidad](07-observabilidad.md) — en redacción.
