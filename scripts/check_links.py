@@ -26,11 +26,24 @@ LINK = re.compile(r"https?://[^\s)\]>\"']+")
 UA = "Mozilla/5.0 (compatible; curso-reversing-linkcheck/1.0)"
 
 
+FENCE = re.compile(r"^```.*?^```", re.S | re.M)
+CODE = re.compile(r"`[^`]*`")
+
+
+def sin_codigo(texto: str) -> str:
+    """Quita bloques y fragmentos de codigo: ahi las URL no son enlaces."""
+    texto = FENCE.sub("", texto)
+    return CODE.sub("", texto)
+
+
 def collect() -> list[str]:
     urls: set[str] = set()
     for md in DOCS.rglob("*.md"):
-        for u in LINK.findall(md.read_text(encoding="utf-8")):
-            urls.add(u.rstrip(".,;:"))
+        for u in LINK.findall(sin_codigo(md.read_text(encoding="utf-8"))):
+            u = u.rstrip(".,;:")
+            if "\u2026" in u:  # marcador https://...
+                continue
+            urls.add(u)
     return sorted(urls)
 
 

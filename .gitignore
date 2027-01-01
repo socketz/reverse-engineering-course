@@ -152,3 +152,5 @@ labs/diffing/v2
 labs/arch/rs
 labs/arch/rs_x86
 labs/malware/sample
+
+*.core

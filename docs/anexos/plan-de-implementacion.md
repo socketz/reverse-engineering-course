@@ -25,7 +25,7 @@ El curso se escribe por fases publicables: cada una deja el sitio coherente y ve
 | F9 | Módulos 03 y 05: ARM y lenguajes | 15 | Hecho (03 y 05 completos) |
 | F10 | Módulos 08.1, 08.2, 09, 10 | 23 | Hecho (08.1, 08.2, 09 y 10 completos: 23 páginas) |
 | F11 | Módulos 11.1–11.3, 12, 13 | 28 | En curso (11.1–11.3 completos; 12 completo: 5 páginas; 13 completo: 5 páginas) |
-| F12 | Capstone, pistas, anexos, glosario, QA final | 15 | Pendiente |
+| F12 | Capstone, pistas, anexos, glosario, QA final | 15 | Hecho (capstone, 7 pistas, anexos, glosario y `qa-final.md`) |
 | F13 | Mejoras del repositorio (CI, enlaces, redirecciones, plantillas) | — | En curso |
 
 ## Orden y dependencias
