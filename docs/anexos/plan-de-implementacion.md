@@ -56,9 +56,9 @@ Cada página cuesta entre 3 y 6 horas reales: escribir, ejecutar los comandos, p
 | `check_docs.py` en el workflow | Hecho | Falla el build si una página no cumple el contrato editorial |
 | `mkdocs build --strict` | Hecho | Convierte avisos en errores |
 | Comprobador de enlaces externos | Hecho | `scripts/check_links.py`; workflow semanal `links.yml` |
-| Fecha de revisión y versión de herramientas por página | Pendiente | Añadir al pie de cada página |
-| Redirecciones reales en lugar de stubs | Pendiente | Requiere `mkdocs-redirects`; valorar en la próxima versión |
-| `CONTRIBUTING.md` y plantillas de issue | Pendiente | — |
-| Cabecera MIT en los `.c` y `.s` del laboratorio | Pendiente | El código ya está bajo MIT en `LICENSE-CODE` |
-| Unificar anexos de licencias y temario | Pendiente | Fase 12 |
+| Fecha de revisión y versión de herramientas por página | Pendiente | Postergado: cada página ya cita sus versiones en `## Fuentes`; la fecha vive en `qa-final.md` |
+| Redirecciones reales en lugar de stubs | Decidido no hacer | `mkdocs-redirects` no lo lee GitBook; los 11 stubs funcionan en las dos plataformas |
+| `CONTRIBUTING.md` y plantillas de issue | Hecho | `CONTRIBUTING.md` y `.github/ISSUE_TEMPLATE/` |
+| Cabecera MIT en los `.c` y `.s` del laboratorio | Decidido no hacer | Las páginas citan ventanas de líneas de esos fuentes; una cabecera las desplazaría. La licencia está en `LICENSE-CODE` |
+| Unificar anexos de licencias y temario | Hecho | Auditoría corregida a BY-NC-SA; `licencias-y-traduccion.md` es el documento de referencia |
 | Verificar la importación en GitBook tras la nueva jerarquía | Pendiente | El `SUMMARY.md` anidado es válido; falta verlo renderizado |
