@@ -43,6 +43,7 @@ Todos los ficheros del laboratorio están en el sitio, uno a uno:
 - [arm_args.c](../assets/codigo/arm_args.c) — argumentos en ARM64 (seis y nueve parámetros)
 - [arm_flags.c](../assets/codigo/arm_flags.c) — comparaciones, `csel`/`cneg` y lectura de `nzcv`
 - [arm_mem.c](../assets/codigo/arm_mem.c) — arrays, estructuras y direccionamiento ARM64
+- [arm_frame.c](../assets/codigo/arm_frame.c) — marcos de pila ARM64, recursión y desbordamiento con canario
 
 Si prefieres el repositorio completo: https://github.com/socketz/reverse-engineering-course (carpeta `labs/`).
 

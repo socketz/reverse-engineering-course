@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -O0 -g -no-pie -fno-pie -Wall
 
-all: calc calc_arm arm_args arm_flags arm_flags_o2 arm_mem arm_mem_o2 probe calc_long insn control args frame patterns ejercicios maps stack stack_canary heap heap_overflow proc exec zombie threads vmem raw int80 ptrace_detect boundary hook.so hook_write.so obs calc_pie calc_execstack calc_canary calc_fort calc_pie calc_execstack calc_canary calc_fort
+all: calc calc_arm arm_args arm_flags arm_flags_o2 arm_mem arm_mem_o2 arm_frame arm_frame_canary probe calc_long insn control args frame patterns ejercicios maps stack stack_canary heap heap_overflow proc exec zombie threads vmem raw int80 ptrace_detect boundary hook.so hook_write.so obs calc_pie calc_execstack calc_canary calc_fort calc_pie calc_execstack calc_canary calc_fort
 
 calc: calc.c
 	$(CC) $(CFLAGS) calc.c -o calc
@@ -123,5 +123,11 @@ arm_mem: arm_mem.c
 arm_mem_o2: arm_mem.c
 	aarch64-linux-gnu-gcc -O2 -g -Wall arm_mem.c -o arm_mem_o2 -static
 
+arm_frame: arm_frame.c
+	aarch64-linux-gnu-gcc -O0 -g -Wall arm_frame.c -o arm_frame -static
+
+arm_frame_canary: arm_frame.c
+	aarch64-linux-gnu-gcc -O0 -g -fstack-protector-all -Wall arm_frame.c -o arm_frame_canary -static
+
 clean:
-	rm -f calc calc_arm calc_arm_dyn arm_args arm_flags arm_flags_o2 arm_mem arm_mem_o2 probe calc_long insn control control_o2 args args_o2 frame patterns patterns_o2 ejercicios maps maps_pie stack stack_canary heap heap_overflow proc exec zombie threads threads_tsan vmem raw int80 ptrace_detect boundary hook.so hook_write.so obs calc_pie calc_execstack calc_canary calc_fort calc_pie calc_execstack calc_canary calc_fort obs hook.so hook_write.so obs calc_pie calc_execstack calc_canary calc_fort calc_pie calc_execstack calc_canary calc_fort conv32 conv_win.exe conv_this.exe
+	rm -f calc calc_arm calc_arm_dyn arm_args arm_flags arm_flags_o2 arm_mem arm_mem_o2 arm_frame arm_frame_canary probe calc_long insn control control_o2 args args_o2 frame patterns patterns_o2 ejercicios maps maps_pie stack stack_canary heap heap_overflow proc exec zombie threads threads_tsan vmem raw int80 ptrace_detect boundary hook.so hook_write.so obs calc_pie calc_execstack calc_canary calc_fort calc_pie calc_execstack calc_canary calc_fort obs hook.so hook_write.so obs calc_pie calc_execstack calc_canary calc_fort calc_pie calc_execstack calc_canary calc_fort conv32 conv_win.exe conv_this.exe
