@@ -196,7 +196,7 @@ Ese `find` en Python es la versión manual de `grep -abo`; sirve para buscar cua
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué offset de `libcrypto.so.3` está la S-box de AES?</summary>
 
-En &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;0x47b800&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt;.
+En &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;0x47b800&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt;.
 
 </details>
 ## Paso 6 — La tabla resumen

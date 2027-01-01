@@ -157,7 +157,7 @@ Ese riesgo de «living off the land» es real: si la lista blanca incluye `bash`
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cómo se corrige el falso positivo y qué riesgo tiene esa corrección?</summary>
 
-Añadiendo el hash de &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;head&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; a la lista; el riesgo es que un atacante use binarios legítimos.
+Añadiendo el hash de &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;head&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; a la lista; el riesgo es que un atacante use binarios legítimos.
 
 </details>
 ## Paso 5 — El presupuesto de privacidad
@@ -195,7 +195,7 @@ Ese riesgo se puede mitigar con pseudonimización: guardar un hash del usuario e
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué campo tiene mayor riesgo y por qué?</summary>
 
-El &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;usuario&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt;, porque identifica a una persona.
+El &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;usuario&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt;, porque identifica a una persona.
 
 </details>
 ## Paso 6 — Decidir: expulsar, revisar o no actuar

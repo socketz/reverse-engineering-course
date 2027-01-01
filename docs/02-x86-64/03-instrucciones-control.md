@@ -68,7 +68,7 @@ El `jle` es un salto **con signo**. Si los valores fueran `unsigned`, aparecerí
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué hay un `jmp` incondicional en `40113b` si el `if` ya tiene su salto?</summary>
 
-Porque el bloque del &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;return a&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; termina y debe saltar por encima del &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;return b&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt;; sin él, ejecutaría los dos.
+Porque el bloque del &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;return a&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; termina y debe saltar por encima del &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;return b&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt;; sin él, ejecutaría los dos.
 
 </details>
 
@@ -98,7 +98,7 @@ Antes de `cmp`, ZF estaba a 1 (residuo de la comparación anterior de `argc`). D
 <details class="checkpoint">
 <summary>Checkpoint: Si `a` y `b` fueran `unsigned`, ¿qué bandera cambiaría de significado y por qué `jle` dejaría de ser correcto?</summary>
 
-CF deja de significar «préstamo» y pasa a ser el acarreo de una resta sin signo; &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;jle&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; usa SF y OF, que no describen la comparación sin signo.
+CF deja de significar «préstamo» y pasa a ser el acarreo de una resta sin signo; &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;jle&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; usa SF y OF, que no describen la comparación sin signo.
 
 </details>
 
@@ -138,7 +138,7 @@ Ese `jmp` de la primera línea parece redundante, pero no lo es: sin él, el cue
 <details class="checkpoint">
 <summary>Checkpoint: Si `n` vale 0, ¿cuántas veces se ejecuta el `add` de `40115c`?</summary>
 
-Ninguna: el &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;jmp&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; inicial lleva a la condición antes de entrar al cuerpo.
+Ninguna: el &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;jmp&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; inicial lleva a la condición antes de entrar al cuerpo.
 
 </details>
 
@@ -172,7 +172,7 @@ Cada caso se comprueba dos veces: una con `je`, otra con `jg` para descartar los
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el compilador compara dos veces el mismo valor (`cmp ...,0x3` seguido de `je` y de `jg`)?</summary>
 
-Porque &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;-O0&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; genera la comprobación de igualdad y, sin optimizar, no reutiliza las banderas para la de orden.
+Porque &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;-O0&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; genera la comprobación de igualdad y, sin optimizar, no reutiliza las banderas para la de orden.
 
 </details>
 
@@ -217,7 +217,7 @@ objdump -s -j .rodata ./control_o2 | head -5
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué la tabla empieza en `0x402008` y no en `0x402000`?</summary>
 
-Porque hay ocho bytes de relleno antes de la primera entrada; el índice 0 debe apuntar a la entrada 0, y la base real es &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;0x402008&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt;.
+Porque hay ocho bytes de relleno antes de la primera entrada; el índice 0 debe apuntar a la entrada 0, y la base real es &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;0x402008&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt;.
 
 </details>
 

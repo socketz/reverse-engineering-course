@@ -63,7 +63,7 @@ objdump -d -M intel args.exe | sed -n '/<sum6>:/,/ret/p' | head -10
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué registro viaja el tercer argumento en Windows? ¿Y en Linux?</summary>
 
-En &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;r8d&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; en Windows; en &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;rdx&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; en Linux.
+En &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;r8d&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; en Windows; en &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;rdx&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; en Linux.
 
 </details>
 
@@ -90,7 +90,7 @@ En SysV no existe: si una función necesita guardar sus argumentos, los mete en 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos bytes reserva el llamador para el shadow space y para qué sirven exactamente?</summary>
 
-32 bytes, cuatro huecos de 8, para que la función pueda volcar &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;rcx&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt;, &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;rdx&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt;, &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;r8&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; y &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;r9&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; si los necesita.
+32 bytes, cuatro huecos de 8, para que la función pueda volcar &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;rcx&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt;, &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;rdx&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt;, &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;r8&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; y &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;r9&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; si los necesita.
 
 </details>
 

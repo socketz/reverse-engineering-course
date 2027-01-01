@@ -96,7 +96,7 @@ La reconstrucción: `int s = 0; while (n > 0) { s += n; n--; } return s;`.
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué cambiaría si `n` fuera `unsigned`?</summary>
 
-Cambiaría el salto: &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;jg&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; pasaría a &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;ja&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt;, y el decremento seguiría igual.
+Cambiaría el salto: &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;jg&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; pasaría a &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;ja&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt;, y el decremento seguiría igual.
 
 </details>
 
@@ -135,7 +135,7 @@ El resto de la función repite el proceso al revés: `eax = n/10`, `eax*10` con 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `sar` y no `shr` después de la multiplicación?</summary>
 
-Porque &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;n&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; es &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;int&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; con signo y la división debe redondear hacia cero; &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;shr&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; rellenaría con ceros y daría mal los negativos.
+Porque &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;n&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; es &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;int&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; con signo y la división debe redondear hacia cero; &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;shr&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; rellenaría con ceros y daría mal los negativos.
 
 </details>
 
@@ -174,7 +174,7 @@ La reconstrucción: `return n <= 1 ? 1 : (long)n * factorial(n - 1);`. El `imul`
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué pasaría si el compilador guardara `n` en `rcx` en lugar de `rbx`?</summary>
 
-Se perdería: &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;rcx&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; es caller-saved y la llamada recursiva puede sobrescribirlo.
+Se perdería: &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;rcx&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; es caller-saved y la llamada recursiva puede sobrescribirlo.
 
 </details>
 
@@ -208,7 +208,7 @@ La reconstrucción es `size_t n = 0; while (s[n]) n++; return n;`. El `jmp` inic
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `movzx` y no `mov eax,[rax]`?</summary>
 
-Porque &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;movzx&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; carga un byte y limpia el resto; &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;mov eax,[rax]&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; cargaría cuatro bytes y leería fuera de la cadena.
+Porque &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;movzx&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; carga un byte y limpia el resto; &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;mov eax,[rax]&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; cargaría cuatro bytes y leería fuera de la cadena.
 
 </details>
 

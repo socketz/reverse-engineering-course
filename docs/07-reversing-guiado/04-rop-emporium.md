@@ -105,7 +105,7 @@ objdump -d -M intel ret2win | sed -n '/<win>:/,/ret/p'
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `win` no necesita argumentos para imprimir la flag?</summary>
 
-Porque ya tiene la cadena dentro del código y la única función que llama es &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;puts&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt;.
+Porque ya tiene la cadena dentro del código y la única función que llama es &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;puts&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt;.
 
 </details>
 
@@ -140,7 +140,7 @@ objdump -d -M intel ret2win | sed -n '/<vulnerable>:/,/ret/p' | head -12
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué se suman 8 bytes al tamaño del búfer para calcular la distancia?</summary>
 
-Porque entre el búfer y el retorno está el &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;rbp&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; guardado, 8 bytes.
+Porque entre el búfer y el retorno está el &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;rbp&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; guardado, 8 bytes.
 
 </details>
 
@@ -168,7 +168,7 @@ El breakpoint está en `0x401199`, el `ret` de `vulnerable`: ahí `rsp` ya apunt
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `rbp` vale `0x4141414141414141` al llegar al `ret`?</summary>
 
-Porque los &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;A&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; han sobrescrito el &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;rbp&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; guardado y &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;leave&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; lo ha restaurado desde la pila.
+Porque los &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;A&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; han sobrescrito el &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;rbp&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; guardado y &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;leave&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; lo ha restaurado desde la pila.
 
 </details>
 
@@ -199,7 +199,7 @@ Ese payload de 48 bytes es todo el exploit completo: 40 de relleno y la direcci�
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos bytes tiene el payload y qué parte es la dirección de `win`?</summary>
 
-48 bytes: 40 de relleno y 8 de la dirección de &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;win&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt;.
+48 bytes: 40 de relleno y 8 de la dirección de &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;win&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt;.
 
 </details>
 
@@ -234,7 +234,7 @@ En un segundo nivel, la dirección que se pone detrás de `win` no es basura: se
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el proceso muere con `SIGSEGV` después de imprimir la flag?</summary>
 
-Porque &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;win&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; termina con &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;ret&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; y la siguiente palabra de la pila no es una dirección válida.
+Porque &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;win&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; termina con &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;ret&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; y la siguiente palabra de la pila no es una dirección válida.
 
 </details>
 

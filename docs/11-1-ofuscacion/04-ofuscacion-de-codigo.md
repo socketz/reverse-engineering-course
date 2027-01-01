@@ -62,7 +62,7 @@ Ese `xor $0x1` es la forma que tiene GCC de escribir `== 0` cuando el valor es 0
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántas instrucciones tiene `es_par` en la versión limpia y qué hace el cuerpo?</summary>
 
-Nueve; &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;and $0x1&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; y &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;xor $0x1&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt;.
+Nueve; &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;and $0x1&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; y &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;xor $0x1&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt;.
 
 </details>
 ## Paso 2 — La versión ofuscada
@@ -130,7 +130,7 @@ Ese `cmpl $0x3,-0x4(%rbp)` repetido es la firma del despachador; un `grep` de `c
 <details class="checkpoint">
 <summary>Checkpoint: ¿Dónde está `estado` y qué instrucción lo inicializa?</summary>
 
-En &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;-0x4(%rbp)&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt;; la instrucción &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;movl $0x0,-0x4(%rbp)&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt;.
+En &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;-0x4(%rbp)&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt;; la instrucción &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;movl $0x0,-0x4(%rbp)&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt;.
 
 </details>
 ## Paso 4 — El predicado opaco y la basura
@@ -163,7 +163,7 @@ Ese `grep` de `basura` en el fuente es la forma de localizar la basura; en el bi
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `x * 0 == 0` es un predicado opaco y qué rama es código muerto?</summary>
 
-Porque &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;x * 0&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; siempre es 0; la rama &amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;gt;else&amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;gt; (estado 2) es muerta.
+Porque &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;x * 0&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; siempre es 0; la rama &amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;gt;else&amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;gt; (estado 2) es muerta.
 
 </details>
 ## Paso 5 — Seguir la función con `gdb`
