@@ -63,7 +63,7 @@ objdump -d -M intel args.exe | sed -n '/<sum6>:/,/ret/p' | head -10
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué registro viaja el tercer argumento en Windows? ¿Y en Linux?</summary>
 
-En <code>r8d</code> en Windows; en <code>rdx</code> en Linux.
+En &lt;code&gt;r8d&lt;/code&gt; en Windows; en &lt;code&gt;rdx&lt;/code&gt; en Linux.
 
 </details>
 
@@ -90,7 +90,7 @@ En SysV no existe: si una función necesita guardar sus argumentos, los mete en 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos bytes reserva el llamador para el shadow space y para qué sirven exactamente?</summary>
 
-32 bytes, cuatro huecos de 8, para que la función pueda volcar <code>rcx</code>, <code>rdx</code>, <code>r8</code> y <code>r9</code> si los necesita.
+32 bytes, cuatro huecos de 8, para que la función pueda volcar &lt;code&gt;rcx&lt;/code&gt;, &lt;code&gt;rdx&lt;/code&gt;, &lt;code&gt;r8&lt;/code&gt; y &lt;code&gt;r9&lt;/code&gt; si los necesita.
 
 </details>
 

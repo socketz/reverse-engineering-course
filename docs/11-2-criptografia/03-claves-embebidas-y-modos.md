@@ -54,7 +54,7 @@ Ese `strings -n 8` muestra cadenas de al menos 8 caracteres; la clave (`clave-16
 <details class="checkpoint">
 <summary>Checkpoint: ¿Dónde están la clave y el IV en `binario` y por qué se ven con `strings`?</summary>
 
-En <code>.rodata</code>, en claro; <code>strings</code> muestra cualquier cadena imprimible.
+En &lt;code&gt;.rodata&lt;/code&gt;, en claro; &lt;code&gt;strings&lt;/code&gt; muestra cualquier cadena imprimible.
 
 </details>
 ## Paso 2 — ECB filtra patrones
@@ -181,7 +181,7 @@ Ese script tiene una expresión regular concreta para esta clave; en un binario 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué hace `descifrar.py` y por qué funciona?</summary>
 
-Lee la clave del binario y descifra con <code>openssl</code>.
+Lee la clave del binario y descifra con &lt;code&gt;openssl&lt;/code&gt;.
 
 </details>
 ## Paso 6 — Las defensas

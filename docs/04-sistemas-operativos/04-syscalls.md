@@ -61,7 +61,7 @@ Las dos primeras son del cargador dinámico: busca la libc y la abre. La tercera
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué proceso abre `/etc/ld.so.cache`: `calc` o el kernel?</summary>
 
-El propio proceso <code>calc</code>, a través del cargador dinámico.
+El propio proceso &lt;code&gt;calc&lt;/code&gt;, a través del cargador dinámico.
 
 </details>
 
@@ -93,7 +93,7 @@ Algunas «llamadas» no llegan al kernel: `gettimeofday`, `clock_gettime` y `get
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `calc` hace `mmap` si no reserva memoria en su código?</summary>
 
-Porque la libc mapea su código y sus datos al arrancar, y reserva el montón con <code>mmap</code>.
+Porque la libc mapea su código y sus datos al arrancar, y reserva el montón con &lt;code&gt;mmap&lt;/code&gt;.
 
 </details>
 
@@ -120,7 +120,7 @@ Un ejemplo con la syscall `write` (número 1): `rax=1`, `rdi=1` (stdout), `rsi=d
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el cuarto argumento de una syscall va en `r10` y no en `rcx`?</summary>
 
-Porque <code>syscall</code> guarda en <code>rcx</code> la dirección de retorno y en <code>r11</code> los flags, así que el argumento 4 se pasa en <code>r10</code>.
+Porque &lt;code&gt;syscall&lt;/code&gt; guarda en &lt;code&gt;rcx&lt;/code&gt; la dirección de retorno y en &lt;code&gt;r11&lt;/code&gt; los flags, así que el argumento 4 se pasa en &lt;code&gt;r10&lt;/code&gt;.
 
 </details>
 
@@ -214,7 +214,7 @@ Esa es la diferencia de diseño con Linux: allí el número es un contrato estab
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué un rootkit prefiere llamar a `NtWriteFile` que a `WriteFile`?</summary>
 
-Porque <code>WriteFile</code> es Win32 y puede estar hooked; <code>NtWriteFile</code> está más abajo y el hook intermedio se salta.
+Porque &lt;code&gt;WriteFile&lt;/code&gt; es Win32 y puede estar hooked; &lt;code&gt;NtWriteFile&lt;/code&gt; está más abajo y el hook intermedio se salta.
 
 </details>
 

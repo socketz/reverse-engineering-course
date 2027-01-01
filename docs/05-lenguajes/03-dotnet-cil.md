@@ -66,7 +66,7 @@ Para el análisis, eso cambia el plan por completo: no se desensambla con `objdu
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `objdump -d` sobre un assembly .NET no muestra código útil?</summary>
 
-Porque <code>.text</code> contiene IL y metadatos, no instrucciones x86; el desensamblador las interpreta como si lo fueran.
+Porque &lt;code&gt;.text&lt;/code&gt; contiene IL y metadatos, no instrucciones x86; el desensamblador las interpreta como si lo fueran.
 
 </details>
 
@@ -134,7 +134,7 @@ En un assembly ofuscado los nombres pueden ser `a`, `b`, `c`, pero los tokens y 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos métodos tiene el assembly y cuántos son constructores?</summary>
 
-Siete métodos, tres de ellos constructores (<code>.ctor</code> de <code>Animal</code>, <code>Perro</code> y <code>Program</code>).
+Siete métodos, tres de ellos constructores (&lt;code&gt;.ctor&lt;/code&gt; de &lt;code&gt;Animal&lt;/code&gt;, &lt;code&gt;Perro&lt;/code&gt; y &lt;code&gt;Program&lt;/code&gt;).
 
 </details>
 
@@ -180,7 +180,7 @@ monodis cil_demo.exe | sed -n '/method line 5/,/end of method Perro::Ladridos/p'
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué hace `ldstr` y de dónde saca la cadena?</summary>
 
-Carga una cadena desde el heap <code>#US</code> de metadatos y la deja en la pila de evaluación.
+Carga una cadena desde el heap &lt;code&gt;#US&lt;/code&gt; de metadatos y la deja en la pila de evaluación.
 
 </details>
 
@@ -259,7 +259,7 @@ Y hay dos casos en los que el IL no está: **NativeAOT** compila el assembly a c
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cómo se distingue un assembly .NET de un binario NativeAOT?</summary>
 
-Porque el gestionado importa <code>mscoree.dll</code> y tiene CLR header; el NativeAOT no.
+Porque el gestionado importa &lt;code&gt;mscoree.dll&lt;/code&gt; y tiene CLR header; el NativeAOT no.
 
 </details>
 

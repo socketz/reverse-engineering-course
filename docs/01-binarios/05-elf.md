@@ -91,7 +91,7 @@ Cada sección tiene dirección, tamaño y permisos (`AX` ejecutable, `WA` escrib
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `.rodata` y `.text` pueden acabar en segmentos distintos aunque ambas sean de solo lectura?</summary>
 
-Porque los permisos se agrupan por página: <code>.text</code> es ejecutable y <code>.rodata</code> no, así que van en segmentos distintos aunque ambas sean de solo lectura.
+Porque los permisos se agrupan por página: &lt;code&gt;.text&lt;/code&gt; es ejecutable y &lt;code&gt;.rodata&lt;/code&gt; no, así que van en segmentos distintos aunque ambas sean de solo lectura.
 
 </details>
 
@@ -164,7 +164,7 @@ objdump -s -j .got.plt ./calc
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dirección contiene la GOT de `printf` después de la primera llamada?</summary>
 
-La dirección real de <code>printf</code> en <code>libc.so.6</code>, escrita por el resolutor.
+La dirección real de &lt;code&gt;printf&lt;/code&gt; en &lt;code&gt;libc.so.6&lt;/code&gt;, escrita por el resolutor.
 
 </details>
 
@@ -192,7 +192,7 @@ Se puede desactivar con `LD_BIND_NOW=1` o con el flag de enlazado `-z now`; en e
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué diferencia hay entre `-z lazy` y `-z now` en el momento en que se escribe la GOT?</summary>
 
-Con <code>-z lazy</code> se escribe en la primera llamada; con <code>-z now</code> se escribe al arrancar, antes de <code>main</code>.
+Con &lt;code&gt;-z lazy&lt;/code&gt; se escribe en la primera llamada; con &lt;code&gt;-z now&lt;/code&gt; se escribe al arrancar, antes de &lt;code&gt;main&lt;/code&gt;.
 
 </details>
 

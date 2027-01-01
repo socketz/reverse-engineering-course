@@ -100,7 +100,7 @@ Ese `payload.h` se genera con Python a partir de `victima`; el `packer` no lee e
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué hace `packer` con el payload antes de ejecutarlo?</summary>
 
-Lo descifra en un <code>memfd</code> y lo ejecuta con <code>fexecve</code>.
+Lo descifra en un &lt;code&gt;memfd&lt;/code&gt; y lo ejecuta con &lt;code&gt;fexecve&lt;/code&gt;.
 
 </details>
 ## Paso 3 — Las cadenas desaparecen
@@ -164,7 +164,7 @@ Ese cálculo se hace con la fórmula de Shannon sobre la frecuencia de cada byte
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué la entropía de `.rodata` baja con XOR y sube con gzip?</summary>
 
-Porque el XOR sobre ceros produce <code>0x5a</code> repetidos; gzip produce bytes casi aleatorios.
+Porque el XOR sobre ceros produce &lt;code&gt;0x5a&lt;/code&gt; repetidos; gzip produce bytes casi aleatorios.
 
 </details>
 ## Paso 5 — El tamaño de las secciones

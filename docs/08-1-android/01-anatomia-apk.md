@@ -73,7 +73,7 @@ En un APK real esa lista es mucho más larga: `classes2.dex`, `classes3.dex`, `r
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `AndroidManifest.xml` no se lee con `cat`?</summary>
 
-Porque es XML compilado (AXML) y los bytes no son texto; hay que decodificarlo con <code>aapt2</code> o <code>apktool</code>.
+Porque es XML compilado (AXML) y los bytes no son texto; hay que decodificarlo con &lt;code&gt;aapt2&lt;/code&gt; o &lt;code&gt;apktool&lt;/code&gt;.
 
 </details>
 ## Paso 2 — Identidad y manifiesto con `aapt2`
@@ -136,7 +136,7 @@ Para el análisis, ahí se buscan los permisos, los servicios y receptores expor
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué son los números entre paréntesis en los atributos del manifiesto?</summary>
 
-Los identificadores de recurso de Android (ID del atributo en <code>android.R.attr</code>).
+Los identificadores de recurso de Android (ID del atributo en &lt;code&gt;android.R.attr&lt;/code&gt;).
 
 </details>
 ## Paso 4 — `apktool`: el APK desmontado
@@ -211,7 +211,7 @@ Ese `-d` es importante: sin él, `dexdump` muestra solo la estructura de las cla
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos métodos tiene la clase `calc.Suma` y cuáles son?</summary>
 
-Cuatro: <code>&lt;clinit&gt;</code>, <code>main</code>, <code>suma</code> y <code>sumaNativo</code>.
+Cuatro: &lt;code&gt;&amp;lt;clinit&amp;gt;&lt;/code&gt;, &lt;code&gt;main&lt;/code&gt;, &lt;code&gt;suma&lt;/code&gt; y &lt;code&gt;sumaNativo&lt;/code&gt;.
 
 </details>
 ## Paso 6 — El nativo

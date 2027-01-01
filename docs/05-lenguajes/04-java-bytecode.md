@@ -70,7 +70,7 @@ Después de la versión viene la tabla de constantes, luego los flags de la clas
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué significa `major version: 65`?</summary>
 
-Que el <code>.class</code> fue compilado para Java 21 (versión mayor 65).
+Que el &lt;code&gt;.class&lt;/code&gt; fue compilado para Java 21 (versión mayor 65).
 
 </details>
 
@@ -156,7 +156,7 @@ Esa tabla es el equivalente exacto de la tabla de símbolos de un ELF y de la de
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `strings Perro.class` encuentra `perro` si el bytecode solo tiene `ldc #7`?</summary>
 
-Porque la cadena está en la tabla de constantes como <code>Utf8</code> y <code>strings</code> la lee del fichero.
+Porque la cadena está en la tabla de constantes como &lt;code&gt;Utf8&lt;/code&gt; y &lt;code&gt;strings&lt;/code&gt; la lee del fichero.
 
 </details>
 

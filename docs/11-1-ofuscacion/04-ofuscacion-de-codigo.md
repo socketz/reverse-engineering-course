@@ -62,7 +62,7 @@ Ese `xor $0x1` es la forma que tiene GCC de escribir `== 0` cuando el valor es 0
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántas instrucciones tiene `es_par` en la versión limpia y qué hace el cuerpo?</summary>
 
-Nueve; <code>and $0x1</code> y <code>xor $0x1</code>.
+Nueve; &lt;code&gt;and $0x1&lt;/code&gt; y &lt;code&gt;xor $0x1&lt;/code&gt;.
 
 </details>
 ## Paso 2 — La versión ofuscada
@@ -130,7 +130,7 @@ Ese `cmpl $0x3,-0x4(%rbp)` repetido es la firma del despachador; un `grep` de `c
 <details class="checkpoint">
 <summary>Checkpoint: ¿Dónde está `estado` y qué instrucción lo inicializa?</summary>
 
-En <code>-0x4(%rbp)</code>; la instrucción <code>movl $0x0,-0x4(%rbp)</code>.
+En &lt;code&gt;-0x4(%rbp)&lt;/code&gt;; la instrucción &lt;code&gt;movl $0x0,-0x4(%rbp)&lt;/code&gt;.
 
 </details>
 ## Paso 4 — El predicado opaco y la basura
@@ -163,7 +163,7 @@ Ese `grep` de `basura` en el fuente es la forma de localizar la basura; en el bi
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `x * 0 == 0` es un predicado opaco y qué rama es código muerto?</summary>
 
-Porque <code>x * 0</code> siempre es 0; la rama <code>else</code> (estado 2) es muerta.
+Porque &lt;code&gt;x * 0&lt;/code&gt; siempre es 0; la rama &lt;code&gt;else&lt;/code&gt; (estado 2) es muerta.
 
 </details>
 ## Paso 5 — Seguir la función con `gdb`

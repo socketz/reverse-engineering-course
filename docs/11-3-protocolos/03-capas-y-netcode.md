@@ -66,7 +66,7 @@ Ese diccionario `entradas` es lo que en un servidor real sería un buffer de ór
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué recibe el servidor del cliente: una posición o una orden?</summary>
 
-Una orden (<code>dx</code>), no una posición.
+Una orden (&lt;code&gt;dx&lt;/code&gt;), no una posición.
 
 </details>
 ## Paso 2 — El cliente predice
@@ -175,7 +175,7 @@ Si el cliente descartara de más, se quedaría atrás; si descartara de menos, r
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué órdenes descarta el cliente al reconciliar?</summary>
 
-Las que el servidor ya ha aplicado (<code>t &lt;= tick_srv - LATENCIA</code>).
+Las que el servidor ya ha aplicado (&lt;code&gt;t &amp;lt;= tick_srv - LATENCIA&lt;/code&gt;).
 
 </details>
 ## Paso 5 — Capas de una captura

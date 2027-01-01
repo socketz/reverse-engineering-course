@@ -92,7 +92,7 @@ Ese resultado se puede contrastar con `grep -abo` sobre el binario: `grep -abo $
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántas veces aparece la S-box de AES y en qué offsets?</summary>
 
-Tres veces: <code>0x47b800</code>, <code>0x47b900</code>, <code>0x47ba00</code>.
+Tres veces: &lt;code&gt;0x47b800&lt;/code&gt;, &lt;code&gt;0x47b900&lt;/code&gt;, &lt;code&gt;0x47ba00&lt;/code&gt;.
 
 </details>
 ## Paso 3 — La ambigüedad de `67452301`

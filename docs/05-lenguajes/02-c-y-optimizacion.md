@@ -133,7 +133,7 @@ Al leer código optimizado, ese `imul` con una constante «rara» seguido de `sh
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el compilador puede sustituir `x / 10` por una multiplicación?</summary>
 
-Porque el resultado de <code>x/10</code> es exactamente el de <code>(x * 0xcccccccd) &gt;&gt; 35</code> para todo <code>x</code> de 32 bits sin signo.
+Porque el resultado de &lt;code&gt;x/10&lt;/code&gt; es exactamente el de &lt;code&gt;(x * 0xcccccccd) &amp;gt;&amp;gt; 35&lt;/code&gt; para todo &lt;code&gt;x&lt;/code&gt; de 32 bits sin signo.
 
 </details>
 
@@ -175,7 +175,7 @@ Ese es el *inlining*: el cuerpo de la función se copia en el llamador y, si nad
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el optimizador puede eliminar `doble` pero no `mul3`?</summary>
 
-Porque <code>doble</code> es <code>static</code> y solo se llama desde <code>encadena</code>, así que el compilador puede copiarla y borrarla; <code>mul3</code> no es <code>static</code> y su símbolo es visible para otros objetos.
+Porque &lt;code&gt;doble&lt;/code&gt; es &lt;code&gt;static&lt;/code&gt; y solo se llama desde &lt;code&gt;encadena&lt;/code&gt;, así que el compilador puede copiarla y borrarla; &lt;code&gt;mul3&lt;/code&gt; no es &lt;code&gt;static&lt;/code&gt; y su símbolo es visible para otros objetos.
 
 </details>
 
@@ -270,7 +270,7 @@ objdump -d -M intel c_opt | sed -n '/<_start>:/,/hlt/p'
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dirección pasa `_start` a `__libc_start_main` en `rdi`?</summary>
 
-La dirección de <code>main</code>, que en este binario es <code>0x4011d1</code>.
+La dirección de &lt;code&gt;main&lt;/code&gt;, que en este binario es &lt;code&gt;0x4011d1&lt;/code&gt;.
 
 </details>
 

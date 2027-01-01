@@ -113,7 +113,7 @@ Los registros `r0`–`r3` son especiales en el procesador del juego (`pc`, `sp`,
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué flag se pone cuando el resultado de una operación es cero?</summary>
 
-El flag <code>Z</code>.
+El flag &lt;code&gt;Z&lt;/code&gt;.
 
 </details>
 ## Paso 4 — Construir un payload de palabras
@@ -144,7 +144,7 @@ La misma idea que en 07/04, con dos diferencias: las direcciones son de 16 bits 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el payload de 18 bytes lleva la dirección como `0044` y no como `4400`?</summary>
 
-Porque en little-endian el byte bajo va primero: <code>0x4400</code> se escribe <code>00 44</code>.
+Porque en little-endian el byte bajo va primero: &lt;code&gt;0x4400&lt;/code&gt; se escribe &lt;code&gt;00 44&lt;/code&gt;.
 
 </details>
 ## Paso 5 — Cómo se juega cada nivel

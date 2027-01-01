@@ -71,7 +71,7 @@ Ese orden no es casual ni configurable: es parte de la ABI **System V AMD64**, l
 <details class="checkpoint">
 <summary>Checkpoint: Si una función recibe un `int` como tercer argumento, ¿en qué registro llega y con qué ancho se escribe?</summary>
 
-En <code>edx</code>, con 32 bits; el valor se escribe en la mitad baja del registro.
+En &lt;code&gt;edx&lt;/code&gt;, con 32 bits; el valor se escribe en la mitad baja del registro.
 
 </details>
 
@@ -104,7 +104,7 @@ El orden inverso es obligatorio: si se empujaran al revés, el séptimo y el oct
 <details class="checkpoint">
 <summary>Checkpoint: Dentro de `sum8`, ¿cuál es la dirección del octavo argumento respecto a `rbp`?</summary>
 
-En <code>[rbp+24]</code>: el séptimo en <code>[rbp+16]</code> y el octavo 8 bytes más arriba.
+En &lt;code&gt;[rbp+24]&lt;/code&gt;: el séptimo en &lt;code&gt;[rbp+16]&lt;/code&gt; y el octavo 8 bytes más arriba.
 
 </details>
 
@@ -137,7 +137,7 @@ Ese `sub rsp,8` no reserva ninguna variable: **solo realinea**. La regla existe 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el `sub rsp,8` aparece después de los `push` y no antes?</summary>
 
-Porque los <code>push</code> cambian la alineación; el ajuste se calcula al final, cuando ya se sabe cuántos registros se han preservado.
+Porque los &lt;code&gt;push&lt;/code&gt; cambian la alineación; el ajuste se calcula al final, cuando ya se sabe cuántos registros se han preservado.
 
 </details>
 
@@ -199,7 +199,7 @@ El reparto es: `rbx`, `rbp`, `r12`–`r15` los preserva quien llama (callee-save
 <details class="checkpoint">
 <summary>Checkpoint: Si guardas un contador en `r10` y llamas a `printf`, ¿qué le pasa al contador?</summary>
 
-Se pierde: <code>r10</code> es caller-saved y <code>printf</code> puede usarlo libremente.
+Se pierde: &lt;code&gt;r10&lt;/code&gt; es caller-saved y &lt;code&gt;printf&lt;/code&gt; puede usarlo libremente.
 
 </details>
 
@@ -223,7 +223,7 @@ No hay `mov rax, ...` final porque el `add` ya dejó el valor en `rax`. El llama
 <details class="checkpoint">
 <summary>Checkpoint: ¿Dónde buscarías el valor de retorno de una función que devuelve una `struct` de 32 bytes?</summary>
 
-En la memoria reservada por el llamador, cuya dirección se pasa como argumento oculto en <code>rdi</code>.
+En la memoria reservada por el llamador, cuya dirección se pasa como argumento oculto en &lt;code&gt;rdi&lt;/code&gt;.
 
 </details>
 

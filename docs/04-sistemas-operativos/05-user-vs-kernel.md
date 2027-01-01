@@ -81,7 +81,7 @@ El punto al que salta `syscall` lo configura el kernel escribiendo en el registr
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué los punteros de una llamada por `int 0x80` deben caber en 32 bits?</summary>
 
-Porque <code>int 0x80</code> usa la convención i386, donde los punteros son de 32 bits: el kernel los trunca al leerlos.
+Porque &lt;code&gt;int 0x80&lt;/code&gt; usa la convención i386, donde los punteros son de 32 bits: el kernel los trunca al leerlos.
 
 </details>
 
@@ -110,7 +110,7 @@ La protección moderna usa además `/proc/sys/kernel/yama/ptrace_scope`: con val
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `ptrace_scope=1` no impide `strace ./programa` pero sí impide engancharse a un proceso en marcha?</summary>
 
-Porque <code>strace</code> es el padre del proceso y cae dentro de la regla; un proceso ya en marcha tiene otro padre.
+Porque &lt;code&gt;strace&lt;/code&gt; es el padre del proceso y cae dentro de la regla; un proceso ya en marcha tiene otro padre.
 
 </details>
 
@@ -190,7 +190,7 @@ En Windows no existe Yama, pero el equivalente de esta frontera se llama **KPTI*
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué proceso puede trazar a otro con `ptrace_scope=1`?</summary>
 
-El proceso padre (o alguien con <code>CAP_SYS_PTRACE</code>).
+El proceso padre (o alguien con &lt;code&gt;CAP_SYS_PTRACE&lt;/code&gt;).
 
 </details>
 

@@ -110,7 +110,7 @@ Reordenar campos de mayor a menor tamaño suele ahorrar memoria; en una struct c
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuánto ocuparía `struct { char a; char b; int c; }` y por qué?</summary>
 
-Ocho: dos <code>char</code> (2 bytes), 2 de relleno para alinear el <code>int</code>, y 4 del <code>int</code>.
+Ocho: dos &lt;code&gt;char&lt;/code&gt; (2 bytes), 2 de relleno para alinear el &lt;code&gt;int&lt;/code&gt;, y 4 del &lt;code&gt;int&lt;/code&gt;.
 
 </details>
 
@@ -135,7 +135,7 @@ Ese detalle tiene consecuencias prácticas: comparar estructuras con `memcmp` es
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué no se puede usar `memcmp` para comparar dos structs inicializadas campo a campo?</summary>
 
-Porque el relleno puede contener cualquier valor, y <code>memcmp</code> lo compara también.
+Porque el relleno puede contener cualquier valor, y &lt;code&gt;memcmp&lt;/code&gt; lo compara también.
 
 </details>
 
@@ -191,7 +191,7 @@ El rango con signo de 32 bits va de `−2³¹` a `2³¹−1`; el de 64, de `−2
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué valor tiene `0xFFFFFFFF` si se interpreta como `int`? ¿Y como `unsigned`?</summary>
 
-Como <code>int</code>, −1; como <code>unsigned</code>, 4.294.967.295.
+Como &lt;code&gt;int&lt;/code&gt;, −1; como &lt;code&gt;unsigned&lt;/code&gt;, 4.294.967.295.
 
 </details>
 

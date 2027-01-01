@@ -118,7 +118,7 @@ Con tres nombres y dos formatos, la hipótesis se puede escribir: `main` lee un 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Para qué sirve saber que `suma` es `t` y `main` es `T`?</summary>
 
-La <code>t</code> indica símbolo local (estático, no exportado) y <code>T</code> global; con eso se sabe qué podría llamar otro módulo.
+La &lt;code&gt;t&lt;/code&gt; indica símbolo local (estático, no exportado) y &lt;code&gt;T&lt;/code&gt; global; con eso se sabe qué podría llamar otro módulo.
 
 </details>
 
@@ -189,7 +189,7 @@ El aviso `Error disabling address space randomization: Operation not permitted` 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué muestra `bt` y por qué importa?</summary>
 
-Qué función llamó a la actual y desde qué línea; confirma que el flujo viene de <code>main</code>.
+Qué función llamó a la actual y desde qué línea; confirma que el flujo viene de &lt;code&gt;main&lt;/code&gt;.
 
 </details>
 

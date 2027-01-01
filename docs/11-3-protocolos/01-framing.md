@@ -113,7 +113,7 @@ Esa traza también muestra la respuesta del servidor: `PR\1\2\7\0ok:hola\302`, c
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos bytes se envían y qué vale el checksum en octal?</summary>
 
-11 bytes; el checksum es <code>\252</code> (0xaa).
+11 bytes; el checksum es &lt;code&gt;\252&lt;/code&gt; (0xaa).
 
 </details>
 ## Paso 4 — Parsear a mano

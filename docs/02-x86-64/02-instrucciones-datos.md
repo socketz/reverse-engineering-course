@@ -153,7 +153,7 @@ $2 = (int *) 0x40406c <arr+12>
 <details class="checkpoint">
 <summary>Checkpoint: Si `arr` fuera de `long`, ¿qué escala aparecería en la instrucción: 4 u 8?</summary>
 
-Aparecería 8, porque cada <code>long</code> ocupa 8 bytes y la escala es el tamaño del elemento.
+Aparecería 8, porque cada &lt;code&gt;long&lt;/code&gt; ocupa 8 bytes y la escala es el tamaño del elemento.
 
 </details>
 
@@ -192,7 +192,7 @@ La ventaja de `lea` es que no modifica los flags. Un `imul` sí los tocaría, y 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `lea rdx,[rax*4]` es equivalente a multiplicar por cuatro y no a leer `arr[rax]`?</summary>
 
-Porque <code>lea</code> solo calcula; para leer <code>arr[rax]</code> haría falta <code>mov</code> con corchetes.
+Porque &lt;code&gt;lea&lt;/code&gt; solo calcula; para leer &lt;code&gt;arr[rax]&lt;/code&gt; haría falta &lt;code&gt;mov&lt;/code&gt; con corchetes.
 
 </details>
 
@@ -257,7 +257,7 @@ Han desaparecido el prólogo, el epílogo y los derrames a la pila: dos instrucc
 <details class="checkpoint">
 <summary>Checkpoint: En el binario optimizado, ¿dónde está el valor de retorno de `por_indice`?</summary>
 
-En <code>eax</code>, que es donde el ABI espera el valor de retorno de una función que devuelve <code>int</code>.
+En &lt;code&gt;eax&lt;/code&gt;, que es donde el ABI espera el valor de retorno de una función que devuelve &lt;code&gt;int&lt;/code&gt;.
 
 </details>
 

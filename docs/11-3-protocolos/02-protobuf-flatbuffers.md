@@ -111,7 +111,7 @@ Esa prueba con tres valores muestra el corte: 7 cabe en un byte, 150 y 300 neces
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cuántos bytes ocupa 300 en varint y por qué?</summary>
 
-Dos bytes (<code>ac 02</code>), porque 300 no cabe en siete bits.
+Dos bytes (&lt;code&gt;ac 02&lt;/code&gt;), porque 300 no cabe en siete bits.
 
 </details>
 ## Paso 4 — Reconocer protobuf sin magia
@@ -175,7 +175,7 @@ Ese `08 00 08 00 04 00 00 00` es la vtable en crudo: dos enteros de 16 bits para
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué guarda la vtable y cómo se localiza la tabla desde el byte 0?</summary>
 
-La vtable guarda los desplazamientos de los campos; la tabla se localiza con el <code>uoffset</code> del byte 0.
+La vtable guarda los desplazamientos de los campos; la tabla se localiza con el &lt;code&gt;uoffset&lt;/code&gt; del byte 0.
 
 </details>
 ## Paso 6 — Los límites de ambos formatos
@@ -207,7 +207,7 @@ Esa validación de longitudes es la misma que se hizo con la trama `PR` en 11.3/
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué comprobación necesita un campo protobuf de tipo 2?</summary>
 
-Que <code>i + longitud &lt;= len(buf)</code>.
+Que &lt;code&gt;i + longitud &amp;lt;= len(buf)&lt;/code&gt;.
 
 </details>
 ## Lo que acabas de aprender

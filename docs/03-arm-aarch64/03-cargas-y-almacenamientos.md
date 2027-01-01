@@ -65,7 +65,7 @@ El sufijo del `ldr` dice el tamaño y el signo: `ldrb` carga un byte sin signo, 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `mover_punto` no necesita prólogo ni epílogo?</summary>
 
-Porque no llama a nada ni usa la pila: solo usa registros volátiles y vuelve con <code>ret</code>.
+Porque no llama a nada ni usa la pila: solo usa registros volátiles y vuelve con &lt;code&gt;ret&lt;/code&gt;.
 
 </details>
 
@@ -157,7 +157,7 @@ No hay hueco entre `y` y `z` porque los dos `int` ocupan 8 bytes y `long` está 
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué offset estaría `z` en una estructura `int x; char c; long z;`?</summary>
 
-En el offset 16: 4 de <code>x</code>, 1 de <code>c</code>, 3 de relleno y 8 de <code>z</code>.
+En el offset 16: 4 de &lt;code&gt;x&lt;/code&gt;, 1 de &lt;code&gt;c&lt;/code&gt;, 3 de relleno y 8 de &lt;code&gt;z&lt;/code&gt;.
 
 </details>
 
@@ -187,7 +187,7 @@ Existe también la carga literal, `ldr x0, =valor` o `ldr x0, etiqueta`, que lee
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué `adrp` no puede sumar el desplazamiento completo en una sola instrucción?</summary>
 
-Porque el desplazamiento de <code>adrp</code> es de 21 bits con signo y se aplica a la página, no al byte.
+Porque el desplazamiento de &lt;code&gt;adrp&lt;/code&gt; es de 21 bits con signo y se aplica a la página, no al byte.
 
 </details>
 
@@ -219,7 +219,7 @@ Diferencias que importan al leer: x86-64 permite escalas 1, 2, 4 y 8 en el modo 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué significa `sxtw #2` en `[x0, w1, sxtw #2]`?</summary>
 
-Que <code>w1</code> es un índice de 32 bits con signo, extendido a 64 y multiplicado por 4.
+Que &lt;code&gt;w1&lt;/code&gt; es un índice de 32 bits con signo, extendido a 64 y multiplicado por 4.
 
 </details>
 

@@ -206,7 +206,7 @@ Esa duplicación de la descripción es una fuente de errores: la biblioteca dice
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué pasa si la descripción de la estructura en Python no coincide con la de C?</summary>
 
-Que <code>p.x</code> lee el valor del campo que esté en ese offset en la descripción de C; los campos quedan cambiados sin aviso.
+Que &lt;code&gt;p.x&lt;/code&gt; lee el valor del campo que esté en ese offset en la descripción de C; los campos quedan cambiados sin aviso.
 
 </details>
 
