@@ -34,6 +34,7 @@ Todos los ficheros del laboratorio están en el sitio, uno a uno:
 - [heap.c](../assets/codigo/heap.c) y [heap_overflow.c](../assets/codigo/heap_overflow.c) — chunks y corrupción
 - [proc.c](../assets/codigo/proc.c), [exec.c](../assets/codigo/exec.c), [zombie.c](../assets/codigo/zombie.c) — procesos
 - [threads.c](../assets/codigo/threads.c) — hilos, carreras y mutex
+- [vmem.c](../assets/codigo/vmem.c) — memoria virtual, RSS y copy-on-write
 
 Si prefieres el repositorio completo: https://github.com/socketz/reverse-engineering-course (carpeta `labs/`).
 

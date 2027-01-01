@@ -120,7 +120,7 @@ hijo tras escribir       VmSize: 264696 kB  VmRSS: 262884 kB
 padre tras escribir hijo VmSize: 264696 kB  VmRSS: 263684 kB
 ```
 
-El padre conserva su `VmRSS` (unas fluctuaciones por la propia medición) y el hijo obtiene su propia copia. El kernel marca las páginas como compartidas y solo copia la que alguien escribe: **copy-on-write**.
+El padre conserva su `VmRSS` (unas fluctuaciones por la propia medición) y el hijo obtiene su propia copia. El kernel marca las páginas de ambos como solo lectura y compartidas, y solo copia la página concreta cuando alguien intenta escribir en ella: **copy-on-write**.
 
 Eso hace que `fork` sea barato: no copia 256 MB, copia la tabla de páginas. El coste aparece cuando uno de los dos escribe, y entonces se copia la página concreta. Un `fork` seguido de `exec` (04/01) apenas paga copias: el hijo reemplaza la imagen antes de escribir.
 
