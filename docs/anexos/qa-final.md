@@ -61,9 +61,9 @@ grep -rho 'details class="checkpoint"' docs | wc -l
 **Qué deberías ver.**
 
 ```text
+181
 260426
-598
-598
+609
 ```
 
 A la fecha de esta revisión: 181 páginas, 260.426 palabras y 609 checkpoints desplegables. El curso tiene 31 módulos, de los cuales 01–13 están completos en el núcleo.
