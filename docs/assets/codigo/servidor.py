@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Simula la validacion de un servidor: rechaza estados imposibles."""
-def valida(estado):
-    if not (0 <= estado["salud"] <= 100):
-        return "RECHAZADO: salud fuera de rango"
-    if not (0 <= estado["municion"] <= 30):
-        return "RECHAZADO: municion fuera de rango"
-    return "ACEPTADO"
+"""Valida secuencia creciente y detecta huecos o replays en la telemetria."""
+import json, sys, time
 
-for e in ({"salud": 100, "municion": 30},
-          {"salud": 999, "municion": 30},
-          {"salud": 80, "municion": 999}):
-    print(e, "->", valida(e))
+ruta = sys.argv[1] if len(sys.argv) > 1 else "/workspace/tmp/telemetria.jsonl"
+ultimo = 0
+for linea in open(ruta):
+    e = json.loads(linea)
+    s = e["seq"]
+    if s <= ultimo:
+        print(f"REPLAY rechazado: seq={s} (ultimo={ultimo})")
+        continue
+    if s != ultimo + 1:
+        print(f"HUECO: esperaba {ultimo + 1}, llego {s}")
+    print(f"ACK seq={s}")
+    ultimo = s
+ahora = time.time()
+print(f"ultimo_seq={ultimo} silencio={ahora - e['ts']:.1f}s")
