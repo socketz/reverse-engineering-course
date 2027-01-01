@@ -30,7 +30,7 @@
   * [09 · Ejercicios](02-x86-64/09-ejercicios.md)
 * [03 · Arquitectura ARM/AArch64 básica](03-arm-aarch64/index.md)
   * [01 · ARM64](03-arm-aarch64/01-registros-y-abi.md)
-  * [02 · Instrucciones y flags](03-arm-aarch64/02-instrucciones.md)
+  * [02 · ARM64](03-arm-aarch64/02-instrucciones.md)
   * [03 · Cargas, almacenamientos y pares](03-arm-aarch64/03-cargas-y-almacenamientos.md)
   * [04 · Marcos de pila y prólogos](03-arm-aarch64/04-marcos-de-pila.md)
   * [05 · AAPCS64 en detalle](03-arm-aarch64/05-aapcs64.md)

@@ -65,6 +65,8 @@ labs/calc/calc_fort
 labs/calc/calc_arm
 labs/calc/calc_arm_dyn
 labs/calc/arm_args
+labs/calc/arm_flags
+labs/calc/arm_flags_o2
 labs/calc/conv32
 labs/calc/conv_win.exe
 labs/calc/conv_this.exe
