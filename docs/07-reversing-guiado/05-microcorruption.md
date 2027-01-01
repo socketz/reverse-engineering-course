@@ -60,8 +60,12 @@ Al revés de como se escribe: el byte bajo primero. `0x4400` se guarda como `00 
 
 Eso es la primera fuente de errores en el juego: se escribe una dirección como `0x4a5e` y hay que teclear `5e4a` en el campo de entrada. La calculadora lo hace con `struct.pack("<H", x)` y `struct.unpack("<H", ...)`.
 
-**Checkpoint.** ¿Cómo se guardan en memoria los bytes de la dirección `0x4400`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cómo se guardan en memoria los bytes de la dirección `0x4400`?</summary>
 
+`00 44`: el byte bajo primero.
+
+</details>
 ## Paso 2 — La pila y `ret`
 
 ```bash
@@ -82,8 +86,12 @@ Ese es el mecanismo de 07/04 en 16 bits: si un búfer en la pila se desborda, lo
 
 La simulación no usa la pila real del proceso: mantiene una lista de Python y un contador `sp`, porque lo que le interesa es la regla, no la dirección concreta. En el juego, la pila está en una zona fija de la memoria y el desbordamiento se ve en el panel de memoria: las letras `41` aparecen justo antes de la dirección de retorno.
 
-**Checkpoint.** ¿Cuánto vale `sp` después de dos `push` y un `ret`, partiendo de `0x2400`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuánto vale `sp` después de dos `push` y un `ret`, partiendo de `0x2400`?</summary>
 
+`0x23fe`.
+
+</details>
 ## Paso 3 — Registros y flags del procesador
 
 ```bash
@@ -102,8 +110,12 @@ python3 -c "a=(0xffff+1)&0xffff; print(hex(a), 'Z=', int(a==0), 'C=', int(0xffff
 
 Los registros `r0`–`r3` son especiales en el procesador del juego (`pc`, `sp`, `sr` y un registro de constantes); los de propósito general visibles son `r4`–`r15`. Cuando el juego muestra `r4 = 0x1234`, es una palabra de 16 bits, no un registro de 64 como en x86-64.
 
-**Checkpoint.** ¿Qué flag se pone cuando el resultado de una operación es cero?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué flag se pone cuando el resultado de una operación es cero?</summary>
 
+El flag `Z`.
+
+</details>
 ## Paso 4 — Construir un payload de palabras
 
 ```bash
@@ -129,8 +141,12 @@ Dieciséis bytes de relleno (`0x41` repetido) y dos de la dirección `0x4400`, q
 
 La misma idea que en 07/04, con dos diferencias: las direcciones son de 16 bits y el relleno se escribe como palabras (`w(0x4141)` produce dos bytes `41 41`), no como bytes sueltos. Si el relleno tuviera un número impar de bytes, la dirección quedaría desalineada y el `ret` leería una palabra que mezcla relleno y dirección.
 
-**Checkpoint.** ¿Por qué el payload de 18 bytes lleva la dirección como `0044` y no como `4400`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el payload de 18 bytes lleva la dirección como `0044` y no como `4400`?</summary>
 
+Porque en little-endian el byte bajo va primero: `0x4400` se escribe `00 44`.
+
+</details>
 ## Paso 5 — Cómo se juega cada nivel
 
 ```bash
@@ -149,8 +165,12 @@ El orden es el mismo de 06/01, adaptado a la interfaz: primero se lee el desensa
 
 Los primeros niveles del juego son `ret2win` en 16 bits: un `ret` que se sobrescribe con la dirección de `unlock`. Los siguientes añaden comparación de contraseña, un `strcpy` que se desborda, un `printf` con formato, y más adelante ASLR y canarios. Cada uno introduce una técnica que ya está en este curso: el desbordamiento en 01/03, el canario en 04/08, la GOT en 01/05.
 
-**Checkpoint.** ¿Qué se busca primero en el desensamblador del juego?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué se busca primero en el desensamblador del juego?</summary>
 
+La función que valida o la que abre el candado.
+
+</details>
 ## Paso 6 — Límites de este laboratorio
 
 ```bash
@@ -169,8 +189,12 @@ Lo verificable en este contenedor es la aritmética de 16 bits, la pila y la con
 
 Por eso esta página no incluye capturas del juego ni soluciones de niveles concretos: serían datos no reproducibles. Lo que se lleva el lector es el método y las cuentas; el resto se aprende jugando, con la calculadora al lado.
 
-**Checkpoint.** ¿Qué parte de este laboratorio se ha verificado con comandos y qué parte no?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué parte de este laboratorio se ha verificado con comandos y qué parte no?</summary>
 
+Se ha verificado la aritmética de 16 bits, la pila y los payloads; el juego no.
+
+</details>
 ## Qué se aprende en cada tramo
 
 Los niveles del juego van en dificultad creciente y cada tramo introduce una idea. Los primeros (los «tutorial») enseñan a leer el desensamblador y a sobrescribir el retorno con la dirección de `unlock`: es el ret2win de 07/04 en 16 bits. Los siguientes añaden una contraseña que se compara y hay que encontrar dónde se guarda, lo que es el `strcmp` de 07/01 otra vez pero en memoria.
@@ -190,15 +214,6 @@ Con esa calculadora y el método de 07/04, los primeros niveles son directos; lo
 1. Escribe una función que convierta una dirección de 16 bits a su representación en bytes y viceversa, y pruébala con `0x4400` y `0x4a5e`.
 2. Simula una pila con tres `push` y dos `ret`; anota `sp` y los valores devueltos.
 3. Construye un payload para un búfer de 32 bytes que salte a `0x4a5e` y compruébalo con `xxd` o `od`.
-
-## Respuestas a los checkpoints
-
-1. `00 44`: el byte bajo primero.
-2. `0x23fe`.
-3. El flag `Z`.
-4. Porque en little-endian el byte bajo va primero: `0x4400` se escribe `00 44`.
-5. La función que valida o la que abre el candado.
-6. Se ha verificado la aritmética de 16 bits, la pila y los payloads; el juego no.
 
 ## Para profundizar
 

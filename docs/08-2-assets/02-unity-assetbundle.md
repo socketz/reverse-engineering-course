@@ -44,8 +44,12 @@ En un bundle real, `size` sirve para detectar ficheros truncados: si el tamaño 
 
 Ese orden de campos es fijo en la versión 6: magia de 8 bytes, versión de 4, dos cadenas terminadas en cero y veinte bytes de enteros. Por eso el offset del índice se puede calcular a mano: 8 + 4 + 6 + 11 + 20 = 49. Si la versión de Unity tuviera otro tamaño de cabecera, el cálculo cambiaría y habría que leerla del propio fichero.
 
-**Checkpoint.** ¿Qué significa que `blocksInfo` tenga el mismo valor comprimido y sin comprimir?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué significa que `blocksInfo` tenga el mismo valor comprimido y sin comprimir?</summary>
 
+Que el índice de bloques no está comprimido.
+
+</details>
 ## Paso 2 — El campo `flags`
 
 ```bash
@@ -72,8 +76,12 @@ Ese campo es lo primero que hay que mirar en un bundle real: si los bits bajos n
 
 Ese campo es también el que explica por qué un parser de laboratorio no abre un bundle comercial: con `flags = 0x03` los bloques van en LZ4 y el índice puede estar comprimido, así que leer los bytes tal cual da basura. Antes de escribir una sola línea de extracción hay que mirar `flags`.
 
-**Checkpoint.** ¿Qué algoritmo indica el valor 0 en los bits bajos de `flags`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué algoritmo indica el valor 0 en los bits bajos de `flags`?</summary>
 
+Sin compresión.
+
+</details>
 ## Paso 3 — Extraer los bloques
 
 ```bash
@@ -96,8 +104,12 @@ El cálculo del offset es la parte que importa: los datos empiezan en `cabecera 
 
 Ese cálculo de offsets es el mismo que se hace en un ELF con las secciones: una base más un desplazamiento. La diferencia es que aquí el índice está en el propio fichero y se lee antes que los datos, de modo que el parser puede reservar el espacio justo y comprobar que cabe.
 
-**Checkpoint.** ¿Cuántos bytes se extraen y de qué dos bloques vienen?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos bytes se extraen y de qué dos bloques vienen?</summary>
 
+84 bytes de datos en total: 46 del primer bloque y 38 del segundo.
+
+</details>
 ## Paso 4 — Un fichero truncado
 
 ```bash
@@ -121,8 +133,12 @@ Un error controlado es también un resultado válido del parser: dice exactament
 
 Ese mismo patrón es el que se aplica en el fuzzer de la página 05: se mutan bytes al azar y se cuenta cuántos casos acaban en traceback. Cada traceback es una validación que falta; cada mensaje controlado es una validación que ya está.
 
-**Checkpoint.** ¿Por qué el parser comprueba el rango antes de leer el índice?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el parser comprueba el rango antes de leer el índice?</summary>
 
+Porque un índice que se sale del fichero provocaría una excepción no controlada.
+
+</details>
 ## Paso 5 — Qué le falta al parser para un bundle real
 
 ```bash
@@ -146,8 +162,12 @@ Con esas tres piezas, el parser pasa de leer un formato de laboratorio a leer un
 
 Esa lista es también el plan de trabajo para un bundle real: primero se lee la cabecera y se comprueba la versión, después se descomprime el índice, luego se descomprimen los bloques y por último se interpreta el directorio. Cada paso se puede probar por separado con ficheros de laboratorio como los de esta página.
 
-**Checkpoint.** ¿Qué tres piezas faltan para abrir un bundle real?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué tres piezas faltan para abrir un bundle real?</summary>
 
+Descomprimir el índice, descomprimir los bloques y leer el directorio de assets.
+
+</details>
 ## Paso 6 — Ética y alcance
 
 ```bash
@@ -168,8 +188,12 @@ Esa frontera se decide antes de abrir el fichero, no después. El laboratorio ex
 
 Esa regla es la misma que en el resto del curso: solo se analiza lo propio, lo libre o lo autorizado por escrito. Un bundle de un juego comercial se puede abrir para estudiar el formato si la ley local lo permite, pero no se redistribuyen sus assets ni se publican parches para jugar en línea.
 
-**Checkpoint.** ¿Qué dos fuentes de bundles son legales para practicar?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos fuentes de bundles son legales para practicar?</summary>
 
+Builds propios y juegos open source.
+
+</details>
 ## Lo que acabas de aprender
 
 Un `UnityFS` se lee en tres pasos: cabecera, índice de bloques y cuerpo. El campo `flags` dice si hay compresión y dónde está el índice; el índice da tamaños y offsets; el cuerpo son los datos. Un parser que valida rangos antes de leer convierte ficheros rotos en mensajes, no en tracebacks.
@@ -187,15 +211,6 @@ El error del fichero truncado se corrige mirando que el mensaje sea explícito y
 1. Cambia el texto de `hacer_bundle.py` y comprueba que el SHA-256 de la extracción cambia.
 2. Añade al parser la comprobación de que `size` coincide con el tamaño del fichero.
 3. Genera un bundle con un bloque de tamaño imposible y mira qué hace el parser.
-
-## Respuestas a los checkpoints
-
-1. Que el índice de bloques no está comprimido.
-2. Sin compresión.
-3. 84 bytes de datos en total: 46 del primer bloque y 38 del segundo.
-4. Porque un índice que se sale del fichero provocaría una excepción no controlada.
-5. Descomprimir el índice, descomprimir los bloques y leer el directorio de assets.
-6. Builds propios y juegos open source.
 
 ## Para profundizar
 

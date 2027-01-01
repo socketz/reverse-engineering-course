@@ -65,7 +65,12 @@ El bit menos significativo de la dirección de una función indica el modo al qu
 
 El desensamblador no adivina: los compiladores emiten **mapping symbols** (`$a`, `$t`, `$d`) que marcan dónde empieza cada región de código ARM, Thumb o datos. En binarios con símbolos se ven en `nm`; en un binario sin ellos, el desensamblador interpreta todo como ARM por defecto y produce basura en las zonas Thumb. Por eso hay que forzar el modo: `objdump -M force-thumb` o `radare2 -a arm -b 16`.
 
-**Checkpoint.** ¿Cómo sabe el procesador si la dirección a la que salta es ARM o Thumb?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cómo sabe el procesador si la dirección a la que salta es ARM o Thumb?</summary>
+
+Por el bit 0 de la dirección: 0 es ARM, 1 es Thumb.
+
+</details>
 
 ## Paso 2 — Ejecución condicional
 
@@ -88,7 +93,12 @@ Dos `mov`, uno con la condición `ge` y otro con `lt`. En ARM32 **casi cualquier
 
 Esa era la gran ventaja de ARM en su época: un `if` corto no necesitaba ramificación ni predicción. Se ofrecía entre 1 y 4 instrucciones sin saltos. En A64 la ejecución condicional general desapareció: solo queda en `csel`, `cneg`, `csinc` y en los saltos `b.cond`.
 
-**Checkpoint.** ¿Qué instrucción ARM32 se ejecuta si la condición del sufijo es falsa?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué instrucción ARM32 se ejecuta si la condición del sufijo es falsa?</summary>
+
+Se convierte en una instrucción que no hace nada (el procesador la ejecuta como no-op).
+
+</details>
 
 ## Paso 3 — Prólogo y retorno: `push {fp, lr}` y `bx lr`
 
@@ -117,7 +127,12 @@ Fíjese en la diferencia con `pop {fp}` de `suma`: una función que no llama a n
 
 La convención de llamada de 32 bits (AAPCS32) es la de AArch64 recortada: los cuatro primeros argumentos enteros van en `r0`–`r3`, el resto en la pila; el resultado vuelve en `r0`; `r0`–`r3` y `r12` son volátiles; `r4`–`r11` deben preservarse. La pila debe estar alineada a 8 bytes en los puntos de llamada. Si se compara con SysV x86-64, es la misma idea con menos registros y sin los `rdi`/`rsi` de cuatro letras.
 
-**Checkpoint.** ¿Por qué `factorial` guarda `lr` y `suma` no?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `factorial` guarda `lr` y `suma` no?</summary>
+
+Porque llama a `factorial` con `bl`, que sobrescribe `lr`; `suma` no llama a nadie.
+
+</details>
 
 ## Paso 4 — Modo escalado de direccionamiento
 
@@ -140,7 +155,12 @@ Una sola instrucción: `ldr` con base `r0`, índice `r1` y desplazamiento `lsl #
 
 Lo que sí cambia es el número de registros y el tamaño: ARM32 tiene 16 registros (`r0`–`r15`) y todas las instrucciones ARM miden 4 bytes alineadas a 4. Con Thumb, la mayoría miden 2.
 
-**Checkpoint.** ¿Qué instrucción de ARM32 hace el mismo trabajo que `ldr w0, [x0, w1, sxtw #2]`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué instrucción de ARM32 hace el mismo trabajo que `ldr w0, [x0, w1, sxtw #2]`?</summary>
+
+`ldr r0, [r0, r1, lsl #2]`.
+
+</details>
 
 ## Paso 5 — Thumb y los `it` blocks
 
@@ -165,7 +185,12 @@ arm-linux-gnueabihf-objdump -d arm32_thumb | sed -n '/<maximo>:/,/bx.*lr/p' | se
 
 También se ve la mezcla de tamaños: `cmp r3, r2` es `4293` (16 bits), y en el epílogo `ldr.w r7, [sp], #4` es `f85d 7b04` (32 bits). El `.w` indica instrucción ancha: Thumb-2 puede usar 32 bits cuando una operación no cabe en 16, y el procesador las decodifica sin problema.
 
-**Checkpoint.** ¿Qué significa el sufijo `.w` en `ldr.w`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué significa el sufijo `.w` en `ldr.w`?</summary>
+
+Que la instrucción es de 32 bits (Thumb-2), no de 16.
+
+</details>
 
 ## Paso 6 — Qué cambió con AArch64
 
@@ -190,7 +215,12 @@ Para el análisis práctico: si un binario es A64 (como los de `03/01` a `03/05`
 
 En Android esa convivencia se ve en la práctica: los APK con librerías nativas llevan carpetas `lib/armeabi-v7a` (ARM32 y Thumb) y `lib/arm64-v8a` (A64). Un mismo `.so` puede estar en las dos, y el analista tiene que mirar cuál ejecuta el dispositivo antes de decir qué código corre.
 
-**Checkpoint.** ¿Cómo se reconoce un listado A64 frente a uno ARM32 de un vistazo?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cómo se reconoce un listado A64 frente a uno ARM32 de un vistazo?</summary>
+
+Por los nombres: `movge`/`push {r4, lr}`/`bx lr` son 32 bits ARM; `ret`, `x0` y `csel` son A64.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -203,15 +233,6 @@ Saber distinguirlos importa porque un binario de Android antiguo o un `.so` de u
 1. Compila `arm32.c` con `-mthumb -O2` y busca `it` blocks; cuenta cuántos aparecen.
 2. Desensambla `arm32` con `-d` y busca todos los `push`; anota los registros que guarda cada uno.
 3. Compara el tamaño de `arm32` y `arm32_thumb` con `ls -l`; explica la diferencia.
-
-## Respuestas a los checkpoints
-
-1. Por el bit 0 de la dirección: 0 es ARM, 1 es Thumb.
-2. Se convierte en una instrucción que no hace nada (el procesador la ejecuta como no-op).
-3. Porque llama a `factorial` con `bl`, que sobrescribe `lr`; `suma` no llama a nadie.
-4. `ldr r0, [r0, r1, lsl #2]`.
-5. Que la instrucción es de 32 bits (Thumb-2), no de 16.
-6. Por los nombres: `movge`/`push {r4, lr}`/`bx lr` son 32 bits ARM; `ret`, `x0` y `csel` son A64.
 
 ## Para profundizar
 

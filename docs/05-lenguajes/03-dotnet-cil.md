@@ -63,7 +63,12 @@ cil_demo.exe: PE32 executable for MS Windows 4.00 (console), Intel i386 Mono/.Ne
 
 Para el análisis, eso cambia el plan por completo: no se desensambla con `objdump` en busca de `mov`/`call`, sino que se lee IL con `monodis`, `ildasm` o un descompilador como ILSpy. `objdump` sobre este fichero da basura porque interpreta el IL como si fuera x86.
 
-**Checkpoint.** ¿Por qué `objdump -d` sobre un assembly .NET no muestra código útil?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `objdump -d` sobre un assembly .NET no muestra código útil?</summary>
+
+Porque `.text` contiene IL y metadatos, no instrucciones x86; el desensamblador las interpreta como si lo fueran.
+
+</details>
 
 ## Paso 2 — El punto de entrada es un salto a la DLL
 
@@ -91,7 +96,12 @@ ImageBase		00400000
 
 Ese stub es lo que permite que un `.exe` de .NET se ejecute con doble clic en Windows: el cargador de Windows lo trata como un PE normal, salta a `_CorExeMain` y el CLR toma el control. En Linux, `mono` hace el mismo trabajo sin pasar por el stub.
 
-**Checkpoint.** ¿Qué función de `mscoree.dll` está en la IAT que usa el punto de entrada?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué función de `mscoree.dll` está en la IAT que usa el punto de entrada?</summary>
+
+`_CorExeMain`.
+
+</details>
 
 ## Paso 3 — La tabla de métodos
 
@@ -121,7 +131,12 @@ Siete métodos, numerados: cada uno tiene un token de metadatos que el IL usa pa
 
 En un assembly ofuscado los nombres pueden ser `a`, `b`, `c`, pero los tokens y la estructura de clases siguen ahí. Herramientas como `monodis --typedef` dan la tabla de tipos con su clase base y el primer método de cada una.
 
-**Checkpoint.** ¿Cuántos métodos tiene el assembly y cuántos son constructores?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos métodos tiene el assembly y cuántos son constructores?</summary>
+
+Siete métodos, tres de ellos constructores (`.ctor` de `Animal`, `Perro` y `Program`).
+
+</details>
 
 ## Paso 4 — IL de un método virtual
 
@@ -162,7 +177,12 @@ monodis cil_demo.exe | sed -n '/method line 5/,/end of method Perro::Ladridos/p'
 
 `ldc.i4.3` es la forma corta de cargar el entero 3: una instrucción de un byte para los valores de -1 a 8.
 
-**Checkpoint.** ¿Qué hace `ldstr` y de dónde saca la cadena?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué hace `ldstr` y de dónde saca la cadena?</summary>
+
+Carga una cadena desde el heap `#US` de metadatos y la deja en la pila de evaluación.
+
+</details>
 
 ## Paso 5 — `Main`: `callvirt` frente a `call`
 
@@ -201,7 +221,12 @@ monodis cil_demo.exe | sed -n '/method line 7/,/end of method Program::Main/p' |
 
 `callvirt` no significa «virtual» en todos los casos: el compilador lo usa también para métodos no virtuales de clases, porque comprueba que el objeto no sea nulo. `call` se reserva para métodos estáticos y para llamadas explícitas a la implementación base.
 
-**Checkpoint.** ¿Qué diferencia hay entre `call` y `callvirt` en CIL?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué diferencia hay entre `call` y `callvirt` en CIL?</summary>
+
+`callvirt` hace una llamada virtual y comprueba que el objeto no sea nulo; `call` llama directamente a una dirección concreta.
+
+</details>
 
 ## Paso 6 — Metadatos, cadenas y cuándo no hay IL
 
@@ -231,7 +256,12 @@ Las cadenas viven en el heap `#US` de metadatos en UTF-16, por eso `strings -el`
 
 Y hay dos casos en los que el IL no está: **NativeAOT** compila el assembly a código nativo y deja un PE sin CLR header, y **IL2CPP** (Unity) traduce el IL a C++ y luego a nativo, con lo que el resultado es un binario normal con símbolos a veces legibles. En los dos, el análisis vuelve a ser el de los módulos 01 y 02, y `monodis` no sirve. La primera comprobación es ver si el PE importa `mscoree.dll` o tiene un CLR header; si no, no es un assembly gestionado.
 
-**Checkpoint.** ¿Cómo se distingue un assembly .NET de un binario NativeAOT?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cómo se distingue un assembly .NET de un binario NativeAOT?</summary>
+
+Porque el gestionado importa `mscoree.dll` y tiene CLR header; el NativeAOT no.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -244,15 +274,6 @@ Si el binario no importa `mscoree.dll` o no tiene CLR header, entonces no es ges
 1. Añade un campo `int edad` a `Perro` y mira cómo cambia el `.ctor`.
 2. Cambia `Nombre` a no virtual y comprueba si `Main` usa `call` o `callvirt`.
 3. Ejecuta `monodis --typedef cil_demo.exe` y localiza la clase base de `Perro`.
-
-## Respuestas a los checkpoints
-
-1. Porque `.text` contiene IL y metadatos, no instrucciones x86; el desensamblador las interpreta como si lo fueran.
-2. `_CorExeMain`.
-3. Siete métodos, tres de ellos constructores (`.ctor` de `Animal`, `Perro` y `Program`).
-4. Carga una cadena desde el heap `#US` de metadatos y la deja en la pila de evaluación.
-5. `callvirt` hace una llamada virtual y comprueba que el objeto no sea nulo; `call` llama directamente a una dirección concreta.
-6. Porque el gestionado importa `mscoree.dll` y tiene CLR header; el NativeAOT no.
 
 ## Para profundizar
 

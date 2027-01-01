@@ -53,8 +53,12 @@ Ese `x/wx` (examinar una palabra de 4 bytes en hexadecimal) es la forma de ver e
 
 Ese `0x5afa0858f000` es la base aleatoria de esta ejecución concreta; en la siguiente será otra dirección distinta. Lo que no cambia nunca es el offset `0x4038`, que es el que se ve en `readelf`. Un trainer que guarde solo la dirección absoluta funciona una vez y falla siempre al reiniciar el juego.
 
-**Checkpoint.** ¿Qué valor tiene `salud` en memoria y en qué dirección?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué valor tiene `salud` en memoria y en qué dirección?</summary>
 
+`0x64` (100) en `0x5afa08593038`.
+
+</details>
 ## Paso 2 — `gdb -p` no puede adjuntarse
 
 ```bash
@@ -81,8 +85,12 @@ Ese detalle de Yama explica perfectamente el diseño de `trainer.c`: hace `fork`
 
 Ese `1` de `ptrace_scope` se puede cambiar como root escribiendo en `/proc/sys/kernel/yama/ptrace_scope`, pero no es lo que se hace en un laboratorio: se acepta la política y se diseña el trainer como padre, que es además lo que hace un lanzador de juegos.
 
-**Checkpoint.** ¿Por qué `gdb -p` falla y por qué el trainer hace `fork`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `gdb -p` falla y por qué el trainer hace `fork`?</summary>
 
+Porque Yama solo permite trazar descendientes y el proceso no tiene `CAP_SYS_PTRACE`; el trainer hace `fork` para ser padre.
+
+</details>
 ## Paso 3 — Escanear a ciegas
 
 ```bash
@@ -108,8 +116,12 @@ Ese es el problema real del game hacking en estado puro y sin adornos de ningún
 
 Ese escáner recorre todas las regiones `rw-p` de menos de 64 MB y lee cuatro bytes alineados a 4 en cada posición. Es lento y simple, pero suficiente para el laboratorio; en un juego habría que limitar el rango y usar `process_vm_readv` para no hacer una lectura por región.
 
-**Checkpoint.** ¿Cuántos candidatos aparecen y en qué tres regiones?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos candidatos aparecen y en qué tres regiones?</summary>
 
+Cuatro: ejecutable, `libc` y dos en la pila.
+
+</details>
 ## Paso 4 — Reducir candidatos cambiando el valor
 
 ```bash
@@ -134,8 +146,12 @@ Esa es la técnica clásica: buscar, cambiar el valor en el juego, volver a busc
 
 Ese filtro por región es justo lo que separa un escáner de un trainer de verdad: el escáner dice «aquí hay un 100»; el trainer sabe que el 100 que importa está en la región del módulo, en el offset `0x38`.
 
-**Checkpoint.** ¿Por qué el candidato de la pila sobrevive a la intersección?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el candidato de la pila sobrevive a la intersección?</summary>
 
+Porque esa posición de la pila también recibe el valor de la salud en alguna llamada.
+
+</details>
 ## Paso 5 — Del valor al offset
 
 ```bash
@@ -161,8 +177,12 @@ Ese offset es lo que se guarda en un trainer serio: no la dirección, que cambia
 
 Ese cálculo de offset es el mismo que se hace con `readelf` para cualquier sección: restar la base del módulo. Y es lo que permite que el trainer siga funcionando tras un reinicio, porque la base cambia pero el offset no.
 
-**Checkpoint.** ¿Qué offset se guarda en un trainer: la dirección absoluta o el desplazamiento desde la base?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué offset se guarda en un trainer: la dirección absoluta o el desplazamiento desde la base?</summary>
 
+El desplazamiento desde la base del módulo.
+
+</details>
 ## Paso 6 — Por qué un juego real es más difícil
 
 ```bash
@@ -184,8 +204,12 @@ Frente a eso, el laboratorio es un caso de juguete. Pero el método —buscar, c
 
 Esa lista es también la razón por la que existen los pointer scans: encontrar la cadena de offsets que lleva del módulo al valor es más estable que encontrar el valor, porque los offsets no cambian con ASLR.
 
-**Checkpoint.** ¿Qué tres diferencias hacen más difícil un juego real?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué tres diferencias hacen más difícil un juego real?</summary>
 
+Estado en el heap, cadena de punteros y valores duplicados.
+
+</details>
 ## Lo que acabas de aprender
 
 Un valor en memoria se localiza con `gdb` cuando se es padre del proceso y con un escáner de `/proc/<pid>/mem` cuando no. La primera búsqueda da falsos positivos; cambiando el valor y repitiendo la búsqueda se reducen a unos pocos, y filtrando por la región del módulo queda uno.
@@ -203,15 +227,6 @@ El ejercicio de los 250 se corrige cambiando el valor inicial y viendo que el n�
 1. Cambia el valor inicial de `salud` a 250 y repite `scan.py`: ¿cuántos candidatos salen?
 2. Añade a `scan.py` un filtro que ignore la pila y mira cuántos quedan.
 3. Busca `municion` (30) con el mismo método y comprueba que está a 4 bytes de `salud`.
-
-## Respuestas a los checkpoints
-
-1. `0x64` (100) en `0x5afa08593038`.
-2. Porque Yama solo permite trazar descendientes y el proceso no tiene `CAP_SYS_PTRACE`; el trainer hace `fork` para ser padre.
-3. Cuatro: ejecutable, `libc` y dos en la pila.
-4. Porque esa posición de la pila también recibe el valor de la salud en alguna llamada.
-5. El desplazamiento desde la base del módulo.
-6. Estado en el heap, cadena de punteros y valores duplicados.
 
 ## Para profundizar
 

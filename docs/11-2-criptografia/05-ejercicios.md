@@ -52,8 +52,12 @@ Esa S-box completa ocupa 256 bytes; el script solo busca los primeros 8 y por es
 
 Esa dirección es un offset de fichero; en el proceso cargado sería la base de `libcrypto` más ese offset, que cambia con ASLR.
 
-**Checkpoint.** ¿Cuántas veces aparece la S-box y en qué offsets?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántas veces aparece la S-box y en qué offsets?</summary>
 
+Tres veces: `0x47b800`, `0x47b900`, `0x47ba00`.
+
+</details>
 Una cadena base64 en un binario se reconoce por su alfabeto (`A-Z`, `a-z`, `0-9`, `+`, `/`, `=`) y por longitudes múltiplo de 4; si al decodificarla sale texto, ya está resuelta. Esa comprobación se hace en un segundo y evita confundir codificación con cifrado.
 
 ## Paso 2 — Base64 y hex
@@ -84,8 +88,12 @@ Ese `hex` de 44 caracteres incluye el `0a` final del salto de línea; si se quit
 
 Esa base64 se decodifica con `echo ... | base64 -d`; el hex, con `xxd -r -p`. Si el resultado es texto legible, era codificación, no cifrado.
 
-**Checkpoint.** ¿Cuántos caracteres ocupa cada codificación y por qué?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos caracteres ocupa cada codificación y por qué?</summary>
 
+32 en base64 y 44 en hex; base64 usa 4 caracteres por 3 bytes y hex dos por byte.
+
+</details>
 ## Paso 3 — Bloques repetidos en ECB
 
 ```bash
@@ -111,8 +119,12 @@ Ese patrón de bloques repetidos es lo que se busca en una imagen cifrada: las z
 
 Esa cuenta se puede hacer con un script de diez líneas: leer el fichero en bloques de 16 bytes, contar con `collections.Counter` y mirar si algún bloque se repite más de una vez. Si se repite, ECB o cifrado determinista.
 
-**Checkpoint.** ¿Qué delata ECB en un cifrado y por qué?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué delata ECB en un cifrado y por qué?</summary>
 
+Que los bloques iguales producen cifrados iguales.
+
+</details>
 ## Paso 4 — La clave embebida
 
 ```bash
@@ -140,8 +152,12 @@ Esa clave de 16 bytes corresponde a AES-128; si la clave tuviera 32 sería AES-2
 
 Esa clave y ese IV están en `binario.c` como `const char`; si el compilador los hubiera puesto en una instrucción `mov` inmediata, `strings` no los vería y habría que mirar el desensamblado.
 
-**Checkpoint.** ¿Por qué la clave se ve con `strings`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué la clave se ve con `strings`?</summary>
 
+Porque está en `.rodata` en claro y `strings` muestra imprimibles.
+
+</details>
 ## Paso 5 — La cadena cifrada
 
 ```bash
@@ -170,8 +186,12 @@ Esa cadena cifrada de 20 bytes se recupera con el script del paso 4 de 11.2/04; 
 
 Esa diferencia entre 20 bytes cifrados y 20 bytes de texto es exactamente la misma longitud: el cifrado no comprime, solo cambia los bytes.
 
-**Checkpoint.** ¿Por qué `strings` no encuentra la cadena de `cadenas`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `strings` no encuentra la cadena de `cadenas`?</summary>
 
+Porque está cifrada con la clave derivada.
+
+</details>
 ## Cómo se corrige
 
 Las cinco cuentas se corrigen con la herramienta que las produce: `firmas.py` para la S-box, `base64`/`hex` para la codificación, `xxd` para los bloques, `strings` para la clave y `objdump` para el bucle de `cadenas`.
@@ -193,14 +213,6 @@ Si una cuenta no cuadra, el error suele estar en la sección leída, en el modo 
 3. Con IV aleatorio, los dos cifrados son distintos y no hay bloques repetidos.
 4. Si la clave cambia, `descifrar.py` no la encuentra o descifra basura.
 5. Con semilla `0x42` el script con `0x37` da bytes ilegibles; hay que leer la nueva semilla.
-
-## Respuestas a los checkpoints
-
-1. Tres veces: `0x47b800`, `0x47b900`, `0x47ba00`.
-2. 32 en base64 y 44 en hex; base64 usa 4 caracteres por 3 bytes y hex dos por byte.
-3. Que los bloques iguales producen cifrados iguales.
-4. Porque está en `.rodata` en claro y `strings` muestra imprimibles.
-5. Porque está cifrada con la clave derivada.
 
 ## Lo que acabas de aprender
 

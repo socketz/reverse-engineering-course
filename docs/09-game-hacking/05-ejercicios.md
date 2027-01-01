@@ -52,8 +52,12 @@ Ese cálculo es el mismo que se hace en el paso 5 de la página 02, pero ahora c
 
 Ese 2,5 % de código es una proporción habitual en un binario pequeño con bibliotecas dinámicas: la mayor parte del fichero son cabeceras, tablas de símbolos y secciones de solo lectura. En un juego grande el código pesa mucho más, pero la cuenta del offset sigue siendo la misma.
 
-**Checkpoint.** ¿Qué offset tiene `salud` dentro de la región y cuántos bytes mide `.text`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué offset tiene `salud` dentro de la región y cuántos bytes mide `.text`?</summary>
 
+`0x38`; `.text` mide `0x1e0` (480 bytes).
+
+</details>
 ## Paso 2 — Los candidatos del escaneo
 
 ```bash
@@ -81,8 +85,12 @@ Ese número de candidatos depende del valor buscado: 100 es un número común y 
 
 Ese escaneo se puede hacer más fino: limitar el rango a la región de `objetivo`, buscar solo valores alineados o repetir la búsqueda tras un cambio. Cada filtro reduce el número de candidatos, y la combinación de todos deja uno.
 
-**Checkpoint.** ¿Cuántos candidatos hay y en qué tres regiones están?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos candidatos hay y en qué tres regiones están?</summary>
 
+Cuatro: `objetivo`, `libc` y dos en la pila.
+
+</details>
 ## Paso 3 — El hash de `.text`
 
 ```bash
@@ -107,8 +115,12 @@ Ese hash también se puede calcular a mano con `dd` y `sha256sum`: se extraen 48
 
 Ese par de hashes también sirve para comparar dos builds: si el hash de `.text` cambia entre dos versiones, el código cambió; si solo cambia el de `.data`, cambió una tabla o un valor inicial. Es una forma rápida de ver qué tocó un parche.
 
-**Checkpoint.** ¿Qué dos valores tiene el hash de `.text`: el original y el parcheado?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos valores tiene el hash de `.text`: el original y el parcheado?</summary>
 
+`b28c43…` original y `a4390b…` parcheado.
+
+</details>
 ## Paso 4 — El rango que delata el 999
 
 ```bash
@@ -133,8 +145,12 @@ Esa validación se puede hacer en el cliente y en el servidor. En el cliente es 
 
 Ese rechazo se puede registrar para estadística: cuántos estados imposibles llegan por hora, de qué cuentas, con qué valores. Esa telemetría es la que permite distinguir un bug de un ataque y decidir si se expulsa o se investiga.
 
-**Checkpoint.** ¿Por qué el estado con salud 999 se rechaza?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el estado con salud 999 se rechaza?</summary>
 
+Porque 999 es mayor que el máximo permitido (100).
+
+</details>
 ## Paso 5 — El coste del hash
 
 ```bash
@@ -162,8 +178,12 @@ Esa medida incluye el arranque del intérprete; para medir solo el hash habría 
 
 Ese coste se puede reducir más: hashear solo al arrancar y después comparar una muestra de páginas, o usar un hash más rápido como xxHash si no se necesita resistencia criptográfica. Para detectar parches accidentales basta; para un atacante decidido, no.
 
-**Checkpoint.** ¿Por qué el coste de hashear `.text` es despreciable en un juego?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el coste de hashear `.text` es despreciable en un juego?</summary>
 
+Porque `.text` es pequeño y el hash es lineal; hacerlo cada 30 s no se nota.
+
+</details>
 ## Cómo se corrige
 
 Las cinco cuentas se corrigen con la herramienta que las produce. El offset se contrasta con `readelf -sW` y con `maps`: `0x4038 - 0x4000 = 0x38`. Los candidatos se contrastan con `scan2.py`: tras tres búsquedas y filtro por región queda uno. El hash se contrasta con `sha256sum` sobre la sección extraída con `dd`.
@@ -185,14 +205,6 @@ El rango se contrasta con casos límite: 0, 100, 101 y -1. Y el coste se contras
 3. `readelf -SW objetivo | grep " .data "` da offset y tamaño; el hash no cambia porque el trainer escribe en memoria.
 4. Regla: si `salud > 100` y no hay evento de curación, rechazar.
 5. El rango tarda microsegundos; el hash, milisegundos por el arranque.
-
-## Respuestas a los checkpoints
-
-1. `0x38`; `.text` mide `0x1e0` (480 bytes).
-2. Cuatro: `objetivo`, `libc` y dos en la pila.
-3. `b28c43…` original y `a4390b…` parcheado.
-4. Porque 999 es mayor que el máximo permitido (100).
-5. Porque `.text` es pequeño y el hash es lineal; hacerlo cada 30 s no se nota.
 
 ## Lo que acabas de aprender
 

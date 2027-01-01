@@ -49,8 +49,12 @@ Ese montaje de `/tmp` es justo el que trae Docker por defecto, y es un buen ejem
 
 Ese `relatime` es una optimización de rendimiento: no actualiza el tiempo de acceso en cada lectura, solo cuando es anterior al de modificación. No es hardening, pero aparece en la misma línea y conviene saber qué significa.
 
-**Checkpoint.** ¿Qué impide cada una de las opciones `nosuid`, `nodev` y `noexec`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué impide cada una de las opciones `nosuid`, `nodev` y `noexec`?</summary>
 
+`nosuid` ignora setuid/setgid; `nodev` ignora dispositivos; `noexec` impide ejecutar.
+
+</details>
 ## Paso 2 — Yama y `hidepid`
 
 ```bash
@@ -73,8 +77,12 @@ grep -c hidepid /proc/mounts
 
 Ese `0` de `hidepid` es una decisión de diseño deliberada del contenedor: con un solo usuario, ocultar procesos no aporta seguridad y rompería `ps`. En un servidor compartido, en cambio, `hidepid=2` es una medida razonable contra el reconocimiento de procesos ajenos.
 
-**Checkpoint.** ¿Qué hace `ptrace_scope = 1` y qué hace `hidepid=2`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué hace `ptrace_scope = 1` y qué hace `hidepid=2`?</summary>
 
+`ptrace_scope=1` solo permite trazar descendientes; `hidepid=2` oculta procesos de otros usuarios.
+
+</details>
 ## Paso 3 — Un filtro seccomp
 
 ```bash
@@ -100,8 +108,12 @@ Ese `SECCOMP_RET_KILL_PROCESS` es la respuesta más dura del filtro: no devuelve
 
 Ese filtro se puede hacer más fino: permitir solo las syscalls que el programa necesita y devolver `EPERM` en el resto. Es lo que hace un sandbox de navegador o un contenedor con perfil seccomp. El coste es que hay que mantener la lista de syscalls permitidas por arquitectura.
 
-**Checkpoint.** ¿Qué señal mata el proceso y por qué el código de salida es 159?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué señal mata el proceso y por qué el código de salida es 159?</summary>
 
+`SIGSYS` (31); el código es 128 + 31 = 159.
+
+</details>
 ## Paso 4 — Capacidades
 
 ```bash
@@ -124,8 +136,12 @@ Ese conjunto `0xcb` es el que Docker concede por defecto a un contenedor root: s
 
 Ese desglose se hace con `capsh --decode=0xcb` si está instalado, o a mano bit a bit. El resultado es la lista de lo que el proceso puede hacer; el hardening consiste en quitar de esa lista todo lo que no use.
 
-**Checkpoint.** ¿Qué dos capacidades faltan en `0xcb` y qué impide cada una?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos capacidades faltan en `0xcb` y qué impide cada una?</summary>
 
+`CAP_SYS_PTRACE` (trazar procesos ajenos) y `CAP_SYS_MODULE` (cargar módulos).
+
+</details>
 ## Paso 5 — Las mitigaciones del PE
 
 ```bash
@@ -152,8 +168,12 @@ Ese `0x160` es el conjunto que MinGW pone por defecto: ASLR, DEP y alta entropí
 
 Ese campo se lee siempre con `objdump -p` o con un editor de PE; no hace falta ejecutar el binario. Por eso sirve para clasificar muestras o para comprobar si un build tiene las mitigaciones que debería.
 
-**Checkpoint.** ¿Qué mitigación es cada uno de los bits `0x20`, `0x40` y `0x100`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué mitigación es cada uno de los bits `0x20`, `0x40` y `0x100`?</summary>
 
+`0x20` HIGH_ENTROPY_VA, `0x40` DYNAMIC_BASE (ASLR), `0x100` NX_COMPAT (DEP).
+
+</details>
 ## Paso 6 — Lo que no se puede verificar aquí
 
 ```bash
@@ -174,8 +194,12 @@ Esa distinción se declara siempre en voz alta: lo verificado en este contenedor
 
 Esa lista de pendientes es también la lista de prácticas para quien tenga una VM Windows: firmar un ejecutable propio con un certificado de prueba y comprobar la firma con `Get-AuthenticodeSignature`; abrir un proceso con `SeDebugPrivilege` y ver qué cambia; y aplicar una mitigación con `SetProcessMitigationPolicy` y leerla de vuelta. Todo sobre binarios propios y en una VM aislada.
 
-**Checkpoint.** ¿Qué tres cosas de Windows quedan pendientes sin VM?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué tres cosas de Windows quedan pendientes sin VM?</summary>
 
+Authenticode, `SeDebugPrivilege` y `SetProcessMitigationPolicy`.
+
+</details>
 ## Lo que acabas de aprender
 
 El hardening de Linux se hace con opciones de montaje (`nosuid`, `nodev`, `noexec`), Yama (`ptrace_scope`), `hidepid`, seccomp y capacidades. El de Windows, con bits del PE (`DYNAMIC_BASE`, `NX_COMPAT`, `HIGH_ENTROPY_VA`, `GUARD_CF`) y con privilegios que se conceden con cuidado.
@@ -193,15 +217,6 @@ El filtro seccomp se corrige comprobando que `PR_SET_NO_NEW_PRIVS` se llama ante
 1. Cambia el filtro seccomp para matar en `write` y comprueba que no sale ni el mensaje.
 2. Compila `win_demo.exe` con `-Wl,--dynamicbase,--nxcompat` y compara el campo.
 3. Desglosa `0xcb` bit a bit y escribe el nombre de cada capacidad.
-
-## Respuestas a los checkpoints
-
-1. `nosuid` ignora setuid/setgid; `nodev` ignora dispositivos; `noexec` impide ejecutar.
-2. `ptrace_scope=1` solo permite trazar descendientes; `hidepid=2` oculta procesos de otros usuarios.
-3. `SIGSYS` (31); el código es 128 + 31 = 159.
-4. `CAP_SYS_PTRACE` (trazar procesos ajenos) y `CAP_SYS_MODULE` (cargar módulos).
-5. `0x20` HIGH_ENTROPY_VA, `0x40` DYNAMIC_BASE (ASLR), `0x100` NX_COMPAT (DEP).
-6. Authenticode, `SeDebugPrivilege` y `SetProcessMitigationPolicy`.
 
 ## Para profundizar
 

@@ -69,7 +69,12 @@ Cuatro piezas. `AndroidManifest.xml` es binario (no XML de texto), `resources.ar
 
 Ese ZIP no está firmado: un APK que se instala lleva una firma `META-INF/*.RSA` o un bloque de firma APK Signature Scheme v2 en el propio fichero. Los binarios sin firmar se pueden analizar igual, pero no ejecutar en un dispositivo.
 
-**Checkpoint.** ¿En qué se diferencia el manifest de un APK de un XML normal?
+<details class="checkpoint">
+<summary>Checkpoint: ¿En qué se diferencia el manifest de un APK de un XML normal?</summary>
+
+Está compilado en formato binario (AXML) y `apktool` lo reconstruye como XML; el ZIP no guarda texto.
+
+</details>
 
 ## Paso 2 — `apktool`: manifest y smali
 
@@ -129,7 +134,12 @@ cat build/out/smali/calc/Suma.smali
 
 Smali es el ensamblador de Dalvik: `Lcalc/Suma;` es la clase `calc.Suma`, `p0` y `p1` son los parámetros, `v0` una variable local y `add-int` la suma de enteros. El constructor estático carga la biblioteca `libsuma.so` con `System.loadLibrary("suma")`.
 
-**Checkpoint.** ¿Qué significa `Lcalc/Suma;` y por qué termina en `;`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué significa `Lcalc/Suma;` y por qué termina en `;`?</summary>
+
+Es el descriptor de la clase `calc.Suma`; el `;` cierra el nombre en la sintaxis de descriptors de la JVM.
+
+</details>
 
 ## Paso 3 — `dexdump`: el método antes del smali
 
@@ -156,7 +166,12 @@ dexdump -d build/classes.dex | grep -A8 "'suma'" | head -14
 
 La diferencia práctica: el smali se lee mejor; el `dexdump` es la verdad del fichero y sirve cuando el smali no está (binario sin `apktool`) o cuando hay que verificar que `apktool` no ha reescrito algo.
 
-**Checkpoint.** ¿Cuántos registros usa `suma` y por qué no son dos si la función tiene dos parámetros?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos registros usa `suma` y por qué no son dos si la función tiene dos parámetros?</summary>
+
+Tres: dos parámetros (`p0`, `p1`) y una local (`v0`) para el resultado.
+
+</details>
 
 ## Paso 4 — El `.so` nativo
 
@@ -193,7 +208,12 @@ Es un ELF64 `DYN` para AArch64: exactamente un `.so` de ARM64 Linux en su cabece
 
 El nombre no es arbitrario: es la convención JNI para una clase `calc.Suma` y un método `sumaNativo`. Si el nombre no coincide exactamente, el método `native` de Java lanza `UnsatisfiedLinkError` al llamarlo.
 
-**Checkpoint.** ¿Qué dos argumentos recibe toda función JNI además de los parámetros de Java?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos argumentos recibe toda función JNI además de los parámetros de Java?</summary>
+
+`JNIEnv *` y el `jclass`/`jobject` sobre el que se invoca.
+
+</details>
 
 ## Paso 5 — El puente JNI
 
@@ -213,7 +233,12 @@ El símbolo exportado con prefijo `Java_`, el paquete y la clase con guiones baj
 
 La biblioteca también puede registrar sus funciones en tiempo de ejecución con `RegisterNatives` en `JNI_OnLoad`, en cuyo caso no hay símbolos `Java_*` visibles: eso es lo que se ve en un `.so` ofuscado. Buscar `JNI_OnLoad` en `nm -D` es la primera comprobación.
 
-**Checkpoint.** ¿Por qué un `.so` podría no tener ningún símbolo `Java_*` y aun así llamarse desde Java?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué un `.so` podría no tener ningún símbolo `Java_*` y aun así llamarse desde Java?</summary>
+
+Porque registra sus funciones en `JNI_OnLoad` con `RegisterNatives` y no exporta símbolos `Java_*`.
+
+</details>
 
 ## Paso 6 — Herramientas y límites
 
@@ -240,7 +265,12 @@ smali.jar
 
 Eso no impide el laboratorio: `classes.dex` se lee en smali, que es más fiel al bytecode que cualquier descompilador, y el `.so` se analiza con las herramientas de ARM64 que ya se usaron en este módulo. Para un APK real con ofuscación de nombres, `apktool` + `baksmali` siguen siendo el punto de partida, y `jadx` se añade cuando está disponible.
 
-**Checkpoint.** ¿Qué herramienta hace falta para leer un método ofuscado en Java cuando solo se tiene el APK?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué herramienta hace falta para leer un método ofuscado en Java cuando solo se tiene el APK?</summary>
+
+Un descompilador como `jadx`, o leer el smali; en este entorno no hay `jadx`.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -253,15 +283,6 @@ Con eso se puede abrir un APK desconocido y decidir dónde está la lógica: en 
 1. Añade un método `resta` en smali y otro en el `.so`, y comprueba que `dexdump` y `nm` los muestran.
 2. Ejecuta `apktool d` sobre el APK y compara el manifest decodificado con el original de `labs/android`.
 3. Compila el `.so` con `-O2` y mira qué cambia en `Java_calc_Suma_sumaNativo`.
-
-## Respuestas a los checkpoints
-
-1. Está compilado en formato binario (AXML) y `apktool` lo reconstruye como XML; el ZIP no guarda texto.
-2. Es el descriptor de la clase `calc.Suma`; el `;` cierra el nombre en la sintaxis de descriptors de la JVM.
-3. Tres: dos parámetros (`p0`, `p1`) y una local (`v0`) para el resultado.
-4. `JNIEnv *` y el `jclass`/`jobject` sobre el que se invoca.
-5. Porque registra sus funciones en `JNI_OnLoad` con `RegisterNatives` y no exporta símbolos `Java_*`.
-6. Un descompilador como `jadx`, o leer el smali; en este entorno no hay `jadx`.
 
 ## Para profundizar
 

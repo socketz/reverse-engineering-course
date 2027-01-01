@@ -45,7 +45,12 @@ Esa misma cuenta, en un reto, es la primera cifra que se anota en la ficha: el r
 
 Ese paso, en un reto real, se hace con una calculadora a mano o con un script; lo que nunca se hace es probar payloads «a ciegas» cambiando el número de `A`. Con el listado y la cuenta, el primer intento tiene que funcionar.
 
-**Checkpoint.** ¿Por qué se suman 8 bytes al tamaño reservado con `sub rsp,0x20`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué se suman 8 bytes al tamaño reservado con `sub rsp,0x20`?</summary>
+
+Porque el `rbp` guardado está entre el búfer y la dirección de retorno, y ocupa 8 bytes.
+
+</details>
 
 ## Paso 2 — La dirección de la función objetivo
 
@@ -76,7 +81,12 @@ Que la dirección valga lo mismo en cada ejecución depende de que el binario no
 
 Y si el reto estuviera `stripped` sin DWARF, esa dirección se encontraría mirando qué función carga la dirección de la cadena de la flag y qué funciones llaman a `puts`; es el mismo trabajo que en 06/06, con una dirección menos a mano.
 
-**Checkpoint.** ¿Qué dirección tiene `win` y por qué es fija?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dirección tiene `win` y por qué es fija?</summary>
+
+`0x401146`; es fija porque el binario es `EXEC` y no PIE.
+
+</details>
 
 ## Paso 3 — La clave de `crackme3`
 
@@ -106,7 +116,12 @@ Correcto: bienvenido
 
 Esa inversión supone que la fórmula es reversible. Si en lugar de sumar y multiplicar hubiera un `&` con una máscara que borra bits, la inversión no sería única y habría que probar candidatos carácter a carácter; es lo que se llama fuerza bruta y solo es viable en retos cortos.
 
-**Checkpoint.** ¿Por qué el primer carácter es `0x61`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el primer carácter es `0x61`?</summary>
+
+Porque el primer byte del objetivo (`0x61`) es `0*7 + 0x61` y se despeja directamente.
+
+</details>
 
 ## Paso 4 — El XOR de `crackme2`
 
@@ -131,7 +146,12 @@ Siete bytes, siete caracteres. La comprobación de longitud (`cmp rax,0x7`) dice
 
 Ese caso —XOR con constante y tabla corta— es el ejemplo más simple de cifrado reversible y se ve igual en retos, en malware y en licencias comprobadas con una simple operación. La forma de resolverlo siempre es la misma: localizar la tabla y la constante, y aplicar la operación.
 
-**Checkpoint.** ¿Cuántos caracteres tiene la clave y de dónde sale el número?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos caracteres tiene la clave y de dónde sale el número?</summary>
+
+Siete; longitud de la tabla y `cmp rax,0x7`.
+
+</details>
 
 ## Paso 5 — El hash del adjunto
 
@@ -155,7 +175,12 @@ En la ficha de 07/06 se anota el hash, y en el writeup también. Si el adjunto c
 
 Y no solo sirve para adjuntos: el hash de un binario o de una biblioteca se usa en informes de malware, en listas de indicadores y en el inventario de un laboratorio. Tener la costumbre de calcularlo antes de tocar el fichero es la forma de saber después sobre qué se ha trabajado.
 
-**Checkpoint.** ¿Qué propiedad del hash lo hace útil para identificar un fichero?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué propiedad del hash lo hace útil para identificar un fichero?</summary>
+
+Porque cambia con cada byte del contenido y no depende del nombre.
+
+</details>
 
 ## Cómo se corrige
 
@@ -182,14 +207,6 @@ Lo que se está entrenando no es la aritmética: es el hábito de comprobar cada
 3. La dirección depende de la carga; sin fuga no se puede escribir el payload correcto.
 4. Ocho bytes de `clave ^ 0x33`, y la comprobación de longitud sería `cmp rax,0x8`.
 5. `sha256sum -c ficha.sha256` imprime `OK` si coincide.
-
-## Respuestas a los checkpoints
-
-1. Porque el `rbp` guardado está entre el búfer y la dirección de retorno, y ocupa 8 bytes.
-2. `0x401146`; es fija porque el binario es `EXEC` y no PIE.
-3. Porque el primer byte del objetivo (`0x61`) es `0*7 + 0x61` y se despeja directamente.
-4. Siete; longitud de la tabla y `cmp rax,0x7`.
-5. Porque cambia con cada byte del contenido y no depende del nombre.
 
 ## Lo que acabas de aprender
 

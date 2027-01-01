@@ -61,8 +61,12 @@ Ese `syscall(SYS_memfd_create, ...)` se usa en lugar de la función de libc porq
 
 Ese `payload[]` está declarado en `payload.h`, que se genera con Python a partir de `victima`; el stub no sabe qué contiene, solo que está cifrado con `0x5a` y cuánto mide.
 
-**Checkpoint.** ¿Qué tres llamadas al sistema hace el stub y para qué sirve cada una?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué tres llamadas al sistema hace el stub y para qué sirve cada una?</summary>
 
+`memfd_create` (fichero anónimo), `write` (escribir el payload) y `fexecve` (ejecutarlo).
+
+</details>
 ## Paso 2 — La traza
 
 ```bash
@@ -90,8 +94,12 @@ Ese `15952` se puede contar con `grep -c` sobre la traza, pero es más rápido c
 
 Ese `write` de un byte es además muy lento: 15.952 llamadas al sistema para 15 KB. Un packer real escribe en bloques de varios kilobytes, y por eso en su traza se ven pocas llamadas `write` de tamaño grande.
 
-**Checkpoint.** ¿Cuántas llamadas `write` se hacen y por qué tantas?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántas llamadas `write` se hacen y por qué tantas?</summary>
 
+15.952, una por byte del payload.
+
+</details>
 ## Paso 3 — El `execveat`
 
 ```bash
@@ -114,8 +122,12 @@ Ese `AT_EMPTY_PATH` es la bandera que permite ejecutar un fichero que no tiene n
 
 Ese `execveat` es también lo que se ve en un EDR cuando un proceso ejecuta algo desde un `memfd`: una llamada a `execveat` con `AT_EMPTY_PATH` sobre un descriptor que no es un fichero normal.
 
-**Checkpoint.** ¿Qué significa `AT_EMPTY_PATH` en el `execveat`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué significa `AT_EMPTY_PATH` en el `execveat`?</summary>
 
+Que se ejecute el fichero del descriptor, sin ruta en disco.
+
+</details>
 ## Paso 4 — Verificar el payload
 
 ```bash
@@ -142,8 +154,12 @@ Ese `COINCIDE` es la prueba directa de que el packer no ha cambiado ni un solo b
 
 Ese `verificar.py` lee el `payload.h` generado, no el binario `packer`; para verificar el binario habría que extraer los bytes de `.rodata` con `objcopy` o `dd`. Las dos vías dan el mismo resultado si el `payload.h` es el que se compiló.
 
-**Checkpoint.** ¿Qué confirma que el SHA-256 del payload descifrado coincida con el de `victima`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué confirma que el SHA-256 del payload descifrado coincida con el de `victima`?</summary>
 
+Que el XOR y la longitud son correctos y el payload es idéntico al original.
+
+</details>
 ## Paso 5 — La clave en el desensamblado
 
 ```bash
@@ -168,8 +184,12 @@ Ese `xor $0x5a,%eax` es una instrucción de tres bytes; buscarla en el desensamb
 
 Ese `grep` sobre `objdump -d` es la forma rápida de encontrar la clave; también se puede llegar por el flujo: `write@plt` se llama desde el bucle, y el bucle tiene el `xor` justo antes.
 
-**Checkpoint.** ¿En qué instrucción está la clave XOR y por qué es un punto débil?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿En qué instrucción está la clave XOR y por qué es un punto débil?</summary>
 
+En `0x110d` (`xor $0x5a,%eax`); la clave está en claro en el código.
+
+</details>
 ## Paso 6 — Por qué el stub es lo analizable
 
 ```bash
@@ -193,8 +213,12 @@ En un packer real como UPX o Themida, el stub es mucho más complejo —descompr
 
 Ese orden —stub primero, payload después— es el que sigue cualquier herramienta de desempaquetado: localiza el stub, lo ejecuta en un entorno controlado hasta que el payload está en memoria, y entonces lo dumpea.
 
-**Checkpoint.** ¿Por qué el análisis empieza por el stub y no por el payload?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el análisis empieza por el stub y no por el payload?</summary>
 
+Porque el payload está cifrado y el stub es código legible.
+
+</details>
 ## Lo que acabas de aprender
 
 El `packer` son tres llamadas: `memfd_create`, `write` en bucle y `fexecve` (`execveat` con `AT_EMPTY_PATH`). El payload descifrado coincide byte a byte con `victima` (SHA-256 `f2a26b13…`), y la clave `0x5a` está en el stub, en `xor $0x5a,%eax`.
@@ -212,15 +236,6 @@ La verificación se corrige comparando el SHA-256 del payload descifrado con el 
 1. Cambia el XOR a `0x33`, regenera `payload.h` y comprueba que `verificar.py` falla con el `0x5a`.
 2. Cambia el bucle para escribir en bloques de 4096 bytes y cuenta las llamadas `write` con `strace`.
 3. Busca en `objdump -d packer` la llamada a `memfd_create` y anota su dirección.
-
-## Respuestas a los checkpoints
-
-1. `memfd_create` (fichero anónimo), `write` (escribir el payload) y `fexecve` (ejecutarlo).
-2. 15.952, una por byte del payload.
-3. Que se ejecute el fichero del descriptor, sin ruta en disco.
-4. Que el XOR y la longitud son correctos y el payload es idéntico al original.
-5. En `0x110d` (`xor $0x5a,%eax`); la clave está en claro en el código.
-6. Porque el payload está cifrado y el stub es código legible.
 
 ## Para profundizar
 

@@ -50,8 +50,12 @@ Ese valor también se puede medir sobre el fichero entero, pero la entropía glo
 
 Ese cálculo se hace con la frecuencia de cada byte en la sección, no en el fichero; el script `entropia.py` lee el offset y el tamaño de `readelf -SW` y aplica la fórmula. El resultado se interpreta con la escala 0–8: cerca de 8 es aleatorio, cerca de 0 es repetitivo.
 
-**Checkpoint.** ¿Qué entropía tiene `.rodata` de `packer` y por qué es baja?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué entropía tiene `.rodata` de `packer` y por qué es baja?</summary>
 
+1,49; el XOR sobre ceros produce `0x5a` repetidos.
+
+</details>
 ## Paso 2 — El tamaño del payload
 
 ```bash
@@ -79,8 +83,12 @@ Ese `32680` de `packer` frente a `15952` de `victima` es otra cuenta útil: el e
 
 Ese `readelf -SW` da el tamaño en hexadecimal (`0x3e90`), que hay que convertir a decimal para comparar con `ls -l`; el script de Python hace la conversión con `print(0x3e90)`.
 
-**Checkpoint.** ¿Cuántos bytes sobran entre `.rodata` y el payload?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos bytes sobran entre `.rodata` y el payload?</summary>
 
+64 bytes.
+
+</details>
 ## Paso 3 — La clave XOR
 
 ```bash
@@ -107,8 +115,12 @@ Ese `0x110d` es un offset dentro de la función `main`; la dirección absoluta e
 
 Ese `grep -B2 -A2` muestra el contexto: el `xor` va seguido de `mov %al,(%rsp)` y de la llamada a `write`, que es el bucle de descifrado. Ver el contexto es lo que confirma que la constante es la clave y no un valor cualquiera.
 
-**Checkpoint.** ¿En qué dirección está la instrucción `xor $0x5a,%eax` y cuántas veces aparece?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿En qué dirección está la instrucción `xor $0x5a,%eax` y cuántas veces aparece?</summary>
 
+En `0x110d`; una vez.
+
+</details>
 ## Paso 4 — Líneas de la función limpia y la ofuscada
 
 ```bash
@@ -136,8 +148,12 @@ Ese `44` incluye el despachador, los cuatro bloques y el prólogo; el cuerpo rea
 
 Esa proporción de casi cinco veces es la medida de la ofuscación en este ejemplo; en un protector real la proporción puede ser de decenas o cientos de veces, y el flujo se vuelve imposible de leer sin herramientas.
 
-**Checkpoint.** ¿Cuántas líneas tiene cada versión y cuántas veces más es la ofuscada?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántas líneas tiene cada versión y cuántas veces más es la ofuscada?</summary>
 
+9 y 44; casi cinco veces más.
+
+</details>
 ## Paso 5 — El estado en `gdb`
 
 ```bash
@@ -167,8 +183,12 @@ Ese `estado=1` confirma que el predicado opaco se cumple; si se cambiara a `!= 0
 
 Ese flujo 0 → 1 → 3 se puede comprobar también con `strace` o con un `printf` en cada caso; `gdb` es la forma de hacerlo sin tocar el código.
 
-**Checkpoint.** ¿Qué valores toma `estado` al ejecutar `es_par(7)`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué valores toma `estado` al ejecutar `es_par(7)`?</summary>
 
+0, 1 y 3.
+
+</details>
 ## Cómo se corrige
 
 Las cinco cuentas se corrigen con la herramienta que las produce. La entropía se contrasta con la fórmula de Shannon; el tamaño, con `readelf -SW` y `ls -l`; la clave, con `objdump -d` y `grep`; las líneas, con `wc -l` sobre el desensamblado; y el estado, con `gdb`.
@@ -190,14 +210,6 @@ Si una cuenta no cuadra, el error suele estar en la sección leída, en el offse
 3. `grep -abo` da el offset del byte `0x5a` en el fichero; el desensamblado da la instrucción.
 4. Con `-O2` el compilador elimina la basura y el predicado; la función vuelve a ser casi la limpia.
 5. `estado` pasa a 2 y el resultado es siempre 0.
-
-## Respuestas a los checkpoints
-
-1. 1,49; el XOR sobre ceros produce `0x5a` repetidos.
-2. 64 bytes.
-3. En `0x110d`; una vez.
-4. 9 y 44; casi cinco veces más.
-5. 0, 1 y 3.
 
 ## Lo que acabas de aprender
 

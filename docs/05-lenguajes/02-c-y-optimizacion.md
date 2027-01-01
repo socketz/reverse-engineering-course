@@ -73,7 +73,12 @@ No hay `imul`: `x*3` se hace como `x + x + x` (primero `add eax,eax` = 2x, luego
 
 Con `-O0` el compilador traduce casi literalmente: cada variable vive en la pila, cada operación usa `eax`/`edx` y el marco se mantiene. Eso hace el listado largo y fácil de leer.
 
-**Checkpoint.** ¿Por qué `mul3` no usa `imul` ni con `-O0`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `mul3` no usa `imul` ni con `-O0`?</summary>
+
+Porque sumar dos veces es más corto y más rápido que una multiplicación.
+
+</details>
 
 ## Paso 2 — `-O2`: dos instrucciones
 
@@ -95,7 +100,12 @@ objdump -d -M intel c_opt_o2 | sed -n '/<mul3>:/,/ret/p'
 
 Ese patrón —`lea` para sumas escaladas— es muy común en código optimizado: `x*5`, `x*9`, `x + y*4` y similares salen así. En x86-64 las escalas permitidas son 1, 2, 4 y 8; para factores como 3 o 5 se combinan dos operandos (`[rdi+rdi*2]`, `[rdi+rdi*4]`).
 
-**Checkpoint.** ¿Qué calcula `lea eax,[rdi+rdi*4]`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué calcula `lea eax,[rdi+rdi*4]`?</summary>
+
+`rdi + rdi*4`, es decir, `5*rdi`.
+
+</details>
 
 ## Paso 3 — La división por constante
 
@@ -120,7 +130,12 @@ No. Multiplica por `0xcccccccd` y desplaza 35 bits a la derecha. Es la misma ide
 
 Al leer código optimizado, ese `imul` con una constante «rara» seguido de `shr` es la firma de una división. Reconocerla evita pensar que hay un hash o una operación criptográfica donde solo hay `x / 10`.
 
-**Checkpoint.** ¿Por qué el compilador puede sustituir `x / 10` por una multiplicación?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el compilador puede sustituir `x / 10` por una multiplicación?</summary>
+
+Porque el resultado de `x/10` es exactamente el de `(x * 0xcccccccd) >> 35` para todo `x` de 32 bits sin signo.
+
+</details>
 
 ## Paso 4 — Inlining: la función desaparece
 
@@ -157,7 +172,12 @@ Tres llamadas se convierten en `x*8 + 1`, porque `doble(doble(doble(x)))` es `((
 
 Ese es el *inlining*: el cuerpo de la función se copia en el llamador y, si nadie más la usa, se elimina. En un binario real eso significa que puede haber menos funciones de las que se esperan, y que una misma función puede aparecer duplicada en varios llamadores. Para el revés, el símbolo ausente no es un problema de la herramienta: el código está ahí, expandido.
 
-**Checkpoint.** ¿Por qué el optimizador puede eliminar `doble` pero no `mul3`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el optimizador puede eliminar `doble` pero no `mul3`?</summary>
+
+Porque `doble` es `static` y solo se llama desde `encadena`, así que el compilador puede copiarla y borrarla; `mul3` no es `static` y su símbolo es visible para otros objetos.
+
+</details>
 
 ## Paso 5 — `-O2` frente a `-Os` en el bucle
 
@@ -210,7 +230,12 @@ size c_opt c_opt_o2 c_opt_os
 
 Fíjese en el tamaño del fichero: `c_opt` ocupa 17712 bytes y `c_opt_o2` 18336, aunque `.text` es más pequeño. El ejecutable no crece por el código sino por la alineación de secciones y las tablas de unwind; mirar `ls -l` para comparar optimizaciones engaña.
 
-**Checkpoint.** ¿Por qué `-O2` usa un puntero en vez de un índice?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `-O2` usa un puntero en vez de un índice?</summary>
+
+Porque avanzar un puntero evita la escala por 4 en cada vuelta y libera un registro.
+
+</details>
 
 ## Paso 6 — Quién llama a `main`: la CRT
 
@@ -242,7 +267,12 @@ objdump -d -M intel c_opt | sed -n '/<_start>:/,/hlt/p'
 
 `__libc_start_main` es la CRT (*C runtime*): inicializa la libc, ejecuta los constructores de `.init_array`, llama a `main(argc, argv, envp)` y, al volver, ejecuta los destructores y `exit`. Por eso un binario puede tener funciones que se ejecutan antes de `main`: son constructores registrados en `.init_array`, que se vieron en 01/05.
 
-**Checkpoint.** ¿Qué dirección pasa `_start` a `__libc_start_main` en `rdi`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dirección pasa `_start` a `__libc_start_main` en `rdi`?</summary>
+
+La dirección de `main`, que en este binario es `0x4011d1`.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -255,15 +285,6 @@ Antes de `main` está la CRT: `_start` prepara los argumentos y llama a `__libc_
 1. Compila `c_opt.c` con `-O3` y mira si `suma` se vectoriza.
 2. Cambia `mul3` por `mul7` y predice el `lea` antes de compilarlo.
 3. Encuentra en `c_opt_o2` la dirección de `main` con `nm` y compárala con el `mov rdi` de `_start`.
-
-## Respuestas a los checkpoints
-
-1. Porque sumar dos veces es más corto y más rápido que una multiplicación.
-2. `rdi + rdi*4`, es decir, `5*rdi`.
-3. Porque el resultado de `x/10` es exactamente el de `(x * 0xcccccccd) >> 35` para todo `x` de 32 bits sin signo.
-4. Porque `doble` es `static` y solo se llama desde `encadena`, así que el compilador puede copiarla y borrarla; `mul3` no es `static` y su símbolo es visible para otros objetos.
-5. Porque avanzar un puntero evita la escala por 4 en cada vuelta y libera un registro.
-6. La dirección de `main`, que en este binario es `0x4011d1`.
 
 ## Para profundizar
 

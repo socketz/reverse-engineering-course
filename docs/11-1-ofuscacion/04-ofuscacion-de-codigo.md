@@ -59,8 +59,12 @@ Esa es la función que se va a ofuscar. Se compila con `-O0` para que el compila
 
 Ese `xor $0x1` es la forma que tiene GCC de escribir `== 0` cuando el valor es 0 o 1: invierte el bit. Con `-O2` la función sería aún más corta, pero se compila con `-O0` para que la ofuscación se vea.
 
-**Checkpoint.** ¿Cuántas instrucciones tiene `es_par` en la versión limpia y qué hace el cuerpo?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántas instrucciones tiene `es_par` en la versión limpia y qué hace el cuerpo?</summary>
 
+Nueve; `and $0x1` y `xor $0x1`.
+
+</details>
 ## Paso 2 — La versión ofuscada
 
 ```bash
@@ -86,8 +90,12 @@ Ese `for (;;)` con `switch` es la versión mínima de un dispatcher: en protecto
 
 Ese `44` se mide con `wc -l` sobre el desensamblado de la función; el número exacto depende del compilador, pero la proporción (cinco veces más) es la que importa.
 
-**Checkpoint.** ¿Qué es flattening y cuántas líneas añade en este ejemplo?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué es flattening y cuántas líneas añade en este ejemplo?</summary>
 
+Convertir el flujo lineal en una máquina de estados; añade 35 líneas.
+
+</details>
 ## Paso 3 — El despachador
 
 ```bash
@@ -119,8 +127,12 @@ Ese patrón —una variable local que se compara con varios valores y decide el 
 
 Ese `cmpl $0x3,-0x4(%rbp)` repetido es la firma del despachador; un `grep` de `cmpl` sobre el mismo offset lo encuentra en un binario ofuscado.
 
-**Checkpoint.** ¿Dónde está `estado` y qué instrucción lo inicializa?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Dónde está `estado` y qué instrucción lo inicializa?</summary>
 
+En `-0x4(%rbp)`; la instrucción `movl $0x0,-0x4(%rbp)`.
+
+</details>
 ## Paso 4 — El predicado opaco y la basura
 
 ```bash
@@ -148,8 +160,12 @@ Ese `volatile` obliga al compilador a generar las escrituras aunque no se usen; 
 
 Ese `grep` de `basura` en el fuente es la forma de localizar la basura; en el binario se ve como escrituras a una dirección global (`basura` es global) que nadie lee para decidir nada.
 
-**Checkpoint.** ¿Por qué `x * 0 == 0` es un predicado opaco y qué rama es código muerto?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `x * 0 == 0` es un predicado opaco y qué rama es código muerto?</summary>
 
+Porque `x * 0` siempre es 0; la rama `else` (estado 2) es muerta.
+
+</details>
 ## Paso 5 — Seguir la función con `gdb`
 
 ```bash
@@ -177,8 +193,12 @@ Ese `p estado` tras cada `n` es la forma de reconstruir el flujo sin leer el des
 
 Ese `estado=1` tras el primer bloque confirma que el predicado `x * 0 == 0` se cumple; si se cambiara a `!= 0`, el estado pasaría a 2 y el resultado sería siempre 0.
 
-**Checkpoint.** ¿Qué valores toma `estado` al ejecutar `es_par(7)`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué valores toma `estado` al ejecutar `es_par(7)`?</summary>
 
+0, 1 y 3; el 2 nunca.
+
+</details>
 ## Paso 6 — Simplificar
 
 ```bash
@@ -208,8 +228,12 @@ Ese trabajo se puede automatizar (desofuscadores, simplificadores de expresiones
 
 Ese trabajo de simplificación se puede comprobar comparando las dos versiones con varios valores de entrada, como se hace en el ejercicio de corrección.
 
-**Checkpoint.** ¿Qué tres pasos convierten la función ofuscada en la limpia?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué tres pasos convierten la función ofuscada en la limpia?</summary>
 
+Demostrar el predicado, eliminar la rama muerta, ignorar la basura y encadenar bloques.
+
+</details>
 ## Lo que acabas de aprender
 
 La ofuscación de código no cambia la semántica: la hace difícil de leer. El flattening convierte el flujo en una máquina de estados; el predicado opaco oculta ramas muertas; la basura ocupa espacio sin efecto. `gdb` confirma qué ramas se ejecutan y cuáles no.
@@ -227,15 +251,6 @@ El predicado se corrige demostrando la condición, no suponiéndola: `x * 0` es 
 1. Cambia el predicado a `x * 0 != 0` y comprueba con `gdb` qué rama se ejecuta.
 2. Añade un segundo predicado opaco y cuenta las líneas de `es_par`.
 3. Compila `ofuscado.c` con `-O2` y mira si el compilador elimina la basura y el predicado.
-
-## Respuestas a los checkpoints
-
-1. Nueve; `and $0x1` y `xor $0x1`.
-2. Convertir el flujo lineal en una máquina de estados; añade 35 líneas.
-3. En `-0x4(%rbp)`; la instrucción `movl $0x0,-0x4(%rbp)`.
-4. Porque `x * 0` siempre es 0; la rama `else` (estado 2) es muerta.
-5. 0, 1 y 3; el 2 nunca.
-6. Demostrar el predicado, eliminar la rama muerta, ignorar la basura y encadenar bloques.
 
 ## Para profundizar
 

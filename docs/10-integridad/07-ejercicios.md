@@ -45,8 +45,12 @@ Ese par de números —1,00 y 0,00— es el resultado de un conjunto pequeño y 
 
 Ese cálculo se hace con una matriz de confusión de cuatro celdas: verdaderos positivos, falsos positivos, falsos negativos y verdaderos negativos. Con esas cuatro cifras se derivan todas las métricas; con solo dos, no.
 
-**Checkpoint.** ¿Sobre qué conjunto se calcula la cobertura y sobre cuál la tasa de FP?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Sobre qué conjunto se calcula la cobertura y sobre cuál la tasa de FP?</summary>
 
+La cobertura sobre los maliciosos; la tasa de FP sobre los legítimos.
+
+</details>
 ## Paso 2 — Los bits de `DllCharacteristics`
 
 ```bash
@@ -71,8 +75,12 @@ Ese campo del PE se lee antes de ejecutar el binario, y por eso sirve para clasi
 
 Ese `0x160` también se puede escribir en binario: `1 0110 0000`, con los bits 5, 6 y 8 activos. Leerlo en binario ayuda a ver que cada bit es una bandera independiente y que el campo es una máscara, no un número con significado propio.
 
-**Checkpoint.** ¿Qué mitigación es cada uno de los bits 32, 64 y 256?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué mitigación es cada uno de los bits 32, 64 y 256?</summary>
 
+32 HIGH_ENTROPY_VA, 64 DYNAMIC_BASE, 256 NX_COMPAT.
+
+</details>
 ## Paso 3 — `CapEff` en nombres
 
 ```bash
@@ -97,8 +105,12 @@ Ese `CapEff` es el del proceso actual, no el del contenedor entero; cada proceso
 
 Ese `0xcb` también se escribe en binario como `1100 1011`: bits 0, 1, 3, 6 y 7. Cada uno tiene un nombre en `capabilities(7)` y un efecto concreto sobre lo que el proceso puede hacer.
 
-**Checkpoint.** ¿Qué dos capacidades importantes faltan en `0xcb`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos capacidades importantes faltan en `0xcb`?</summary>
 
+`CAP_SYS_MODULE` y `CAP_SYS_PTRACE`.
+
+</details>
 ## Paso 4 — `ptrace_scope` y `hidepid`
 
 ```bash
@@ -125,8 +137,12 @@ Ese `hidepid` se lee en `/proc/mounts`, no en `/proc/sys`; es una opción de mon
 
 Ese `1` es el que explica por qué `gdb -p` falla en este contenedor y por qué el trainer de 09/03 hace `fork`: no es una limitación del depurador, es la política del kernel.
 
-**Checkpoint.** ¿Qué permite `ptrace_scope = 0` que no permite `1`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué permite `ptrace_scope = 0` que no permite `1`?</summary>
 
+Que cualquier proceso puede trazar a cualquier otro.
+
+</details>
 ## Paso 5 — La secuencia del heartbeat
 
 ```bash
@@ -162,8 +178,12 @@ Esa secuencia de prueba —1, 2, 3, 2, 6— se puede construir a mano en un fich
 
 Ese script de cinco líneas reproduce la lógica del servidor sin ficheros ni red: es la forma de comprobar que la regla de secuencia es correcta antes de meterla en un sistema con latencia y pérdidas.
 
-**Checkpoint.** ¿Qué indica un `REPLAY` y qué indica un `HUECO`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué indica un `REPLAY` y qué indica un `HUECO`?</summary>
 
+`REPLAY` indica secuencia repetida; `HUECO` indica secuencia saltada.
+
+</details>
 ## Cómo se corrige
 
 Las cinco cuentas se corrigen con la herramienta que las produce. Las métricas se contrastan con el conjunto etiquetado: si `tp+fn` no es el número de maliciosos, hay un caso mal etiquetado. Los bits del PE se contrastan con `objdump -p`; los de `CapEff`, con `capsh --decode`; `ptrace_scope` con la lectura directa del fichero.
@@ -187,14 +207,6 @@ Esa corrección se hace siempre con la evidencia delante: el número de casos, l
 3. `0x100000` es `CAP_SYS_PTRACE`.
 4. `ACK 1`, `HUECO 3`, `ACK 4`: falta el 2.
 5. `fp=0`, `tn=5`: tasa de FP 0,00.
-
-## Respuestas a los checkpoints
-
-1. La cobertura sobre los maliciosos; la tasa de FP sobre los legítimos.
-2. 32 HIGH_ENTROPY_VA, 64 DYNAMIC_BASE, 256 NX_COMPAT.
-3. `CAP_SYS_MODULE` y `CAP_SYS_PTRACE`.
-4. Que cualquier proceso puede trazar a cualquier otro.
-5. `REPLAY` indica secuencia repetida; `HUECO` indica secuencia saltada.
 
 ## Lo que acabas de aprender
 

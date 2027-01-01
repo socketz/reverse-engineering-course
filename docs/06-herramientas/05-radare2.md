@@ -68,7 +68,12 @@ La columna de números es: dirección, tamaño en bytes y número de bloques bá
 
 `radare2` tiene además un modo visual (`V`), paneles (`v`), y un modo «curses» con tres ventanas. En una sesión interactiva se usan; en los ejemplos de esta página se usan los comandos en línea para que la salida sea reproducible y se pueda pegar en un informe.
 
-**Checkpoint.** ¿Qué prefijo usa `radare2` para una función con nombre de DWARF y qué prefijo usa sin nombres?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué prefijo usa `radare2` para una función con nombre de DWARF y qué prefijo usa sin nombres?</summary>
+
+`dbg.` con nombres de DWARF y `fcn.<dirección>` sin ellos.
+
+</details>
 
 ## Paso 2 — `pdf`: el listado anotado
 
@@ -99,7 +104,12 @@ Con DWARF, `pdf` anota el nombre de la variable (`argc`, `argv`, `var_24h`) y la
 
 Sin DWARF, `pdf` sigue dibujando bloques y mostrando las instrucciones, pero las variables salen como `var_8h` y no hay línea de fuente. La estructura del control de flujo se mantiene.
 
-**Checkpoint.** ¿De dónde saca `pdf` los nombres `argc` y `argv`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿De dónde saca `pdf` los nombres `argc` y `argv`?</summary>
+
+De la información de depuración (DWARF) del binario.
+
+</details>
 
 ## Paso 3 — `axt`: referencias cruzadas
 
@@ -121,7 +131,12 @@ dbg.main 0x401194 [STRN:r--] mov esi, str.uso:__s__n__n
 
 Ese comando es el sustituto de buscar a mano una dirección en el listado. Para encontrar quién usa una función importada, `axt @ sym.imp.atoi`; para una cadena concreta, `axt @ 0x402004`. Y `axt` también sirve para las llamadas: `axt @ dbg.suma` lista los lugares que la llaman.
 
-**Checkpoint.** ¿Qué hace `axt @ 0x402004` y qué información da la línea que devuelve?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué hace `axt @ 0x402004` y qué información da la línea que devuelve?</summary>
+
+Da las referencias a esa dirección; la línea muestra la función, la dirección de la instrucción y la operación que la usa.
+
+</details>
 
 ## Paso 4 — El mismo análisis sin símbolos
 
@@ -145,7 +160,12 @@ r2 -q -c "aaa; afl~4011" calc_strip
 
 En `radare2` se renombra con `afn suma @ 0x401146`. A partir de ahí, `pdf @ suma` y las referencias usan el nombre nuevo, y el análisis se vuelve legible. Es la versión de la tabla de reconstrucción en forma de comando.
 
-**Checkpoint.** ¿Cómo deduce `radare2` que `0x401170` es `main` en un binario stripped?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cómo deduce `radare2` que `0x401170` es `main` en un binario stripped?</summary>
+
+Por la llamada desde `entry0`, que `radare2` sigue al analizar.
+
+</details>
 
 ## Paso 5 — Depuración en `radare2`
 
@@ -171,7 +191,12 @@ El flujo es el mismo que con `gdb`: `db` ↔ `b *`, `dc` ↔ `continue`, `dr=` �
 
 Además de `db`/`dc`, `radare2` permite ejecutar hasta una dirección (`dcu 0x401170`), listar los breakpoints (`dbl`), modificarlos y borrarlos (`db-`), y ver el mapa de memoria (`dm`). Ese `dm` es el equivalente a `/proc/<pid>/maps` dentro del depurador: muestra qué regiones hay, con qué permisos y en qué rango de direcciones, lo que sirve para decidir si una página es escribible o ejecutable antes de parchear.
 
-**Checkpoint.** ¿Qué comando de `r2` equivale a `b *dirección` de `gdb`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué comando de `r2` equivale a `b *dirección` de `gdb`?</summary>
+
+`db 0x401146`.
+
+</details>
 
 ## Paso 6 — La tabla de equivalencias
 
@@ -209,7 +234,12 @@ La ventaja de `r2` es que todo vive en un mismo espacio de trabajo: al renombrar
 
 Un detalle que se aprende con la práctica: `pdf` en un binario sin símbolos sigue mostrando los comentarios de librería (`sym.imp.atoi`), porque las importaciones viven en `.dynsym`. Lo que desaparece es todo lo local: nombres de función propios, líneas de fuente y nombres de variables. Por eso el análisis de un stripped empieza igual —con las llamadas a libc— y se complica solo en las funciones propias.
 
-**Checkpoint.** ¿Qué comando lista las cadenas con su dirección?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué comando lista las cadenas con su dirección?</summary>
+
+`izz`.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -222,15 +252,6 @@ El flujo de 06/06 se mantiene: encontrar, renombrar con evidencia, verificar. La
 1. Renombra `fcn.0040115a` a `resta` en `calc_strip` y comprueba que `pdf @ resta` funciona.
 2. Encuentra con `axt` quién referencia `atoi` y en qué dirección.
 3. Ejecuta `pdf @ main` en `calc_strip` y compara con `calc`: ¿qué se pierde?
-
-## Respuestas a los checkpoints
-
-1. `dbg.` con nombres de DWARF y `fcn.<dirección>` sin ellos.
-2. De la información de depuración (DWARF) del binario.
-3. Da las referencias a esa dirección; la línea muestra la función, la dirección de la instrucción y la operación que la usa.
-4. Por la llamada desde `entry0`, que `radare2` sigue al analizar.
-5. `db 0x401146`.
-6. `izz`.
 
 ## Para profundizar
 

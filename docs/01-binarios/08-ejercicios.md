@@ -53,7 +53,12 @@ objdump -d -M intel ./calc | grep -m1 "402004"
 
 El mismo método sirve para cualquier referencia a datos: se toma la dirección que aparece en el listado, se le resta la base de la sección y el resultado es el offset que se ve en el volcado. Si la resta no da un offset razonable, la dirección no pertenece a esa sección y la hipótesis es incorrecta.
 
-**Checkpoint.** ¿En qué dirección está la segunda cadena, la del formato de `printf`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿En qué dirección está la segunda cadena, la del formato de `printf`?</summary>
+
+`0x402011`: `.rodata` + 0x11.
+
+</details>
 
 ## Paso 2 — La dirección de un elemento de array
 
@@ -74,7 +79,12 @@ $2 = 40
 
 El cálculo es siempre `base + índice * sizeof(tipo)`, y ese producto es el que aparece como escala en el modo de direccionamiento. Cambiar el tipo cambia la escala: con `long` sería `*8` y con `char` sería `*1`. Por eso el compilador genera un `lea` con escala distinta según el tipo, y por eso un error de tipo en el análisis desplaza todas las direcciones.
 
-**Checkpoint.** ¿Cuál sería la dirección de `arr[7]` y cuántos bytes ocupa el array completo?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuál sería la dirección de `arr[7]` y cuántos bytes ocupa el array completo?</summary>
+
+`0x40407c`; el array ocupa 32 bytes (8 `int`).
+
+</details>
 
 ## Paso 3 — El tamaño de un chunk
 
@@ -94,7 +104,12 @@ gdb -q -batch ./heap -ex "b 9" -ex run -ex "x/2gx a-16"
 
 La fórmula general, que glibc documenta en los comentarios de `malloc.c`, es: se suma 8 al tamaño pedido (la cabecera del siguiente bloque se cuenta aparte en glibc), se redondea a 16 y se le suma 1 si el bloque anterior está en uso. Para 16 bytes: 16 + 8 = 24, redondeado a 16 → 32, más 1 → `0x21`. Para 100: 108 → 112, más 1 → `0x71`.
 
-**Checkpoint.** ¿Qué `size` tendría un `malloc(1)`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué `size` tendría un `malloc(1)`?</summary>
+
+`0x21`, igual que 16 bytes: el mínimo de un chunk es 32 bytes de bloque.
+
+</details>
 
 ## Paso 4 — A qué región pertenece una dirección
 
@@ -115,7 +130,12 @@ La fórmula general, que glibc documenta en los comentarios de `malloc.c`, es: s
 
 Ese detalle importa porque dos regiones pueden compartir prefijo y no ser la misma. Un script que compare cadenas se equivoca; uno que compare enteros no. Y cuando una dirección no cae en ninguna región, el proceso la tiene mapeada de forma anónima o el puntero está corrupto.
 
-**Checkpoint.** ¿En qué región cae una dirección `0x401234`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿En qué región cae una dirección `0x401234`?</summary>
+
+En `.text`, la región `r-xp` que empieza en `0x401000`.
+
+</details>
 
 ## Paso 5 — De RVA a dirección virtual en un PE
 
@@ -136,7 +156,12 @@ La dirección es `0x1400013f0`. La misma operación sirve para la IAT: la entrad
 
 La suma se hace en 64 bits y sin desbordamiento porque la base es alta. Si un PE se carga en otra base por ASLR, todas las direcciones cambian a la vez y las RVA del fichero siguen siendo las mismas: por eso las herramientas muestran RVA y el cargador suma la base.
 
-**Checkpoint.** ¿Qué dirección tiene la primera entrada de la IAT de `KERNEL32.dll`, en la RVA `0xd1d0`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dirección tiene la primera entrada de la IAT de `KERNEL32.dll`, en la RVA `0xd1d0`?</summary>
+
+`0x14000d1d0`.
+
+</details>
 
 ## Errores frecuentes al corregir
 
@@ -175,14 +200,6 @@ Por último, conviene acostumbrarse a comprobar con dos herramientas distintas. 
 3. `0x401060`, que corresponde a `_start`; llama a `__libc_start_main`. El `main` no es el punto de entrada: lo llama la libc después de inicializar el entorno.
 4. La GOT es la tabla de direcciones resueltas en ELF y la IAT la de PE; ambas guardan punteros a funciones importadas y las rellena el cargador. Se diferencian en que ELF puede resolver de forma perezosa con la PLT y PE resuelve todo al cargar.
 5. `78 56 34 12`. El byte menos significativo va primero; si se leyera al revés sería big-endian y el valor impreso cambiaría por completo.
-
-## Respuestas a los checkpoints
-
-1. `0x402011`: `.rodata` + 0x11.
-2. `0x40407c`; el array ocupa 32 bytes (8 `int`).
-3. `0x21`, igual que 16 bytes: el mínimo de un chunk es 32 bytes de bloque.
-4. En `.text`, la región `r-xp` que empieza en `0x401000`.
-5. `0x14000d1d0`.
 
 ## Para profundizar
 

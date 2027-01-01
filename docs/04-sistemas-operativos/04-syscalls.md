@@ -58,7 +58,12 @@ Las dos primeras son del cargador dinámico: busca la libc y la abre. La tercera
 
 `strace` funciona con `ptrace`: ejecuta el proceso, se detiene en cada entrada y salida de syscall y muestra los argumentos en forma legible. Es la misma técnica que usa un depurador, y por eso un programa puede detectar que está siendo trazado con `ptrace(PTRACE_TRACEME)`.
 
-**Checkpoint.** ¿Qué proceso abre `/etc/ld.so.cache`: `calc` o el kernel?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué proceso abre `/etc/ld.so.cache`: `calc` o el kernel?</summary>
+
+El propio proceso `calc`, a través del cargador dinámico.
+
+</details>
 
 ## Paso 2 — Cuántas llamadas hace un programa
 
@@ -85,7 +90,12 @@ Un binario estático hace menos llamadas porque no carga libc, pero hace las mis
 
 Algunas «llamadas» no llegan al kernel: `gettimeofday`, `clock_gettime` y `getcpu` las sirve el **vDSO**, una página de código compartida que el kernel mapea en cada proceso. `strace` no las ve porque no hay cambio de modo. Saber eso evita confundir «no aparece en la traza» con «no se ejecutó».
 
-**Checkpoint.** ¿Por qué `calc` hace `mmap` si no reserva memoria en su código?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `calc` hace `mmap` si no reserva memoria en su código?</summary>
+
+Porque la libc mapea su código y sus datos al arrancar, y reserva el montón con `mmap`.
+
+</details>
 
 ## Paso 3 — Qué es una llamada al sistema
 
@@ -107,7 +117,12 @@ En x86-64 se invoca con la instrucción `syscall`, que salta al manejador `entry
 
 Un ejemplo con la syscall `write` (número 1): `rax=1`, `rdi=1` (stdout), `rsi=dirección del mensaje`, `rdx=longitud`. Al volver, `rax=13`. Si el descriptor no fuera válido, `rax` sería `-9` (`-EBADF`). El kernel no usa `errno`; es la libc la que, al ver un valor en ese rango, lo convierte en `-1` y escribe el código en `errno`. Por eso una syscall directa puede devolver `-EBADF` y una función de libc siempre devuelve `-1`.
 
-**Checkpoint.** ¿Por qué el cuarto argumento de una syscall va en `r10` y no en `rcx`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el cuarto argumento de una syscall va en `r10` y no en `rcx`?</summary>
+
+Porque `syscall` guarda en `rcx` la dirección de retorno y en `r11` los flags, así que el argumento 4 se pasa en `r10`.
+
+</details>
 
 ## Paso 4 — Llamar sin libc
 
@@ -142,7 +157,12 @@ write(1, "write=13 getpid=13249 asm_getpid"..., 39) = 39
 
 Dos `getpid()`: uno de `syscall(SYS_getpid)` y otro del asm. Ambos aparecen igual porque a `strace` le da igual quién los llame. La libc no «hace» la syscall de otra forma: es la misma instrucción, solo que con un envoltorio que traduce el código de error a `errno`.
 
-**Checkpoint.** ¿Qué ventaja tiene usar `syscall()` en vez de `syscall` en asm?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué ventaja tiene usar `syscall()` en vez de `syscall` en asm?</summary>
+
+Ventaja: es portable y el compilador conoce los clobbers; desventaja: pasa por libc. En asm no hay traducción de errores.
+
+</details>
 
 ## Paso 5 — La instrucción desde C
 
@@ -165,7 +185,12 @@ Esa es la forma que usan los metasploits y los shellcodes: sin libc, sin convenc
 
 Fíjese en que las dos primeras llamadas, `syscall(SYS_write,...)` y `syscall(SYS_getpid)`, pasan por la PLT y acaban en la libc: el listado muestra `call 401040 <syscall@plt>`. La tercera no: `mov eax,0x27` seguido de `syscall` es la instrucción directa. Esa diferencia es la que se busca cuando se escribe shellcode: una llamada a `syscall@plt` no existe fuera del proceso, porque la dirección depende de dónde se cargue la libc.
 
-**Checkpoint.** ¿Qué dos registros garantiza el kernel que cambian tras `syscall`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos registros garantiza el kernel que cambian tras `syscall`?</summary>
+
+`rcx` (dirección de retorno) y `r11` (flags).
+
+</details>
 
 ## Paso 6 — El equivalente en Windows
 
@@ -186,7 +211,12 @@ Windows no expone `syscall(number)` a los programas. Las funciones de Win32 llam
 
 Esa es la diferencia de diseño con Linux: allí el número es un contrato estable por arquitectura; en Windows es un detalle de implementación que se cambia entre builds. Los proyectos que mantienen esas tablas las publican por versión de Windows, y una de las tareas de un reversing de driver es comprobar a qué número corresponde cada `Nt*` en la build analizada. Por eso un cheat que llama directamente a syscalls de Windows (para evadir hooks de `ntdll`) tiene que averiguar el número en tiempo de ejecución, técnica conocida como *direct/indirect syscalls*.
 
-**Checkpoint.** ¿Por qué un rootkit prefiere llamar a `NtWriteFile` que a `WriteFile`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué un rootkit prefiere llamar a `NtWriteFile` que a `WriteFile`?</summary>
+
+Porque `WriteFile` es Win32 y puede estar hooked; `NtWriteFile` está más abajo y el hook intermedio se salta.
+
+</details>
 
 ## Cómo se lee una traza
 
@@ -205,15 +235,6 @@ En reversing, esa frontera es donde se mira el comportamiento de un binario: un 
 1. Compila `raw.c` con `-static` y compara `strace -c` con el dinámico.
 2. Escribe una syscall `write` en asm inline y comprueba que devuelve el número de bytes.
 3. Busca en `unistd_64.h` el número de `openat` y compáralo con el de ARM64.
-
-## Respuestas a los checkpoints
-
-1. El propio proceso `calc`, a través del cargador dinámico.
-2. Porque la libc mapea su código y sus datos al arrancar, y reserva el montón con `mmap`.
-3. Porque `syscall` guarda en `rcx` la dirección de retorno y en `r11` los flags, así que el argumento 4 se pasa en `r10`.
-4. Ventaja: es portable y el compilador conoce los clobbers; desventaja: pasa por libc. En asm no hay traducción de errores.
-5. `rcx` (dirección de retorno) y `r11` (flags).
-6. Porque `WriteFile` es Win32 y puede estar hooked; `NtWriteFile` está más abajo y el hook intermedio se salta.
 
 ## Para profundizar
 

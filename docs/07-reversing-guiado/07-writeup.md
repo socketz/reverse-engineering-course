@@ -64,8 +64,12 @@ Hash (identidad), tipo (ELF x86-64, `EXEC`), y protecciones (`EXEC`, `RW`, sin c
 
 El hash importa también cuando se publican retos: dos versiones de un crackme con el mismo nombre y distinto hash son retos distintos.
 
-**Checkpoint.** ¿Por qué el hash es parte del entorno y no un detalle?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el hash es parte del entorno y no un detalle?</summary>
 
+Porque identifica el fichero exacto; un análisis sobre otro build no es reproducible.
+
+</details>
 ## Paso 2 — El esqueleto
 
 ```bash
@@ -90,8 +94,12 @@ El **objetivo** dice qué se pedía, en una o dos frases. El **entorno** da herr
 
 Ese orden no es rígido, pero tenerlo fijo hace que todos los informes se lean igual de rápido y que el evaluador encuentre siempre lo que busca. El resumen ejecutivo antes de la evidencia es la parte que más se agradece: un lector técnico puede leer el resumen y saltarse los pasos si confía.
 
-**Checkpoint.** ¿Qué sección permite a quien no va a leer los pasos entender el resultado?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué sección permite a quien no va a leer los pasos entender el resultado?</summary>
 
+El resumen.
+
+</details>
 ## Paso 3 — La evidencia, con direcciones
 
 ```bash
@@ -114,8 +122,12 @@ Cinco líneas que sostienen toda la solución (la primera es la inicialización 
 
 Una evidencia sin dirección es una opinión («hay un bucle que suma»); con dirección es un hecho comprobable («en `0x401184` el bucle multiplica por 7»). En informes de vulnerabilidad reales, la dirección y el byte del parche son lo que se pide.
 
-**Checkpoint.** ¿Qué dirección se cita para la multiplicación por 7 y qué instrucciones la forman?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dirección se cita para la multiplicación por 7 y qué instrucciones la forman?</summary>
 
+`0x401184`; `shl eax,0x3` y `sub eax,edx`.
+
+</details>
 ## Paso 4 — Reproducir la solución
 
 ```bash
@@ -146,8 +158,12 @@ Esa es la diferencia entre un writeup y un relato: el relato cuenta «leí el bu
 
 Ese orden —primero el script, después la comprobación— también ayuda al que revisa: ve la respuesta y puede parar ahí si solo le interesaba el resultado, o seguir para comprobar los pasos si va a reproducirlo.
 
-**Checkpoint.** ¿Por qué se incluye el comando de verificación además del script?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué se incluye el comando de verificación además del script?</summary>
 
+Porque confirma que la clave deducida es la que el binario acepta.
+
+</details>
 ## Paso 5 — La mitigación
 
 ```bash
@@ -167,8 +183,12 @@ El binario pasa a ser PIE (`DYN`), con Fortify (`fortify=1`) y RELRO total (`bin
 
 Esa honestidad es parte del informe técnico escrito. Una mitigación que solo «complica» se escribe como lo que es, no como una solución.
 
-**Checkpoint.** ¿Qué mitigación impide de verdad recuperar la clave en un crackme?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué mitigación impide de verdad recuperar la clave en un crackme?</summary>
 
+Ninguna de compilación; solo sacar el secreto del cliente o usar un protocolo con servidor.
+
+</details>
 ## Paso 6 — La rúbrica
 
 ```bash
@@ -200,8 +220,12 @@ El criterio que más pesa es «reproducible»: si los comandos se copian y la sa
 
 La rúbrica sirve para dos cosas. Para autoevaluarse antes de dar un reto por terminado, y para comparar informes cuando se revisan en grupo. No es una nota: es una lista de lo que falta. Si un writeup no tiene la columna de entorno, ya se sabe qué preguntar sin leer el resto.
 
-**Checkpoint.** ¿Qué criterio exige que otra persona pueda repetir el análisis?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué criterio exige que otra persona pueda repetir el análisis?</summary>
 
+«Reproducible».
+
+</details>
 ## Errores que hacen inútil un informe
 
 Hay cinco formas de estropear un writeup sin escribir nada falso. La primera es no poner la dirección de lo que se afirma: «la función compara con una tabla» no se puede comprobar; «en `0x4011a2` carga la tabla de `0x402008`» sí. La segunda es mezclar la solución con el proceso: un informe que cuenta doce intentos fallidos antes de la clave obliga a leerlo entero para encontrar la respuesta.
@@ -221,15 +245,6 @@ Documentar así hace que el trabajo se pueda revisar por otra persona, que el si
 1. Reescribe el writeup de `crackme` (07/01) con esta estructura y no más de 400 palabras.
 2. Añade al de `crackme3` una sección de ajuste: qué harías distinto con `-O2`.
 3. Escribe la mitigación de `ret2win` (07/04) y comprueba con `protections.sh` que el binario recompilado la tiene.
-
-## Respuestas a los checkpoints
-
-1. Porque identifica el fichero exacto; un análisis sobre otro build no es reproducible.
-2. El resumen.
-3. `0x401184`; `shl eax,0x3` y `sub eax,edx`.
-4. Porque confirma que la clave deducida es la que el binario acepta.
-5. Ninguna de compilación; solo sacar el secreto del cliente o usar un protocolo con servidor.
-6. «Reproducible».
 
 ## Para profundizar
 

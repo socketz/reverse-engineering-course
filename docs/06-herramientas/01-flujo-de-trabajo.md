@@ -57,7 +57,12 @@ calc: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, i
 
 Ese `not stripped` es el hallazgo que cambia el esfuerzo esperado: un binario con símbolos se lee casi como un fuente; uno sin ellos es donde se aplica todo lo de los módulos 01 a 05.
 
-**Checkpoint.** ¿Qué dice `file` que reduce el trabajo de esta página, y por qué?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dice `file` que reduce el trabajo de esta página, y por qué?</summary>
+
+`with debug_info, not stripped`: hay nombres de funciones y líneas, así que se puede leer como fuente casi.
+
+</details>
 
 ## Paso 2 — Dependencias y cadenas
 
@@ -83,7 +88,12 @@ Cuatro importaciones. `atoi` convierte una cadena en entero, `printf` y `fprintf
 
 Las dos cadenas de formato confirman el `%d %ld`: imprime un `int` y un `long`. Ese `%ld` es una pista de que hay una resta con `long` o un valor de 64 bits.
 
-**Checkpoint.** ¿Qué función importada indica que el programa lee un número de la línea de comandos?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué función importada indica que el programa lee un número de la línea de comandos?</summary>
+
+`atoi`.
+
+</details>
 
 ## Paso 3 — Símbolos locales
 
@@ -105,7 +115,12 @@ nm calc | grep -E "suma|resta| main"
 
 Con tres nombres y dos formatos, la hipótesis se puede escribir: `main` lee un número `n`, llama a `suma(n, algo)` y a `resta(n, algo)`, e imprime los dos resultados con `%d %ld`. Lo que falta es saber los valores `algo`: eso lo dice el listado.
 
-**Checkpoint.** ¿Para qué sirve saber que `suma` es `t` y `main` es `T`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Para qué sirve saber que `suma` es `t` y `main` es `T`?</summary>
+
+La `t` indica símbolo local (estático, no exportado) y `T` global; con eso se sabe qué podría llamar otro módulo.
+
+</details>
 
 ## Paso 4 — Estático: el listado de `main`
 
@@ -140,7 +155,12 @@ El listado muestra la comparación de `argc` con 1, la llamada a `atoi` y, más 
 
 La lectura estática no ejecuta nada: se apoya en el listado y en los símbolos. Y no siempre es concluyente: si el binario no tuviera símbolos, habría que anotar las direcciones a mano y seguir el flujo de los registros.
 
-**Checkpoint.** ¿Qué constante se pasa a `suma` y cuál a `resta`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué constante se pasa a `suma` y cuál a `resta`?</summary>
+
+`suma(n, 3)` y `resta(n, 7)`.
+
+</details>
 
 ## Paso 5 — Dinámico: `gdb`
 
@@ -166,7 +186,12 @@ rsi            0x3                 3
 
 El aviso `Error disabling address space randomization: Operation not permitted` es del contenedor: no hay permiso para desactivar ASLR, y no afecta al análisis.
 
-**Checkpoint.** ¿Qué muestra `bt` y por qué importa?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué muestra `bt` y por qué importa?</summary>
+
+Qué función llamó a la actual y desde qué línea; confirma que el flujo viene de `main`.
+
+</details>
 
 ## Paso 6 — Biblioteca, syscalls y verificación
 
@@ -204,7 +229,12 @@ La verificación final es la ejecución con una entrada que no se usó:
 
 `strace -e trace=write ./calc 5` muestra algo más que el `printf`: el `write(1, "8 -2\n", 5)` de libc. La diferencia entre `ltrace` y `strace` es la capa que se mira: una función de biblioteca o una syscall.
 
-**Checkpoint.** ¿Por qué se verifica con una entrada nueva en vez de con `./calc 5`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué se verifica con una entrada nueva en vez de con `./calc 5`?</summary>
+
+Porque una predicción con una entrada no usada comprueba que la regla deducida es general y no una casualidad de esa ejecución.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -217,15 +247,6 @@ Ese orden importa: si se empieza por el depurador sin triaje, se pierde tiempo e
 1. Haz el mismo triaje sobre `insn` y anota qué importa y qué cadenas tiene.
 2. Cambia el argumento a `-3` en `calc` y predice la salida antes de ejecutarlo.
 3. Compila `calc.c` con `strip` y repite el triaje: ¿qué se pierde y qué queda?
-
-## Respuestas a los checkpoints
-
-1. `with debug_info, not stripped`: hay nombres de funciones y líneas, así que se puede leer como fuente casi.
-2. `atoi`.
-3. La `t` indica símbolo local (estático, no exportado) y `T` global; con eso se sabe qué podría llamar otro módulo.
-4. `suma(n, 3)` y `resta(n, 7)`.
-5. Qué función llamó a la actual y desde qué línea; confirma que el flujo viene de `main`.
-6. Porque una predicción con una entrada no usada comprueba que la regla deducida es general y no una casualidad de esa ejecución.
 
 ## Para profundizar
 

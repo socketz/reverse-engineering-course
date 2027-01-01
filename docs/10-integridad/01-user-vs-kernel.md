@@ -44,8 +44,12 @@ El monitor no usa ninguna API privilegiada: lee `/proc`, que es un sistema de fi
 
 Ese `sha256` se calcula en cada vuelta del monitor, así que el coste crece con el número de procesos y con el tamaño de sus binarios. En un sistema real se cachea el hash por ruta y se recalcula solo si cambia el `mtime` o el inodo.
 
-**Checkpoint.** ¿Qué cinco campos incluye cada evento y de dónde sale cada uno?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué cinco campos incluye cada evento y de dónde sale cada uno?</summary>
 
+`pid`, `ppid`, `imagen`, `comm` y `sha256`; salen de `/proc/<pid>/exe`, `comm`, `status` y del hash del ejecutable.
+
+</details>
 ## Paso 2 — El hash del ejecutable
 
 ```bash
@@ -71,8 +75,12 @@ Ese hash es justo lo que permite comparar contra una lista de binarios esperados
 
 Ese mismo truco del enlace se usa para verificar la integridad de un binario en ejecución: si el hash en memoria (leído por `/proc/<pid>/exe`) no coincide con el del fichero en disco, el proceso está ejecutando algo distinto de lo que hay en disco.
 
-**Checkpoint.** ¿Por qué el hash de `/proc/<pid>/exe` coincide con el del fichero?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el hash de `/proc/<pid>/exe` coincide con el del fichero?</summary>
 
+Porque `/proc/<pid>/exe` apunta al fichero real.
+
+</details>
 ## Paso 3 — El binario borrado
 
 ```bash
@@ -97,8 +105,12 @@ Ese es un punto ciego clásico y muy conocido de la telemetría basada en rutas:
 
 Ese caso del binario borrado es muy frecuente en malware y en cheats: se copia el binario a `/tmp`, se ejecuta y se borra. El proceso sigue vivo y la ruta ya no existe. Un monitor que solo mire el sistema de ficheros no lo ve; uno que mire `/proc` sí ve el proceso, pero no su hash.
 
-**Checkpoint.** ¿Qué muestra el monitor cuando el ejecutable ha sido borrado?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué muestra el monitor cuando el ejecutable ha sido borrado?</summary>
 
+`(deleted)` y `sha256: null`.
+
+</details>
 ## Paso 4 — Namespaces: el alcance del monitor
 
 ```bash
@@ -123,8 +135,12 @@ Ese es el límite de un monitor user-mode: ve su namespace, no el sistema entero
 
 Ese namespace es también la razón principal por la que un anti-cheat dentro de un contenedor no ve los procesos del host, y por la que un juego en una sandbox ve menos de lo que cree. Para ver el sistema entero hace falta salir del namespace o tener un componente en kernel.
 
-**Checkpoint.** ¿Por qué el monitor ve solo 5 procesos en este contenedor?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el monitor ve solo 5 procesos en este contenedor?</summary>
 
+Porque el contenedor tiene su propio namespace de PID con solo 5 procesos.
+
+</details>
 ## Paso 5 — Lo que ve el kernel
 
 ```bash
@@ -150,8 +166,12 @@ Un anti-cheat de kernel-mode vive en ese nivel: ve todos los procesos, sus handl
 
 Ese valor `0xcb` es exactamente el mismo que ya apareció en la página 04/05 del curso, sin cambio alguno que señalar aquí mismo en absoluto hoy en día mismo, de verdad y sin exagerar absolutamente nada en ningún sentido posible de la vida: incluye `CHOWN`, `DAC_OVERRIDE`, `FOWNER`, `SETGID` y `SETUID`, pero no `SYS_PTRACE` ni `SYS_MODULE`. Un anti-cheat de kernel necesitaría esa capacidad y un módulo firmado.
 
-**Checkpoint.** ¿Qué capacidad falta para cargar un módulo y qué implica?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué capacidad falta para cargar un módulo y qué implica?</summary>
 
+`CAP_SYS_MODULE`; sin ella no se pueden cargar módulos de kernel.
+
+</details>
 ## Paso 6 — La comparación
 
 ```bash
@@ -178,8 +198,12 @@ User-mode: ve menos, cuesta menos, si falla muere el proceso. Kernel-mode: ve to
 
 La decisión no es en absoluto «kernel es mejor»: es un compromiso con ventajas y costes claros. Un anti-cheat de kernel no es más seguro por definición; simplemente es más visible y tiene una superficie de ataque enorme.
 
-**Checkpoint.** ¿Por qué un anti-cheat de kernel no es «más seguro» por definición?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué un anti-cheat de kernel no es «más seguro» por definición?</summary>
 
+Porque su superficie de ataque es el kernel entero y un fallo suyo tumba el sistema.
+
+</details>
 ## Lo que acabas de aprender
 
 Un monitor user-mode lee `/proc`, enumera procesos, hashea ejecutables y emite eventos JSON con la información mínima para saber qué corre y desde dónde. Ve su namespace, pierde los binarios borrados y no puede cargar módulos. Un componente de kernel ve todo el sistema, pero su fallo es del sistema y su telemetría es sensible.
@@ -197,15 +221,6 @@ La comparación de namespaces se corrige mirando `readlink` de `/proc/1/ns/pid` 
 1. Añade al monitor el campo `cmdline` leyendo `/proc/<pid>/cmdline`.
 2. Ejecuta el monitor en dos terminales y compara los PIDs visibles.
 3. Comprueba si `CAP_SYS_PTRACE` está en `CapEff` y explica qué implica.
-
-## Respuestas a los checkpoints
-
-1. `pid`, `ppid`, `imagen`, `comm` y `sha256`; salen de `/proc/<pid>/exe`, `comm`, `status` y del hash del ejecutable.
-2. Porque `/proc/<pid>/exe` apunta al fichero real.
-3. `(deleted)` y `sha256: null`.
-4. Porque el contenedor tiene su propio namespace de PID con solo 5 procesos.
-5. `CAP_SYS_MODULE`; sin ella no se pueden cargar módulos de kernel.
-6. Porque su superficie de ataque es el kernel entero y un fallo suyo tumba el sistema.
 
 ## Para profundizar
 

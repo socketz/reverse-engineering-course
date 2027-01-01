@@ -63,8 +63,12 @@ Esa es la **autoridad del servidor**: el estado lo cambia él, y solo él, aplic
 
 Ese diccionario `entradas` es lo que en un servidor real sería un buffer de órdenes por tick; el retraso `LATENCIA` simula el viaje de la red y hace visible la predicción en el cliente.
 
-**Checkpoint.** ¿Qué recibe el servidor del cliente: una posición o una orden?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué recibe el servidor del cliente: una posición o una orden?</summary>
 
+Una orden (`dx`), no una posición.
+
+</details>
 ## Paso 2 — El cliente predice
 
 ```bash
@@ -91,8 +95,12 @@ Las órdenes predichas se guardan en `self.prediccion` para poder reaplicarlas c
 
 Esa lista `self.prediccion` crece mientras no llega la confirmación; si el servidor no responde, el cliente sigue prediciendo hasta que un límite de órdenes pendientes o un timeout corta.
 
-**Checkpoint.** ¿Por qué el cliente aplica la orden antes de que responda el servidor?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el cliente aplica la orden antes de que responda el servidor?</summary>
 
+Para que la respuesta sea inmediata sin esperar al servidor.
+
+</details>
 ## Paso 3 — Reconciliación y corrección
 
 ```bash
@@ -131,8 +139,12 @@ Esa línea es el momento en que el jugador «vuelve» a la posición real. En un
 
 Ese `reaplicado=2` es la posición que el cliente tendrá tras corregir y reaplicar lo pendiente; aquí no hay ya nada pendiente de red, así que coincide con la del servidor.
 
-**Checkpoint.** ¿Por qué en el tick 5 hay corrección y en el 4 no?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué en el tick 5 hay corrección y en el 4 no?</summary>
 
+Porque el servidor aplicó su límite de posición y confirmó 2, mientras el cliente había predicho 3.
+
+</details>
 ## Paso 4 — Se verifica con la fórmula
 
 ```bash
@@ -160,8 +172,12 @@ Coinciden y no ha habido corrección. Con tres órdenes hacen falta cinco ticks 
 
 Si el cliente descartara de más, se quedaría atrás; si descartara de menos, reaplicaría órdenes ya aplicadas y se adelantaría. En los dos casos la divergencia se ve como correcciones continuas.
 
-**Checkpoint.** ¿Qué órdenes descarta el cliente al reconciliar?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué órdenes descarta el cliente al reconciliar?</summary>
 
+Las que el servidor ya ha aplicado (`t <= tick_srv - LATENCIA`).
+
+</details>
 ## Paso 5 — Capas de una captura
 
 ```bash
@@ -189,8 +205,12 @@ Ese orden es la primera pregunta que se hace ante una captura que no se entiende
 
 Ese orden de capas se aplica también a la inversa cuando se construye un protocolo propio: el mensaje se serializa, la trama añade cabecera y longitud, y el transporte se encarga del resto. Cada capa ignora lo que hay dentro de la anterior.
 
-**Checkpoint.** ¿Qué se puede ver de una capa TLS y qué no?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué se puede ver de una capa TLS y qué no?</summary>
 
+Lo de fuera (longitudes, temporización, tamaños); no el contenido.
+
+</details>
 ## Paso 6 — Si el servidor confía en el cliente
 
 ```bash
@@ -214,8 +234,12 @@ Además del límite de posición, un servidor de juego valida la velocidad máxi
 
 Esa diferencia entre recibir una posición y recibir una orden es la que separa un juego vulnerable del teletransporte de uno sano, y también la que decide si un «trainer» de cliente funciona: si el servidor valida, el trainer local no engaña a nadie.
 
-**Checkpoint.** ¿Qué valida el servidor si no confía en la posición del cliente?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué valida el servidor si no confía en la posición del cliente?</summary>
 
+Velocidad máxima, límite de posición, órdenes por segundo y coherencia temporal.
+
+</details>
 ## Lo que acabas de aprender
 
 El servidor tiene la autoridad y aplica órdenes a su ritmo; el cliente predice para no esperar y reconcilia con la posición real reaplicando las órdenes pendientes. Cuando la predicción se separa de la verdad por una regla del servidor, aparece la corrección y el cliente retrocede.
@@ -233,15 +257,6 @@ Si las correcciones salen justo cuando se mueve el jugador, suele faltar una ord
 1. Sube `LATENCIA` a 4 y anota en qué tick salta la corrección.
 2. Añade al servidor un límite de dos órdenes por tick y comprueba qué pasa.
 3. Cambia el cliente para que descarte todas las órdenes y observa la deriva.
-
-## Respuestas a los checkpoints
-
-1. Una orden (`dx`), no una posición.
-2. Para que la respuesta sea inmediata sin esperar al servidor.
-3. Porque el servidor aplicó su límite de posición y confirmó 2, mientras el cliente había predicho 3.
-4. Las que el servidor ya ha aplicado (`t <= tick_srv - LATENCIA`).
-5. Lo de fuera (longitudes, temporización, tamaños); no el contenido.
-6. Velocidad máxima, límite de posición, órdenes por segundo y coherencia temporal.
 
 ## Para profundizar
 

@@ -51,8 +51,12 @@ Si el checksum no cuadra, la trama está corrupta o mal copiada, y no merece la 
 
 Ese `leer()` lanza `ValueError` si la magia no es `PR`, si la trama está incompleta o si el checksum no cuadra; en una prueba se captura la excepción y se comprueba el mensaje, no que el script se caiga. La magia se comprueba primero porque es lo que localiza el inicio de la trama en un flujo de bytes.
 
-**Checkpoint.** ¿Qué campo de la trama dice cuántos bytes tiene el payload?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué campo de la trama dice cuántos bytes tiene el payload?</summary>
 
+El campo de longitud (`04 00`, little-endian).
+
+</details>
 Ese separado por pares es la forma de leer cualquier binario; en protobuf, además, hay que ir mirando el bit alto de cada byte para saber si el varint sigue y cuándo termina: mientras el bit alto sea 1, hay más bytes detrás en la misma cadena de bytes.
 
 ## Paso 2 — protobuf sin esquema
@@ -77,8 +81,12 @@ Ese `96 01` se descompone a mano: `0x96` sin el bit alto es `0x16` (22) y `0x01`
 
 Ese `12 04 68 6f 6c 61` del mensaje es el campo 2: tag `0x12`, longitud 4 y `hola` en ASCII. Leerlo a mano confirma que el decodificador no está inventando nada.
 
-**Checkpoint.** ¿Cuántos bytes ocupa el varint 150 y por qué no ocupa uno?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos bytes ocupa el varint 150 y por qué no ocupa uno?</summary>
 
+Dos bytes; 150 no cabe en los siete bits de un solo byte.
+
+</details>
 ## Paso 3 — Leer una vtable
 
 ```bash
@@ -99,8 +107,12 @@ Esa vtable se lee siempre antes que los campos: sin ella no se sabe qué desplaz
 
 Ese `08 00 08 00 04 00 00 00` es la vtable: tamaño de vtable 8 (cuatro entradas de 16 bits), tamaño de objeto 8 y el campo 0 en +4; la segunda entrada de campo es 0, es decir, campo ausente.
 
-**Checkpoint.** ¿Cómo se calcula la posición de la vtable desde la tabla?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cómo se calcula la posición de la vtable desde la tabla?</summary>
 
+`vtable = tabla - soffset`, donde el `soffset` está en los cuatro primeros bytes de la tabla.
+
+</details>
 ## Paso 4 — La corrección del netcode
 
 ```bash
@@ -136,8 +148,12 @@ Esa línea de corrección es la evidencia buscada: la predicción se separó de 
 
 Ese bucle recortado es una versión de cinco ticks del de 11.3/03: basta ver que la predicción va dos ticks por delante y que el límite del servidor es lo que provoca la divergencia.
 
-**Checkpoint.** ¿Por qué la corrección salta en el tick 5 en este bucle?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué la corrección salta en el tick 5 en este bucle?</summary>
 
+Porque el servidor frena en el tick 5: la orden del tick 3 llega con latencia 2.
+
+</details>
 ## Paso 5 — Un ataque rechazado
 
 ```bash
@@ -161,8 +177,12 @@ Esa llamada directa es la base de una suite de pruebas: se importa `validar()` y
 
 Ese `tipo desconocido` es el quinto caso de la lista de rechazos; con la misma llamada se pueden probar el payload de 100 bytes y la trama corta.
 
-**Checkpoint.** ¿Por qué es útil llamar a `validar()` directamente y no solo a través del socket?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué es útil llamar a `validar()` directamente y no solo a través del socket?</summary>
 
+Porque se prueba cada regla de forma aislada, sin depender de la red ni de un proceso.
+
+</details>
 ## Cómo se corrige cada prueba
 
 Cada prueba se compara con su salida literal: si el parseo de la trama no da `(1, 1, b'hola')`, el hex o el checksum están mal; si protobuf no da los tres campos, el tag o el varint no se han calculado con la regla correcta; si FlatBuffers no da 42, el `soffset` o el `uoffset` se han leído con el tamaño equivocado.
@@ -186,14 +206,6 @@ Esa costumbre sencilla —tener un caso y su salida esperada por escrito— es l
 3. Duplica la vtable con dos entradas y ajusta `objeto_size` a 12.
 4. Al subir la latencia, la corrección se retrasa los mismos ticks que la latencia.
 5. `payload demasiado grande` y `trama corta`.
-
-## Respuestas a los checkpoints
-
-1. El campo de longitud (`04 00`, little-endian).
-2. Dos bytes; 150 no cabe en los siete bits de un solo byte.
-3. `vtable = tabla - soffset`, donde el `soffset` está en los cuatro primeros bytes de la tabla.
-4. Porque el servidor frena en el tick 5: la orden del tick 3 llega con latencia 2.
-5. Porque se prueba cada regla de forma aislada, sin depender de la red ni de un proceso.
 
 ## Lo que acabas de aprender
 

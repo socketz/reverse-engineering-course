@@ -54,8 +54,12 @@ El orden importa: se valida la longitud antes de parsear, porque `leer()` con un
 
 Ese `if len(d) < 7` es una cuenta: 2 de magia, 1 de versión, 1 de tipo, 2 de longitud y 1 de checksum. Sin esos siete bytes no hay trama posible, y comprobarlo antes de `leer()` evita excepciones que acabarían en un traceback del servidor.
 
-**Checkpoint.** ¿Qué cuatro cosas valida `validar()` y en qué orden?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué cuatro cosas valida `validar()` y en qué orden?</summary>
 
+Longitud mínima, máximo del payload, tipo en lista blanca y cuota.
+
+</details>
 ## Paso 2 — Tipo desconocido
 
 ```bash
@@ -88,8 +92,12 @@ Esa respuesta viaja como trama `PR` normal, con tipo 2 y el motivo en el payload
 
 Ese tipo 99 no es un ataque sofisticado: es un byte. Si el servidor lo acepta, el handler recibe un tipo que no esperaba y decide qué hacer con datos que no son suyos, que es donde aparecen los fallos.
 
-**Checkpoint.** ¿Qué pasa si el servidor no valida el tipo y el cliente manda 99?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué pasa si el servidor no valida el tipo y el cliente manda 99?</summary>
 
+Lo procesa como si fuera válido; si el handler no lo contempla, puede fallar o hacer algo inesperado.
+
+</details>
 ## Paso 3 — Payload enorme y trama corta
 
 ```bash
@@ -112,8 +120,12 @@ Ese registro es la mitad de la defensa: un servidor que rechaza sin registrar de
 
 Ese `50 52 01 63` del log es la trama en hex: `PR`, versión 1, tipo 99. Con los bytes se reconstruye el intento aunque el servidor no guarde el mensaje completo, que es lo que se necesita para escribir una regla de detección después.
 
-**Checkpoint.** ¿Por qué se registran los primeros bytes del rechazo?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué se registran los primeros bytes del rechazo?</summary>
 
+Para investigar el origen y el tipo de tráfico; los bytes permiten identificar el intento.
+
+</details>
 ## Paso 4 — La cuota
 
 ```bash
@@ -137,8 +149,12 @@ Esa ventana deslizante se puede sustituir por un contador con reinicio cada segu
 
 Ese estado `ventana` vive en el servidor y no viaja al cliente: es un límite que se aplica, no una opción del protocolo que el cliente pueda negociar.
 
-**Checkpoint.** ¿Cómo se implementa una cuota de N por segundo?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cómo se implementa una cuota de N por segundo?</summary>
 
+Con una lista de marcas de tiempo y contando las que caen en la última ventana.
+
+</details>
 ## Paso 5 — Lo que falta por validar
 
 ```bash
@@ -166,8 +182,12 @@ Esa lista se convierte en una tabla de casos con resultado esperado, que es lo q
 
 Ese `seq` es un contador por sesión que el servidor exige creciente; un número repetido o menor se rechaza. Se complementa con un nonce si la operación no es idempotente.
 
-**Checkpoint.** ¿Qué permite un ataque de reenvío y qué campo lo evita?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué permite un ataque de reenvío y qué campo lo evita?</summary>
 
+Los ataques de reenvío; el campo `seq` (más un identificador de sesión).
+
+</details>
 ## Paso 6 — El límite de la defensa
 
 ```bash
@@ -193,8 +213,12 @@ Esa es la misma lección de 11.3/03 con el otro lado de la moneda: el servidor n
 
 Esa distinción se aplica también al atacante: un cliente que habla un protocolo ofuscado pero contra un servidor que valida sigue chocando con las mismas reglas, solo tarda más en descubrirlas.
 
-**Checkpoint.** ¿Por qué ofuscar el protocolo es un parche y no una defensa?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué ofuscar el protocolo es un parche y no una defensa?</summary>
 
+Porque el cliente modificado puede descubrir el protocolo; solo el servidor que valida detiene el efecto.
+
+</details>
 ## Lo que acabas de aprender
 
 Un servidor que recibe un protocolo binario valida longitud mínima y máxima, tipo en lista blanca y cuota por cliente, y registra cada rechazo con motivo y bytes. Un cliente malo contra tu propio servidor sirve para comprobar que esas reglas existen.
@@ -212,15 +236,6 @@ El log se corrige para que cada rechazo diga el motivo y los primeros bytes; sin
 1. Añade una regla de `seq` monótona al servidor y un ataque de reenvío.
 2. Baja `CUOTA` a 1 y observa la salida.
 3. Añade un tipo 2 con payload fijo de 4 bytes y valida su forma.
-
-## Respuestas a los checkpoints
-
-1. Longitud mínima, máximo del payload, tipo en lista blanca y cuota.
-2. Lo procesa como si fuera válido; si el handler no lo contempla, puede fallar o hacer algo inesperado.
-3. Para investigar el origen y el tipo de tráfico; los bytes permiten identificar el intento.
-4. Con una lista de marcas de tiempo y contando las que caen en la última ventana.
-5. Los ataques de reenvío; el campo `seq` (más un identificador de sesión).
-6. Porque el cliente modificado puede descubrir el protocolo; solo el servidor que valida detiene el efecto.
 
 ## Para profundizar
 

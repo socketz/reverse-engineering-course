@@ -55,8 +55,12 @@ Ese `checksum` y esa `signature` son lo que se recalcula al parchear un DEX: si 
 
 Ese `checksum` y esa `signature` son lo que se recalcula al parchear un DEX: si se cambia un byte y no se actualiza, el runtime puede rechazar el fichero. `apktool b` lo hace por ti; un parche manual con `dd` no, y ese es el primer fallo de un parche que «no arranca».
 
-**Checkpoint.** ¿Cuántos métodos y cuántas cadenas declara la cabecera?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos métodos y cuántas cadenas declara la cabecera?</summary>
 
+Once métodos y treinta cadenas.
+
+</details>
 ## Paso 2 — Contar métodos
 
 ```bash
@@ -79,8 +83,12 @@ Esa diferencia entre «métodos referenciados» y «métodos definidos» importa
 
 Esa diferencia entre «métodos referenciados» y «métodos definidos» importa en un APK real: un `method_ids_size` de 65.536 es el límite que obliga a usar varios `classes.dex`. Si un APK tiene `classes2.dex`, es por eso, y el análisis tiene que recorrer todos los ficheros, no solo el primero.
 
-**Checkpoint.** ¿Por qué el número de nombres del listado no coincide con `method_ids_size`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el número de nombres del listado no coincide con `method_ids_size`?</summary>
 
+Porque `method_ids_size` cuenta referencias (incluidas las de `String`) y el listado solo definiciones.
+
+</details>
 ## Paso 3 — El símbolo JNI
 
 ```bash
@@ -102,8 +110,12 @@ Ese offset es lo que se usa para poner un breakpoint en un dispositivo con `frid
 
 Ese offset es lo que se usa para poner un breakpoint en un dispositivo con `frida` o para leer el código con `objdump` sin necesidad de cargar el APK. Y es también lo que cambia si se recompila el `.so`: un análisis con direcciones fijas se rompe con la primera recompilación.
 
-**Checkpoint.** ¿Qué dirección tiene `Java_calc_Suma_mezcla` en el `.so`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dirección tiene `Java_calc_Suma_mezcla` en el `.so`?</summary>
 
+`0x2bc`.
+
+</details>
 ## Paso 4 — El pin decodificado
 
 ```bash
@@ -127,8 +139,12 @@ Ese cálculo de 32 bytes es el que permite saber si un pin es el correcto o si l
 
 Ese cálculo de 32 bytes es el que permite saber si un pin es el correcto o si la app está fijando una clave que no corresponde a su servidor. En un APK real, un pin que no coincide con el certificado del dominio es una app que no va a conectar, o un pin de reserva.
 
-**Checkpoint.** ¿Cuántos bytes tiene el pin decodificado y qué algoritmo es?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos bytes tiene el pin decodificado y qué algoritmo es?</summary>
 
+32 bytes; SHA-256.
+
+</details>
 ## Paso 5 — El offset de una cadena
 
 ```bash
@@ -150,8 +166,12 @@ Ese offset sirve para localizar la cadena en un editor hexadecimal y para compro
 
 Ese offset sirve para localizar la cadena en un editor hexadecimal y para comprobar que un parche no la ha movido. En un APK real, las cadenas indicadoras se buscan con `strings` y se confirman leyendo con calma el método que las referencia en el propio código smali del APK real.
 
-**Checkpoint.** ¿Qué diferencia hay entre un offset de fichero en un DEX y una dirección virtual en un ELF?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué diferencia hay entre un offset de fichero en un DEX y una dirección virtual en un ELF?</summary>
 
+Un offset de fichero se cuenta desde el inicio del fichero; una dirección virtual es la que usa el proceso al cargar el binario.
+
+</details>
 ## Cómo se corrige
 
 Las cinco cuentas se corrigen con la herramienta que las produce. La cabecera del DEX se lee con `dexdump -f` y se contrasta con `ls -l build/classes.dex`: `file_size` tiene que coincidir con el tamaño del fichero. Si no coincide, el DEX está truncado o se está mirando otro fichero. El número de métodos se contrasta contando los bloques `.method` del smali con `grep -c "^.method"`: debe dar el mismo 9 que el listado.
@@ -175,14 +195,6 @@ Ninguna de estas cuentas requiere un dispositivo. Todas se pueden hacer sobre el
 3. `openssl x509 -in cert.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | base64`.
 4. `strings -t x build/classes.dex | grep ro.debuggable` da el offset.
 5. `method_ids_size` cuenta referencias; `grep` cuenta apariciones en el listado, con duplicados.
-
-## Respuestas a los checkpoints
-
-1. Once métodos y treinta cadenas.
-2. Porque `method_ids_size` cuenta referencias (incluidas las de `String`) y el listado solo definiciones.
-3. `0x2bc`.
-4. 32 bytes; SHA-256.
-5. Un offset de fichero se cuenta desde el inicio del fichero; una dirección virtual es la que usa el proceso al cargar el binario.
 
 ## Lo que acabas de aprender
 

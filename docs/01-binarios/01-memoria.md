@@ -67,7 +67,12 @@ El código (`0x401196`) y las globales (`0x4040xx`) están a 16 KB de distancia.
 
 Ese reparto no es casual. El binario se carga en direcciones bajas, el montón crece justo después y la pila se coloca cerca del final del espacio de usuario. En medio queda un hueco enorme que ninguno de los dos necesita reservar.
 
-**Checkpoint.** ¿Por qué el montón no está pegado a las variables globales?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el montón no está pegado a las variables globales?</summary>
+
+Porque entre ambos queda espacio para que crezcan; pegarlos desperdiciaría el hueco central.
+
+</details>
 
 ## Paso 2 — El mapa completo
 
@@ -96,7 +101,12 @@ El tamaño de cada región es siempre múltiplo de **página**, 4096 bytes en x8
 
 Además de las regiones del ejecutable aparecen otras que no vienen de ningún fichero. La más interesante es `[vdso]`, una página de código que el kernel mapea en cada proceso para acelerar llamadas como `gettimeofday`: evita el cambio a modo kernel. También puede aparecer `[vvar]`, con datos que el kernel actualiza sin syscall.
 
-**Checkpoint.** ¿Qué significa la `p` final y en qué caso aparecería una `s`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué significa la `p` final y en qué caso aparecería una `s`?</summary>
+
+La `p` indica mapeo privado (copy-on-write); la `s` aparecería en regiones compartidas, como una biblioteca mapeada con `MAP_SHARED`.
+
+</details>
 
 ## Paso 3 — Permisos: por qué el código no se escribe
 
@@ -123,7 +133,12 @@ Hay una consecuencia práctica que conviene tener presente: los permisos se apli
 
 Eso explica por qué un parcheo en caliente requiere cambiar primero los permisos con `mprotect`, y por qué los anti-cheats comprueban las regiones: una página de código que pasa a `rwxp` es una señal de que alguien está modificando el binario en memoria.
 
-**Checkpoint.** ¿En qué región vive una cadena literal y por qué no se puede modificar?
+<details class="checkpoint">
+<summary>Checkpoint: ¿En qué región vive una cadena literal y por qué no se puede modificar?</summary>
+
+En `.rodata`, que se mapea `r--p`: la página no tiene permiso de escritura, así que el contenido literal es inmutable.
+
+</details>
 
 ## Paso 4 — Secciones del ELF dentro del mapa
 
@@ -146,7 +161,12 @@ readelf -SW ./maps | grep -E "\.text|\.rodata|\.data|\.bss"
 
 Ahí se ve la correspondencia: las secciones son la vista del enlazador; las regiones, la del cargador. Una región puede contener varias secciones si comparten permisos.
 
-**Checkpoint.** ¿En qué región del mapa buscarías una cadena literal del programa, y con qué permisos aparece?
+<details class="checkpoint">
+<summary>Checkpoint: ¿En qué región del mapa buscarías una cadena literal del programa, y con qué permisos aparece?</summary>
+
+En la región `r--p` que contiene `.rodata`, normalmente la segunda o tercera del ejecutable.
+
+</details>
 
 ## Paso 5 — ASLR: qué cambia y qué no
 
@@ -191,7 +211,12 @@ ASLR no es todo o nada. El kernel aleatoriza la base del ejecutable (si es PIE),
 
 Se puede desactivar por proceso con `setarch -R ./programa`, que es lo que hace un depurador al arrancar. Eso explica que un exploit funcione dentro de `gdb` y falle fuera: dentro, las direcciones son estables.
 
-**Checkpoint.** ¿Qué componente del sistema decide la base aleatoria de un PIE?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué componente del sistema decide la base aleatoria de un PIE?</summary>
+
+El cargador dinámico (`ld.so`) junto con el kernel, que elige la base al mapear el ejecutable.
+
+</details>
 
 ## Paso 6 — Dos pilas que crecen en sentidos opuestos
 
@@ -223,7 +248,12 @@ malloc2 0x3d2d82c0
 
 `malloc2` está 32 bytes por encima de `malloc1`: 16 de datos más la cabecera del bloque. El montón avanza hacia arriba. La local está en la zona alta: la pila empieza arriba y baja. Ese crecimiento opuesto permite que ambos usen el hueco central y explica por qué una recursión infinita y una fuga de memoria acaban chocando con el mismo espacio.
 
-**Checkpoint.** Si una función recursiva sin condición base agota la pila, ¿qué dirección alcanza antes de fallar, y por qué el proceso muere antes de tocar el montón?
+<details class="checkpoint">
+<summary>Checkpoint: Si una función recursiva sin condición base agota la pila, ¿qué dirección alcanza antes de fallar, y por qué el proceso muere antes de tocar el montón?</summary>
+
+Baja hasta la página de guarda que hay bajo la pila y provoca `SIGSEGV`; el montón está lejos, en direcciones bajas, así que no llega a tocarlo.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -236,15 +266,6 @@ Leer `/proc/<pid>/maps` convierte esa teoría en algo comprobable, y explica por
 1. Añade una variable `static` y comprueba en qué región cae.
 2. Compila `maps.c` con `-Wl,-z,relro,-z,now` y localiza la región `GNU_RELRO` en el mapa.
 3. Reserva 100 MB con `malloc` y observa cómo cambia el tamaño del montón en `maps`.
-
-## Respuestas a los checkpoints
-
-1. Porque entre ambos queda espacio para que crezcan; pegarlos desperdiciaría el hueco central.
-2. La `p` indica mapeo privado (copy-on-write); la `s` aparecería en regiones compartidas, como una biblioteca mapeada con `MAP_SHARED`.
-3. En `.rodata`, que se mapea `r--p`: la página no tiene permiso de escritura, así que el contenido literal es inmutable.
-4. En la región `r--p` que contiene `.rodata`, normalmente la segunda o tercera del ejecutable.
-5. El cargador dinámico (`ld.so`) junto con el kernel, que elige la base al mapear el ejecutable.
-6. Baja hasta la página de guarda que hay bajo la pila y provoca `SIGSEGV`; el montón está lejos, en direcciones bajas, así que no llega a tocarlo.
 
 ## Para profundizar
 

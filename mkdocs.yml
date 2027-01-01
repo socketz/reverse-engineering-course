@@ -45,8 +45,15 @@ plugins:
   - search:
       lang: es
 
+extra_css:
+  - assets/interactivo/quiz.css
+
+extra_javascript:
+  - assets/interactivo/quiz.js
+
 markdown_extensions:
   - attr_list
+  - md_in_html
   - def_list
   - footnotes
   - tables

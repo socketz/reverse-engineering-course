@@ -75,7 +75,12 @@ El prólogo son dos instrucciones: `stp x29, x30, [sp, #-48]!` guarda el marco a
 
 El marco mide 48 bytes: 16 para `x29`/`x30`, 8 para el argumento `s` guardado en `[sp, #24]`, y 16 para el búfer en `[sp, #0x20]`. El búfer está en la parte **alta** del marco, por encima de los registros guardados: un desbordamiento hacia arriba no los toca directamente, sino que sale del marco hacia el de quien llamó.
 
-**Checkpoint.** ¿Qué dos registros guarda el prólogo y en qué orden?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos registros guarda el prólogo y en qué orden?</summary>
+
+`x29` y `x30`, en ese orden, con `stp`.
+
+</details>
 
 ## Paso 2 — El marco en el depurador
 
@@ -109,7 +114,12 @@ sp             0x7e52ebc10670      0x7e52ebc10670
 
 Para conectar con QEMU hace falta `set architecture aarch64` antes de `target remote`; si no, `gdb-multiarch` interpreta los registros como x86 y todo sale mal. Y el proceso se queda parado esperando al depurador hasta que se hace `c`.
 
-**Checkpoint.** ¿Qué contiene `[sp]` en el primer marco de una función que acaba de entrar?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué contiene `[sp]` en el primer marco de una función que acaba de entrar?</summary>
+
+El `x29` del llamador, que es el puntero al marco anterior.
+
+</details>
 
 ## Paso 3 — Variables locales
 
@@ -140,7 +150,12 @@ aarch64-linux-gnu-objdump -d arm_frame | sed -n '/<suma_local>:/,/ret/p'
 
 Fíjese en que la función no guarda `x29` ni `x30`: no llama a nadie, así que no necesita retorno guardado, y no usa el marco. El compilador solo abre marco cuando hace falta.
 
-**Checkpoint.** ¿Por qué `suma_local` no guarda `x30`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `suma_local` no guarda `x30`?</summary>
+
+Porque no llama a ninguna función: no hay `bl` que sobrescriba `x30`.
+
+</details>
 
 ## Paso 4 — Llamadas anidadas y recursión
 
@@ -171,7 +186,12 @@ Cada llamada guarda su propio `x29`/`x30` en su marco y hace `bl factorial`, que
 
 Ese es el mismo mecanismo que en x86-64 con `push rbp`/`push rip`, pero aquí el retorno no se empuja: se copia en `x30` y se salva explícitamente si va a haber más llamadas.
 
-**Checkpoint.** ¿Qué pasaría si `factorial` no guardara `x30` antes de su `bl`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué pasaría si `factorial` no guardara `x30` antes de su `bl`?</summary>
+
+La segunda llamada sobrescribiría `x30` y al volver saltaría a la dirección de la primera, en un bucle o en un sitio incorrecto.
+
+</details>
 
 ## Paso 5 — El canario en ARM64
 
@@ -205,7 +225,12 @@ aarch64-linux-gnu-objdump -d arm_frame_canary | sed -n '/<vulnerable>:/,/ret/p' 
 
 El canario se lee de una variable global (`adrp` + `ldr` + `ldr`) y se guarda en `[sp, #40]`, entre el búfer (`[sp, #0x18]`) y los registros guardados (`[sp, #48]`). Al salir se compara el valor guardado con el original con `subs` y, si no coincide, se llama a `__stack_chk_fail`. En ARM64 el canario no está en `fs:0x28` como en x86-64 Linux: está en una variable que el cargador inicializa, y por eso el acceso es `adrp` + dos `ldr`.
 
-**Checkpoint.** ¿Dónde se guarda el canario en ARM64 Linux y cómo se comprueba?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Dónde se guarda el canario en ARM64 Linux y cómo se comprueba?</summary>
+
+En una variable global inicializada por el cargador; se compara con `subs` y se llama a `__stack_chk_fail` si difiere.
+
+</details>
 
 ## Paso 6 — El desbordamiento
 
@@ -228,7 +253,12 @@ Sin canario, los 40 bytes salen del búfer y alcanzan el marco de `main`: se cor
 
 El aviso sale por `stderr` y el proceso muere antes de volver: el atacante no llega a controlar `x30`. Eso no lo hace invulnerable: si conoce el canario por una fuga, puede escribirlo correctamente y saltarse la comprobación.
 
-**Checkpoint.** ¿Por qué el binario con canario muere con `SIGABRT` y no con `SIGSEGV`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el binario con canario muere con `SIGABRT` y no con `SIGSEGV`?</summary>
+
+Porque el canario se comprueba antes de `ret` y `__stack_chk_fail` llama a `abort`, que envía `SIGABRT`.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -241,15 +271,6 @@ Eso permite leer cualquier función ARM64: el tamaño del marco, qué registros 
 1. Compila `arm_frame.c` con `-O2` y compara el prólogo de `vulnerable`.
 2. Ejecuta `arm_frame` con 24 bytes de entrada y explica por qué no falla.
 3. Cambia el tamaño del búfer a 32 y comprueba en qué offset queda el canario.
-
-## Respuestas a los checkpoints
-
-1. `x29` y `x30`, en ese orden, con `stp`.
-2. El `x29` del llamador, que es el puntero al marco anterior.
-3. Porque no llama a ninguna función: no hay `bl` que sobrescriba `x30`.
-4. La segunda llamada sobrescribiría `x30` y al volver saltaría a la dirección de la primera, en un bucle o en un sitio incorrecto.
-5. En una variable global inicializada por el cargador; se compara con `subs` y se llama a `__stack_chk_fail` si difiere.
-6. Porque el canario se comprueba antes de `ret` y `__stack_chk_fail` llama a `abort`, que envía `SIGABRT`.
 
 ## Para profundizar
 

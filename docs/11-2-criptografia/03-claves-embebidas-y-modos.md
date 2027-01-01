@@ -51,8 +51,12 @@ Ese `const char` hace que la cadena acabe en `.rodata` con su terminador; si el 
 
 Ese `strings -n 8` muestra cadenas de al menos 8 caracteres; la clave (`clave-16-bytes!!`) y el IV (`0123456789abcdef`) pasan el filtro. Con `-n 4` aparecerían más cadenas, pero estas ya se ven.
 
-**Checkpoint.** ¿Dónde están la clave y el IV en `binario` y por qué se ven con `strings`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Dónde están la clave y el IV en `binario` y por qué se ven con `strings`?</summary>
 
+En `.rodata`, en claro; `strings` muestra cualquier cadena imprimible.
+
+</details>
 ## Paso 2 — ECB filtra patrones
 
 ```bash
@@ -81,8 +85,12 @@ Ese `-nopad` evita el relleno PKCS#7, para que el texto de 32 bytes dé exactame
 
 Ese `xxd` muestra el cifrado en hexadecimal; si se comparan las dos líneas, son iguales byte a byte. Ese es el patrón que ECB filtra incluso sin conocer la clave.
 
-**Checkpoint.** ¿Por qué los dos bloques de `repetido.ecb` son idénticos?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué los dos bloques de `repetido.ecb` son idénticos?</summary>
 
+Porque ECB cifra cada bloque de forma independiente.
+
+</details>
 Ese patrón es el que hace que ECB sea reconocible incluso sin la clave: en una imagen cifrada con ECB se siguen viendo las siluetas, porque las zonas de color uniforme producen muchos bloques iguales y el cifrado los reproduce uno al lado del otro. En un texto, los bloques de relleno o las cabeceras repetidas hacen lo mismo.
 
 ## Paso 3 — CBC rompe el patrón
@@ -110,8 +118,12 @@ Ese primer bloque coincide con ECB porque el IV es cero en los dos casos: `E(blo
 
 Ese IV de ceros es el que hace que el primer bloque coincida con ECB; con un IV aleatorio, los dos bloques serían distintos.
 
-**Checkpoint.** ¿Por qué el segundo bloque de CBC es distinto del primero?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el segundo bloque de CBC es distinto del primero?</summary>
 
+Porque el segundo bloque usa el primero como IV.
+
+</details>
 ## Paso 4 — Un IV fijo
 
 ```bash
@@ -138,8 +150,12 @@ Ese `cmp` sin salida y el `IGUALES` son la prueba: dos cifrados del mismo texto 
 
 Ese `cmp` compara los dos cifrados; si son iguales, el IV fijo hace que el cifrado sea determinista. Esa propiedad se usa a menudo en sistemas mal diseñados para «comparar tokens» sin darse cuenta.
 
-**Checkpoint.** ¿Qué permite un IV fijo que no permite un IV aleatorio?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué permite un IV fijo que no permite un IV aleatorio?</summary>
 
+Que el mismo texto dé siempre el mismo cifrado y que se filtren patrones.
+
+</details>
 ## Paso 5 — Extraer y descifrar
 
 ```bash
@@ -162,8 +178,12 @@ Ese `subprocess.run` llama a `openssl enc -d` con la clave y el IV en hexadecima
 
 Ese script tiene una expresión regular concreta para esta clave; en un binario real se buscaría la cadena por su longitud o se leería de `.rodata` con `objdump -s -j .rodata`.
 
-**Checkpoint.** ¿Qué hace `descifrar.py` y por qué funciona?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué hace `descifrar.py` y por qué funciona?</summary>
 
+Lee la clave del binario y descifra con `openssl`.
+
+</details>
 ## Paso 6 — Las defensas
 
 ```bash
@@ -192,8 +212,12 @@ Esa lista de defensas se prueba con el mismo laboratorio: cambiar el IV a `os.ur
 
 Esa rotación de claves se hace por tiempo o por número de mensajes; una clave que dura años acaba filtrada en algún sitio.
 
-**Checkpoint.** ¿Por qué un IV aleatorio y AEAD son defensas contra los fallos de esta página?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué un IV aleatorio y AEAD son defensas contra los fallos de esta página?</summary>
 
+El IV aleatorio quita el determinismo; AEAD detecta manipulación.
+
+</details>
 ## Lo que acabas de aprender
 
 Los tres fallos —clave embebida, IV fijo y ECB— no rompen AES: rompen su uso. La clave se lee con `strings`, ECB repite bloques, un IV fijo hace el cifrado determinista. Y el descifrado se automatiza con un script de veinte líneas.
@@ -211,15 +235,6 @@ El modo se corrige usando AEAD (AES-GCM) con IV aleatorio por mensaje; el IV se 
 1. Cifra `repetido.txt` con AES-128-CBC e IV aleatorio dos veces y compara.
 2. Busca la clave en `binario` con `grep -abo` y anota su offset.
 3. Cambia `descifrar.py` para que use el IV encontrado en el binario, no uno fijo.
-
-## Respuestas a los checkpoints
-
-1. En `.rodata`, en claro; `strings` muestra cualquier cadena imprimible.
-2. Porque ECB cifra cada bloque de forma independiente.
-3. Porque el segundo bloque usa el primero como IV.
-4. Que el mismo texto dé siempre el mismo cifrado y que se filtren patrones.
-5. Lee la clave del binario y descifra con `openssl`.
-6. El IV aleatorio quita el determinismo; AEAD detecta manipulación.
 
 ## Para profundizar
 

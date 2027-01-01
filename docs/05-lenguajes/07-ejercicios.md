@@ -43,7 +43,12 @@ rust_demo::Punto::suma::h9f5c6c2f412f813c
 
 Esa diferencia importa al buscar: si se usa `c++filt` sobre un binario de Rust, los nombres llevan el hash y las búsquedas por nombre exacto fallan. Con `nm -C` o con `rustfilt` (si está instalado) se obtiene el nombre limpio.
 
-**Checkpoint.** ¿Por qué `c++filt` deja el hash en el nombre de Rust?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `c++filt` deja el hash en el nombre de Rust?</summary>
+
+Porque el demangler de C++ no conoce la convención de Rust y trata el hash como un identificador más.
+
+</details>
 
 ## Paso 2 — El tamaño de un objeto con vtable
 
@@ -68,7 +73,12 @@ Ese cálculo se hace al revés cuando se lee un listado: si un objeto se reserva
 
 Ese cálculo también sirve para detectar objetos polimórficos en un listado: si una función reserva 8 bytes y escribe un puntero a una tabla al principio, es un objeto con vtable; si reserva 24 y escribe tres campos, es una estructura. La reserva dice el tamaño y el primer almacén dice si hay vtable.
 
-**Checkpoint.** ¿Cuántos bytes ocupa un objeto de una clase con vptr y dos `int`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos bytes ocupa un objeto de una clase con vptr y dos `int`?</summary>
+
+16 bytes: 8 del vptr y 8 de los dos `int`.
+
+</details>
 
 ## Paso 3 — Contar llamadas virtuales
 
@@ -90,7 +100,12 @@ Cinco `call rdx` en C++: las tres del fuente más las llamadas a los destructore
 
 La diferencia entre contar en el fuente y contar en el binario es la lección: el compilador añade llamadas que no están escritas (destructores, constructores, comprobaciones) y el optimizador puede quitar otras. Contar en el binario es lo que se hace al analizar, y hay que saber qué se espera antes de contar.
 
-**Checkpoint.** ¿Por qué hay cinco `call rdx` si en el fuente hay tres llamadas virtuales?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué hay cinco `call rdx` si en el fuente hay tres llamadas virtuales?</summary>
+
+Porque los dos `delete` llaman a los destructores virtuales a través de la vtable.
+
+</details>
 
 ## Paso 4 — La tabla de constantes
 
@@ -115,7 +130,12 @@ La entrada 7 es un `String` que apunta a la 8 (`Utf8 "perro"`). El bytecode solo
 
 En un `.class` real, las cadenas de la tabla de constantes son un buen sitio para buscar: mensajes de error, URLs, nombres de clases. `javap -v` las lista todas.
 
-**Checkpoint.** ¿Qué tipo de entrada es `#7` y a cuál apunta?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué tipo de entrada es `#7` y a cuál apunta?</summary>
+
+Un `String` que apunta a la entrada `Utf8` con el texto.
+
+</details>
 
 ## Paso 5 — El símbolo JNI
 
@@ -137,7 +157,12 @@ Ese es el mismo cálculo que se hizo en 03/07 y en 05/06, y se repite porque es 
 
 En un APK real se buscan todos los `Java_` de todos los `.so` y se cruzan con los métodos `native` del smali; los que no tienen pareja son métodos que usan `RegisterNatives` o que están en una biblioteca que no se carga. Ese cruce es la forma de saber qué parte de la app está en Java y qué parte en C.
 
-**Checkpoint.** ¿Qué prefijo lleva todo símbolo JNI y qué separa el paquete de la clase?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué prefijo lleva todo símbolo JNI y qué separa el paquete de la clase?</summary>
+
+El prefijo `Java_` y el guion bajo entre paquete y clase.
+
+</details>
 
 ## Cómo se corrige
 
@@ -164,14 +189,6 @@ Lo que se pide en estos ejercicios no es memorizar las respuestas sino saber dó
 3. Dos: el constructor de `Perro` y el `<init>` implícito de `JavaDemo`.
 4. `#4 = Utf8 Animal`, referenciada desde `#2 = Class #4`.
 5. `Java_calc_Suma_resta__II` (con firma porque podría haber sobrecargas; sin firma sería `Java_calc_Suma_resta`).
-
-## Respuestas a los checkpoints
-
-1. Porque el demangler de C++ no conoce la convención de Rust y trata el hash como un identificador más.
-2. 16 bytes: 8 del vptr y 8 de los dos `int`.
-3. Porque los dos `delete` llaman a los destructores virtuales a través de la vtable.
-4. Un `String` que apunta a la entrada `Utf8` con el texto.
-5. El prefijo `Java_` y el guion bajo entre paquete y clase.
 
 ## Lo que acabas de aprender
 

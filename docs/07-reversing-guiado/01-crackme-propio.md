@@ -62,7 +62,12 @@ s3cr3t!
 
 Ese es el escenario más común en un reto de iniciación y el más raro en un binario real: las claves y las cadenas de comparación suelen estar transformadas. Pero `strings` se ejecuta igualmente: es el paso cero, cuesta un segundo y a veces resuelve el reto entero.
 
-**Checkpoint.** ¿Por qué `strings` ve la clave y el código no la oculta?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `strings` ve la clave y el código no la oculta?</summary>
+
+Porque está guardada como cadena literal en `.rodata` y `strings` lee esa sección.
+
+</details>
 
 ## Paso 2 — El listado estático
 
@@ -102,7 +107,12 @@ Y en `main`:
 
 Esa lectura ya resuelve el reto sin ejecutarlo: el `mov esi` da la dirección de la cadena esperada, y `je` dice que el cero significa «incorrecto».
 
-**Checkpoint.** ¿Qué dirección carga `clave` en `rsi` y qué hay ahí?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dirección carga `clave` en `rsi` y qué hay ahí?</summary>
+
+La dirección `0x402040`, que contiene `"s3cr3t!"`.
+
+</details>
 
 ## Paso 3 — `gdb`: ver los dos argumentos de `strcmp`
 
@@ -124,7 +134,12 @@ Breakpoint 1, 0x000070a756cb2df0 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
 
 Poner un breakpoint en una función de libc es la forma más rápida de ver qué se le pasa. Si el programa comparara contra un valor calculado en tiempo de ejecución, en lugar de contra una cadena de `.rodata`, este breakpoint sería la forma de verlo.
 
-**Checkpoint.** ¿Por qué `rdi` contiene `"prueba"` y no `"s3cr3t!"`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `rdi` contiene `"prueba"` y no `"s3cr3t!"`?</summary>
+
+Porque `strcmp` se llama como `strcmp(entrada, esperada)` y el usuario pasó `"prueba"`.
+
+</details>
 
 ## Paso 4 — El segundo crackme: sin cadenas
 
@@ -158,7 +173,12 @@ Incorrecto
 
 `valida` exige longitud 7 (`cmp rax,0x7`) y luego recorre la cadena: `movzx` carga un byte, `xor eax,0x5a` lo cifra y lo compara con una tabla. La tabla está en `.rodata`, en `cifrada`, y sus bytes son el texto original XOR 0x5a.
 
-**Checkpoint.** ¿Qué dos comprobaciones hace `valida` antes de comparar cada byte?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos comprobaciones hace `valida` antes de comparar cada byte?</summary>
+
+La longitud (7) y el XOR de cada byte antes de comparar.
+
+</details>
 
 ## Paso 5 — Resolver el XOR
 
@@ -186,7 +206,12 @@ El XOR es invertible y se deshace con la misma operación, que es la razón de q
 
 Ese tipo de cifrado tan simple se encuentra mucho más de lo que parece: un XOR con una constante, un cambio de signo, un desplazamiento de bits. La herramienta para resolverlo es siempre la misma: encontrar la tabla de referencia en `.rodata`, leer el bucle que la transforma y hacer la operación inversa con un script de tres líneas.
 
-**Checkpoint.** ¿Por qué aplicar el mismo XOR dos veces devuelve el valor original?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué aplicar el mismo XOR dos veces devuelve el valor original?</summary>
+
+Porque XOR es su propia inversa: `(x ^ k) ^ k = x`.
+
+</details>
 
 ## Paso 6 — Parchear y comprobar
 
@@ -214,7 +239,12 @@ Los dos bytes `74 11` (el `je` y su desplazamiento) se sustituyen por `90 90` (`
 
 Parchear es la prueba de que se ha entendido la comparación: cambiar un byte y ver el efecto confirma qué controla la decisión. Se hace solo sobre copias propias, en este caso el crackme que uno mismo ha compilado; en un binario ajeno, el permiso para modificarlo lo da la ley y la práctica habitual es documentar el parche en un informe, no distribuirlo.
 
-**Checkpoint.** ¿Por qué el offset del byte en el fichero no es `0x4011b7`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el offset del byte en el fichero no es `0x4011b7`?</summary>
+
+Porque la dirección virtual de `.text` (`0x401000`) se carga en el offset `0x1000` del fichero.
+
+</details>
 
 ## Por qué estos retos son legales
 
@@ -233,15 +263,6 @@ El reto en sí importa menos que el hábito: buscar la comparación, entender qu
 1. Cambia la clave de `crackme.c` por otra de diez caracteres, recompila y resuélvelo con `strings` y con `gdb`.
 2. Cambia el XOR de `crackme2.c` a `0xa5`, recompila y resuelve sin mirar el fuente.
 3. Parchea `crackme2` para que siempre imprima «Correcto» y explica qué instrucción habría que tocar.
-
-## Respuestas a los checkpoints
-
-1. Porque está guardada como cadena literal en `.rodata` y `strings` lee esa sección.
-2. La dirección `0x402040`, que contiene `"s3cr3t!"`.
-3. Porque `strcmp` se llama como `strcmp(entrada, esperada)` y el usuario pasó `"prueba"`.
-4. La longitud (7) y el XOR de cada byte antes de comparar.
-5. Porque XOR es su propia inversa: `(x ^ k) ^ k = x`.
-6. Porque la dirección virtual de `.text` (`0x401000`) se carga en el offset `0x1000` del fichero.
 
 ## Para profundizar
 

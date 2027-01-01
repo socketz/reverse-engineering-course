@@ -60,7 +60,12 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 `environ` refleja el entorno **inicial**: si el programa llama a `setenv` después, `/proc/<pid>/environ` no cambia. Para ver el valor actual habría que leer la memoria del proceso, y eso ya requiere `ptrace` o `/proc/<pid>/mem`.
 
-**Checkpoint.** ¿Por qué `cmdline` se lee con `tr` y no directamente con `cat`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `cmdline` se lee con `tr` y no directamente con `cat`?</summary>
+
+Porque los argumentos están separados por bytes nulos y `cat` los imprimiría como caracteres invisibles; `tr` los convierte en espacios.
+
+</details>
 
 ## Paso 2 — La tabla de descriptores
 
@@ -87,7 +92,12 @@ Los descriptores 0, 1 y 2 vienen heredados del shell: entrada, salida y error. E
 
 Un proceso que ha abierto un fichero y lo ha borrado sigue mostrando el nombre con la marca `(deleted)`: el inodo existe mientras el descriptor esté abierto, y el espacio en disco no se libera hasta que se cierra. Eso es lo que se busca cuando un disco se llena y no aparece el fichero.
 
-**Checkpoint.** ¿Por qué los descriptores 5 y 6 muestran el mismo número entre corchetes?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué los descriptores 5 y 6 muestran el mismo número entre corchetes?</summary>
+
+Porque son los dos extremos de la misma tubería: comparten inodo, y el número entre corchetes es ese inodo.
+
+</details>
 
 ## Paso 3 — Qué está haciendo ahora
 
@@ -109,7 +119,12 @@ state=S utime=0 stime=0 threads=1
 
 `stat` da el estado (`S` dormido), los tiempos de usuario y sistema en *ticks* (normalmente 100 por segundo) y el número de hilos. `utime=0` porque el proceso no ha hecho más que arrancar. Con `top` o `pidstat` se ve lo mismo en tiempo real, pero `stat` es la fuente.
 
-**Checkpoint.** ¿Qué significa `wchan` vacío o `0`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué significa `wchan` vacío o `0`?</summary>
+
+Que el proceso está ejecutando código de usuario en ese instante, no bloqueado en el kernel.
+
+</details>
 
 ## Paso 4 — Cuánto ha leído y escrito
 
@@ -132,7 +147,12 @@ syscw: 1
 
 Estos contadores son la forma de distinguir un proceso que «no hace nada» de uno que lee mucho sin escribir. Si `rchar` crece y `wchar` no, está leyendo; si `syscr` es enorme y `rchar` pequeño, está haciendo muchas lecturas de poco tamaño.
 
-**Checkpoint.** ¿Qué diferencia hay entre `rchar` y `read_bytes` en `/proc/<pid>/io`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué diferencia hay entre `rchar` y `read_bytes` en `/proc/<pid>/io`?</summary>
+
+`rchar` cuenta bytes pasados por `read`, aunque vengan de caché; `read_bytes` cuenta los que se leyeron del disco.
+
+</details>
 
 ## Paso 5 — La memoria, resumida
 
@@ -154,7 +174,12 @@ Anonymous:           108 kB
 
 El `mmap` de 1 MB solo aparece en `Anonymous` por las páginas tocadas: una página de 4 kB, más algo de la pila y el montón. El resto sigue sin asignar.
 
-**Checkpoint.** ¿Por qué `Anonymous` es mucho menor que el `mmap` pedido?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `Anonymous` es mucho menor que el `mmap` pedido?</summary>
+
+Porque solo se asignan páginas físicas de las que se tocan; el resto del `mmap` sigue reservado sin memoria detrás.
+
+</details>
 
 ## Paso 6 — Cruzar con `lsof` y `ss`
 
@@ -180,7 +205,12 @@ LISTEN 0      4          127.0.0.1:56705      0.0.0.0:*    users:(("obs",pid=198
 
 Esa última línea es la que se usa a diario para responder «¿qué proceso está escuchando en este puerto?» sin adivinar entre todos los procesos del sistema. Sin `ss`, se vería el inodo del socket en `/proc/<pid>/fd` y habría que cruzarlo con `/proc/net/tcp`.
 
-**Checkpoint.** ¿Qué fichero de `/proc` habría que consultar para encontrar el socket sin usar `ss`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué fichero de `/proc` habría que consultar para encontrar el socket sin usar `ss`?</summary>
+
+`/proc/net/tcp` (y `/proc/net/unix` para sockets locales), cruzando el inodo con `/proc/<pid>/fd`.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -193,15 +223,6 @@ Lo que no se ve desde ahí es el contenido de las variables y el flujo de ejecuc
 1. Abre un fichero, bórralo y comprueba que `/proc/<pid>/fd` lo muestra con `(deleted)`.
 2. Lanza `obs` en una terminal y mata el proceso con `kill -STOP`; mira `state` y `wchan` en `/proc`.
 3. Compara `rchar` de `obs` con el de `calc` recién arrancado.
-
-## Respuestas a los checkpoints
-
-1. Porque los argumentos están separados por bytes nulos y `cat` los imprimiría como caracteres invisibles; `tr` los convierte en espacios.
-2. Porque son los dos extremos de la misma tubería: comparten inodo, y el número entre corchetes es ese inodo.
-3. Que el proceso está ejecutando código de usuario en ese instante, no bloqueado en el kernel.
-4. `rchar` cuenta bytes pasados por `read`, aunque vengan de caché; `read_bytes` cuenta los que se leyeron del disco.
-5. Porque solo se asignan páginas físicas de las que se tocan; el resto del `mmap` sigue reservado sin memoria detrás.
-6. `/proc/net/tcp` (y `/proc/net/unix` para sockets locales), cruzando el inodo con `/proc/<pid>/fd`.
 
 ## Para profundizar
 

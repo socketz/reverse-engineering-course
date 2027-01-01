@@ -69,8 +69,12 @@ El otro dato de formato es la categoría (`reversing`, `pwn`, `crypto`, `web`, `
 
 Hay un tercer formato, menos común en iniciación: los CTF de **ataque y defensa** con servicios propios y banderas que se roban y se reponen. Ahí el trabajo no es resolver un acertijo sino mantener un servicio en pie y encontrar el fallo del vecino; se parece más al módulo 10 que a este. Para empezar, jeopardy es el formato: retos independientes, sin reloj entre ellos, con la solución en la mano antes de enviar.
 
-**Checkpoint.** ¿Qué es una flag y cómo se valida su formato?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué es una flag y cómo se valida su formato?</summary>
 
+Una cadena con el formato `flag{...}`; se valida con una expresión regular antes de enviarla.
+
+</details>
 ## Paso 2 — Triaje automático del adjunto
 
 ```bash
@@ -97,8 +101,12 @@ Identidad (hash y tamaño), tipo (ELF x86-64 `EXEC`, sin PIE), si hay `BIND_NOW`
 
 Ese triaje se hace a mano con `file`, `readelf`, `nm` y `strings`, que es exactamente lo que el script automatiza en un solo paso. No sustituye al análisis, pero evita perder diez minutos abriendo un binario que resulta ser de otra arquitectura o que es un script empaquetado.
 
-**Checkpoint.** ¿Qué dos importaciones del triaje hacen pensar en un desbordamiento?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos importaciones del triaje hacen pensar en un desbordamiento?</summary>
 
+`fgets` y `printf`.
+
+</details>
 ## Paso 3 — La ficha del reto
 
 ```bash
@@ -124,8 +132,12 @@ La ficha tiene los datos del enunciado (reto, evento, categoría), el hash de lo
 
 El campo «hallazgos» es la tabla de evidencia de 07/07 en versión corta: dirección y qué significa. Si el reto se resuelve en equipo, la ficha completa es lo que se pasa a otro para que siga desde donde se dejó.
 
-**Checkpoint.** ¿Por qué se anota el hash del adjunto en la ficha?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué se anota el hash del adjunto en la ficha?</summary>
 
+Porque permite detectar que el adjunto es el mismo si se vuelve a descargar.
+
+</details>
 ## Paso 4 — Comprobar la hora y el límite
 
 ```bash
@@ -144,8 +156,12 @@ date -u +%FT%TZ
 
 Esa es una razón más para tener la ficha con el límite anotado: el marcador puede cerrar mientras se termina un writeup. Y en un CTF corto, el tiempo que se gasta en un reto que no va a salir es tiempo que no se emplea en otro que sí.
 
-**Checkpoint.** ¿Por qué se usa UTC en lugar de la hora local?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué se usa UTC en lugar de la hora local?</summary>
 
+Porque los CTF usan UTC y así no hay confusiones de zona horaria.
+
+</details>
 ## Paso 5 — Reglas que no se saltan
 
 ```bash
@@ -168,8 +184,12 @@ Esa regla del writeup tiene una excepción razonable: los retos que el evento pu
 
 Una regla que no está escrita pero se aprende a la primera: no se comparte el adjunto de un reto fuera del evento mientras está activo.
 
-**Checkpoint.** ¿Por qué un writeup antes del cierre del evento puede ser un problema?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué un writeup antes del cierre del evento puede ser un problema?</summary>
 
+Porque revela la solución antes de que los demás puedan intentarlo.
+
+</details>
 ## Paso 6 — Dónde practicar
 
 ```bash
@@ -191,8 +211,12 @@ El anexo de plataformas de práctica tiene la lista curada por momento del curso
 
 Conviene también mirar CTFtime para ver calendario y puntuaciones de eventos: no hace falta competir en uno grande para empezar; los CTF locales y los eventos de iniciación con retos abiertos son un buen primer paso.
 
-**Checkpoint.** ¿Qué plataforma del anexo corresponde a los retos de ROP?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué plataforma del anexo corresponde a los retos de ROP?</summary>
 
+ROP Emporium.
+
+</details>
 ## Lo que acabas de aprender
 
 Un CTF es un formato con reglas: flags que se validan, categorías que ordenan el esfuerzo, reloj en UTC y límites de alcance. La preparación es la de siempre en versión corta: una ficha con el enunciado, un triaje automático del adjunto, una hora de inicio anotada y la evidencia recogida mientras se trabaja.
@@ -204,15 +228,6 @@ Con eso, el curso deja al lector listo para competir o para practicar con retos 
 1. Rellena una ficha para `crackme3` con los datos que da `triaje.py`.
 2. Añade a `triaje.py` la detección de PIE y de canario, y pruébalo con `crackme3` y `crackme3_protegido`.
 3. Ejecuta `flag.py` con la flag de un reto inventado que tenga guion medio y comprueba que no valida.
-
-## Respuestas a los checkpoints
-
-1. Una cadena con el formato `flag{...}`; se valida con una expresión regular antes de enviarla.
-2. `fgets` y `printf`.
-3. Porque permite detectar que el adjunto es el mismo si se vuelve a descargar.
-4. Porque los CTF usan UTC y así no hay confusiones de zona horaria.
-5. Porque revela la solución antes de que los demás puedan intentarlo.
-6. ROP Emporium.
 
 ## Para profundizar
 

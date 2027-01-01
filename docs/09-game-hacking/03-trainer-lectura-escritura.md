@@ -53,8 +53,12 @@ Ese `fork` es lo que permite leer `/proc/<pid>/mem`: el padre es el trazador per
 
 Ese patrón tan conocido —`pipe`, `fork`, `dup2`, `exec`— es el de cualquier lanzador de procesos: un `ls | grep` hace lo mismo. La diferencia es que aquí el padre no se queda esperando a que el hijo termine, sino que lo mantiene vivo para leerle la memoria.
 
-**Checkpoint.** ¿Cuántos pipes se crean y qué lleva cada uno?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos pipes se crean y qué lleva cada uno?</summary>
 
+Dos: uno lleva la entrada al hijo y otro trae su salida.
+
+</details>
 ## Paso 2 — La región de datos
 
 ```bash
@@ -84,8 +88,12 @@ En un juego real habría que recorrer también las regiones anónimas (el heap),
 
 Ese `sscanf` con `%lx-%lx` lee las direcciones en hexadecimal, que es exactamente como vienen en `maps`. Si el formato cambiara (por ejemplo con un espacio), el `sscanf` fallaría y la región quedaría a cero; por eso el trainer comprueba `if (!inicio)` antes de seguir.
 
-**Checkpoint.** ¿Qué dos condiciones debe cumplir una línea de `maps` para ser elegida?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos condiciones debe cumplir una línea de `maps` para ser elegida?</summary>
 
+Que contenga `objetivo` y tenga permisos `rw-p`.
+
+</details>
 ## Paso 3 — El barrido
 
 ```bash
@@ -121,8 +129,12 @@ El resultado en el laboratorio es un solo hallazgo, en `0x627db835f038`, porque 
 
 Ese `pread` devuelve el número de bytes leídos; si no es exactamente `n`, el bucle se corta de inmediato para no procesar un bloque incompleto. Y `memcpy` sobre `buf + i` evita el problema de alineación de punteros: se copian 4 bytes a un `int` y se compara.
 
-**Checkpoint.** ¿Por qué se busca de 4 en 4 y no byte a byte?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué se busca de 4 en 4 y no byte a byte?</summary>
 
+Porque un `int` está alineado a 4 y buscar en offsets no alineados da falsos positivos.
+
+</details>
 ## Paso 4 — La escritura
 
 ```bash
@@ -147,8 +159,12 @@ Ese cambio se ve directamente en la salida del hijo sin reiniciar nada: el proce
 
 Ese `pwrite` es la única operación de escritura que realiza todo el trainer a lo largo de toda su ejecución completa y entera, sin excepción alguna de ningún tipo posible en la práctica real diaria de hoy en día mismo, sin duda alguna de ningún tipo posible en absoluto jamás de los jamases. Si la región fuera de solo lectura (`r--p`), devolvería `-1` con `EACCES`; por eso el paso 2 filtra por `rw-p`.
 
-**Checkpoint.** ¿Qué valor se escribe y cómo se comprueba que ha funcionado?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué valor se escribe y cómo se comprueba que ha funcionado?</summary>
 
+Se escribe 999; se comprueba leyendo la línea siguiente del hijo (`salud=999`).
+
+</details>
 ## Paso 5 — Por qué esa escritura es detectable
 
 ```bash
@@ -171,8 +187,12 @@ Un valor imposible es sin duda la señal más barata de todas: si la salud nunca
 
 Otras señales son el patrón de escritura (un proceso externo escribiendo en la página de datos), la existencia de un descriptor abierto a `/proc/<pid>/mem` y la incoherencia entre valores relacionados, como una salud 999 sin ninguna poción usada.
 
-**Checkpoint.** ¿Cuál es la señal más barata de que la salud ha sido manipulada?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuál es la señal más barata de que la salud ha sido manipulada?</summary>
 
+Un valor fuera de rango (999 > 100).
+
+</details>
 ## Paso 6 — La defensa correspondiente
 
 ```bash
@@ -196,8 +216,12 @@ En el laboratorio, esa defensa se puede añadir a `objetivo.c` con dos líneas y
 
 Esa defensa no impide leer la memoria, pero hace que escribir un valor imposible no sirva de nada: el juego lo corrige en la siguiente operación. Y si el servidor es la autoridad, ni siquiera el cliente puede decidir su propia salud.
 
-**Checkpoint.** ¿Qué hace un `clamp` y por qué es la defensa mínima?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué hace un `clamp` y por qué es la defensa mínima?</summary>
 
+Limita el valor a 0..100 en cada operación; es barato y neutraliza valores imposibles.
+
+</details>
 ## Lo que acabas de aprender
 
 Un trainer en Linux son tres piezas: `fork` para ser padre, `maps` para la región y `mem` para leer y escribir. La lectura encuentra el valor; la escritura lo cambia; la salida del hijo confirma el efecto.
@@ -215,15 +239,6 @@ El ejercicio del `clamp` se corrige añadiendo a `objetivo.c` una función que l
 1. Cambia el trainer para escribir 50 en vez de 999 y observa la salida del hijo.
 2. Añade a `objetivo.c` un `clamp` de salud a 0..100 y repite el trainer.
 3. Busca `municion` (30) en la misma región y escribe 999 en ella.
-
-## Respuestas a los checkpoints
-
-1. Dos: uno lleva la entrada al hijo y otro trae su salida.
-2. Que contenga `objetivo` y tenga permisos `rw-p`.
-3. Porque un `int` está alineado a 4 y buscar en offsets no alineados da falsos positivos.
-4. Se escribe 999; se comprueba leyendo la línea siguiente del hijo (`salud=999`).
-5. Un valor fuera de rango (999 > 100).
-6. Limita el valor a 0..100 en cada operación; es barato y neutraliza valores imposibles.
 
 ## Para profundizar
 

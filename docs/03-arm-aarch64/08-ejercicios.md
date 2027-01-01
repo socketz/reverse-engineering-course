@@ -52,7 +52,12 @@ suma=14 fact=120 buf=AAAAAAAAAAAAAAAA
 
 El byte que falta es el terminador: `strcpy` escribe los 16 caracteres y después el `00`. Ese `00` cae en el byte 16, que es el relleno entre el búfer y el canario, y no lo modifica. Con 17 caracteres, el terminador cae en el byte 17 y el byte 17 es el primero del canario, que ya no es cero. Esa es la razón de que el canario termine en `00`: una copia de cadena que se pase de largo por un byte no lo cambia por completo.
 
-**Checkpoint.** ¿Por qué 16 caracteres más el nulo no activan el canario?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué 16 caracteres más el nulo no activan el canario?</summary>
+
+Porque el nulo del terminador cae en el byte de relleno posterior al búfer y no alcanza el canario.
+
+</details>
 
 ## Paso 2 — Una función ARM64 a mano
 
@@ -77,7 +82,12 @@ Dos instrucciones: `add x0, x0, x1` y `ret`. Los argumentos llegan en `x0` y `x1
 
 El ensamblador no necesita declarar el tamaño de la pila porque no la usa. Si la función llamara a otra o usara variables locales, tendría que abrir marco con `stp x29, x30, [sp, #-16]!` y cerrarlo antes de `ret`; el ejemplo de `factorial` en 03/04 muestra ese caso.
 
-**Checkpoint.** ¿Qué registro devuelve el resultado de una función ARM64 que suma dos `long`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué registro devuelve el resultado de una función ARM64 que suma dos `long`?</summary>
+
+`x0`.
+
+</details>
 
 ## Paso 3 — El noveno argumento
 
@@ -105,7 +115,12 @@ El noveno no lo carga ninguna de esas instrucciones: al entrar está en `[sp]` d
 
 Esa es la razón de que el compilador reserve `0x40` bytes en `sum9`: los ocho primeros argumentos se guardan en la zona alta del marco y el noveno queda por encima, en el marco del llamador. Si la función tuviera diez argumentos, el décimo estaría en `[sp, #72]`. La regla es siempre la misma: los que no caben en `x0`–`x7` van en la pila, en orden, y el callee los lee con un desplazamiento positivo desde su propio `sp`.
 
-**Checkpoint.** ¿En qué offset del marco de `sum9` está el noveno argumento después del prólogo?
+<details class="checkpoint">
+<summary>Checkpoint: ¿En qué offset del marco de `sum9` está el noveno argumento después del prólogo?</summary>
+
+En `[sp, #64]`.
+
+</details>
 
 ## Paso 4 — La misma instrucción en A32
 
@@ -131,7 +146,12 @@ aarch64-linux-gnu-objdump -d arm_mem_o2 | sed -n '/<leer_indice>:/,/ret/p' | hea
 
 Las dos escalan el índice por 4 dentro de la propia carga. La diferencia es la extensión de signo explícita en A64 (`sxtw`) y que en A32 el registro es de 32 bits y no hace falta. En A64, si el índice es `int` puede ser negativo; `sxtw` extiende el bit de signo a 64 antes de escalar. En A32 el índice ya es de 32 bits.
 
-**Checkpoint.** ¿Por qué en A32 no hace falta `sxtw`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué en A32 no hace falta `sxtw`?</summary>
+
+Porque el índice ya es un registro de 32 bits y se usa como tal.
+
+</details>
 
 ## Paso 5 — El símbolo JNI
 
@@ -153,7 +173,12 @@ Si el método estuviera sobrecargado, el nombre sería `Java_calc_Suma_sumaNativ
 
 En un APK real, esa búsqueda se hace con `nm -D` sobre cada `.so` de `lib/` y se cruza con los métodos `native` del smali. Si los nombres no coinciden, el método no se puede llamar; si coinciden, la lógica puede estar entera en C y el Java ser solo una cáscara. Esa división es lo primero que se decide al analizar una app: cuánto hay en smali y cuánto en nativo.
 
-**Checkpoint.** ¿Qué dos argumentos van antes de los parámetros de Java en una función JNI?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos argumentos van antes de los parámetros de Java en una función JNI?</summary>
+
+`JNIEnv *` y el `jobject`/`jclass`.
+
+</details>
 
 ## Cómo se corrige un ejercicio
 
@@ -178,14 +203,6 @@ Por eso conviene comprobar siempre con dos herramientas: el cálculo con `objdum
 3. El búfer está en `[sp, #0x20]` y `x30` en `[sp, #8]`; como el búfer está por encima, la distancia es negativa: el desbordamiento no alcanza `x30` directamente, sale del marco hacia el de `main`.
 4. A64, 4 bytes siempre; Thumb, 2 o 4. Se ve en el tamaño de la sección `.text` y en los listados (`4293` son 2 bytes, `f85d 7b04` son 4).
 5. `add-int` y `return` son 2 instrucciones y `insns size: 3` unidades de 16 bits (una instrucción Dalvik puede ocupar una o dos).
-
-## Respuestas a los checkpoints
-
-1. Porque el nulo del terminador cae en el byte de relleno posterior al búfer y no alcanza el canario.
-2. `x0`.
-3. En `[sp, #64]`.
-4. Porque el índice ya es un registro de 32 bits y se usa como tal.
-5. `JNIEnv *` y el `jobject`/`jclass`.
 
 ## Para profundizar
 

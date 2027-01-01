@@ -57,8 +57,12 @@ La diferencia práctica importa para elegir la técnica: no se ataca igual un UP
 
 Esa tabla se puede memorizar con una pregunta: ¿el binario original se puede reconstruir tal cual? Si sí, es compresor; si no, es protector o crypter. Y si el objetivo es ejecutar otro binario, es dropper.
 
-**Checkpoint.** ¿Qué diferencia hay entre un compresor y un protector?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué diferencia hay entre un compresor y un protector?</summary>
 
+El compresor se deshace; el protector se rodea.
+
+</details>
 ## Paso 2 — El original y el empaquetado
 
 ```bash
@@ -93,8 +97,12 @@ Ese es exactamente el patrón de un crypter o de un dropper fileless: el payload
 
 Ese `payload.h` se genera con Python a partir de `victima`; el `packer` no lee el fichero en tiempo de ejecución, lo lleva dentro. Por eso el binario empaquetado es autosuficiente: se puede copiar a otra máquina y sigue funcionando.
 
-**Checkpoint.** ¿Qué hace `packer` con el payload antes de ejecutarlo?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué hace `packer` con el payload antes de ejecutarlo?</summary>
 
+Lo descifra en un `memfd` y lo ejecuta con `fexecve`.
+
+</details>
 ## Paso 3 — Las cadenas desaparecen
 
 ```bash
@@ -119,8 +127,12 @@ Ese `0` es la primera comprobación de un analista: si la cadena que esperabas n
 
 Ese `strings -n 8` busca secuencias de al menos 8 bytes imprimibles; con `-n 4` aparecerían más cadenas cortas, pero la clave de 15 caracteres cifrada sigue sin ser imprimible. Para encontrarla habría que deshacer el XOR, que es lo que se hace en la página 03.
 
-**Checkpoint.** ¿Por qué `strings` no encuentra la clave en `packer`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `strings` no encuentra la clave en `packer`?</summary>
 
+Porque los bytes cifrados con XOR dejan de ser imprimibles.
+
+</details>
 ## Paso 4 — La entropía
 
 ```bash
@@ -149,8 +161,12 @@ Ese contraste entre 1,49 y 7,86 es la diferencia entre ocultar y comprimir: el X
 
 Ese cálculo se hace con la fórmula de Shannon sobre la frecuencia de cada byte: `H = -Σ p·log2(p)`. Un fichero con todos los bytes distintos tiene entropía cercana a 8; uno con un solo byte repetido, 0. El script `entropia.py` lo aplica a cada sección.
 
-**Checkpoint.** ¿Por qué la entropía de `.rodata` baja con XOR y sube con gzip?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué la entropía de `.rodata` baja con XOR y sube con gzip?</summary>
 
+Porque el XOR sobre ceros produce `0x5a` repetidos; gzip produce bytes casi aleatorios.
+
+</details>
 ## Paso 5 — El tamaño de las secciones
 
 ```bash
@@ -175,8 +191,12 @@ Ese crecimiento es otra huella: un binario que contiene otro binario suele pesar
 
 Ese tamaño desproporcionado se ve también con `readelf -SW`: `.rodata` pasa de 25 bytes a 16.016. Una sección de datos que ocupa más que el código es una señal fuerte de payload embebido.
 
-**Checkpoint.** ¿Cuánto mide `.rodata` de `packer` y qué contiene?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuánto mide `.rodata` de `packer` y qué contiene?</summary>
 
+16.016 bytes; el payload cifrado más cabecera.
+
+</details>
 ## Paso 6 — Lo que un packer real añade
 
 ```bash
@@ -200,8 +220,12 @@ Esa diferencia importa mucho para el análisis: con UPX se busca el OEP y se dum
 
 Ese `memfd` es también lo que hace que el proceso aparezca como `/memfd:carga (deleted)` en `/proc`, que es la huella que se busca en el análisis dinámico.
 
-**Checkpoint.** ¿Qué tres cosas hace UPX que este `packer` no hace?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué tres cosas hace UPX que este `packer` no hace?</summary>
 
+Comprimir, añadir stub y reconstruir la IAT.
+
+</details>
 ## Lo que acabas de aprender
 
 Empaquetar es, en esencia, poner una capa delante del binario original que hay que quitar, deshacer o rodear antes de poder ver el original tal como se escribió originalmente por su autor en su día mismo, sin más ni menos. Un XOR simple oculta cadenas pero no sube la entropía; un compresor sí. Un `packer` que ejecuta desde `memfd` no deja fichero en disco y se detecta por `(deleted)` y por hash nulo.
@@ -219,15 +243,6 @@ La entropía se corrige midiendo por sección, no sobre el fichero entero: un fi
 1. Cambia el XOR a dos bytes y comprueba si la entropía sube.
 2. Comprime `victima` con `gzip -9` y mide la entropía del resultado.
 3. Busca en `packer` la cadena `memfd_create` y explica por qué sí aparece.
-
-## Respuestas a los checkpoints
-
-1. El compresor se deshace; el protector se rodea.
-2. Lo descifra en un `memfd` y lo ejecuta con `fexecve`.
-3. Porque los bytes cifrados con XOR dejan de ser imprimibles.
-4. Porque el XOR sobre ceros produce `0x5a` repetidos; gzip produce bytes casi aleatorios.
-5. 16.016 bytes; el payload cifrado más cabecera.
-6. Comprimir, añadir stub y reconstruir la IAT.
 
 ## Para profundizar
 

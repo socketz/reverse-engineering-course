@@ -66,8 +66,12 @@ La magia importa: un `.pyc` de otra versión no se puede cargar y, si hay que de
 
 Para extraer el `code object` a mano se salta esa cabecera: `open("clave.pyc","rb").read()[16:]` y `marshal.loads`. Hay una trampa si se usa la cabecera equivocada, porque en Python 3.6 y anteriores la cabecera era de 12 bytes y no llevaba flags. En un `.pyc` antiguo, restar 16 bytes dejaría el primer byte fuera y `marshal` fallaría con «bad marshal data». Por eso conviene mirar la magia antes de decidir el desplazamiento.
 
-**Checkpoint.** ¿Qué contiene la cabecera de 16 bytes además de la magia?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué contiene la cabecera de 16 bytes además de la magia?</summary>
 
+Los flags, el `mtime` del fuente y el tamaño del `.py`, 12 bytes además de la magia.
+
+</details>
 ## Paso 2 — Qué sobrevive en un `.pyc`
 
 ```bash
@@ -95,8 +99,12 @@ Los nombres de funciones, variables globales y cadenas siguen ahí: el `code obj
 
 Eso hace que `strings` siga siendo útil en un `.pyc`, aunque no resuelva el reto: da el nombre de la función de validación y de la constante objetivo. Para obtener el valor de esa constante hay que desensamblar.
 
-**Checkpoint.** ¿Por qué `strings` ve `OBJETIVO` y `Correcto` en un `.pyc`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `strings` ve `OBJETIVO` y `Correcto` en un `.pyc`?</summary>
 
+Porque el bytecode usa `LOAD_GLOBAL OBJETIVO` con el nombre y `marshal` guarda los nombres como texto.
+
+</details>
 ## Paso 3 — Cargar el `code object` y desensamblarlo
 
 ```bash
@@ -146,8 +154,12 @@ Más abajo, en el bucle, el reconocimiento es directo:
 
 `acc * 13 + ord(ch) & 255`: exactamente el `acc = (acc * 13 + ord(ch)) & 0xff` del fuente. Los nombres `acc` y `ch` aparecen en el propio listado de bytecode.
 
-**Checkpoint.** ¿Qué instrucción corresponde a `!=` y cuál a la suma?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué instrucción corresponde a `!=` y cuál a la suma?</summary>
 
+`COMPARE_OP` con `bool(!=)`; `BINARY_OP 0 (+)`.
+
+</details>
 ## Paso 4 — La constante objetivo
 
 ```bash
@@ -175,8 +187,12 @@ Ese detalle es importante al automatizar: los valores numéricos llegan a `co_co
 
 En un `.pyc` real de un proyecto, `co_consts` es además el sitio donde aparecen los literales numéricos y las cadenas cortas, incluso de funciones que no se llaman desde `__main__`. Recorrer `co_consts` de forma recursiva, entrando en cada `code object` anidado, es la forma de listar todas las constantes del fichero sin ejecutarlo.
 
-**Checkpoint.** ¿Dónde están los bytes de la constante objetivo y en qué forma?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Dónde están los bytes de la constante objetivo y en qué forma?</summary>
 
+En `co_consts`, como una tupla de seis enteros; la lista se construye al ejecutar.
+
+</details>
 ## Paso 5 — Resolver la clave
 
 ```bash
@@ -205,8 +221,12 @@ Correcto
 
 La comprobación con `python3 clave.py pyrev!` cierra el reto. Y si se quisiera más: `python3 clave.pyc pyrev!` da el mismo resultado, porque el `.pyc` contiene exactamente la misma lógica.
 
-**Checkpoint.** ¿Por qué el acumulador se actualiza con el valor de la tabla y no con el carácter?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el acumulador se actualiza con el valor de la tabla y no con el carácter?</summary>
 
+Porque el acumulador tras cada vuelta es exactamente `objetivo[i]`.
+
+</details>
 ## Paso 6 — Herramientas: `dis`, decompiladores y límites
 
 ```bash
@@ -231,8 +251,12 @@ Un tercer caso son los ejecutables empaquetados: `pyinstaller` o `py2exe` meten 
 
 Hay un límite que conviene conocer: el bytecode cambia entre versiones de Python. Un `.pyc` de 3.13 no se lee con el `dis` de 3.9, y la solución es tener el intérprete que lo generó o una herramienta que implemente ese formato. En un análisis con varios ficheros de versiones distintas, lo práctico es instalar varios intérpretes en entornos separados antes de empezar.
 
-**Checkpoint.** ¿Qué herramienta de la biblioteca estándar permite leer bytecode de Python?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué herramienta de la biblioteca estándar permite leer bytecode de Python?</summary>
 
+`dis`.
+
+</details>
 Un detalle práctico: `dis.dis` acepta un `code object`, una función o un módulo, no el contenido de un fichero. Por eso hay que hacer `marshal.loads` a mano cuando se parte del `.pyc` y no del fuente.
 
 ## Lo que acabas de aprender
@@ -246,15 +270,6 @@ Con eso, un reto en Python no tiene secretos por la herramienta sino por la lect
 1. Cambia la clave de `clave.py` por otra de seis caracteres, recompila y resuelve solo con `dis`.
 2. Desensambla el módulo completo (`dis.dis(code)`) y localiza el `if len(sys.argv) != 2`.
 3. Busca la cadena `uso: clave.py <clave>` en `co_consts` y explica por qué está ahí.
-
-## Respuestas a los checkpoints
-
-1. Los flags, el `mtime` del fuente y el tamaño del `.py`, 12 bytes además de la magia.
-2. Porque el bytecode usa `LOAD_GLOBAL OBJETIVO` con el nombre y `marshal` guarda los nombres como texto.
-3. `COMPARE_OP` con `bool(!=)`; `BINARY_OP 0 (+)`.
-4. En `co_consts`, como una tupla de seis enteros; la lista se construye al ejecutar.
-5. Porque el acumulador tras cada vuelta es exactamente `objetivo[i]`.
-6. `dis`.
 
 ## Para profundizar
 

@@ -62,7 +62,12 @@ El patrón «cargar, operar, guardar» es el noventa por ciento del código que 
 
 El sufijo del `ldr` dice el tamaño y el signo: `ldrb` carga un byte sin signo, `ldrsb` un byte con signo, `ldrh` media palabra, `ldrsh` media con signo, `ldrsw` una palabra con signo extendida a 64. Leer el sufijo equivocado cambia el valor: un `ldrb` de `0xff` da 255 y un `ldrsb` del mismo byte da -1.
 
-**Checkpoint.** ¿Por qué `mover_punto` no necesita prólogo ni epílogo?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `mover_punto` no necesita prólogo ni epílogo?</summary>
+
+Porque no llama a nada ni usa la pila: solo usa registros volátiles y vuelve con `ret`.
+
+</details>
 
 ## Paso 2 — Escalar el índice
 
@@ -86,7 +91,12 @@ aarch64-linux-gnu-objdump -d arm_mem | sed -n '/<sumar_array>:/,/ret/p' | sed -n
 
 Ese `lsl #2` es la pista de que el array es de `int`. Si fuera de `long`, sería `lsl #3`; de `short`, `lsl #1`; de `char`, no habría desplazamiento. El tamaño del elemento está escrito en la instrucción.
 
-**Checkpoint.** ¿Qué instrucción aparecería en lugar de `lsl #2` para un array de `long`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué instrucción aparecería en lugar de `lsl #2` para un array de `long`?</summary>
+
+`lsl x0, x0, #3`.
+
+</details>
 
 ## Paso 3 — Post-indexado: avanzar el puntero
 
@@ -110,7 +120,12 @@ aarch64-linux-gnu-objdump -d arm_mem_o2 | sed -n '/<sumar_array>:/,/ret/p' | tai
 
 El bucle compara el puntero con el final (`x3`, calculado antes con `add x3, x2, w1, uxtw #2`) y salta mientras no sean iguales. Es más eficiente que mantener un índice y multiplicarlo en cada vuelta.
 
-**Checkpoint.** ¿Qué diferencia hay entre `[x2], #4` y `[x2, #4]!`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué diferencia hay entre `[x2], #4` y `[x2, #4]!`?</summary>
+
+`[x2], #4` suma después de cargar; `[x2, #4]!` suma antes y usa la dirección nueva.
+
+</details>
 
 ## Paso 4 — Pares y estructuras
 
@@ -139,7 +154,12 @@ No hay hueco entre `y` y `z` porque los dos `int` ocupan 8 bytes y `long` está 
 
 `ldp` y `stp` exigen que la dirección esté alineada al tamaño de los registros: para dos `x` (8 bytes cada uno), a 8; para dos `w`, a 4. Si no lo está, la instrucción falla con una excepción de alineación. Y para bloques de 16 bytes el compilador usa los registros SIMD `q0`–`q31` con `ldr q0, [x0]`, que es lo que se ve al copiar estructuras grandes o al guardar el estado de un `setjmp`.
 
-**Checkpoint.** ¿En qué offset estaría `z` en una estructura `int x; char c; long z;`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿En qué offset estaría `z` en una estructura `int x; char c; long z;`?</summary>
+
+En el offset 16: 4 de `x`, 1 de `c`, 3 de relleno y 8 de `z`.
+
+</details>
 
 ## Paso 5 — Páginas: `adrp` y `add`
 
@@ -164,7 +184,12 @@ Ese par es el equivalente a `lea rax, [rip+0x2fd5]` en x86-64, pero con una dife
 
 Existe también la carga literal, `ldr x0, =valor` o `ldr x0, etiqueta`, que lee un valor de 8 bytes guardado en el propio código a continuación de la instrucción. El compilador la usa para constantes de 64 bits que no caben en un inmediato, y en un listado aparece como un `ldr` con una dirección cercana al `pc` en lugar de un registro base.
 
-**Checkpoint.** ¿Por qué `adrp` no puede sumar el desplazamiento completo en una sola instrucción?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `adrp` no puede sumar el desplazamiento completo en una sola instrucción?</summary>
+
+Porque el desplazamiento de `adrp` es de 21 bits con signo y se aplica a la página, no al byte.
+
+</details>
 
 ## Paso 6 — Comparar con x86-64
 
@@ -191,7 +216,12 @@ La misma idea con otra sintaxis: `[x0, w1, sxtw #2]` es «base `x0` + índice `w
 
 Diferencias que importan al leer: x86-64 permite escalas 1, 2, 4 y 8 en el modo de direccionamiento; ARM64 también, pero el desplazamiento inmediato de `ldr`/`str` está limitado (hasta 4095 bytes para 64 bits, 16380 para 32) y para distancias mayores hay que calcular la dirección con `add` o usar `adrp`. Y x86-64 tiene `[rip+...]` para datos cercanos; ARM64 usa `adrp` + desplazamiento.
 
-**Checkpoint.** ¿Qué significa `sxtw #2` en `[x0, w1, sxtw #2]`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué significa `sxtw #2` en `[x0, w1, sxtw #2]`?</summary>
+
+Que `w1` es un índice de 32 bits con signo, extendido a 64 y multiplicado por 4.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -204,15 +234,6 @@ Con eso se puede reconstruir el acceso a datos de cualquier función, que es la 
 1. Compila `arm_mem.c` con `-O2` y localiza todos los `ldp`/`stp`; explica cada uno.
 2. Cambia el array a `long a[4]` y comprueba que el `lsl` pasa a `#3`.
 3. Escribe una función que copie una estructura de 16 bytes y mira si usa `ldp`/`stp` o `ldr q`.
-
-## Respuestas a los checkpoints
-
-1. Porque no llama a nada ni usa la pila: solo usa registros volátiles y vuelve con `ret`.
-2. `lsl x0, x0, #3`.
-3. `[x2], #4` suma después de cargar; `[x2, #4]!` suma antes y usa la dirección nueva.
-4. En el offset 16: 4 de `x`, 1 de `c`, 3 de relleno y 8 de `z`.
-5. Porque el desplazamiento de `adrp` es de 21 bits con signo y se aplica a la página, no al byte.
-6. Que `w1` es un índice de 32 bits con signo, extendido a 64 y multiplicado por 4.
 
 ## Para profundizar
 

@@ -57,8 +57,12 @@ Esa tabla se puede ampliar con más firmas: la tabla de CRC32 (256 enteros de 4 
 
 Esas firmas se sacan de la especificación de cada algoritmo: los primeros bytes de la S-box, los IV, las constantes de ronda. No hace falta memorizarlas; se copian de la documentación y se ponen en la tabla.
 
-**Checkpoint.** ¿Por qué las constantes de SHA se buscan en orden invertido?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué las constantes de SHA se buscan en orden invertido?</summary>
 
+Porque se guardan como palabras de 32 bits en little-endian.
+
+</details>
 ## Paso 2 — Buscar en `libcrypto`
 
 ```bash
@@ -85,8 +89,12 @@ Ese `while` con `find` busca hasta tres apariciones por firma; en un binario gra
 
 Ese resultado se puede contrastar con `grep -abo` sobre el binario: `grep -abo $'\x63\x7c\x77\x7b' libcrypto.so.3` da los mismos offsets. Tener dos formas de medir lo mismo es la manera de estar seguro.
 
-**Checkpoint.** ¿Cuántas veces aparece la S-box de AES y en qué offsets?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántas veces aparece la S-box de AES y en qué offsets?</summary>
 
+Tres veces: `0x47b800`, `0x47b900`, `0x47ba00`.
+
+</details>
 ## Paso 3 — La ambigüedad de `67452301`
 
 ```bash
@@ -111,8 +119,12 @@ Ese `0x4ab8a0` es la misma dirección para los dos porque la tabla de firmas tie
 
 Ese `0x4ab8a0` es el mismo para los dos porque el patrón es el mismo; para distinguirlos habría que buscar la tabla de constantes de cada ronda, que sí es distinta, o mirar el tamaño del digest en el código.
 
-**Checkpoint.** ¿Por qué `67452301` no basta para distinguir SHA-1 de MD5?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `67452301` no basta para distinguir SHA-1 de MD5?</summary>
 
+Porque comparten el IV inicial; hay que mirar rondas y tamaño del digest.
+
+</details>
 ## Paso 4 — Buscar en el `packer`
 
 ```bash
@@ -139,8 +151,12 @@ Ese resultado es también la demostración de que un binario empaquetado no se a
 
 Ese resultado se puede comprobar con `strings` y con `entropia.py`: el `packer` no tiene cadenas de algoritmos ni secciones de alta entropía, porque su cifrado es un XOR simple.
 
-**Checkpoint.** ¿Por qué no aparece ninguna firma en `packer`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué no aparece ninguna firma en `packer`?</summary>
 
+Porque no usa criptografía y el payload está cifrado.
+
+</details>
 ## Paso 5 — Cabeceras de compresión
 
 ```bash
@@ -171,8 +187,12 @@ Ese `len(d)` de 29 bytes es el tamaño del stream comprimido; la cabecera sola n
 
 Esa cabecera se busca también al revés en un binario: un blob que no es texto pero cuyos dos primeros bytes son `78 9c` es candidato a descomprimirse.
 
-**Checkpoint.** ¿Qué indica la cabecera `78 9c`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué indica la cabecera `78 9c`?</summary>
 
+Que es un stream zlib con compresión por defecto.
+
+</details>
 ## Paso 6 — Cuando la constante no está
 
 ```bash
@@ -204,8 +224,12 @@ Ese análisis estructural se hace con `objdump` o con un descompilador; en un bi
 
 Ese array de 256 bytes es la forma más común: lo tienen AES, RC4 y las tablas CRC de 32 bits cada una de ellas.
 
-**Checkpoint.** ¿Qué estructura sugiere un array de 256 bytes?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué estructura sugiere un array de 256 bytes?</summary>
 
+S-box, tabla CRC o RC4.
+
+</details>
 ## Lo que acabas de aprender
 
 Reconocer criptografía en un binario es, en la mayoría de los casos, buscar constantes: S-box de AES, IV de SHA y MD5, cabeceras zlib. La constante es un indicio; la estructura es la prueba. Y hay que buscar siempre en los dos órdenes de bytes, porque una palabra de 32 bits se guarda al revés. Y en un binario empaquetado, la ausencia de constantes obliga a desempaquetar antes de buscar cualquier cosa.
@@ -221,15 +245,6 @@ La ambigüedad se corrige con estructura: contar rondas, mirar el tamaño del di
 1. Añade a `firmas.py` la tabla CRC32 y pruébala con un binario que la contenga.
 2. Busca `78 da` en un fichero comprimido con `zlib.compress(..., 9)`.
 3. Busca la S-box en `libcrypto` con `grep -abo` y compara con `firmas.py`.
-
-## Respuestas a los checkpoints
-
-1. Porque se guardan como palabras de 32 bits en little-endian.
-2. Tres veces: `0x47b800`, `0x47b900`, `0x47ba00`.
-3. Porque comparten el IV inicial; hay que mirar rondas y tamaño del digest.
-4. Porque no usa criptografía y el payload está cifrado.
-5. Que es un stream zlib con compresión por defecto.
-6. S-box, tabla CRC o RC4.
 
 ## Para profundizar
 

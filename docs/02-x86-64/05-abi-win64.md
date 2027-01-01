@@ -60,7 +60,12 @@ objdump -d -M intel args.exe | sed -n '/<sum6>:/,/ret/p' | head -10
 
 `ecx`, `edx`, `r8d`, `r9d`: cuatro registros, en ese orden. `rdi` y `rsi` no participan. Y los argumentos se guardan en el marco del **llamador** (`[rbp+0x10]`), no en el de la función: es el *home space*, la copia que el llamador debe haber reservado.
 
-**Checkpoint.** ¿En qué registro viaja el tercer argumento en Windows? ¿Y en Linux?
+<details class="checkpoint">
+<summary>Checkpoint: ¿En qué registro viaja el tercer argumento en Windows? ¿Y en Linux?</summary>
+
+En `r8d` en Windows; en `rdx` en Linux.
+
+</details>
 
 ## Paso 2 — El shadow space
 
@@ -82,7 +87,12 @@ El llamador escribe los argumentos quinto y sexto en `[rsp+0x20]` y `[rsp+0x28]`
 
 En SysV no existe: si una función necesita guardar sus argumentos, los mete en su propio marco. En Win64 el hueco ya está pagado por el llamador.
 
-**Checkpoint.** ¿Cuántos bytes reserva el llamador para el shadow space y para qué sirven exactamente?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos bytes reserva el llamador para el shadow space y para qué sirven exactamente?</summary>
+
+32 bytes, cuatro huecos de 8, para que la función pueda volcar `rcx`, `rdx`, `r8` y `r9` si los necesita.
+
+</details>
 
 ## Paso 3 — El séptimo y el octavo
 
@@ -103,7 +113,12 @@ objdump -d -M intel args.exe | grep -B12 "call.*<sum8>" | head -12
 
 Los argumentos 5 a 8 van en `[rsp+0x20]`, `[rsp+0x28]`, `[rsp+0x30]` y `[rsp+0x38]`: los dos primeros ocupan el shadow space y los otros dos, la pila de argumentos. En SysV, el quinto y el sexto irían en `r8` y `r9`, y solo el séptimo y el octavo acabarían en pila.
 
-**Checkpoint.** ¿Cuál es el primer argumento que, en Windows, va a la pila?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuál es el primer argumento que, en Windows, va a la pila?</summary>
+
+El quinto: los cuatro primeros van en registros.
+
+</details>
 
 ## Paso 4 — Un prólogo distinto
 
@@ -130,7 +145,12 @@ Guarda `rdi` y `rsi`, que en SysV son *caller-saved* y no hace falta preservar. 
 
 También aparece `call __main`, una inicialización del runtime de MSVC que en Linux no existe. Y el marco se construye con `lea rbp,[rsp+0x40]` en lugar de `mov rbp,rsp`, porque el compilador reservó espacio antes de fijar el puntero.
 
-**Checkpoint.** Si un payload para Windows usa `rsi` para guardar un valor entre llamadas, ¿qué debe hacer antes y después?
+<details class="checkpoint">
+<summary>Checkpoint: Si un payload para Windows usa `rsi` para guardar un valor entre llamadas, ¿qué debe hacer antes y después?</summary>
+
+Guardarlo en la pila o en otro registro callee-saved antes de llamar, y restaurarlo después.
+
+</details>
 
 ## Paso 5 — El formato también cambia
 
@@ -153,7 +173,12 @@ DLL Name: msvcrt.dll
 
 `KERNEL32.dll` y `msvcrt.dll` frente a `libc.so.6`. Esa diferencia es la que hace que un payload con `syscall` y número 1 (write) funcione en Linux y no en Windows: el servicio no existe con ese número, y la forma de pedirlo es una llamada a `ntdll` o a la API Win32.
 
-**Checkpoint.** ¿Qué dos bibliotecas aparecen en el PE y cuál es su equivalente Linux?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos bibliotecas aparecen en el PE y cuál es su equivalente Linux?</summary>
+
+No funciona: la llamada usa otra tabla de servicios y otra convención.
+
+</details>
 
 ## Lo que implica para un payload
 
@@ -197,14 +222,6 @@ Queda un detalle que se pasa por alto con frecuencia: el shadow space debe exist
 1. Compila `sum8` con `-O2` y comprueba si el shadow space sigue reservándose.
 2. Escribe una función de tres argumentos y localiza dónde guarda el llamador el cuarto hueco del shadow space.
 3. Compara el tamaño del binario PE con el ELF equivalente y explica la diferencia de secciones.
-
-## Respuestas a los checkpoints
-
-1. En `r8d` en Windows; en `rdx` en Linux.
-2. 32 bytes, cuatro huecos de 8, para que la función pueda volcar `rcx`, `rdx`, `r8` y `r9` si los necesita.
-3. El quinto: los cuatro primeros van en registros.
-4. Guardarlo en la pila o en otro registro callee-saved antes de llamar, y restaurarlo después.
-5. No funciona: la llamada usa otra tabla de servicios y otra convención.
 
 ## Para profundizar
 

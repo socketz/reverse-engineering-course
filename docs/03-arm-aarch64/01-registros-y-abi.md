@@ -74,7 +74,12 @@ qemu-aarch64 -L /usr/aarch64-linux-gnu ./calc_arm_dyn 5
 
 `-L` es el equivalente a `chroot` para el cargador: busca `/lib/ld-linux-aarch64.so.1` dentro de ese directorio. Sin `-L`, el binario dinámico falla con «No such file or directory» aunque el fichero exista.
 
-**Checkpoint.** ¿Por qué el binario estático no necesita `-L`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el binario estático no necesita `-L`?</summary>
+
+Porque estático no abre ninguna biblioteca: todo su código y su libc están dentro del ejecutable.
+
+</details>
 
 ## Paso 2 — Los registros
 
@@ -104,7 +109,12 @@ En `main` se ve el patrón: `w0` (argc) y `x1` (argv) se guardan en la pila porq
 
 `xzr` es un registro que siempre vale cero y que se usa como destino cuando se quiere descartar un resultado; `sp` no es un registro general, tiene restricciones de uso. Y `x29` y `x30` no son «especiales» por hardware: son convención, y el compilador los usa para el marco y el retorno porque la ABI lo dice.
 
-**Checkpoint.** ¿Qué pasa con la mitad alta de `x0` al escribir en `w0`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué pasa con la mitad alta de `x0` al escribir en `w0`?</summary>
+
+Se ponen a cero: escribir en `w0` escribe los 32 bits bajos y borra los altos.
+
+</details>
 
 ## Paso 3 — Dónde van los argumentos
 
@@ -153,7 +163,12 @@ aarch64-linux-gnu-objdump -d arm_args | sed -n '/<main>:/,/bl.*sum9/p' | tail -1
 
 El 9 va a `[sp]` antes de la llamada; los otros ocho, a `x0`–`x7`. El orden de las instrucciones está invertido por el compilador, pero el resultado es el mismo: el noveno argumento viaja en la pila.
 
-**Checkpoint.** ¿Cuántos argumentos de tipo entero pasan por registro en ARM64 y en x86-64?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos argumentos de tipo entero pasan por registro en ARM64 y en x86-64?</summary>
+
+Ocho por registro en ARM64 y seis en x86-64 SysV.
+
+</details>
 
 ## Paso 4 — Retorno y enlace
 
@@ -181,7 +196,12 @@ El resultado vuelve en `w0` (o `x0` si es de 64 bits). `ret` salta a la direcci�
 
 Eso hace que una función que llame a otra tenga que salvar `x30` antes, porque el segundo `bl` la sobrescribe. Por eso el prólogo de `main` guarda `x29` y `x30` con `stp`: `x29` es el marco de pila y `x30` el retorno.
 
-**Checkpoint.** ¿Por qué una función que llama a otra debe guardar `x30`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué una función que llama a otra debe guardar `x30`?</summary>
+
+Porque `bl` sobrescribe `x30` con la dirección de vuelta de la nueva llamada, y perdería la suya.
+
+</details>
 
 ## Paso 5 — Quién guarda qué
 
@@ -206,7 +226,12 @@ La ABI divide los registros en dos grupos. `x0`–`x18` son **volátiles** (quie
 
 La pila también tiene regla: en el punto de llamada debe estar alineada a 16 bytes. Por eso los prólogos restan múltiplos de 16 (`sub sp, sp, #0x40`) y por eso un desbordamiento que cambie `sp` por un valor impar hace fallar la siguiente llamada a libc, que usa instrucciones que exigen alineación. Un fallo de alineación se ve como `SIGBUS` o como un `abort` dentro de `printf`, no como un error en el sitio donde se corrompió la pila.
 
-**Checkpoint.** ¿Qué registros debe salvar una función ARM64 antes de usarlos?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué registros debe salvar una función ARM64 antes de usarlos?</summary>
+
+`x19`–`x28`, y también `x29` y `x30` si los modifica.
+
+</details>
 
 ## Paso 6 — Comparar con x86-64
 
@@ -227,7 +252,12 @@ aarch64-linux-gnu-objdump -d arm_args | grep -m2 "bl"
 
 Esa es la primera cosa que hay que mirar al leer un listado ARM64: si hay `x0`–`x7` cargados antes de un `bl`, son los argumentos; si hay valores en `[sp]`, son los que no caben.
 
-**Checkpoint.** ¿Cuántos argumentos van en registro en Windows x64 frente a ARM64?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos argumentos van en registro en Windows x64 frente a ARM64?</summary>
+
+Cuatro en Windows x64 (con shadow space) y ocho en ARM64.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -240,15 +270,6 @@ La ABI es un contrato: `x0`–`x18` volátiles, `x19`–`x28` callee-saved. Con 
 1. Compila `arm_args.c` con `-O2` y compara el listado: ¿desaparecen los `str`/`ldr` a la pila?
 2. Ejecuta `calc_arm` con `qemu-aarch64 -strace` y mira las syscalls que hace.
 3. Escribe una función ARM64 en asm que devuelva la suma de `x0` y `x1` y llámala desde C.
-
-## Respuestas a los checkpoints
-
-1. Porque estático no abre ninguna biblioteca: todo su código y su libc están dentro del ejecutable.
-2. Se ponen a cero: escribir en `w0` escribe los 32 bits bajos y borra los altos.
-3. Ocho por registro en ARM64 y seis en x86-64 SysV.
-4. Porque `bl` sobrescribe `x30` con la dirección de vuelta de la nueva llamada, y perdería la suya.
-5. `x19`–`x28`, y también `x29` y `x30` si los modifica.
-6. Cuatro en Windows x64 (con shadow space) y ocho en ARM64.
 
 ## Para profundizar
 

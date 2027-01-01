@@ -49,8 +49,12 @@ Ese proceso es el objetivo del módulo: un binario propio, sin red, sin servidor
 
 Ese bucle de lectura con `poll` es precisamente lo que permite que el proceso siga imprimiendo su estado aunque no llegue ninguna entrada: si no hay nada en la entrada estándar en 300 ms, vuelve a imprimir el estado. Sin eso, el proceso se quedaría bloqueado en `fgets` y no se vería el efecto de un cambio de memoria hasta que se enviara una tecla.
 
-**Checkpoint.** ¿Qué hace el comando `d` y cuánto baja la salud?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué hace el comando `d` y cuánto baja la salud?</summary>
 
+Resta 10 a la salud.
+
+</details>
 ## Paso 2 — Dónde vive el estado
 
 ```bash
@@ -76,8 +80,12 @@ En un juego real el estado no está en globales sino en estructuras del heap, y 
 
 Ese `volatile` es muy importante: le dice al compilador que la variable puede cambiar por causas externas al propio programa en cualquier momento y que no la guarde en un registro. Sin él, con `-O2`, `salud` podría quedarse en un registro y el cambio en memoria no se vería hasta el siguiente acceso.
 
-**Checkpoint.** ¿En qué sección están `salud` y `municion` y cuántos bytes las separan?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿En qué sección están `salud` y `municion` y cuántos bytes las separan?</summary>
 
+En `.data`; 4 bytes.
+
+</details>
 ## Paso 3 — PIE y ASLR: por qué la dirección cambia
 
 ```bash
@@ -100,8 +108,12 @@ Ese es el motivo principal por el que un trainer no puede limitarse a escribir e
 
 Ese `Type: DYN` es la marca que identifica a un binario PIE moderno en Linux y también en el Android más actualizado de hoy en día mismo también. Un binario no PIE tendría `EXEC` y cargaría siempre en la misma dirección, lo que haría trivial escribir en `0x4038`. En un sistema moderno casi todo es PIE, y por eso el primer paso de un trainer es encontrar la base. El offset `0x4038`, en cambio, es constante: se ve en `readelf` y no cambia entre ejecuciones.
 
-**Checkpoint.** ¿Qué es `0x4038`: una dirección absoluta o un offset?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué es `0x4038`: una dirección absoluta o un offset?</summary>
 
+Un offset dentro del binario.
+
+</details>
 ## Paso 4 — El mapa de memoria
 
 ```bash
@@ -125,8 +137,12 @@ Esa línea es la que usa el trainer para saber dónde buscar: no recorre toda la
 
 Ese `00004000` de la cuarta columna es el offset del fichero que se mapea en esa región concreta de memoria: la página que contiene `.data`. Y el `rw-p` dice que la región se puede leer y escribir, que es justo lo que necesita un trainer para cambiar un valor.
 
-**Checkpoint.** ¿Qué permisos tiene la región que contiene `.data`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué permisos tiene la región que contiene `.data`?</summary>
 
+`rw-p`: lectura, escritura y privada.
+
+</details>
 ## Paso 5 — La frontera, con ejemplos
 
 ```bash
@@ -157,8 +173,12 @@ Por eso todo el módulo es offline, single-player y sobre binarios propios o jue
 
 Esa tabla es exactamente la misma que abre el módulo y se repite en cada página: la técnica es neutral, el contexto no. Un `WriteProcessMemory` contra tu propio proceso es un ejercicio; contra el proceso de otro en una partida online es otra cosa.
 
-**Checkpoint.** ¿Qué dos cosas, además de la técnica, deciden si es legítimo?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos cosas, además de la técnica, deciden si es legítimo?</summary>
 
+El objetivo y el permiso.
+
+</details>
 ## Paso 6 — El mapa del módulo
 
 ```bash
@@ -178,8 +198,12 @@ trainer.c
 
 Los dos programas del módulo: `objetivo.c` (el proceso con salud y munición) y `trainer.c` (el que lee y escribe memoria). Los binarios ya compilados están en el mismo directorio para que se pueda empezar sin compilar nada. Las páginas siguientes los usan: `02` localiza el estado con `gdb` y `/proc`, `03` escribe un valor con `/proc/<pid>/mem`, `04` construye detecciones y `05` cierra con ejercicios.
 
-**Checkpoint.** ¿Qué dos programas forman el laboratorio y qué hace cada uno?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos programas forman el laboratorio y qué hace cada uno?</summary>
 
+`objetivo.c` (proceso con estado) y `trainer.c` (lectura y escritura de memoria).
+
+</details>
 ## Lo que acabas de aprender
 
 El estado de un juego son valores en memoria; en el laboratorio, dos globales `volatile int` en `.data` a 4 bytes de distancia. El binario es PIE, así que la dirección real es base + offset y cambia con ASLR. `/proc/<pid>/maps` da la base de la región de datos.
@@ -197,15 +221,6 @@ El ejercicio de `nivel` se corrige añadiendo la variable global y buscando su s
 1. Añade una variable `nivel` a `objetivo.c` y localiza su offset con `readelf`.
 2. Ejecuta `objetivo` dos veces y compara la base de la región `rw-p`.
 3. Cambia `volatile` por nada y mira si `-O2` elimina las variables.
-
-## Respuestas a los checkpoints
-
-1. Resta 10 a la salud.
-2. En `.data`; 4 bytes.
-3. Un offset dentro del binario.
-4. `rw-p`: lectura, escritura y privada.
-5. El objetivo y el permiso.
-6. `objetivo.c` (proceso con estado) y `trainer.c` (lectura y escritura de memoria).
 
 ## Para profundizar
 

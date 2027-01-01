@@ -66,7 +66,12 @@ En un binario real esas tres comprobaciones se hacen con `checksec`; aquí se ha
 
 Si alguna de las tres estuviera activa, el ret2win directo no funcionaría: con PIE habría que filtrar la dirección de `win`; con canario, el desbordamiento se detectaría antes de volver; con NX y sin `win`, habría que llamar a otra función existente. Por eso el binario se compila con esas banderas concretas y se documenta por qué, y por eso el ejercicio 3 pide compilarlo con canario y ver el fallo.
 
-**Checkpoint.** ¿Qué tres protecciones se están comprobando en este paso?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué tres protecciones se están comprobando en este paso?</summary>
+
+No PIE (direcciones fijas), sin canario y NX en la pila.
+
+</details>
 
 ## Paso 2 — La función objetivo
 
@@ -97,7 +102,12 @@ objdump -d -M intel ret2win | sed -n '/<win>:/,/ret/p'
 
 `win` carga la dirección `0x402004` (la cadena de la flag) y llama a `puts`. No recibe argumentos ni devuelve nada; toda su gracia es existir en una dirección conocida. Un `ret` de `vulnerable` que salte a `0x401146` ejecuta `win` como si la hubieran llamado.
 
-**Checkpoint.** ¿Por qué `win` no necesita argumentos para imprimir la flag?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `win` no necesita argumentos para imprimir la flag?</summary>
+
+Porque ya tiene la cadena dentro del código y la única función que llama es `puts`.
+
+</details>
 
 ## Paso 3 — La distancia al retorno
 
@@ -127,7 +137,12 @@ objdump -d -M intel ret2win | sed -n '/<vulnerable>:/,/ret/p' | head -12
 
 `fgets` recibe 256 como tamaño, así que puede escribir hasta 255 bytes más el nulo: hay 215 bytes de más sobre el retorno. Con 40 bytes de relleno se llega exactamente a la dirección de retorno.
 
-**Checkpoint.** ¿Por qué se suman 8 bytes al tamaño del búfer para calcular la distancia?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué se suman 8 bytes al tamaño del búfer para calcular la distancia?</summary>
+
+Porque entre el búfer y el retorno está el `rbp` guardado, 8 bytes.
+
+</details>
 
 ## Paso 4 — Confirmar en `gdb`
 
@@ -150,7 +165,12 @@ rbp            0x4141414141414141  0x4141414141414141
 
 El breakpoint está en `0x401199`, el `ret` de `vulnerable`: ahí `rsp` ya apunta a la dirección que se va a usar como destino.
 
-**Checkpoint.** ¿Por qué `rbp` vale `0x4141414141414141` al llegar al `ret`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `rbp` vale `0x4141414141414141` al llegar al `ret`?</summary>
+
+Porque los `A` han sobrescrito el `rbp` guardado y `leave` lo ha restaurado desde la pila.
+
+</details>
 
 ## Paso 5 — El payload
 
@@ -176,7 +196,12 @@ La flag sale. El `Recibido:` mezcla el relleno con los bytes de la dirección po
 
 Ese payload de 48 bytes es todo el exploit completo: 40 de relleno y la dirección de la función a la que no se debía poder llamar. No hay shellcode, no hay aleatoriedad que superar, no hay canario que saltar.
 
-**Checkpoint.** ¿Cuántos bytes tiene el payload y qué parte es la dirección de `win`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos bytes tiene el payload y qué parte es la dirección de `win`?</summary>
+
+48 bytes: 40 de relleno y 8 de la dirección de `win`.
+
+</details>
 
 ## Paso 6 — Por qué cae y qué viene después
 
@@ -206,7 +231,12 @@ Los binarios de ROP Emporium están en GitHub releases y aquí no se pueden desc
 
 En un segundo nivel, la dirección que se pone detrás de `win` no es basura: se coloca la de una función como `exit` o `_start` para que el programa termine de forma controlada. Ese es el primer paso para convertir un ret2win en una cadena útil, y es lo que el ejercicio 2 adelanta con el gadget `pop rdi; ret`.
 
-**Checkpoint.** ¿Por qué el proceso muere con `SIGSEGV` después de imprimir la flag?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el proceso muere con `SIGSEGV` después de imprimir la flag?</summary>
+
+Porque `win` termina con `ret` y la siguiente palabra de la pila no es una dirección válida.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -219,15 +249,6 @@ El proceso cae tras la flag porque `win` retorna a donde no hay nada. Ese fallo 
 1. Añade una función `perder()` que imprima «has perdido» y haz que `vulnerable` llame a `perder` cuando el texto sea corto; luego salta a `win` saltándote la comprobación.
 2. Localiza un gadget `pop rdi; ret` en `ret2win` con `objdump | grep "pop"` y explica qué argumento le pasaría a `puts`.
 3. Compila `ret2win` con `-fstack-protector-all` y comprueba que el exploit deja de funcionar y por qué.
-
-## Respuestas a los checkpoints
-
-1. No PIE (direcciones fijas), sin canario y NX en la pila.
-2. Porque ya tiene la cadena dentro del código y la única función que llama es `puts`.
-3. Porque entre el búfer y el retorno está el `rbp` guardado, 8 bytes.
-4. Porque los `A` han sobrescrito el `rbp` guardado y `leave` lo ha restaurado desde la pila.
-5. 48 bytes: 40 de relleno y 8 de la dirección de `win`.
-6. Porque `win` termina con `ret` y la siguiente palabra de la pila no es una dirección válida.
 
 ## Para profundizar
 

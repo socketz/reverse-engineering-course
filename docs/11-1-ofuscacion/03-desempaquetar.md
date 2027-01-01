@@ -51,8 +51,12 @@ Ese `comm` se fija al crear el `memfd` y el kernel lo trunca a 15 caracteres; po
 
 Ese `ps` muestra tres columnas: `pid`, `comm` (el nombre corto del kernel) y `args` (la línea de comandos). Mirar solo `args` daría `victima` y ocultaría que el proceso viene de un `memfd`; por eso se miran las dos.
 
-**Checkpoint.** ¿Qué nombre tiene el proceso y por qué no es `victima_larga`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué nombre tiene el proceso y por qué no es `victima_larga`?</summary>
 
+`memfd:carga`; es el nombre del `memfd`, no el del binario.
+
+</details>
 ## Paso 2 — Leer el enlace
 
 ```bash
@@ -80,8 +84,12 @@ Ese enlace también aparece en `/proc/<pid>/maps` como una región mapeada del `
 
 Ese `pgrep -x` busca por `comm` exacto; si el nombre tuviera más de 15 caracteres, habría que usar `pgrep -f` sobre la línea de comandos o filtrar con `ps`.
 
-**Checkpoint.** ¿A dónde apunta `/proc/<pid>/exe` en un proceso `memfd`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿A dónde apunta `/proc/<pid>/exe` en un proceso `memfd`?</summary>
 
+A `/memfd:carga`.
+
+</details>
 ## Paso 3 — El volcado
 
 ```bash
@@ -107,8 +115,12 @@ Ese `cp` sobre `/proc/<pid>/exe` funciona porque el kernel permite abrir el enla
 
 Ese `strings -t x` da el offset en hexadecimal (`0x2004`) y la cadena; con `xxd -s 0x2004` se ve el contexto. El offset es el mismo que tendría en `victima_larga`, porque el volcado es idéntico.
 
-**Checkpoint.** ¿Qué es el volcado y en qué offset está la cadena?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué es el volcado y en qué offset está la cadena?</summary>
 
+Un ELF completo; la cadena está en el offset `0x2004`.
+
+</details>
 ## Paso 4 — La verificación
 
 ```bash
@@ -134,8 +146,12 @@ Ese `cmp` compara byte a byte y no imprime nada si son iguales; el `echo IGUALES
 
 Ese `cmp` devuelve 0 si los ficheros son iguales y 1 si difieren; en un script, `cmp -s` evita la salida. Es la comprobación más barata cuando se tiene el original a mano.
 
-**Checkpoint.** ¿Qué dos comprobaciones confirman que el volcado es el original?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos comprobaciones confirman que el volcado es el original?</summary>
 
+El SHA-256 y `cmp`.
+
+</details>
 ## Paso 5 — Por qué aquí no hay OEP que buscar
 
 ```bash
@@ -163,8 +179,12 @@ Ese flujo de UPX se puede practicar con un binario propio empaquetado con `upx`,
 
 Ese `execveat` con `AT_EMPTY_PATH` es también la razón por la que el volcado funciona: el kernel ya ha leído el ELF del `memfd` y lo tiene mapeado como ejecutable.
 
-**Checkpoint.** ¿Por qué este `packer` no necesita encontrar un OEP?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué este `packer` no necesita encontrar un OEP?</summary>
 
+Porque el payload es un ELF completo que carga el kernel.
+
+</details>
 ## Paso 6 — La defensa
 
 ```bash
@@ -188,8 +208,12 @@ Y una vez detectado, el volcado de `/proc/<pid>/exe` da el payload para analizar
 
 Esa detección se puede implementar en el monitor de 10/01 con una línea: si `comm` empieza por `memfd:`, emitir alerta. Y en el servidor, con una regla sobre eventos de ejecución.
 
-**Checkpoint.** ¿Qué dos señales delatan un proceso ejecutado desde `memfd`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos señales delatan un proceso ejecutado desde `memfd`?</summary>
 
+`execveat` con `AT_EMPTY_PATH` y un `comm` o `/proc/<pid>/exe` que empieza por `memfd:`.
+
+</details>
 ## Lo que acabas de aprender
 
 Un payload ejecutado desde `memfd` se recupera leyendo `/proc/<pid>/exe`: el kernel da el ELF descifrado. El volcado se verifica con SHA-256 y `cmp` contra el original, y se analiza como cualquier binario.
@@ -207,15 +231,6 @@ La regla de detección se corrige probando siempre con un proceso `memfd` propio
 1. Repite el volcado con `packer` (el de `victima`) y compara con `victima`.
 2. Busca en `/proc/<pid>/maps` la región del `memfd` y anota su tamaño.
 3. Escribe una regla que alerte de cualquier proceso cuyo `comm` empiece por `memfd:`.
-
-## Respuestas a los checkpoints
-
-1. `memfd:carga`; es el nombre del `memfd`, no el del binario.
-2. A `/memfd:carga`.
-3. Un ELF completo; la cadena está en el offset `0x2004`.
-4. El SHA-256 y `cmp`.
-5. Porque el payload es un ELF completo que carga el kernel.
-6. `execveat` con `AT_EMPTY_PATH` y un `comm` o `/proc/<pid>/exe` que empieza por `memfd:`.
 
 ## Para profundizar
 

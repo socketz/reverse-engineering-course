@@ -61,7 +61,12 @@ Esa es la primera idea de la memoria virtual: el proceso ve un espacio de direcc
 
 Si el sistema permitiera reservar siempre, dos procesos podrían pedir más memoria de la física disponible y el kernel tendría que matar a uno al usarla. Por eso existe el **overcommit**: el kernel acepta reservas grandes y solo falla cuando de verdad no hay página al tocarla. En Linux se controla con `vm.overcommit_memory`; el modo por defecto heurístico permite casi todo y confía en que no se use a la vez.
 
-**Checkpoint.** ¿Qué estructura del kernel guarda la correspondencia entre una dirección virtual y su página física?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué estructura del kernel guarda la correspondencia entre una dirección virtual y su página física?</summary>
+
+La tabla de páginas del proceso.
+
+</details>
 
 ## Paso 2 — El fallo de página
 
@@ -83,7 +88,12 @@ Tocar un byte por página basta porque la unidad de asignación es la página: e
 
 Los fallos de página se dividen en **menores**, cuando la página está en memoria pero no en la tabla (o es anónima y hay que darla), y **mayores**, cuando hay que leerla del disco. Un programa que arranca en frío provoca miles de fallos menores; uno que lee un fichero grande mapeado provoca mayores. Se cuentan con `getrusage` o con `/usr/bin/time -v`, y son la primera métrica cuando algo «va lento sin hacer nada».
 
-**Checkpoint.** ¿Cuántas páginas toca el bucle si se escribe un byte cada 8192 bytes?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántas páginas toca el bucle si se escribe un byte cada 8192 bytes?</summary>
+
+32.768 páginas, la mitad.
+
+</details>
 
 ## Paso 3 — El tamaño de página
 
@@ -103,7 +113,12 @@ getconf PAGESIZE
 
 Por eso `mprotect` redondea a páginas, por eso un desbordamiento que escribe 20 bytes después de un buffer puede tocar otra página, y por eso la granularidad de las protecciones depende del tamaño de página de la arquitectura.
 
-**Checkpoint.** ¿Qué pasa si se intenta `mprotect` sobre una dirección que no es múltiplo de página?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué pasa si se intenta `mprotect` sobre una dirección que no es múltiplo de página?</summary>
+
+`mprotect` falla con `EINVAL`: la dirección debe estar alineada al tamaño de página.
+
+</details>
 
 ## Paso 4 — Copy-on-write tras `fork`
 
@@ -126,7 +141,12 @@ Eso hace que `fork` sea barato: no copia 256 MB, copia la tabla de páginas. El 
 
 El copy-on-write también explica un detalle de los depuradores: cuando `gdb` sigue a un proceso hijo, el proceso original y el seguido comparten páginas hasta que uno escribe. Si se modifica una variable en el depurador, el otro no lo ve.
 
-**Checkpoint.** ¿Cuánta memoria física extra necesita un `fork` que no escribe nada?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuánta memoria física extra necesita un `fork` que no escribe nada?</summary>
+
+Casi ninguna: solo la tabla de páginas; las páginas de datos quedan compartidas hasta que alguien escribe.
+
+</details>
 
 ## Paso 5 — `smaps`: quién comparte qué
 
@@ -151,7 +171,12 @@ Shared_Clean:        148 kB
 
 Esa es la diferencia que importa al medir memoria real: `Rss` cuenta la página completa en cada proceso, `Pss` la divide, y por eso la suma de `Pss` de todos los procesos se acerca a la memoria realmente ocupada. Un sistema con cien procesos usando libc no tiene cien veces el tamaño de libc en memoria.
 
-**Checkpoint.** ¿Por qué `Pss` es menor que `Rss` para una biblioteca compartida?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `Pss` es menor que `Rss` para una biblioteca compartida?</summary>
+
+Porque las páginas compartidas se reparten entre todos los procesos que las mapean.
+
+</details>
 
 ## Paso 6 — Páginas grandes
 
@@ -173,7 +198,12 @@ Una página de 2 MB reduce los fallos de página y mejora el acceso, pero desper
 
 En seguridad, las páginas grandes tienen un efecto colateral conocido: si una región de 2 MB se marca como ejecutable, cualquier byte dentro de ella es ejecutable, lo que amplía lo que puede hacer un atacante con una escritura pequeña. Por eso algunos endurecimientos desactivan THP en procesos que manejan memoria no confiable.
 
-**Checkpoint.** ¿Cuántas páginas de 4 kB equivalen a una de 2 MB?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántas páginas de 4 kB equivalen a una de 2 MB?</summary>
+
+512 páginas de 4 kB.
+
+</details>
 
 ## Cómo se mide
 
@@ -192,15 +222,6 @@ En Windows el modelo se expresa con `VirtualAlloc`: se **reserva** un rango (com
 1. Reserva 1 GB, toca solo una página y comprueba la diferencia entre `VmSize` y `VmRSS`.
 2. Llama a `madvise(MADV_HUGEPAGE)` sobre una región y observa `AnonHugePages` en `smaps`.
 3. Mide cuánto tarda el bucle de tocar páginas con 4 kB frente a 2 MB.
-
-## Respuestas a los checkpoints
-
-1. La tabla de páginas del proceso.
-2. 32.768 páginas, la mitad.
-3. `mprotect` falla con `EINVAL`: la dirección debe estar alineada al tamaño de página.
-4. Casi ninguna: solo la tabla de páginas; las páginas de datos quedan compartidas hasta que alguien escribe.
-5. Porque las páginas compartidas se reparten entre todos los procesos que las mapean.
-6. 512 páginas de 4 kB.
 
 ## Para profundizar
 

@@ -47,8 +47,12 @@ No hay cabecera ni magia de ningún tipo en absoluto, ni un solo byte fijo: el m
 
 Ese mensaje se construye sin ningún archivo `.proto`: basta conocer el número de campo, el tipo y el valor. En un análisis real pasa lo contrario, se tienen los bytes y se busca el esquema; el proceso es el mismo, pero al revés.
 
-**Checkpoint.** ¿Qué bytes forman el tag del campo 2 y por qué?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué bytes forman el tag del campo 2 y por qué?</summary>
 
+`0x12 = (2 << 3) | 2`; tipo 2 es length-delimited.
+
+</details>
 ## Paso 2 — Decodificar a mano
 
 ```bash
@@ -72,8 +76,12 @@ Ese es todo el parser: un bucle que avanza `i` hasta el final del buffer. Sin es
 
 Esa salida se obtiene también con `protoc --decode_raw < mensaje.bin`, que hace exactamente lo mismo sin esquema: muestra números de campo y valores, pero no nombres. El parser propio sirve cuando no hay `protoc` o cuando se quiere integrar en un script.
 
-**Checkpoint.** ¿Cómo se separan el número de campo y el wire type?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cómo se separan el número de campo y el wire type?</summary>
 
+`tag >> 3` da el número; `tag & 7`, el tipo.
+
+</details>
 ## Paso 3 — El varint
 
 ```bash
@@ -100,8 +108,12 @@ Esa regla explica por qué un entero pequeño ocupa un byte y uno grande varios,
 
 Esa prueba con tres valores muestra el corte: 7 cabe en un byte, 150 y 300 necesitan dos. El límite está en 127 (`0x7f`); a partir de 128 aparece el segundo byte, y así sucesivamente.
 
-**Checkpoint.** ¿Cuántos bytes ocupa 300 en varint y por qué?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos bytes ocupa 300 en varint y por qué?</summary>
 
+Dos bytes (`ac 02`), porque 300 no cabe en siete bits.
+
+</details>
 ## Paso 4 — Reconocer protobuf sin magia
 
 ```bash
@@ -128,8 +140,12 @@ Como no hay magia, reconocer protobuf es un juicio: tags que se repiten de forma
 
 Ese error también es una pista: un byte `0x0d` al principio de un buffer es compatible con un tag de tipo 5, que es lo que emite un campo `fixed32`. Un analista lo prueba y, si cuadra, ya sabe que ese campo ocupa cuatro bytes.
 
-**Checkpoint.** ¿Por qué protobuf no tiene magia y cómo se reconoce?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué protobuf no tiene magia y cómo se reconoce?</summary>
 
+Porque es un formato posicional; se reconoce por la coherencia de los tags.
+
+</details>
 ## Paso 5 — Una tabla FlatBuffers
 
 ```bash
@@ -156,8 +172,12 @@ La vtable dice qué campos existen y dónde están dentro del objeto, y los camp
 
 Ese `08 00 08 00 04 00 00 00` es la vtable en crudo: dos enteros de 16 bits para los tamaños y dos entrada de campo, una con desplazamiento 4 y otra a 0 (campo ausente). Leerla a mano es incómodo, pero explica por qué el formato es rápido.
 
-**Checkpoint.** ¿Qué guarda la vtable y cómo se localiza la tabla desde el byte 0?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué guarda la vtable y cómo se localiza la tabla desde el byte 0?</summary>
 
+La vtable guarda los desplazamientos de los campos; la tabla se localiza con el `uoffset` del byte 0.
+
+</details>
 ## Paso 6 — Los límites de ambos formatos
 
 ```bash
@@ -184,8 +204,12 @@ En FlatBuffers, cada offset se usa para saltar dentro del buffer: si apunta fuer
 
 Esa validación de longitudes es la misma que se hizo con la trama `PR` en 11.3/01: un campo declara un tamaño y el parser comprueba que cabe antes de cortar el payload.
 
-**Checkpoint.** ¿Qué comprobación necesita un campo protobuf de tipo 2?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué comprobación necesita un campo protobuf de tipo 2?</summary>
 
+Que `i + longitud <= len(buf)`.
+
+</details>
 ## Lo que acabas de aprender
 
 protobuf codifica cada campo con un tag `(número << 3) | tipo` y los enteros con varint; sin esquema se leen números, tipos y valores. FlatBuffers escribe un buffer con un offset raíz, una tabla y una vtable que dice dónde está cada campo.
@@ -203,15 +227,6 @@ En FlatBuffers, si un campo sale absurdo, casi siempre el `soffset` o el `uoffse
 1. Añade un campo 4 de tipo 2 con la cadena `adios` y decodifícalo.
 2. Escribe un buffer FlatBuffers con dos campos int32 y léelos.
 3. Mete un campo de tanto como 1000 y comprueba cuántos bytes ocupa.
-
-## Respuestas a los checkpoints
-
-1. `0x12 = (2 << 3) | 2`; tipo 2 es length-delimited.
-2. `tag >> 3` da el número; `tag & 7`, el tipo.
-3. Dos bytes (`ac 02`), porque 300 no cabe en siete bits.
-4. Porque es un formato posicional; se reconoce por la coherencia de los tags.
-5. La vtable guarda los desplazamientos de los campos; la tabla se localiza con el `uoffset` del byte 0.
-6. Que `i + longitud <= len(buf)`.
 
 ## Para profundizar
 

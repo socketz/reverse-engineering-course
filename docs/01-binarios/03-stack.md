@@ -67,7 +67,12 @@ objdump -d -M intel ./stack | sed -n '/<vuln>:/,+8p'
 
 `lea rax,[rbp-0x10]` es la dirección del buffer: 16 bytes por debajo de `rbp`. Justo encima están el `rbp` guardado (`[rbp]`) y la dirección de retorno (`[rbp+8]`). El marco reserva 32 bytes (`sub rsp,0x20`): 16 del buffer, 8 del puntero de entrada y 8 de relleno para mantener la alineación.
 
-**Checkpoint.** ¿Cuántos bytes hay entre el inicio del buffer y la dirección de retorno?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos bytes hay entre el inicio del buffer y la dirección de retorno?</summary>
+
+24 bytes: 16 del buffer y 8 del `rbp` guardado.
+
+</details>
 
 ## Paso 2 — La copia que no comprueba nada
 
@@ -90,7 +95,12 @@ Solo dos argumentos: destino y origen. Ninguno dice «16». `strcpy` copia hasta
 
 La función es correcta según su contrato; el error está en usarla con datos de longitud desconocida.
 
-**Checkpoint.** ¿Por qué `strncpy` tampoco es una solución perfecta?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `strncpy` tampoco es una solución perfecta?</summary>
+
+Porque sigue sin conocer el tamaño del destino si se le pasa mal el límite, y no garantiza el terminador nulo.
+
+</details>
 
 ## Paso 3 — Qué se sobrescribe
 
@@ -123,7 +133,12 @@ $1 = 0x4141414141414141
 
 `rbp` vale `0x41` repetido: la dirección de retorno está corrupta con el mismo patrón, y el `ret` intenta saltar a una dirección que no existe.
 
-**Checkpoint.** ¿Por qué el programa alcanza a imprimir la cadena si ya está corrompido?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el programa alcanza a imprimir la cadena si ya está corrompido?</summary>
+
+Porque la corrupción ocurre en el `ret` del epílogo, después de la llamada a `printf`.
+
+</details>
 
 ## Paso 4 — El canario
 
@@ -155,7 +170,12 @@ objdump -d -M intel ./stack_canary | grep -c "fs:0x28"
 
 Dos accesos a `fs:0x28`: uno para leer el canario y otro para compararlo. `fs` es el segmento de TLS, donde el sistema guarda el valor por hilo.
 
-**Checkpoint.** ¿Por qué el mensaje aparece después de imprimir la cadena y no antes?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el mensaje aparece después de imprimir la cadena y no antes?</summary>
+
+Porque el canario se comprueba al salir de la función, y la impresión ocurre antes.
+
+</details>
 
 ## Paso 5 — Por qué no se ejecuta el buffer
 
@@ -175,7 +195,12 @@ La pila es `rw-p`: legible y escribible, **no ejecutable**. Saltar al buffer pro
 
 En sistemas antiguos, sin NX, ese mismo desbordamiento ejecutaba el buffer. Por eso los ejercicios clásicos de pwn funcionan distinto según la época.
 
-**Checkpoint.** ¿Qué haría falta para que el buffer fuera ejecutable, y qué política lo impide?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué haría falta para que el buffer fuera ejecutable, y qué política lo impide?</summary>
+
+Cambiar los permisos de la página con `mprotect`; lo impide la política W^X.
+
+</details>
 
 ## Paso 6 — Las defensas, en el binario
 
@@ -230,7 +255,12 @@ Compilar dos veces, con y sin protecciones, no es una manía del curso: es la ú
 
 Existe además una defensa silenciosa: la **página de guarda** al final de la pila. Si el desbordamiento llega hasta ella, el proceso muere por acceso inválido incluso antes de ejecutar el `ret`. Se ve en el mapa como un hueco sin permisos.
 
-**Checkpoint.** ¿Cuál de las cuatro defensas actúa en tiempo de compilación y cuáles en tiempo de ejecución?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuál de las cuatro defensas actúa en tiempo de compilación y cuáles en tiempo de ejecución?</summary>
+
+El canario se inserta al compilar; NX, ASLR y RELRO actúan al cargar y ejecutar.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -245,15 +275,6 @@ Queda un detalle que aparece en todos los análisis reales: el desbordamiento no
 1. Calcula el offset exacto a la dirección de retorno para `buf[16]` y compruébalo con un patrón cíclico.
 2. Compila con `-fstack-protector-all` y localiza el canario en el listado.
 3. Sustituye `strcpy` por `snprintf` y comprueba que el desbordamiento desaparece.
-
-## Respuestas a los checkpoints
-
-1. 24 bytes: 16 del buffer y 8 del `rbp` guardado.
-2. Porque sigue sin conocer el tamaño del destino si se le pasa mal el límite, y no garantiza el terminador nulo.
-3. Porque la corrupción ocurre en el `ret` del epílogo, después de la llamada a `printf`.
-4. Porque el canario se comprueba al salir de la función, y la impresión ocurre antes.
-5. Cambiar los permisos de la página con `mprotect`; lo impide la política W^X.
-6. El canario se inserta al compilar; NX, ASLR y RELRO actúan al cargar y ejecutar.
 
 ## Para profundizar
 

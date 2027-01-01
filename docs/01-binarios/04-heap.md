@@ -58,7 +58,12 @@ distancia=32
 
 Ese detalle es el que explica por qué un `malloc(16)` seguido de otro `malloc(16)` no da direcciones consecutivas de 16 en 16, sino separadas por 32, y por qué el espacio útil real siempre es algo mayor que lo pedido.
 
-**Checkpoint.** ¿Cuántos bytes hay entre el inicio de los datos de `a` y el inicio de los datos de `b`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos bytes hay entre el inicio de los datos de `a` y el inicio de los datos de `b`?</summary>
+
+32 bytes: 16 de datos redondeados más 16 de cabecera del bloque siguiente.
+
+</details>
 
 ## Paso 2 — La cabecera del chunk
 
@@ -82,7 +87,12 @@ El tamaño se guarda en múltiplos de 16, así que los tres bits bajos quedan li
 
 `prev_size` solo se usa cuando el bloque anterior está libre: en ese caso guarda su tamaño para poder fusionar dos bloques contiguos al liberar. Esa fusión, llamada *coalescing*, evita que el montón se fragmente en trozos diminutos y es la razón de que `free` a veces no devuelva el bloque a la tcache sino que lo una al vecino.
 
-**Checkpoint.** ¿Qué valdría `size` si el bloque anterior estuviera libre?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué valdría `size` si el bloque anterior estuviera libre?</summary>
+
+`0x20`: sin el bit `PREV_INUSE`.
+
+</details>
 
 ## Paso 3 — `free` y la lista de bloques libres
 
@@ -114,7 +124,12 @@ Además, `free` mete el bloque en la **tcache**, una lista por tamaño y por hil
 tras free/malloc: c=0x144c92a0 (reutiliza a: si)
 ```
 
-**Checkpoint.** ¿Por qué `free` no devuelve la memoria al sistema operativo?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `free` no devuelve la memoria al sistema operativo?</summary>
+
+Porque el bloque queda en la tcache del proceso, disponible para la siguiente reserva; devolverlo al kernel costaría una llamada al sistema.
+
+</details>
 
 ## Paso 4 — Corromper el tamaño del siguiente bloque
 
@@ -138,7 +153,12 @@ Los 24 bytes de más alcanzan la cabecera del bloque `b` y su contenido. Al hace
 
 Ese es el patrón de la explotación de montón: no se controla el flujo con un `ret`, sino que se manipulan cabeceras para que un `free` o un `malloc` escriban en una dirección elegida.
 
-**Checkpoint.** ¿Por qué el programa imprime la dirección de `b` antes de morir?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el programa imprime la dirección de `b` antes de morir?</summary>
+
+Porque la impresión ocurre antes de los `free`, que es cuando glibc detecta la incoherencia.
+
+</details>
 
 ## Paso 5 — Las comprobaciones de glibc
 
@@ -167,7 +187,12 @@ El primero aparece cuando el `size` del bloque siguiente no cuadra con el solici
 
 > **Aviso — el mensaje no dice dónde está el fallo.** `double free or corruption (out)` puede venir de un desbordamiento en el bloque anterior, de un `free` repetido o de un puntero liberado dos veces. Se localiza con `MALLOC_CHECK_=3` y ejecutando bajo `gdb` con un breakpoint en `malloc_printerr`.
 
-**Checkpoint.** ¿Qué comprobación detecta un `free` del mismo puntero dos veces?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué comprobación detecta un `free` del mismo puntero dos veces?</summary>
+
+La comprobación de la clave (`key`) del tcache, que se escribe al liberar y se limpia al reutilizar.
+
+</details>
 
 ## Paso 6 — Comprobarlo con `MALLOC_CHECK_`
 
@@ -186,7 +211,12 @@ Aborted (core dumped)
 
 El mensaje es el mismo porque glibc 2.41 ya hace esas comprobaciones por defecto; `MALLOC_CHECK_` añade detección de escrituras pequeñas fuera de rango en versiones antiguas y cambia el comportamiento a abortar en vez de continuar. En un sistema con glibc anterior a 2.34, activarlo puede ser la diferencia entre un fallo silencioso y un abort con mensaje.
 
-**Checkpoint.** ¿Qué hace `MALLOC_CHECK_=3` que no haga ya glibc 2.41 por defecto?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué hace `MALLOC_CHECK_=3` que no haga ya glibc 2.41 por defecto?</summary>
+
+Detecta la corrupción del montón al liberar y aborta con un mensaje; en glibc 2.41 ese comportamiento ya es el de por defecto, así que no añade nada nuevo.
+
+</details>
 
 ## Por qué importa en reversing
 
@@ -198,7 +228,12 @@ Por eso el curso insiste en leer la cabecera: sin ver `0x21` y entender qué sig
 
 También conviene saber qué **no** es el montón en este curso. No se enseña a escribir exploits de montón completos —eso es material de la pista P2— sino a leer un volcado, reconocer una cabecera y entender por qué un fallo de montón es más difícil de convertir en control de flujo que uno de pila. Esa diferencia es la que hace que los CVE de montón se exploten con técnicas específicas y no con un `ret` sobrescrito.
 
-**Checkpoint.** ¿Qué dos cosas puede hacer un atacante con un *use-after-free* que no puede hacer con un desbordamiento de pila?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos cosas puede hacer un atacante con un *use-after-free* que no puede hacer con un desbordamiento de pila?</summary>
+
+Leer y escribir memoria ya liberada, y a través de ella obtener una escritura arbitraria; la pila solo ofrece sobrescribir la dirección de retorno.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -211,15 +246,6 @@ Con eso, un volcado de montón deja de ser ruido y se convierte en una estructur
 1. Reserva 100 bytes y comprueba el `size` de la cabecera: ¿es `0x71` o `0x81`?
 2. Libera dos bloques del mismo tamaño y observa el orden en que se reutilizan.
 3. Ejecuta `heap_overflow` con `MALLOC_CHECK_=3` y compara el mensaje.
-
-## Respuestas a los checkpoints
-
-1. 32 bytes: 16 de datos redondeados más 16 de cabecera del bloque siguiente.
-2. `0x20`: sin el bit `PREV_INUSE`.
-3. Porque el bloque queda en la tcache del proceso, disponible para la siguiente reserva; devolverlo al kernel costaría una llamada al sistema.
-4. Porque la impresión ocurre antes de los `free`, que es cuando glibc detecta la incoherencia.
-5. La comprobación de la clave (`key`) del tcache, que se escribe al liberar y se limpia al reutilizar.
-6. Leer y escribir memoria ya liberada, y a través de ella obtener una escritura arbitraria; la pila solo ofrece sobrescribir la dirección de retorno.
 
 ## Para profundizar
 

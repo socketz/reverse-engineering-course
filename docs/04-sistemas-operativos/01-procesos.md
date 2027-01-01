@@ -75,7 +75,12 @@ El hijo hereda una copia de la memoria del padre, pero no la comparte: escribir 
 
 Ese detalle del búfer es la causa de un fallo clásico: si el padre imprime sin `fflush` y luego hace `fork`, el búfer duplicado se vacía dos veces y el mensaje sale repetido. En el programa de ejemplo hay un `fflush(stdout)` justo antes del `fork` por esa razón.
 
-**Checkpoint.** ¿Qué devuelve `fork` en el padre y qué devuelve en el hijo?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué devuelve `fork` en el padre y qué devuelve en el hijo?</summary>
+
+El PID del hijo; el hijo recibe 0.
+
+</details>
 
 ## Paso 2 — `/proc/<pid>/status`
 
@@ -99,7 +104,12 @@ Threads: 1
 
 `State` puede ser `R` (ejecutando), `S` (dormido), `D` (esperando E/S), `Z` (zombi) o `T` (detenido). `Threads` cuenta los hilos: 1 aquí, porque `fork` no crea hilos nuevos.
 
-**Checkpoint.** ¿Qué diferencia hay entre `S` y `D` en el campo `State`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué diferencia hay entre `S` y `D` en el campo `State`?</summary>
+
+`S` es suspensión interrumpible (espera una señal o un evento); `D` es espera no interrumpible (E/S), y un proceso en `D` no responde ni a `SIGKILL` hasta que termina la operación.
+
+</details>
 
 ## Paso 3 — `exec` cambia el programa, no el PID
 
@@ -122,7 +132,12 @@ El hijo sigue siendo el mismo proceso (mismo PID, misma entrada en `/proc`), per
 
 Esa es la base de la línea de comandos: un shell hace `fork`, y el hijo hace `exec` del programa; si el `exec` falla, el hijo sigue vivo y debe salir con un código de error, que es lo que hace el `_exit(127)` del ejemplo. La combinación `fork` + `exec` es el `CreateProcess` de Windows en dos pasos.
 
-**Checkpoint.** ¿Qué ocurre con los descriptores de fichero abiertos tras un `exec`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué ocurre con los descriptores de fichero abiertos tras un `exec`?</summary>
+
+Los descriptores siguen abiertos salvo que se marquen como `close-on-exec`.
+
+</details>
 
 ## Paso 4 — El zombi
 
@@ -145,7 +160,12 @@ El proceso ha terminado pero su entrada sigue en la tabla de procesos: el padre 
 
 Cuando el padre muere, los hijos huérfanos pasan a `init` (o al subreaper) y se recolectan solos. Por eso un zombi persistente suele indicar un proceso padre que no está haciendo su trabajo.
 
-**Checkpoint.** ¿Por qué un zombi no se puede matar con `kill -9`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué un zombi no se puede matar con `kill -9`?</summary>
+
+Porque ya está muerto: solo queda su entrada para que el padre lea el estado; hay que recolectarlo con `wait`.
+
+</details>
 
 ## Paso 5 — El árbol de procesos
 
@@ -166,7 +186,12 @@ PID    PPID STAT COMMAND
 
 `STAT` combina estado y banderas: `S` dormido, `s` líder de sesión, `+` en primer plano, `Z` zombi. Con `ps -ef --forest` se ve el árbol completo con la jerarquía dibujada, y con `pstree -p` se obtiene la misma información en formato compacto con los PID entre paréntesis.
 
-**Checkpoint.** ¿Qué proceso es el padre de todos los procesos en un sistema Linux típico?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué proceso es el padre de todos los procesos en un sistema Linux típico?</summary>
+
+`systemd` (PID 1) o `init` en sistemas sin systemd.
+
+</details>
 
 ## Paso 6 — Señales y código de salida
 
@@ -186,7 +211,12 @@ exit=143
 
 `SIGKILL` (9) no se puede capturar ni ignorar; `SIGTERM` sí. Por eso un proceso que quiere guardar estado antes de morir captura `SIGTERM` y no `SIGKILL`. Y por eso un anti-cheat que recibe `SIGTERM` puede intentar terminar ordenadamente, mientras que un `kill -9` no le da oportunidad de reaccionar.
 
-**Checkpoint.** ¿Qué código de salida deja un proceso terminado con `kill -9`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué código de salida deja un proceso terminado con `kill -9`?</summary>
+
+137 = 128 + 9.
+
+</details>
 
 ## El equivalente en Windows
 
@@ -211,15 +241,6 @@ Queda un detalle que aparece en cualquier análisis de malware: los procesos pue
 1. Lanza un proceso que ignore `SIGTERM` y comprueba que `kill -9` sí lo termina.
 2. Crea un zombi y elimínalo matando al padre.
 3. Compara `State` de un proceso que duerme con `sleep` y otro que espera en `read`.
-
-## Respuestas a los checkpoints
-
-1. El PID del hijo; el hijo recibe 0.
-2. `S` es suspensión interrumpible (espera una señal o un evento); `D` es espera no interrumpible (E/S), y un proceso en `D` no responde ni a `SIGKILL` hasta que termina la operación.
-3. Los descriptores siguen abiertos salvo que se marquen como `close-on-exec`.
-4. Porque ya está muerto: solo queda su entrada para que el padre lea el estado; hay que recolectarlo con `wait`.
-5. `systemd` (PID 1) o `init` en sistemas sin systemd.
-6. 137 = 128 + 9.
 
 ## Para profundizar
 

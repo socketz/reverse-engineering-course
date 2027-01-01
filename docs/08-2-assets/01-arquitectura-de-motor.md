@@ -63,8 +63,12 @@ Ese reparto entre lógica y datos no es exclusivo de los juegos: cualquier aplic
 
 Ese reparto entre lógica y datos no es exclusivo de los juegos: cualquier aplicación con recursos externos tiene la misma forma. Lo que cambia es el formato del contenedor, y por eso el método —localizar el contenedor, leer su índice, extraer la configuración— se repite en todos los motores.
 
-**Checkpoint.** ¿En cuál de las tres capas está el balance de un arma y por qué es rentable?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿En cuál de las tres capas está el balance de un arma y por qué es rentable?</summary>
 
+En los datos; se lee y se cambia sin descompilar.
+
+</details>
 ## Paso 2 — La cabecera del bundle, byte a byte
 
 ```bash
@@ -86,8 +90,12 @@ xxd bundle.unity3d | head -4
 
 Ese orden exacto —magia, versión, dos cadenas, tamaño y tres enteros— es la cabecera de un `UnityFS` real. Lo que cambia en un bundle comercial real es que `flags` no es cero y el índice de bloques va comprimido (LZ4 o LZMA).
 
-**Checkpoint.** ¿En qué offset empieza la versión y cuántos bytes ocupa?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿En qué offset empieza la versión y cuántos bytes ocupa?</summary>
 
+En el offset `0x08`; ocupa 4 bytes.
+
+</details>
 ## Paso 3 — El índice de bloques
 
 ```bash
@@ -109,8 +117,12 @@ Dos bloques, de 46 y 38 bytes, con tamaño comprimido igual al sin comprimir por
 
 Esa es la estructura que se repite en casi todos los contenedores de assets: cabecera, índice y cuerpo. Con el índice se sabe dónde empieza cada bloque y cuánto ocupa sin necesidad de recorrer el fichero entero de principio a fin.
 
-**Checkpoint.** ¿Cuántos bytes ocupa cada entrada del índice y por qué?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos bytes ocupa cada entrada del índice y por qué?</summary>
 
+10 bytes: dos enteros de 32 bits y un `flags` de 16.
+
+</details>
 ## Paso 4 — El `.pak` y su pie
 
 ```bash
@@ -133,8 +145,12 @@ Que el índice vaya al final es una decisión de diseño: el motor puede añadir
 
 Ese pie de 44 bytes es también el punto de entrada de cualquier análisis: si un fichero termina en `e1 12 6f 5a`, es un `.pak`, y los dos enteros que siguen dicen dónde está el índice. Sin ese pie, habría que buscar la estructura a ciegas.
 
-**Checkpoint.** ¿Por qué el índice de un `.pak` está al final y no al principio?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el índice de un `.pak` está al final y no al principio?</summary>
 
+Porque el motor puede añadir entradas al final sin reescribir el cuerpo.
+
+</details>
 ## Paso 5 — La configuración dentro del contenedor
 
 ```bash
@@ -163,8 +179,12 @@ El `.ini` tiene una sección `[Online]` con una URL y el `.csv` una tabla de tre
 
 Ese es precisamente el motivo principal por el que la configuración es lo primero que se mira en un juego: no requiere desensamblar, y un cambio de valor se prueba en segundos.
 
-**Checkpoint.** ¿Qué dos datos rentables aparecen en el `.ini` y el `.csv` del laboratorio?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos datos rentables aparecen en el `.ini` y el `.csv` del laboratorio?</summary>
 
+Una URL de servidor y una tabla de balance.
+
+</details>
 ## Paso 6 — Lo que es real y lo que es del laboratorio
 
 ```bash
@@ -192,8 +212,12 @@ Decirlo así importa mucho: un parser escrito solo contra el laboratorio no abre
 
 Esa honestidad sobre el laboratorio es parte del método: se aprende la forma con bytes propios y se advierte de que el parser no es universal. Un lector que luego abra un bundle comercial tendrá que leer su versión y sus flags antes de tocar nada.
 
-**Checkpoint.** ¿Qué dos partes del bundle son reales y qué parte está simplificada?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos partes del bundle son reales y qué parte está simplificada?</summary>
 
+Reales: la cabecera del bundle y el pie del `.pak`; simplificados: el índice y el cuerpo.
+
+</details>
 ## Lo que acabas de aprender
 
 Un motor separa código, datos y configuración. Los datos viven en contenedores con cabecera, índice y cuerpo; el índice puede estar al principio (UnityFS) o al final (`.pak`). La configuración en claro dentro del contenedor es el punto más rentable del análisis.
@@ -205,15 +229,6 @@ El laboratorio reproduce la forma de esos contenedores con generadores propios y
 1. Cambia el texto del bundle en `hacer_bundle.py` y comprueba que el tamaño total cambia.
 2. Añade un tercer bloque al bundle y mira cómo cambia `blocksInfo`.
 3. Añade una entrada al `.pak` y comprueba que el índice y el SHA-1 se recalculan.
-
-## Respuestas a los checkpoints
-
-1. En los datos; se lee y se cambia sin descompilar.
-2. En el offset `0x08`; ocupa 4 bytes.
-3. 10 bytes: dos enteros de 32 bits y un `flags` de 16.
-4. Porque el motor puede añadir entradas al final sin reescribir el cuerpo.
-5. Una URL de servidor y una tabla de balance.
-6. Reales: la cabecera del bundle y el pie del `.pak`; simplificados: el índice y el cuerpo.
 
 ## Para profundizar
 

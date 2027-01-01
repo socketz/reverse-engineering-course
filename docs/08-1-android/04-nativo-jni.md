@@ -59,8 +59,12 @@ El método `mezcla` se declara con `native` y sin `.registers` ni cuerpo: solo l
 
 La diferencia entre un método normal y uno nativo no está en la forma de la llamada en el propio código smali del APK compilado, sino en cómo se resuelve: el runtime busca la implementación en las bibliotecas cargadas al principio (`loadLibrary("suma")` en `<clinit>`).
 
-**Checkpoint.** ¿Cómo se distingue en smali un método nativo de uno normal?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cómo se distingue en smali un método nativo de uno normal?</summary>
 
+Por la palabra `native` y la ausencia de cuerpo (ni `.registers` ni `.locals`).
+
+</details>
 ## Paso 2 — El símbolo exportado
 
 ```bash
@@ -82,8 +86,12 @@ Si la biblioteca no exportara esos dos símbolos —por ejemplo si registrara su
 
 Un tercer detalle del nombre: si el paquete tuviera un guion bajo (`com.ejemplo_prueba`), se escribe como `_1` para distinguirlo del separador. En un APK real se ven nombres como `Java_com_ejemplo_app_NativeLib_1init`.
 
-**Checkpoint.** ¿Qué nombre tendría el símbolo si el método `mezcla` estuviera sobrecargado con dos versiones `(II)I` e `(JJ)I`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué nombre tendría el símbolo si el método `mezcla` estuviera sobrecargado con dos versiones `(II)I` e `(JJ)I`?</summary>
 
+`Java_calc_Suma_mezcla__II` y `Java_calc_Suma_mezcla__JJ`, o una sola `Java_calc_Suma_mezcla` si no hay sobrecarga.
+
+</details>
 ## Paso 3 — Los dos argumentos que no se ven
 
 ```bash
@@ -113,8 +121,12 @@ Los dos primeros son obligatorios en toda función JNI por diseño del runtime: 
 
 En un NDK real se usaría `#include <jni.h>` y los tipos serían `jint`, `jobject`, etc. Aquí no hay NDK instalado, así que las cabeceras se sustituyen por `typedef void *` y se declara la función con la firma que espera el runtime. Los parámetros son enteros de 32 bits y no se toca el `JNIEnv`, que es lo único que hace falta para que la función sea invocable.
 
-**Checkpoint.** ¿Por qué toda función JNI recibe `JNIEnv *` como primer argumento?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué toda función JNI recibe `JNIEnv *` como primer argumento?</summary>
 
+Porque la función necesita acceder a la API de JNI y al estado del hilo: el entorno es el objeto que da ambas cosas.
+
+</details>
 ## Paso 4 — La función en AArch64
 
 ```bash
@@ -141,8 +153,12 @@ aarch64-linux-gnu-objdump -d build/lib/arm64-v8a/libsuma.so | sed -n '/<Java_cal
 
 Los primeros cuatro `str` del prólogo guardan `x0` y `x1` (`JNIEnv*` y `jclass`) y `w2`, `w3` (los dos enteros de Java). Por eso la multiplicación empieza en `w1` cargado desde `[sp, #12]`, que es `acc`.
 
-**Checkpoint.** ¿Qué dos instrucciones producen `12x` y cómo se llega a `13x`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos instrucciones producen `12x` y cómo se llega a `13x`?</summary>
 
+`lsl w0, w0, #2` sobre `3x` da `12x`; `add w1, w0, w1` le suma `x` y da `13x`.
+
+</details>
 ## Paso 5 — Verificar fuera del móvil
 
 ```bash
@@ -168,8 +184,12 @@ El arnés `probar_mezcla.c` declara la función con la misma firma, calcula el c
 
 Esa es la verificación posible en este contenedor: la lógica del `.so` se prueba en el host con el mismo código C, y la del DEX se leyó con `dexdump`. El APK completo solo se podría ejecutar de verdad en un dispositivo o en un emulador Android.
 
-**Checkpoint.** ¿Por qué la prueba en el host es válida como verificación de la fórmula?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué la prueba en el host es válida como verificación de la fórmula?</summary>
 
+Porque es el mismo fuente C que se compiló en el `.so`; el AArch64 del `.so` es la traducción de esa misma lógica.
+
+</details>
 ## Paso 6 — Lo que falta en un `.so` real
 
 ```bash
@@ -193,8 +213,12 @@ En este laboratorio los enteros evitan esa capa: el smali pasa los caracteres ya
 
 Un `.so` así suele estar además dividido por ABI: `lib/arm64-v8a`, `lib/armeabi-v7a`, `lib/x86_64`. Analizar uno no es analizar los otros: cada uno tiene su propio código y sus propios símbolos, aunque salgan del mismo fuente.
 
-**Checkpoint.** ¿Qué función de `JNIEnv` convierte un `jstring` en una cadena C?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué función de `JNIEnv` convierte un `jstring` en una cadena C?</summary>
 
+`GetStringUTFChars`.
+
+</details>
 ## Lo que acabas de aprender
 
 El puente JNI tiene tres piezas: la declaración `native` en el DEX, el símbolo `Java_...` en el `.so` y los dos argumentos ocultos (`JNIEnv*`, `jclass`/`jobject`). Leer una función nativa es leer ARM64 como en las páginas de 03; verificar su lógica sin dispositivo es posible compilando el mismo fuente para el host.
@@ -206,15 +230,6 @@ Con eso, un APK que reparte la lógica entre Java y C se puede seguir en las dos
 1. Añade a `suma.so.c` una función `Java_calc_Suma_restaNativo` y comprueba que `nm -D` la muestra.
 2. Cambia el 13 por 7 en `suma.so.c`, recompila y observa cómo cambia el AArch64.
 3. Escribe el nombre JNI de un método `valida` de la clase `com.ejemplo.Candado` con firma `(Ljava/lang/String;)Z`.
-
-## Respuestas a los checkpoints
-
-1. Por la palabra `native` y la ausencia de cuerpo (ni `.registers` ni `.locals`).
-2. `Java_calc_Suma_mezcla__II` y `Java_calc_Suma_mezcla__JJ`, o una sola `Java_calc_Suma_mezcla` si no hay sobrecarga.
-3. Porque la función necesita acceder a la API de JNI y al estado del hilo: el entorno es el objeto que da ambas cosas.
-4. `lsl w0, w0, #2` sobre `3x` da `12x`; `add w1, w0, w1` le suma `x` y da `13x`.
-5. Porque es el mismo fuente C que se compiló en el `.so`; el AArch64 del `.so` es la traducción de esa misma lógica.
-6. `GetStringUTFChars`.
 
 ## Para profundizar
 

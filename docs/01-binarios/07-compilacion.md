@@ -58,7 +58,12 @@ El preprocesador expande `#include`: pega el contenido de `stdio.h`, `stdlib.h` 
 
 Para el reversing importa poco —nadie analiza un `.i`—, pero explica por qué un error de compilación señala una línea de una cabecera del sistema y no del fuente.
 
-**Checkpoint.** ¿Qué dos operaciones hace el preprocesador además de incluir ficheros?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos operaciones hace el preprocesador además de incluir ficheros?</summary>
+
+Expandir macros y eliminar comentarios.
+
+</details>
 
 ## Paso 2 — Compilar: aparece el ensamblador
 
@@ -89,7 +94,12 @@ Los `#include` han desaparecido: el compilador solo ve las declaraciones. Aparec
 
 `.cfi_startproc` y las `.cfi_*` no son código: describen el marco para que el depurador y el *unwinding* puedan reconstruirlo. Ocupan buena parte del `.s` y desaparecen del binario final (se convierten en `.eh_frame`).
 
-**Checkpoint.** ¿Por qué el `.s` es mucho más grande que el fuente original?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el `.s` es mucho más grande que el fuente original?</summary>
+
+Porque incluye las directivas de depuración `.cfi_*` y porque el compilador genera código explícito para cada operación.
+
+</details>
 
 ## Paso 3 — Ensamblar: el objeto tiene huecos
 
@@ -117,7 +127,12 @@ El objeto es un ELF incompleto: tiene secciones y símbolos, pero las direccione
 
 El objeto también contiene una tabla de relocaciones que dice qué hay que parchear al enlazar: las llamadas a `printf` dejan un hueco de 4 bytes que el enlazador rellenará con un desplazamiento a la PLT. Ese mecanismo es el mismo que se estudia en la página de PLT y GOT, pero en su versión previa al enlazado.
 
-**Checkpoint.** ¿Qué significa que `printf` aparezca como `U` y no como `T`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué significa que `printf` aparezca como `U` y no como `T`?</summary>
+
+Que está declarado pero no definido en este objeto; su dirección la pondrá el enlazador al unir `libc`.
+
+</details>
 
 ## Paso 4 — Enlazar: aparecen las direcciones y las dependencias
 
@@ -151,7 +166,12 @@ readelf -h /tmp/st/calc_pie | grep Type
   Type:  DYN (Position-Independent Executable file)
 ```
 
-**Checkpoint.** ¿Qué ventaja de seguridad tiene un PIE y qué coste paga?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué ventaja de seguridad tiene un PIE y qué coste paga?</summary>
+
+Ventaja: el binario se carga en una base aleatoria y complica los exploits con direcciones fijas. Coste: reubicaciones al cargar y direcciones que cambian entre ejecuciones.
+
+</details>
 
 ## Paso 5 — Las secciones del fuente y del ELF
 
@@ -193,7 +213,12 @@ Hay una diferencia que sorprende al principio: en el fuente se escribe `.data` y
 
 El tamaño de `.bss` sí cuenta en memoria: un `resb 1048576` no añade un megabyte al fichero, pero el proceso lo ocupa al arrancar. Esa asimetría se usa en retos de memoria y también aparece en malware que reserva buffers enormes sin engordar la muestra.
 
-**Checkpoint.** ¿Por qué `.bss` no engorda el ejecutable?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `.bss` no engorda el ejecutable?</summary>
+
+Porque solo declara un tamaño; el cargador reserva esa memoria y la pone a cero al crear el proceso.
+
+</details>
 
 ## Paso 6 — Quitar símbolos
 
@@ -218,7 +243,12 @@ Pierde 4 KB y todos los nombres. El programa sigue funcionando: los símbolos so
 
 Ese es el binario real con el que se trabaja al llegar a las herramientas: sin nombres, sin tipos y con la misma lógica.
 
-**Checkpoint.** ¿Qué información se pierde además de los nombres de función?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué información se pierde además de los nombres de función?</summary>
+
+Los nombres de variables estáticas, los tipos y la relación entre direcciones y líneas de código.
+
+</details>
 
 ## Comprobación
 
@@ -259,15 +289,6 @@ Merece la pena quedarse con una idea: cada etapa **descarta** información. El p
 1. Compila con `-O2` y compara el tamaño del `.s` con el de `-O0`.
 2. Enlaza `calc.o` a mano con `ld` y explica el error que aparece.
 3. Usa `objcopy --only-keep-debug` y comprueba qué queda en cada fichero.
-
-## Respuestas a los checkpoints
-
-1. Expandir macros y eliminar comentarios.
-2. Porque incluye las directivas de depuración `.cfi_*` y porque el compilador genera código explícito para cada operación.
-3. Que está declarado pero no definido en este objeto; su dirección la pondrá el enlazador al unir `libc`.
-4. Ventaja: el binario se carga en una base aleatoria y complica los exploits con direcciones fijas. Coste: reubicaciones al cargar y direcciones que cambian entre ejecuciones.
-5. Porque solo declara un tamaño; el cargador reserva esa memoria y la pone a cero al crear el proceso.
-6. Los nombres de variables estáticas, los tipos y la relación entre direcciones y líneas de código.
 
 ## Para profundizar
 

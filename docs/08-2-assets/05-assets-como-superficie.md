@@ -40,8 +40,12 @@ Los fallos clásicos son cinco: longitud no validada (desbordamiento en heap o p
 
 Esa lista de fallos es la misma que se estudia en las páginas de 10 para binarios, aplicada a un formato de datos: el parser es código que procesa entrada no confiable, y por eso se le aplican las mismas reglas.
 
-**Checkpoint.** ¿Por qué un parser de assets es más peligroso que un lector de configuración?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué un parser de assets es más peligroso que un lector de configuración?</summary>
 
+Porque los tamaños que declara el fichero deciden cuánta memoria se reserva y cuánto se copia.
+
+</details>
 ## Paso 2 — El fuzzer por mutación
 
 ```bash
@@ -76,8 +80,12 @@ El fuzzer copia el bundle de laboratorio, cambia de uno a cuatro bytes al azar, 
 
 Ese fuzzer es deliberadamente tonto: no entiende el formato en absoluto, solo muta bytes al azar sin criterio. Y aun así encuentra fallos, porque los parsers suelen confiar en los contadores del fichero.
 
-**Checkpoint.** ¿Qué condición cuenta el fuzzer como fallo y por qué la semilla es fija?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué condición cuenta el fuzzer como fallo y por qué la semilla es fija?</summary>
 
+Un `Traceback` en la salida de error; la semilla fija hace reproducible el conjunto de casos.
+
+</details>
 ## Paso 3 — El parser vulnerable
 
 ```bash
@@ -101,8 +109,12 @@ Los tres casos que se muestran aquí son representativos del resto: el offset 4 
 
 Ese resultado es la prueba directa de que el parser confiaba ciegamente en el contador de bloques que venía escrito en la cabecera del propio fichero de entrada sin comprobar absolutamente nada de nada: no comprobaba que el contador cupiera en el índice. En C++ ese mismo fallo sería una lectura fuera de rango, y con suerte un `SIGSEGV`; con mala suerte, una dirección de memoria controlada por el atacante.
 
-**Checkpoint.** ¿Qué campo del fichero provoca el fallo y qué hace el parser con él?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué campo del fichero provoca el fallo y qué hace el parser con él?</summary>
 
+El contador de bloques; el parser lo usa para recorrer el índice sin comprobar que cabe.
+
+</details>
 ## Paso 4 — La corrección
 
 ```bash
@@ -124,8 +136,12 @@ Dos comprobaciones sencillas: que el número de bloques no supera un límite raz
 
 Ese es el ciclo completo de trabajo: fuzzear, encontrar, corregir y volver a fuzzear. La corrección no es un parche para un caso concreto, sino una validación general que cubre todos los contadores inflados posibles.
 
-**Checkpoint.** ¿Qué dos comprobaciones se añaden y cuántos tracebacks quedan?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos comprobaciones se añaden y cuántos tracebacks quedan?</summary>
 
+`n > 1024` y `4 + 10 * n > len(info)`; quedan cero tracebacks.
+
+</details>
 ## Paso 5 — El `.pak`, que ya estaba validado
 
 ```bash
@@ -161,8 +177,12 @@ Eso no prueba que sea seguro: solo prueba que aguanta este tipo de mutaciones al
 
 Ese cero es un buen resultado, aunque no constituye una garantía absoluta: el fuzzer solo ha probado mutaciones aleatorias de uno a cuatro bytes. Un fuzzer que entienda el formato, o que use un corpus de ficheros reales, encontraría más caminos.
 
-**Checkpoint.** ¿Por qué el parser del `.pak` no falla con las mutaciones?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el parser del `.pak` no falla con las mutaciones?</summary>
 
+Porque valida magia, rangos y SHA-1 antes de leer.
+
+</details>
 ## Paso 6 — Reglas de validación y ética
 
 ```bash
@@ -190,8 +210,12 @@ Y la ética de siempre: se fuzzea el parser propio, nunca el de un juego ajeno. 
 
 Esa lista de reglas se puede convertir fácilmente en una checklist de revisión: por cada campo que se lee, preguntar si se compara con el tamaño; por cada reserva, si el tamaño puede desbordarse; por cada bucle, si el contador tiene tope.
 
-**Checkpoint.** ¿Qué dos reglas han aparecido en el fuzzing de esta página?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos reglas han aparecido en el fuzzing de esta página?</summary>
 
+Longitud contra tamaño del fichero y offset+longitud contra el límite.
+
+</details>
 ## Lo que acabas de aprender
 
 Un parser de assets es superficie de ataque porque lee datos que el atacante controla. El fuzzer por mutación encuentra fallos baratos: 22 de 500 casos rompían el parser sin validación. La corrección es validar contadores, longitudes y rangos antes de leer o reservar, y volver a fuzzear para confirmar.
@@ -203,15 +227,6 @@ El `.pak` ya validado da cero fallos, lo que no significa que sea seguro, sino q
 1. Cambia la semilla del fuzzer y mira si aparecen casos distintos.
 2. Añade una validación de que `size` coincide con el tamaño del fichero y vuelve a fuzzear.
 3. Escribe un fuzzer para `parse_metadata.py` y corrige lo que encuentre.
-
-## Respuestas a los checkpoints
-
-1. Porque los tamaños que declara el fichero deciden cuánta memoria se reserva y cuánto se copia.
-2. Un `Traceback` en la salida de error; la semilla fija hace reproducible el conjunto de casos.
-3. El contador de bloques; el parser lo usa para recorrer el índice sin comprobar que cabe.
-4. `n > 1024` y `4 + 10 * n > len(info)`; quedan cero tracebacks.
-5. Porque valida magia, rangos y SHA-1 antes de leer.
-6. Longitud contra tamaño del fichero y offset+longitud contra el límite.
 
 ## Para profundizar
 

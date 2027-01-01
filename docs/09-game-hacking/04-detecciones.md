@@ -49,8 +49,12 @@ Las tres son baratas y complementarias: la primera ve parches, la segunda ve esc
 
 Esa división en tres familias es la que usa cualquier anti-cheat real, aunque en la práctica tenga bastantes más capas y señales: una parte mira el código, otra mira los datos y otra mira lo que llega al servidor. Y cada familia tiene un coste distinto y un tipo de falso positivo distinto.
 
-**Checkpoint.** ¿Qué detecta cada una de las tres familias?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué detecta cada una de las tres familias?</summary>
 
+Integridad: parches; rango: valores imposibles; servidor: estados imposibles.
+
+</details>
 ## Paso 2 — El hash de `.text`
 
 ```bash
@@ -73,8 +77,12 @@ Ese hash se calcula siempre sobre el fichero en disco, no sobre la memoria del p
 
 Ese detalle de fichero contra memoria es la clave de todo el paso 6 y conviene tenerlo presente desde aquí: un hash calculado sobre el fichero no ve nada de lo que pase en la memoria del proceso en ejecución. Para ver eso haría falta leer `/proc/<pid>/mem` y comparar, que es mucho más caro.
 
-**Checkpoint.** ¿Sobre qué se calcula el hash: el fichero o la memoria del proceso?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Sobre qué se calcula el hash: el fichero o la memoria del proceso?</summary>
 
+Sobre el fichero, no sobre la memoria.
+
+</details>
 ## Paso 3 — Un parche en `.text`
 
 ```bash
@@ -99,8 +107,12 @@ Ese es el mecanismo de un anti-cheat de integridad: guarda el hash esperado de `
 
 Ese `ALTERADO` es la única salida posible que da el script cuando el hash no coincide en absoluto con el valor esperado por el analista del binario original de referencia del laboratorio completo de este módulo práctico del curso entero de reversing libre y gratuito en castellano actual de hoy en día mismo: no hay un «casi» ni un porcentaje de parecido. La comparación es exacta y el resultado es binario, lo que simplifica mucho la lógica del detector. Y el mensaje incluye el hash calculado, que es lo que permite comparar a mano con el esperado. Un anti-cheat que compare hashes puede además guardar el esperado fuera del alcance del usuario (en el servidor, o firmado), porque si está en el mismo equipo el atacante puede cambiarlo también.
 
-**Checkpoint.** ¿Cuánto cambia el hash al modificar un solo byte?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuánto cambia el hash al modificar un solo byte?</summary>
 
+Cambia por completo: de `b28c43…` a `a4390b…`.
+
+</details>
 ## Paso 4 — El rango en cliente y servidor
 
 ```bash
@@ -123,8 +135,12 @@ La diferencia es de autoridad: si el cliente hace el `clamp`, el atacante puede 
 
 Ese estado coherente es el único que un cliente legítimo puede producir jamás en condiciones normales; los otros dos son imposibles por construcción. Por eso la validación de rango es tan barata: no hay que entender el juego, solo comprobar que los números están donde deben. sirve para que el juego no se rompa con valores raros, pero no es una defensa contra un atacante que escribe directamente en memoria. La validación en servidor sí lo es, porque el atacante no controla el servidor.
 
-**Checkpoint.** ¿Por qué la validación en servidor es más fuerte que el `clamp` en cliente?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué la validación en servidor es más fuerte que el `clamp` en cliente?</summary>
 
+Porque el cliente puede saltarse su propia comprobación; el servidor no.
+
+</details>
 ## Paso 5 — El coste
 
 ```bash
@@ -150,8 +166,12 @@ El coste de la validación de rango es aún menor: dos comparaciones. Y el de la
 
 Ese `7.54 ms` es sobre todo el tiempo de arrancar Python y abrir el fichero; el hash de los 480 bytes en sí es una fracción mínima de ese tiempo. En un juego escrito en C++ el coste sería aún menor, porque no habría intérprete que arrancar. el hash de 480 bytes es una fracción mínima. En un juego real, el coste de hashear `.text` cada 30 s es del orden de un milisegundo, y el de comparar rangos es de nanosegundos.
 
-**Checkpoint.** ¿Por qué el coste del hash de `.text` es despreciable en un juego?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el coste del hash de `.text` es despreciable en un juego?</summary>
 
+Porque `.text` es pequeño y el hash es lineal; hacerlo cada 30 s no se nota.
+
+</details>
 ## Paso 6 — El límite: el trainer no toca `.text`
 
 ```bash
@@ -174,8 +194,12 @@ Para detectar el trainer hacen falta las otras dos: el rango (999 > 100) o el se
 
 Ese resultado es la demostración práctica de que las detecciones no son intercambiables entre sí y de que hacen falta varias a la vez: la integridad de código no ve escrituras de datos, y el rango no ve parches de código. Un anti-cheat completo necesita las dos, más la validación en servidor.
 
-**Checkpoint.** ¿Por qué el hash de `.text` no detecta el trainer?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el hash de `.text` no detecta el trainer?</summary>
 
+Porque el trainer escribe en `.data` en memoria y `.text` no cambia.
+
+</details>
 ## Lo que acabas de aprender
 
 Tres detecciones, tres señales distintas: el hash de `.text` ve parches en disco; el rango ve valores imposibles en memoria; el servidor ve estados que el cliente no debería poder producir nunca. Cada una tiene un coste bajo y un límite claro.
@@ -193,15 +217,6 @@ La validación de rango se corrige con casos límite: 0, 100, 101 y -1. Y el eje
 1. Calcula el hash de `.data` en vez de `.text` y comprueba que el trainer no lo cambia en disco.
 2. Añade al servidor una comprobación de coherencia (salud 999 sin poción) y mira cómo la rechaza.
 3. Mide el tiempo de 1000 comprobaciones de rango y compáralo con el hash.
-
-## Respuestas a los checkpoints
-
-1. Integridad: parches; rango: valores imposibles; servidor: estados imposibles.
-2. Sobre el fichero, no sobre la memoria.
-3. Cambia por completo: de `b28c43…` a `a4390b…`.
-4. Porque el cliente puede saltarse su propia comprobación; el servidor no.
-5. Porque `.text` es pequeño y el hash es lineal; hacerlo cada 30 s no se nota.
-6. Porque el trainer escribe en `.data` en memoria y `.text` no cambia.
 
 ## Para profundizar
 

@@ -48,8 +48,12 @@ Medir la línea base es siempre el primer paso obligatorio de cualquier detector
 
 Esa línea base se guarda como referencia: si un día el mismo sistema da tres alertas sin que haya cambiado nada, algo se ha instalado o algo ha cambiado en la lista blanca. La comparación con la línea base es tan útil como la alerta misma.
 
-**Checkpoint.** ¿Cuántos eventos y cuántas alertas da la línea base?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos eventos y cuántas alertas da la línea base?</summary>
 
+Cuatro eventos y cero alertas.
+
+</details>
 ## Paso 2 — Las cuatro reglas
 
 ```bash
@@ -84,8 +88,12 @@ Las cuatro son reglas de grano grueso, deliberadamente simples: se pueden explic
 
 Ese `elif` de R4 es importante: solo se evalúa si hay hash, porque un binario sin hash ya lo ha marcado R3. Si se evaluara siempre, un binario borrado daría tres alertas en lugar de dos.
 
-**Checkpoint.** ¿Qué detecta cada una de las cuatro reglas?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué detecta cada una de las cuatro reglas?</summary>
 
+R1 borrado, R2 ruta no ejecutable, R3 sin hash, R4 fuera de lista blanca.
+
+</details>
 ## Paso 3 — Un binario desconocido
 
 ```bash
@@ -111,8 +119,12 @@ Ese es el compromiso de la lista blanca: detecta todo lo nuevo, incluido lo leg�
 
 Ese `eventos=5` frente a `eventos=4` de la línea base es el proceso nuevo que aparece en `/proc`. El detector no distingue «nuevo» de «malo»: solo sabe que la ruta no estaba en la lista.
 
-**Checkpoint.** ¿Por qué salta R4 con un binario legítimo?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué salta R4 con un binario legítimo?</summary>
 
+Porque la ruta no está en la lista blanca, aunque el binario sea legítimo.
+
+</details>
 ## Paso 4 — El binario borrado
 
 ```bash
@@ -138,8 +150,12 @@ Ese patrón —ejecutar y borrar— es típico de malware y de cheats que no qui
 
 Ese `(deleted)` es la marca que pone el kernel en el enlace de `/proc/<pid>/exe` cuando el inodo ya no tiene nombre. El detector la busca como subcadena porque es la forma más barata de detectar el patrón.
 
-**Checkpoint.** ¿Qué dos reglas saltan y por qué están relacionadas?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos reglas saltan y por qué están relacionadas?</summary>
 
+R1 y R3; el fichero borrado hace que la ruta lleve `(deleted)` y que no se pueda calcular el hash.
+
+</details>
 ## Paso 5 — Falsos positivos
 
 ```bash
@@ -169,8 +185,12 @@ Ese cálculo de falsos positivos se hace sobre una muestra de uso normal, no sob
 
 Ese equilibrio entre detección y falsos positivos es el problema central de cualquier anti-cheat: un detector que avisa de todo se ignora, y uno que no avisa de nada no sirve. La lista blanca es la herramienta para ajustarlo.
 
-**Checkpoint.** ¿Qué es un falso positivo y cómo se reduce?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué es un falso positivo y cómo se reduce?</summary>
 
+Una alerta sobre algo legítimo; se reduce manteniendo la lista blanca al día.
+
+</details>
 ## Paso 6 — Los límites del detector
 
 ```bash
@@ -196,8 +216,12 @@ Por eso mismo el detector se combina con el heartbeat de 10/02: si el monitor de
 
 Ese silenciamiento se puede hacer de varias formas: matar el proceso del monitor, cortar su salida o bloquear la red. En todos los casos el servidor deja de recibir latidos y lo nota. Esa es la razón por la que el heartbeat no es opcional en un detector que corre en el cliente.
 
-**Checkpoint.** ¿Por qué el heartbeat es necesario si el detector se puede silenciar?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el heartbeat es necesario si el detector se puede silenciar?</summary>
 
+Porque si el monitor se silencia, el servidor detecta la ausencia de latidos.
+
+</details>
 ## Lo que acabas de aprender
 
 Un detector son reglas sobre eventos, con una lista blanca y una línea base. R1 detecta ejecutables borrados, R2 rutas no ejecutables, R3 falta de hash y R4 binarios fuera de la lista blanca. La línea base da cero alertas; un binario nuevo legítimo da un falso positivo; un binario borrado da dos alertas verdaderas.
@@ -215,15 +239,6 @@ La línea base se corrige ejecutando el detector sobre el sistema limpio y revis
 1. Añade una regla R5 que avise si el PPID es 0 y el proceso no es `docker-init`.
 2. Añade `/workspace/tmp/x` a la lista blanca y comprueba que R4 deja de saltar.
 3. Ejecuta el detector sobre los eventos de `eventos3.jsonl` y cuenta cuántas alertas son del mismo PID.
-
-## Respuestas a los checkpoints
-
-1. Cuatro eventos y cero alertas.
-2. R1 borrado, R2 ruta no ejecutable, R3 sin hash, R4 fuera de lista blanca.
-3. Porque la ruta no está en la lista blanca, aunque el binario sea legítimo.
-4. R1 y R3; el fichero borrado hace que la ruta lleve `(deleted)` y que no se pueda calcular el hash.
-5. Una alerta sobre algo legítimo; se reduce manteniendo la lista blanca al día.
-6. Porque si el monitor se silencia, el servidor detecta la ausencia de latidos.
 
 ## Para profundizar
 

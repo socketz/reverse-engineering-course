@@ -45,8 +45,12 @@ Ese pie se lee siempre desde el final mismo del fichero: `len(d) - 44`. No hace 
 
 Ese `0x4f` y `0x5d` son la clave del formato: con ellos se sabe que el cuerpo ocupa 79 bytes, el índice 93 y el pie 44, y que la suma es 216, el tamaño del fichero. Si esa suma no cuadra, el `.pak` está truncado o tiene bytes de más.
 
-**Checkpoint.** ¿Cuántos bytes ocupa `FPakInfo` y en qué orden están sus campos?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos bytes ocupa `FPakInfo` y en qué orden están sus campos?</summary>
 
+44 bytes: magia (4), versión (4), offset (8), tamaño (8) y SHA-1 (20).
+
+</details>
 ## Paso 2 — Validar la magia
 
 ```bash
@@ -74,8 +78,12 @@ Ese mismo mensaje aparecería también si el fichero no fuera un `.pak` en absol
 
 Ese orden de validaciones —magia, rangos, hash, entradas— va de lo más barato a lo más caro, y cada paso descarta lo que el siguiente no podría manejar.
 
-**Checkpoint.** ¿Por qué se valida la magia antes que el SHA-1?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué se valida la magia antes que el SHA-1?</summary>
 
+Porque es lo más barato y descarta ficheros que no son `.pak`.
+
+</details>
 ## Paso 3 — El SHA-1 del índice
 
 ```bash
@@ -101,8 +109,12 @@ Esa comprobación de integridad es la que impide que un índice manipulado pase 
 
 Ese valor de hash SHA-1 es justo el que se recalcula al parchear un `.pak`: si se cambia una entrada del índice sin actualizar el SHA-1, el motor rechaza el paquete. Y si se cambia un byte del cuerpo, el hash del índice no cambia, porque el índice no cubre el cuerpo; cada entrada tiene su propio hash en un `.pak` real.
 
-**Checkpoint.** ¿Qué cubre el SHA-1 del pie: el cuerpo, el índice o el fichero entero?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué cubre el SHA-1 del pie: el cuerpo, el índice o el fichero entero?</summary>
 
+El índice.
+
+</details>
 ## Paso 4 — Listar las entradas
 
 ```bash
@@ -124,8 +136,12 @@ El parser comprueba que cada entrada cae antes del índice (`offset + size <= of
 
 Ese recorrido de entradas es el que se usa para inventariar un `.pak`: rutas, tamaños y offsets. Con ese inventario se decide qué extraer: primero los `.ini` y `.csv`, después los assets grandes.
 
-**Checkpoint.** ¿Cómo se comprueba que una entrada no se sale del cuerpo?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cómo se comprueba que una entrada no se sale del cuerpo?</summary>
 
+Comprobando que `offset + size` no supera el offset del índice.
+
+</details>
 ## Paso 5 — Extraer una entrada
 
 ```bash
@@ -151,8 +167,12 @@ Con el índice real, el mismo par `offset`/`size` sirve para extraer cualquier e
 
 Ese `.ini` es el ejemplo de por qué la configuración es rentable: una URL de servidor en texto plano, sin desensamblar nada, y una tabla de balance que se puede leer con un editor. En un `.pak` real, la misma extracción da los `.ini` de configuración del proyecto y las tablas de datos.
 
-**Checkpoint.** ¿Qué dos datos del `.ini` y el `.csv` son los más útiles en un análisis?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos datos del `.ini` y el `.csv` son los más útiles en un análisis?</summary>
 
+Una URL de servidor y una tabla de balance.
+
+</details>
 ## Paso 6 — Qué le falta al parser para un `.pak` real
 
 ```bash
@@ -177,8 +197,12 @@ Ese es el mismo patrón que en Unity: el laboratorio reproduce la forma, y adapt
 
 Ese cálculo de cuerpo, índice y pie es la primera comprobación básica de integridad: si `cuerpo + indice + pie` no es el tamaño del fichero, algo no cuadra. Y sirve para saber cuánto ocupa cada parte antes de intentar leerla.
 
-**Checkpoint.** ¿Qué tres cosas faltan para abrir un `.pak` real?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué tres cosas faltan para abrir un `.pak` real?</summary>
 
+Leer el índice serializado, descomprimir entradas y contemplar la versión.
+
+</details>
 ## Lo que acabas de aprender
 
 El `.pak` se lee desde el final: pie de 44 bytes con magia, versión, offset, tamaño y SHA-1 del índice. Validar magia y hash antes de interpretar el índice evita procesar datos corruptos o manipulados. El índice da la ruta, el offset y el tamaño de cada entrada; con esos datos se extrae cualquiera de ellas.
@@ -196,15 +220,6 @@ El ejercicio del offset fuera de rango se corrige añadiendo la comprobación de
 1. Cambia el SHA-1 del pie por otro y comprueba el mensaje del parser.
 2. Añade una entrada al `.pak` con `hacer_pak.py` y mira cómo cambian el índice y el SHA-1.
 3. Escribe un índice con un offset fuera de rango y comprueba que el parser lo rechaza.
-
-## Respuestas a los checkpoints
-
-1. 44 bytes: magia (4), versión (4), offset (8), tamaño (8) y SHA-1 (20).
-2. Porque es lo más barato y descarta ficheros que no son `.pak`.
-3. El índice.
-4. Comprobando que `offset + size` no supera el offset del índice.
-5. Una URL de servidor y una tabla de balance.
-6. Leer el índice serializado, descomprimir entradas y contemplar la versión.
 
 ## Para profundizar
 

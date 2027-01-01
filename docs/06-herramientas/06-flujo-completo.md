@@ -63,7 +63,12 @@ uso: %s <n>
 
 Eso es todo lo que se pierde: nombres de funciones y líneas. El código, las cadenas y las llamadas a libc están intactos. Por eso el análisis sigue siendo posible, solo cuesta más.
 
-**Checkpoint.** ¿Por qué `atoi` sigue apareciendo en `nm -D calc_strip` aunque `nm` no vea ningún símbolo?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `atoi` sigue apareciendo en `nm -D calc_strip` aunque `nm` no vea ningún símbolo?</summary>
+
+Porque `.dynsym` se conserva: el cargador dinámico necesita resolver las funciones importadas.
+
+</details>
 
 ## Paso 2 — Encontrar `main` desde el punto de entrada
 
@@ -87,7 +92,12 @@ El punto de entrada `0x401060` es `_start`, que el enlazador conserva porque `re
 
 La única diferencia con 06/01 es que el `call` ya no lleva nombre (`__libc_start_main@plt` desaparece porque el enlazador no tiene símbolo para la PLT), pero la entrada `0x403fd8` de la IAT sí conserva el nombre importado. Se puede comprobar con `objdump -R calc_strip | grep libc_start`.
 
-**Checkpoint.** ¿Qué registro lleva la dirección de `main` antes de llamar a `__libc_start_main`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué registro lleva la dirección de `main` antes de llamar a `__libc_start_main`?</summary>
+
+`rdi`.
+
+</details>
 
 ## Paso 3 — `main` en el listado
 
@@ -114,7 +124,12 @@ rsi            0x7fffadaee018      140736107307032
 
 En el listado, el prólogo de una función normal. En `gdb`, al parar en esa dirección con `run 5`, `rdi` vale 2: `argc` es 2 porque el programa recibió un argumento, y `rsi` es el puntero a `argv`. Eso confirma que `0x401170` es `main` sin necesidad de símbolos.
 
-**Checkpoint.** ¿Qué dos registros confirman que `0x401170` es `main` al arrancar el programa?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos registros confirman que `0x401170` es `main` al arrancar el programa?</summary>
+
+Los primeros dos argumentos de `main`: `argc` y `argv`.
+
+</details>
 
 ## Paso 4 — Identificar las funciones llamadas
 
@@ -146,7 +161,12 @@ El `objdump` ya no sabe nombrar las funciones y muestra `atoi@plt+0x10a`, una et
 
 Esa reconstrucción se anota en una tabla mientras se analiza: dirección, nombre propuesto, evidencia. Es lo que en un análisis real se llama *formalizar la hipótesis* y evita confundir funciones más adelante.
 
-**Checkpoint.** ¿Qué instrucción delata que `0x401146` es una suma?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué instrucción delata que `0x401146` es una suma?</summary>
+
+`add eax,edx`.
+
+</details>
 
 ## Paso 5 — Confirmar en `gdb` con breakpoints por dirección
 
@@ -172,7 +192,12 @@ Ese `in ?? ()` es la señal de que se está depurando a ciegas: todo hay que ded
 
 Con símbolos, `gdb` mostraría `suma (a=5, b=3)` y la línea del fuente. Sin ellos, solo registros. Por eso el depurador no sustituye al listado: es una forma de confirmar lo que el listado ya sugiere.
 
-**Checkpoint.** ¿Por qué `gdb` dice `in ?? ()`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `gdb` dice `in ?? ()`?</summary>
+
+Porque el binario no tiene tabla de símbolos ni DWARF.
+
+</details>
 
 ## Tabla de reconstrucción
 
@@ -186,7 +211,12 @@ Lo que se escribe mientras se analiza un binario stripped es una tabla así:
 
 Esa tabla es el entregable del análisis estático: no un fuente reconstruido, sino un mapa de direcciones con nombres y la razón de cada nombre. Cuando se pasa al depurador, se usan esas direcciones; cuando se pasa a un decompilador, se renombran las funciones con esos nombres. Sin la tabla, cada herramienta inventa sus propios nombres (`sub_401146`) y el análisis se vuelve incoherente entre pasos.
 
-**Checkpoint.** ¿Qué evidencia sostiene el nombre `resta` para `0x40115a`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué evidencia sostiene el nombre `resta` para `0x40115a`?</summary>
+
+Que la reconstrucción corresponde al comportamiento real y no solo a una lectura plausible del listado.
+
+</details>
 
 ## Paso 6 — Verificar el comportamiento
 
@@ -212,7 +242,12 @@ calc_strip->printf("%d %ld\n", 8, -2)                  = 5
 
 La conclusión del flujo es que el binario stripped se ha reconstruido por completo: `main` en `0x401170`, `suma` en `0x401146`, `resta` en `0x40115a`, y el comportamiento verificado con entradas nuevas. El coste ha sido mayor que en 06/01, pero el método es el mismo.
 
-**Checkpoint.** ¿Qué se gana verificando con `ltrace` y con dos ejecuciones extra?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué se gana verificando con `ltrace` y con dos ejecuciones extra?</summary>
+
+Que en `0x40115a` hay `sub eax,edx` con el mismo patrón que la suma, y que `ltrace` muestra la resta.
+
+</details>
 
 ## Qué automatizan las herramientas
 
@@ -231,15 +266,6 @@ Con eso, un binario sin símbolos deja de ser un bloque opaco: es un conjunto de
 1. Compila `calc.c` con `-O2` y `strip`, y repite los pasos: ¿sigue habiendo `mov esi,0x3`?
 2. Busca en `calc_strip` una función que no se haya identificado y propón su nombre con evidencia.
 3. Compara `objdump -R calc_strip` con `nm -D calc_strip`: ¿qué símbolos de la IAT aparecen?
-
-## Respuestas a los checkpoints
-
-1. Porque `.dynsym` se conserva: el cargador dinámico necesita resolver las funciones importadas.
-2. `rdi`.
-3. Los primeros dos argumentos de `main`: `argc` y `argv`.
-4. `add eax,edx`.
-5. Porque el binario no tiene tabla de símbolos ni DWARF.
-6. Que la reconstrucción corresponde al comportamiento real y no solo a una lectura plausible del listado.
 
 ## Para profundizar
 

@@ -63,7 +63,12 @@ La dirección de `main` no cambia en `maps` porque `calc` no es PIE: su código 
 
 El número de bits que se aleatorizan importa: en x86-64 la pila usa unos 22 bits de entropía y las bibliotecas unos 28, así que adivinar una dirección a ciegas es caro pero no imposible en procesos que se relanzan muchas veces. Por eso un ataque con ASLR suele necesitar una fuga de direcciones o un proceso que no muera al fallar, como un servidor que atiende peticiones.
 
-**Checkpoint.** ¿Por qué la dirección de `main` no cambia entre las dos ejecuciones?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué la dirección de `main` no cambia entre las dos ejecuciones?</summary>
+
+Porque `calc` no es PIE: su código se carga en una dirección fija y ASLR no lo mueve.
+
+</details>
 
 ## Paso 2 — PIE: el ejecutable reubicable
 
@@ -85,7 +90,12 @@ readelf -h ./calc_pie | grep Type
 
 Compilar con `-fPIE -pie` es lo que hace `gcc` por defecto en muchas distribuciones. En el laboratorio `calc` se compila con `-no-pie` a propósito, para que las direcciones del listado sean estables mientras se aprende; en el resto del curso se indica cuándo hace falta PIE.
 
-**Checkpoint.** ¿Qué información necesita un exploit para saltar a una función en un binario PIE?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué información necesita un exploit para saltar a una función en un binario PIE?</summary>
+
+Una dirección de una función o de la base del binario, obtenida con una fuga.
+
+</details>
 
 ## Paso 3 — NX: la pila no se ejecuta
 
@@ -107,7 +117,12 @@ readelf -l ./calc_execstack | grep -A1 GNU_STACK | tail -1
 
 Con NX, un shellcode en la pila provoca un fallo de segmento al saltar a él. Por eso los exploits modernos usan ROP: en vez de ejecutar código propio, encadenan fragmentos de código existente. El taller T4 muestra el otro lado: un cargador que marca una página como ejecutable con `mprotect`, que es lo que hace un JIT o un packer.
 
-**Checkpoint.** ¿Por qué un shellcode en la pila falla con NX y uno en `.text` no?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué un shellcode en la pila falla con NX y uno en `.text` no?</summary>
+
+Porque la pila está marcada como no ejecutable; en `.text` sí lo es, y ahí es donde vive el código legítimo que ROP reutiliza.
+
+</details>
 
 ## Paso 4 — El canario
 
@@ -131,7 +146,12 @@ El símbolo `__stack_chk_fail` es la función que se llama si el canario no coin
 
 El canario detecta el desbordamiento, no lo impide: si se sobrescribe, el programa aborta con `*** stack smashing detected ***` antes de volver. Un atacante que conozca el valor por una fuga puede escribir el canario correcto en su carga y saltarse la comprobación sin que el programa se entere de nada.
 
-**Checkpoint.** ¿Por qué el byte menos significativo del canario es siempre cero?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el byte menos significativo del canario es siempre cero?</summary>
+
+Para que una copia de cadena que se detenga en el nulo no lo sobrescriba por completo.
+
+</details>
 
 ## Paso 5 — Fortify
 
@@ -152,7 +172,12 @@ nm -D ./calc_fort | grep -E "printf_chk|stack_chk"
 
 En un binario real, ver `__printf_chk`, `__memcpy_chk` o `__strcpy_chk` indica que se compiló con Fortify. Su ausencia no prueba que no haya protección, porque el código puede no usar esas funciones.
 
-**Checkpoint.** ¿Por qué Fortify necesita optimización para funcionar?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué Fortify necesita optimización para funcionar?</summary>
+
+Porque necesita conocer el tamaño de los objetos en tiempo de compilación, y eso solo lo sabe el optimizador.
+
+</details>
 
 ## Paso 6 — El resumen
 
@@ -176,7 +201,12 @@ calc_fort        tipo=DYN   pila=RW   canario=0 fortify=2 bind_now=0
 
 Ninguno tiene `bind_now`: el RELRO es parcial. Ese es el resumen que se hace de un binario antes de decidir por dónde atacarlo, y es lo que herramientas como `checksec` automatizan.
 
-**Checkpoint.** ¿Qué protección falta en todos los binarios del ejemplo y cómo se activaría?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué protección falta en todos los binarios del ejemplo y cómo se activaría?</summary>
+
+`bind_now` (RELRO total); se activa con `-Wl,-z,now`.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -191,15 +221,6 @@ Y hay una protección que no se ve en las cabeceras: la que impone el sistema en
 1. Compila `calc` con `-fstack-protector-all` y comprueba con `gdb` que el canario aparece en la pila de `main`.
 2. Añade a `protections.sh` una columna para RELRO total (`-Wl,-z,now`).
 3. Explica por qué `calc_fort` no tiene canario aunque se pidió `-fstack-protector-strong`.
-
-## Respuestas a los checkpoints
-
-1. Porque `calc` no es PIE: su código se carga en una dirección fija y ASLR no lo mueve.
-2. Una dirección de una función o de la base del binario, obtenida con una fuga.
-3. Porque la pila está marcada como no ejecutable; en `.text` sí lo es, y ahí es donde vive el código legítimo que ROP reutiliza.
-4. Para que una copia de cadena que se detenga en el nulo no lo sobrescriba por completo.
-5. Porque necesita conocer el tamaño de los objetos en tiempo de compilación, y eso solo lo sabe el optimizador.
-6. `bind_now` (RELRO total); se activa con `-Wl,-z,now`.
 
 ## Para profundizar
 

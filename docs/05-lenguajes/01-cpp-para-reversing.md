@@ -67,7 +67,12 @@ El nombre mangleado se lee como una receta: `_ZN` abre un nombre anidado, `K` in
 
 El mangling existe porque C++ permite sobrecargas: dos funciones con el mismo nombre y distintos parámetros necesitan símbolos distintos en el enlazador. La `W` en la salida indica que el símbolo es débil (*weak*), es decir, definido en línea o en un template y que puede repetirse en varias unidades de compilación sin error de enlace.
 
-**Checkpoint.** ¿Qué significa la `K` en `_ZNK5Perro6nombreEv`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué significa la `K` en `_ZNK5Perro6nombreEv`?</summary>
+
+Que el método es `const`.
+
+</details>
 
 ## Paso 2 — La vtable
 
@@ -90,7 +95,12 @@ La vtable de `Perro` está en `.rodata`, en `0x402068`. Seis entradas de 8 bytes
 
 Los dos destructores aparecen siempre en pares: uno destruye y libera (para `delete`) y otro solo destruye (para el final de un objeto en la pila). El puntero que guarda cada objeto no apunta al inicio de la tabla, sino 16 bytes más allá: así los dos primeros campos (offset y `typeinfo`) quedan accesibles antes del puntero, y el slot 0 de la tabla de métodos es el primer método virtual.
 
-**Checkpoint.** ¿Cuántos bytes ocupa la vtable de `Perro` y por qué?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos bytes ocupa la vtable de `Perro` y por qué?</summary>
+
+48 bytes: seis entradas de 8 bytes.
+
+</details>
 
 ## Paso 3 — La llamada virtual
 
@@ -116,7 +126,12 @@ Cuatro pasos: cargar el puntero al objeto (`[rbp-0x28]`), cargar el primer campo
 
 Ese es el mecanismo que permite que un `Animal *` ejecute `Perro::nombre` o `Gato::nombre` según qué objeto haya en `[rbp-0x28]`, sin que el código de la llamada sepa la clase concreta. En un binario de juego, ese es también el que un anti-cheat mira: una llamada indirecta sobre un puntero a tabla en memoria de solo lectura es la forma habitual de una vtable, y un hook que cambie ese puntero se detecta comparando con el valor esperado.
 
-**Checkpoint.** ¿Qué valor tiene el offset del slot de `nombre` desde el vptr y por qué no es `0x10`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué valor tiene el offset del slot de `nombre` desde el vptr y por qué no es `0x10`?</summary>
+
+`0x10` es el slot de `nombre` contando desde el inicio de la vtable; desde el vptr (que apunta 16 bytes más allá) hay que sumar `0x10` para `nombre` y `0x18` para `ladridos`.
+
+</details>
 
 ## Paso 4 — La llamada directa
 
@@ -138,7 +153,12 @@ En un listado, la diferencia es la pista: `call 0x40133a` directa es estática; 
 
 Comparar los dos tipos de llamada en el mismo binario es la forma más rápida de entender una jerarquía de clases.
 
-**Checkpoint.** ¿Por qué el compilador puede resolver `patas()` directamente y `nombre()` no?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el compilador puede resolver `patas()` directamente y `nombre()` no?</summary>
+
+Porque no es virtual: no puede ser redefinida por una subclase, así que su destino se conoce al compilar.
+
+</details>
 
 ## Paso 5 — RTTI: el tipo en tiempo de ejecución
 
@@ -162,7 +182,12 @@ El objeto `typeinfo` está en `.rodata` en `0x4020e0` y contiene, entre otras co
 
 El `typeinfo` es lo que usa `dynamic_cast` para comprobar si un puntero apunta a un tipo compatible. En un binario con RTTI se ven las cadenas y su estructura; en uno compilado con `-fno-rtti` no hay `typeinfo` ni `dynamic_cast`, y el código que use `typeid` directamente no compila, como se ve al intentarlo.
 
-**Checkpoint.** ¿Qué devuelve `typeid(*a).name()` y por qué no es simplemente `Perro`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué devuelve `typeid(*a).name()` y por qué no es simplemente `Perro`?</summary>
+
+El nombre mangleado de la clase, `5Perro`, con la longitud delante.
+
+</details>
 
 ## Paso 6 — `new`, `delete` y qué cambia con la optimización
 
@@ -185,7 +210,12 @@ objdump -d -M intel cpp_demo_o2 | grep -cE "call.*\[rax\]|call.*rdx"
 
 Ese es el criterio práctico: una vtable solo se puede eliminar si el compilador prueba que el tipo dinámico es fijo. Por eso el C++ optimizado suele conservar las tablas y las llamadas indirectas.
 
-**Checkpoint.** ¿Qué dos argumentos recibe `operator delete(void*, unsigned long)` y por qué el segundo?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos argumentos recibe `operator delete(void*, unsigned long)` y por qué el segundo?</summary>
+
+El puntero y el tamaño del bloque; el segundo es el tamaño que se reservó, para que una implementación de `delete` con tamaño pueda liberar sin consultar metadatos.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -198,15 +228,6 @@ Con eso se puede leer una clase C++ sin fuente: buscar las vtables en `nm -C`, v
 1. Añade un método virtual `sonido()` a `Animal` y a las dos subclases, y localiza su slot en la vtable.
 2. Compila con `-fno-rtti` tras quitar el `typeid` y comprueba que ya no hay símbolos `typeinfo`.
 3. Escribe una función que reciba `Animal&` y devuelva si es `Perro` con `dynamic_cast`, y mira qué `typeinfo` consulta.
-
-## Respuestas a los checkpoints
-
-1. Que el método es `const`.
-2. 48 bytes: seis entradas de 8 bytes.
-3. `0x10` es el slot de `nombre` contando desde el inicio de la vtable; desde el vptr (que apunta 16 bytes más allá) hay que sumar `0x10` para `nombre` y `0x18` para `ladridos`.
-4. Porque no es virtual: no puede ser redefinida por una subclase, así que su destino se conoce al compilar.
-5. El nombre mangleado de la clase, `5Perro`, con la longitud delante.
-6. El puntero y el tamaño del bloque; el segundo es el tamaño que se reservó, para que una implementación de `delete` con tamaño pueda liberar sin consultar metadatos.
 
 ## Para profundizar
 

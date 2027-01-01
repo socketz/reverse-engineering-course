@@ -52,8 +52,12 @@ Ese `Y2xhdmU9...` se decodifica con `base64 -d` sin ningún secreto; el hex con 
 
 Ese `hex` usa dos dígitos por byte, así que el fichero de 22 bytes ocupa 44 caracteres; base64 usa 4 caracteres por cada 3 bytes, y por eso ocupa 32 con el relleno `=`.
 
-**Checkpoint.** ¿Por qué base64 y hex no son cifrado?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué base64 y hex no son cifrado?</summary>
 
+Porque se decodifican sin clave.
+
+</details>
 ## Paso 2 — Cifrado XOR con clave repetida
 
 ```bash
@@ -80,8 +84,12 @@ Ese `xor.py` acepta un fichero de entrada y otro de salida; sin salida escribe p
 
 Ese `xxd` muestra el cifrado en hexadecimal; fijarse en que los bytes se repiten cada tres posiciones es la forma de detectar una clave repetida sin conocerla.
 
-**Checkpoint.** ¿Por qué la misma función sirve para cifrar y descifrar con XOR?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué la misma función sirve para cifrar y descifrar con XOR?</summary>
 
+Porque XOR es su propia inversa.
+
+</details>
 ## Paso 3 — Cifrado AES-CBC con `openssl`
 
 ```bash
@@ -113,8 +121,12 @@ Ese `-K` es la clave en hexadecimal y `-iv` el vector de inicialización; los do
 
 Ese `secreto.aes` no lleva cabecera ni IV: con `-K` y `-iv` explícitos, OpenSSL escribe solo el cifrado. Si se usara `-pass` en su lugar, añadiría una cabecera `Salted__` con la sal.
 
-**Checkpoint.** ¿Cuántos bytes ocupa el cifrado y por qué no coincide con el texto?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos bytes ocupa el cifrado y por qué no coincide con el texto?</summary>
 
+32 bytes; el relleno PKCS#7 completa el bloque de 16.
+
+</details>
 ## Paso 4 — El hash
 
 ```bash
@@ -141,8 +153,12 @@ Ese `92dea769...` es el hash del fichero; si se cambia un byte del texto, el has
 
 Ese `len(h.digest())` devuelve 32 siempre; el `hexdigest()` son 64 caracteres hexadecimales. Un hash de 16 bytes es MD5, uno de 20 es SHA-1, uno de 32 es SHA-256: el tamaño ya dice mucho.
 
-**Checkpoint.** ¿Por qué un hash no se puede descifrar?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué un hash no se puede descifrar?</summary>
 
+Porque es unidireccional.
+
+</details>
 ## Paso 5 — Reconocer en un binario
 
 ```bash
@@ -177,8 +193,12 @@ Ese `0x47b800` es un offset de fichero, no una dirección virtual; en el proceso
 
 Ese `find` en Python es la versión manual de `grep -abo`; sirve para buscar cualquier secuencia de bytes en un binario y localizar la constante y muy paciente en cada paso.
 
-**Checkpoint.** ¿En qué offset de `libcrypto.so.3` está la S-box de AES?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿En qué offset de `libcrypto.so.3` está la S-box de AES?</summary>
 
+En `0x47b800`.
+
+</details>
 ## Paso 6 — La tabla resumen
 
 ```bash
@@ -201,8 +221,12 @@ hash           reversible=no             clave=no   SHA-256, MD5
 
 Codificación: reversible sin clave. Cifrado: reversible con clave. Hash: no reversible. Esa tabla decide qué se puede hacer con cada cosa: decodificar, descifrar o atacar por diccionario.
 
-**Checkpoint.** ¿Qué fila es reversible sin clave y cuál no es reversible?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué fila es reversible sin clave y cuál no es reversible?</summary>
 
+Codificación es reversible sin clave; hash no es reversible.
+
+</details>
 ## Lo que acabas de aprender
 
 Codificar no es cifrar y cifrar no es hashear. Base64 y hex se decodifican sin clave; XOR y AES se descifran con clave; SHA-256 no se descifra. Y en un binario, cada algoritmo deja constantes: la S-box de AES, las palabras de SHA-256, las tablas de CRC.
@@ -220,15 +244,6 @@ Si el descifrado no devuelve el original, el fallo suele estar en la clave, en e
 1. Codifica `secreto.txt` en base32 y comprueba que se decodifica.
 2. Cambia la clave de `xor.py` a `CLAVE` y descifra con la clave vieja: ¿qué sale?
 3. Busca la constante `67452301` en `libcrypto.so.3` en los dos órdenes de bytes.
-
-## Respuestas a los checkpoints
-
-1. Porque se decodifican sin clave.
-2. Porque XOR es su propia inversa.
-3. 32 bytes; el relleno PKCS#7 completa el bloque de 16.
-4. Porque es unidireccional.
-5. En `0x47b800`.
-6. Codificación es reversible sin clave; hash no es reversible.
 
 ## Para profundizar
 

@@ -48,8 +48,12 @@ Ese `struct.pack("<BBH", ...)` escribe la versión, el tipo y la longitud en lit
 
 Esa magia de dos bytes (`PR`) es lo primero que se busca en una captura para saber dónde empieza una trama; sin ella, un protocolo binario sobre TCP puede perderse en cualquier punto del flujo.
 
-**Checkpoint.** ¿Qué campos forman la trama y sobre qué se calcula el checksum?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué campos forman la trama y sobre qué se calcula el checksum?</summary>
 
+Magia, versión, tipo, longitud y payload; el checksum sobre el cuerpo.
+
+</details>
 ## Paso 2 — Servidor y cliente
 
 ```bash
@@ -77,8 +81,12 @@ Ese `leer()` devuelve una tupla y lanza `ValueError` si algo no cuadra; en un cl
 
 Ese ida y vuelta es la prueba de que el formato es consistente entre las dos partes; si el cliente usara otra versión o otro checksum, `leer()` fallaría en el servidor.
 
-**Checkpoint.** ¿Qué devuelve `leer()` y qué registra el servidor?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué devuelve `leer()` y qué registra el servidor?</summary>
 
+`(versión, tipo, payload)`; el servidor registra `recibido 1 1 b'hola'`.
+
+</details>
 ## Paso 3 — Los bytes en el cable
 
 ```bash
@@ -102,8 +110,12 @@ Ese `\252` es octal; en hexadecimal es `0xaa` y en decimal 170. `strace` imprime
 
 Esa traza también muestra la respuesta del servidor: `PR\1\2\7\0ok:hola\302`, con tipo 2, longitud 7 y checksum `0xc2`. Comparar la trama de ida y la de vuelta enseña el formato mucho más rápido que leer el código.
 
-**Checkpoint.** ¿Cuántos bytes se envían y qué vale el checksum en octal?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos bytes se envían y qué vale el checksum en octal?</summary>
 
+11 bytes; el checksum es `\252` (0xaa).
+
+</details>
 ## Paso 4 — Parsear a mano
 
 ```bash
@@ -142,8 +154,12 @@ Ese parseo a mano es el que se hace cuando no se tiene el código del servidor: 
 
 Ese campo de longitud, si el servidor no lo limita de ninguna forma, es también un vector de agotamiento de memoria: un cliente puede declarar 0xffff y obligar al servidor a reservar más de lo que llega.
 
-**Checkpoint.** ¿Qué error da un checksum cambiado y qué error da una longitud imposible?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué error da un checksum cambiado y qué error da una longitud imposible?</summary>
 
+`checksum invalido` y `trama incompleta`.
+
+</details>
 ## Paso 5 — Las preguntas de framing
 
 ```bash
@@ -176,8 +192,12 @@ Esa deducción se hace con dos o tres capturas de mensajes distintos: cambiando 
 
 Esa lista se aplica antes de escribir una sola línea de parser: si no se sabe si la longitud incluye la cabecera, el primer `unpack` ya está mal.
 
-**Checkpoint.** ¿Cuáles son las cinco preguntas de framing?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuáles son las cinco preguntas de framing?</summary>
 
+Las cinco preguntas de framing.
+
+</details>
 ## Paso 6 — Validación en el servidor
 
 ```bash
@@ -203,8 +223,12 @@ Y la lección de fondo, la misma que en las páginas de 10: el cliente no es de 
 
 Esa lista de validaciones se prueba con un cliente «malo» que envía un tipo 99, una longitud de 100.000 y un payload vacío; el servidor debe rechazarlos todos sin caerse.
 
-**Checkpoint.** ¿Qué tres validaciones añadiría el servidor a la del checksum?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué tres validaciones añadiría el servidor a la del checksum?</summary>
 
+Longitud máxima, tipo conocido y forma del payload.
+
+</details>
 ## Lo que acabas de aprender
 
 Un protocolo binario se delimita con una cabecera muy concreta: magia, versión, tipo y longitud. El checksum detecta cambios y la longitud permite rechazar tramas incompletas. La captura con `strace` muestra los bytes en el cable y el parser los separa en campos.
@@ -222,15 +246,6 @@ La captura se corrige comparando los bytes de `strace` con los que genera `trama
 1. Añade un campo `seq` a la trama y actualiza `protocolo.py`.
 2. Cambia la longitud a big-endian y comprueba que la captura cambia.
 3. Escribe un parser que lea dos tramas de un mismo buffer.
-
-## Respuestas a los checkpoints
-
-1. Magia, versión, tipo, longitud y payload; el checksum sobre el cuerpo.
-2. `(versión, tipo, payload)`; el servidor registra `recibido 1 1 b'hola'`.
-3. 11 bytes; el checksum es `\252` (0xaa).
-4. `checksum invalido` y `trama incompleta`.
-5. Las cinco preguntas de framing.
-6. Longitud máxima, tipo conocido y forma del payload.
 
 ## Para profundizar
 

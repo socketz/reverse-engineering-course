@@ -58,7 +58,12 @@ objdump -d -M intel ./ejercicios | sed -n '/<es_par>:/,/^$/p'
 
 La reconstrucción es `return (x & 1) == 0;` o, equivalentemente, `return !(x & 1);`. El compilador ha elegido la forma `(~x) & 1` porque evita el `cmp` y el `sete`: dos instrucciones frente a tres.
 
-**Checkpoint.** ¿Qué devolvería `not eax; and eax,1` para `x = 3`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué devolvería `not eax; and eax,1` para `x = 3`?</summary>
+
+`x = 3` es impar: `not` deja el bit 0 a 0 y `and` devuelve 0.
+
+</details>
 
 ## Paso 2 — Un `while` con el decremento dentro
 
@@ -88,7 +93,12 @@ La estructura es `while (n > 0) { s += n; n--; }`, con la condición al final y 
 
 La reconstrucción: `int s = 0; while (n > 0) { s += n; n--; } return s;`.
 
-**Checkpoint.** ¿Qué cambiaría si `n` fuera `unsigned`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué cambiaría si `n` fuera `unsigned`?</summary>
+
+Cambiaría el salto: `jg` pasaría a `ja`, y el decremento seguiría igual.
+
+</details>
 
 ## Paso 3 — Dividir entre 10 sin `div`
 
@@ -122,7 +132,12 @@ La constante `0x66666667` es `2^34 / 10` redondeada hacia arriba. Multiplicar po
 
 El resto de la función repite el proceso al revés: `eax = n/10`, `eax*10` con `shl` y `add`, y `sub` para obtener `n % 10`. Todo eso sustituye a un `div` que tarda veinte ciclos por una secuencia de tres o cuatro instrucciones.
 
-**Checkpoint.** ¿Por qué `sar` y no `shr` después de la multiplicación?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `sar` y no `shr` después de la multiplicación?</summary>
+
+Porque `n` es `int` con signo y la división debe redondear hacia cero; `shr` rellenaría con ceros y daría mal los negativos.
+
+</details>
 
 ## Paso 4 — Recursión con un registro preservado
 
@@ -156,7 +171,12 @@ objdump -d -M intel ./ejercicios | sed -n '/<factorial>:/,/^$/p'
 
 La reconstrucción: `return n <= 1 ? 1 : (long)n * factorial(n - 1);`. El `imul` de 64 bits aparece porque el tipo de retorno es `long`.
 
-**Checkpoint.** ¿Qué pasaría si el compilador guardara `n` en `rcx` en lugar de `rbx`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué pasaría si el compilador guardara `n` en `rcx` en lugar de `rbx`?</summary>
+
+Se perdería: `rcx` es caller-saved y la llamada recursiva puede sobrescribirlo.
+
+</details>
 
 ## Paso 5 — Un `strlen` escrito a mano
 
@@ -185,7 +205,12 @@ Ese `test al,al` es el idioma universal para «¿es cero?» y aparece en todas l
 
 La reconstrucción es `size_t n = 0; while (s[n]) n++; return n;`. El `jmp` inicial comprueba la condición antes de entrar, así que una cadena vacía devuelve 0 sin ejecutar el incremento.
 
-**Checkpoint.** ¿Por qué `movzx` y no `mov eax,[rax]`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `movzx` y no `mov eax,[rax]`?</summary>
+
+Porque `movzx` carga un byte y limpia el resto; `mov eax,[rax]` cargaría cuatro bytes y leería fuera de la cadena.
+
+</details>
 
 ## Cómo se afronta un listado desconocido
 
@@ -214,14 +239,6 @@ Resuelve estas cinco sin mirar el fuente. El listado se obtiene igual, cambiando
 3. `t = *a; *a = *b; *b = t;` — `mov eax,[rdi]`, `mov edx,[rsi]`, `mov [rdi],edx`, `mov [rsi],eax`.
 4. `m = v[0]; for (i = 1; i < n; i++) if (v[i] > m) m = v[i];` — el `mov eax,[rdi]` inicial es la pista.
 5. Con `-O2` suele quedar `not eax; and eax,1`, igual que en `-O0`: la secuencia ya es óptima.
-
-## Respuestas a los checkpoints
-
-1. `x = 3` es impar: `not` deja el bit 0 a 0 y `and` devuelve 0.
-2. Cambiaría el salto: `jg` pasaría a `ja`, y el decremento seguiría igual.
-3. Porque `n` es `int` con signo y la división debe redondear hacia cero; `shr` rellenaría con ceros y daría mal los negativos.
-4. Se perdería: `rcx` es caller-saved y la llamada recursiva puede sobrescribirlo.
-5. Porque `movzx` carga un byte y limpia el resto; `mov eax,[rax]` cargaría cuatro bytes y leería fuera de la cadena.
 
 ## Para profundizar
 

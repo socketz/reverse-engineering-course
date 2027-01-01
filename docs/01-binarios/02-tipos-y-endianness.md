@@ -80,7 +80,12 @@ Cuando un valor se sale del rango, el comportamiento no es un error: es **desbor
 
 > **Procedencia.** Tamaños y correspondencia con C adaptados de Ed Jorgensen, *x86-64 Assembly Language Programming with Ubuntu*, §2.2 (CC BY-NC-SA 4.0). Traducción y cambios: curso de Reverse Engineering, 2026. https://commons.libretexts.org/book/eng-19854
 
-**Checkpoint.** ¿Por qué `size_t` es de 8 bytes en un binario de 64 bits y no de 4?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `size_t` es de 8 bytes en un binario de 64 bits y no de 4?</summary>
+
+Porque representa un tamaño de memoria y debe cubrir el espacio de direcciones de 64 bits.
+
+</details>
 
 ## Paso 2 — Alineación: dos estructuras, el mismo tamaño
 
@@ -102,7 +107,12 @@ Ocho, no cinco. El `int` debe empezar en una dirección múltiplo de 4, así que
 
 Reordenar campos de mayor a menor tamaño suele ahorrar memoria; en una struct con cientos de miles de elementos, la diferencia es real.
 
-**Checkpoint.** ¿Cuánto ocuparía `struct { char a; char b; int c; }` y por qué?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuánto ocuparía `struct { char a; char b; int c; }` y por qué?</summary>
+
+Ocho: dos `char` (2 bytes), 2 de relleno para alinear el `int`, y 4 del `int`.
+
+</details>
 
 ## Paso 3 — El relleno se ve en memoria
 
@@ -122,7 +132,12 @@ gdb -q -batch ./tipos -ex "b main" -ex run -ex "x/8bx &a"
 
 Ese detalle tiene consecuencias prácticas: comparar estructuras con `memcmp` es incorrecto, porque compara también el relleno. Y un volcado de memoria que parece contener datos aleatorios puede ser simplemente padding.
 
-**Checkpoint.** ¿Por qué no se puede usar `memcmp` para comparar dos structs inicializadas campo a campo?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué no se puede usar `memcmp` para comparar dos structs inicializadas campo a campo?</summary>
+
+Porque el relleno puede contener cualquier valor, y `memcmp` lo compara también.
+
+</details>
 
 ## Paso 4 — Endianness: el entero va al revés
 
@@ -146,7 +161,12 @@ La comprobación inversa también sirve: si un volcado de red muestra `00 00 00 
 
 En reversing, el endianness afecta a cómo se leen las constantes de un listado: `mov eax,0x11223344` es un inmediato legible, pero en memoria aparecerá `44 33 22 11`. Y en un binario de otra arquitectura, el mismo volcado hay que leerlo al revés.
 
-**Checkpoint.** Un volcado muestra `01 00 00 00`. ¿Qué entero de 32 bits es en little-endian?
+<details class="checkpoint">
+<summary>Checkpoint: Un volcado muestra `01 00 00 00`. ¿Qué entero de 32 bits es en little-endian?</summary>
+
+El entero 1.
+
+</details>
 
 ## Paso 5 — Complemento a dos: −1 son cuatro bytes de unos
 
@@ -168,7 +188,12 @@ El rango con signo de 32 bits va de `−2³¹` a `2³¹−1`; el de 64, de `−2
 
 > **Procedencia.** Representación de enteros y complemento a dos adaptados de Ed Jorgensen, *x86-64 Assembly Language Programming with Ubuntu*, §3.1 (CC BY-NC-SA 4.0). https://commons.libretexts.org/book/eng-19854
 
-**Checkpoint.** ¿Qué valor tiene `0xFFFFFFFF` si se interpreta como `int`? ¿Y como `unsigned`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué valor tiene `0xFFFFFFFF` si se interpreta como `int`? ¿Y como `unsigned`?</summary>
+
+Como `int`, −1; como `unsigned`, 4.294.967.295.
+
+</details>
 
 ## Paso 6 — Coma flotante y texto
 
@@ -193,7 +218,12 @@ Los valores que no son potencias de dos no se representan exactamente; `0.1` en 
 
 > **Procedencia.** IEEE 754 y representación de caracteres adaptados de Ed Jorgensen, *x86-64 Assembly Language Programming with Ubuntu*, §3.3 y §3.4 (CC BY-NC-SA 4.0). https://commons.libretexts.org/book/eng-19854
 
-**Checkpoint.** ¿Por qué `0.1 + 0.2` no da exactamente `0.3` en `float`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `0.1 + 0.2` no da exactamente `0.3` en `float`?</summary>
+
+Porque ninguno de los dos se representa de forma exacta en binario y la suma acumula el error de redondeo.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -206,15 +236,6 @@ Leer un volcado sin saber esto es adivinar. Con esto, `44 33 22 11` es un númer
 1. Declara `struct { char a; short b; int c; }` y predice `sizeof` y los `offsetof` antes de compilar.
 2. Escribe un programa que imprima los bytes de `double 0.1` y explica por qué no es exacto.
 3. Convierte a mano `0x3F800000` y comprueba con el programa si es `1.0`.
-
-## Respuestas a los checkpoints
-
-1. Porque representa un tamaño de memoria y debe cubrir el espacio de direcciones de 64 bits.
-2. Ocho: dos `char` (2 bytes), 2 de relleno para alinear el `int`, y 4 del `int`.
-3. Porque el relleno puede contener cualquier valor, y `memcmp` lo compara también.
-4. El entero 1.
-5. Como `int`, −1; como `unsigned`, 4.294.967.295.
-6. Porque ninguno de los dos se representa de forma exacta en binario y la suma acumula el error de redondeo.
 
 ## Para profundizar
 

@@ -68,7 +68,12 @@ Eso es lo primero que hay que comprobar en el análisis: una aplicación que usa
 
 Por debajo, tanto `ctypes` como P/Invoke acaban llamando a `dlopen` y `dlsym`: abren la biblioteca, buscan el símbolo por nombre y guardan su dirección. Eso significa que el nombre de la función es el punto de unión, y que renombrar una función en la biblioteca rompe la llamada aunque la firma sea idéntica. También significa que una biblioteca puede cargarse en tiempo de ejecución y no aparecer en `ldd` ni en `NEEDED`: solo se ve en el `dlopen` de la traza.
 
-**Checkpoint.** ¿Qué significa la `T` en la salida de `nm -D`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué significa la `T` en la salida de `nm -D`?</summary>
+
+Que el símbolo es global de código (texto).
+
+</details>
 
 ## Paso 2 — `ctypes` y la firma
 
@@ -98,7 +103,12 @@ El resultado de `suma` se desborda a 32 bits y da negativo: es el comportamiento
 
 Declarar los tipos no es opcional en la práctica: sin `argtypes`, un `long` de 64 bits se pasa como `int` de 32 y la función lee basura en la mitad alta. El tipo de retorno, si no se declara, es `c_int`.
 
-**Checkpoint.** ¿Qué tipo de retorno asume `ctypes` si no se declara?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué tipo de retorno asume `ctypes` si no se declara?</summary>
+
+`c_int`.
+
+</details>
 
 ## Paso 3 — El puntero truncado
 
@@ -125,7 +135,12 @@ Un número. `ctypes` ha leído los 32 bits bajos del puntero y los ha interpreta
 
 Ese es el fallo más común al usar `ctypes` y explica muchos «crashes inexplicables»: no hay error, solo un valor que no es lo que se esperaba. En un análisis, si una función nativa devuelve un puntero y la app lo trata como entero, revisar la declaración de tipos es lo primero.
 
-**Checkpoint.** ¿Por qué el resultado sin `restype` es negativo?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el resultado sin `restype` es negativo?</summary>
+
+Porque los 32 bits bajos del puntero, leídos como entero con signo, tienen el bit alto a 1.
+
+</details>
 
 ## Paso 4 — Cadenas y arrays
 
@@ -154,7 +169,12 @@ arr= [0, 10, 20, 30]
 
 Ahí se ve el *marshaling* en su forma más simple: el lenguaje interpretado no tiene punteros, así que se crea un objeto que representa memoria contigua y se pasa su dirección. Si la función escribiera más de 4 enteros, corrompería memoria fuera del objeto, igual que en C.
 
-**Checkpoint.** ¿Qué objeto de `ctypes` se usa para pasar un array de enteros a C?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué objeto de `ctypes` se usa para pasar un array de enteros a C?</summary>
+
+`(ctypes.c_int * n)()`.
+
+</details>
 
 ## Paso 5 — Estructuras por valor
 
@@ -183,7 +203,12 @@ La estructura se describe con `ctypes.Structure` y `_fields_`, y se usa como `re
 
 Esa duplicación de la descripción es una fuente de errores: la biblioteca dice `struct { int x; int y; }` y el script dice lo mismo, pero si alguien cambia el orden en C y no en Python, `p.x` lee `y`. En el análisis de una app que usa bibliotecas nativas, contrastar las dos descripciones es parte del trabajo.
 
-**Checkpoint.** ¿Qué pasa si la descripción de la estructura en Python no coincide con la de C?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué pasa si la descripción de la estructura en Python no coincide con la de C?</summary>
+
+Que `p.x` lee el valor del campo que esté en ese offset en la descripción de C; los campos quedan cambiados sin aviso.
+
+</details>
 
 ## Paso 6 — P/Invoke en .NET
 
@@ -210,7 +235,12 @@ El tercer caso es JNI, que ya se vio en 03/07: el método `native` de Java y el 
 
 En Windows, `DllImport` busca la biblioteca por nombre con el orden de búsqueda de DLL que se vio en 04/06, y el nombre de la función puede llevar el sufijo de la convención (`Suma@8` en `stdcall`). En Linux, `mono` resuelve `libmate.so` por el mismo mecanismo que el cargador. Esa diferencia explica por qué un `DllImport("kernel32.dll")` no funciona en Linux sin un `mono` que lo emule.
 
-**Checkpoint.** ¿Qué información da `pinvokeimpl` en el IL?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué información da `pinvokeimpl` en el IL?</summary>
+
+La biblioteca, la función y la convención de llamada.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -223,15 +253,6 @@ Para el análisis, esos puentes son los puntos donde se puede poner un breakpoin
 1. Añade a `mate.c` una función `long suma3(long a, long b, long c)` y llámala desde `ctypes` sin declarar `argtypes`; explica el resultado.
 2. Cambia el orden de los campos de `Punto` en Python y comprueba qué lee `p.x`.
 3. Añade `[DllImport("libmate.so")] static extern int Suma(int a, int b);` en `pinvoke.cs` y verifica que `mono` lo ejecuta.
-
-## Respuestas a los checkpoints
-
-1. Que el símbolo es global de código (texto).
-2. `c_int`.
-3. Porque los 32 bits bajos del puntero, leídos como entero con signo, tienen el bit alto a 1.
-4. `(ctypes.c_int * n)()`.
-5. Que `p.x` lee el valor del campo que esté en ese offset en la descripción de C; los campos quedan cambiados sin aviso.
-6. La biblioteca, la función y la convención de llamada.
 
 ## Para profundizar
 

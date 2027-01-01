@@ -1,0 +1,48 @@
+details.checkpoint {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-left: 3px solid var(--md-primary-fg-color);
+  border-radius: 6px;
+  padding: 0.6rem 0.9rem;
+  margin: 1.2rem 0;
+  background: var(--md-code-bg-color);
+}
+details.checkpoint summary {
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+details.checkpoint summary::before { content: "▸ "; }
+details.checkpoint[open] summary::before { content: "▾ "; }
+details.checkpoint summary::-webkit-details-marker { display: none; }
+.quiz-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.6rem;
+}
+.quiz-bar button {
+  cursor: pointer;
+  border-radius: 5px;
+  border: 1px solid var(--md-default-fg-color--light);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  padding: 0.25rem 0.7rem;
+  font-size: 0.8rem;
+}
+.quiz-bar button.ok { border-color: #2e7d32; }
+.quiz-bar button.no { border-color: #c62828; }
+.quiz-bar button.activo { background: var(--md-primary-fg-color); color: #fff; }
+.quiz-estado { font-size: 0.8rem; color: var(--md-default-fg-color--light); }
+.quiz-progreso {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 10;
+  background: var(--md-primary-fg-color);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}

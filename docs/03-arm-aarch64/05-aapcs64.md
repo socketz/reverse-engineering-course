@@ -57,7 +57,12 @@ Ese límite de 16 bytes es el que decide todo lo demás: por debajo, todo va en 
 
 La regla se aplica igual a los tipos de punto flotante: una estructura de hasta 16 bytes formada solo por `float` o `double` (HFA, *homogeneous floating-point aggregate*) vuelve en `d0`–`d3` o `v0`–`v3`. Y si la estructura mezcla enteros y flotantes, se parte: los campos enteros van a `x0`/`x1` y los flotantes a sus registros, siempre que no se pase del límite. Esa partición es la causa de que dos compiladores distintos generen código parecido pero no idéntico para la misma estructura.
 
-**Checkpoint.** ¿En qué registros vuelve una estructura de 16 bytes con dos `long`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿En qué registros vuelve una estructura de 16 bytes con dos `long`?</summary>
+
+En `x0` y `x1`.
+
+</details>
 
 ## Paso 2 — Estructura de 12 bytes: empaquetada
 
@@ -84,7 +89,12 @@ Los tres `int` se empaquetan: dos en `x0` (16 bits… en realidad 32 + 32) y el 
 
 La regla no es «un campo por registro» sino «los bytes de la estructura se copian a los registros en orden». Por eso una estructura de 12 bytes usa 1,5 registros y una de 16 usa dos completos.
 
-**Checkpoint.** ¿Cuántos registros usa una estructura de 8 bytes con un solo `long`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos registros usa una estructura de 8 bytes con un solo `long`?</summary>
+
+Uno solo: los 8 bytes caben en un registro.
+
+</details>
 
 ## Paso 3 — Estructura de 24 bytes: el puntero en `x8`
 
@@ -127,7 +137,12 @@ aarch64-linux-gnu-objdump -d arm_abi | sed -n '/<main>:/,/bl.*devolver_grande/p'
 
 `add x0, sp, #0x68` calcula la dirección del destino en la pila de `main` y `mov x8, x0` la pasa como argumento oculto. `x8` es el registro de resultado indirecto de AAPCS64: no es un argumento normal y no se usa para otra cosa en las llamadas.
 
-**Checkpoint.** ¿Qué registro usa AAPCS64 para el puntero de retorno de una estructura grande?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué registro usa AAPCS64 para el puntero de retorno de una estructura grande?</summary>
+
+`x8`.
+
+</details>
 
 ## Paso 4 — Estructura grande por valor: se pasa por referencia
 
@@ -158,7 +173,12 @@ Ese es el mismo truco que en x86-64 SysV para estructuras de más de 16 bytes, y
 
 Eso tiene una consecuencia práctica: si la estructura es grande y la función solo lee uno de sus campos, el listado muestra un `ldr` con el offset del campo sobre el puntero, sin copia previa. Y si la función la devuelve, el llamador puede quedarse con la copia sin que la original cambie.
 
-**Checkpoint.** ¿Por qué la función llamada no puede modificar la estructura original aunque reciba un puntero?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué la función llamada no puede modificar la estructura original aunque reciba un puntero?</summary>
+
+Porque el puntero apunta a una copia que hizo el llamador, no al original.
+
+</details>
 
 ## Paso 5 — Extensión de argumentos estrechos
 
@@ -185,7 +205,12 @@ aarch64-linux-gnu-objdump -d arm_abi | sed -n '/<ext_s>:/,/ret/p' | tail -3
 
 Y hay un detalle de plataforma: en ARM Linux, `char` sin calificador es **sin signo** por defecto, al contrario que en x86-64. Por eso `char c = -56` en ARM vale 200, y el programa necesitó `signed char` para obtener -56. En un binario ARM, ver `ldrb` donde se esperaba `ldrsb` suele ser eso.
 
-**Checkpoint.** ¿Qué instrucción usaría el compilador para convertir un `short` con signo a `long`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué instrucción usaría el compilador para convertir un `short` con signo a `long`?</summary>
+
+`ldrsh`.
+
+</details>
 
 ## Paso 6 — Comparar con x86-64 y Windows
 
@@ -209,7 +234,12 @@ Resumen de la regla ARM64: hasta 16 bytes, en `x0`/`x1` empaquetados; más de 16
 
 Los flotantes siguen su propio camino: `double` y `float` se pasan en `d0`–`d7` (los primeros ocho), no en `x0`–`x7`. Por eso una función `double f(double a, double b)` no toca `x0` ni `x1`, y una llamada a `printf("%f", x)` con un `double` carga `d0` además de poner el formato en `x0`. En un listado, ver `fmov` o `ldr d0, [sp, ...]` antes de un `bl` indica que se está pasando un flotante.
 
-**Checkpoint.** ¿Cuál es el límite de tamaño para devolver una estructura en registros en ARM64 y en Windows x64?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuál es el límite de tamaño para devolver una estructura en registros en ARM64 y en Windows x64?</summary>
+
+16 bytes en ARM64; 8 bytes en Windows x64.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -222,15 +252,6 @@ Con eso se puede leer una función que devuelve o recibe estructuras sin perders
 1. Devuelve una estructura de 17 bytes y comprueba que ya usa `x8`.
 2. Cambia `struct par` a `{int a; int b;}` y mira cómo se empaqueta en un solo registro.
 3. Compila con `-O2` y comprueba si `sumar_grande` sigue recibiendo un puntero.
-
-## Respuestas a los checkpoints
-
-1. En `x0` y `x1`.
-2. Uno solo: los 8 bytes caben en un registro.
-3. `x8`.
-4. Porque el puntero apunta a una copia que hizo el llamador, no al original.
-5. `ldrsh`.
-6. 16 bytes en ARM64; 8 bytes en Windows x64.
 
 ## Para profundizar
 

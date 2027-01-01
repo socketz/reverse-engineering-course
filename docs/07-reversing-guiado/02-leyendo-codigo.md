@@ -61,7 +61,12 @@ No aparece ninguna clave. `crackme3` guarda solo la tabla de valores esperados d
 
 Ese es el patrón que se repite en retos y en binarios reales: la cadena que se compara no existe en el fichero, pero existe la tabla contra la que se compara. `strings` encuentra la tabla solo si tiene caracteres imprimibles; aquí son bytes sueltos y no aparece nada útil. La consecuencia práctica es que `strings` deja de ser suficiente y hay que pasar directamente al listado desensamblado del bucle completo paso a paso y con sus datos.
 
-**Checkpoint.** ¿Por qué `strings` ya no encuentra la clave?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `strings` ya no encuentra la clave?</summary>
+
+Porque la clave no está guardada: solo la tabla de acumuladores, que no es la clave.
+
+</details>
 
 ## Paso 2 — La longitud
 
@@ -86,7 +91,12 @@ objdump -d -M intel crackme3 | sed -n '/<valida>:/,/ret/p' | sed -n '8,14p'
 
 Fíjese en que el 9 viene de `sizeof objetivo`, que es la tabla de 9 bytes. El compilador lo ha plegado a una constante: no hay ninguna variable de longitud en el binario.
 
-**Checkpoint.** ¿Cuántos caracteres debe tener la clave y de dónde sale ese número?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos caracteres debe tener la clave y de dónde sale ese número?</summary>
+
+Nueve caracteres; sale de `sizeof objetivo`, la tabla de 9 bytes.
+
+</details>
 
 ## Paso 3 — El bucle y la multiplicación por 7
 
@@ -118,7 +128,12 @@ Ese truncado es parte de la fórmula: `acc` es un `unsigned char`, así que la m
 
 Ese patrón de tres instrucciones —cargar el acumulador, multiplicarlo por una constante con `shl`/`sub` o `lea`, sumar el carácter y guardarlo— es lo que se busca al leer un bucle de este tipo. Con `-O2` el compilador puede usar `lea eax,[rdx*8]` y restar, o combinar la suma con la carga; con `-O0` se ve paso a paso, que es lo que conviene para aprender la forma.
 
-**Checkpoint.** ¿Qué dos instrucciones implementan `acc * 7` y por qué funcionan?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos instrucciones implementan `acc * 7` y por qué funcionan?</summary>
+
+`shl eax,0x3` y `sub eax,edx`: `8x - x = 7x`.
+
+</details>
 
 ## Paso 4 — La comparación y la tabla
 
@@ -148,7 +163,12 @@ objdump -s -j .rodata crackme3 | head -5
 
 Esa es toda la comprobación: no hay una segunda condición ni un hash. Con la tabla y la fórmula, la clave se calcula.
 
-**Checkpoint.** ¿En qué dirección está la tabla y cuántos bytes tiene?
+<details class="checkpoint">
+<summary>Checkpoint: ¿En qué dirección está la tabla y cuántos bytes tiene?</summary>
+
+En `0x402008`, nueve bytes.
+
+</details>
 
 ## Paso 5 — Invertir la fórmula
 
@@ -180,7 +200,12 @@ Ese detalle es el que se pasa por alto: si se actualizara `acc` con el carácter
 
 Ese tipo de inversión es la razón de que los retos pidan «leer el código»: no hay un atajo, pero tampoco hace falta fuerza bruta. Si la operación no fuera reversible —por ejemplo, si se perdieran bits con un `&` o un desplazamiento a la derecha— habría que probar caracteres uno a uno, que es lo que se hace con un ataque de fuerza bruta cuando la fórmula no se puede despejar.
 
-**Checkpoint.** ¿Por qué el acumulador se actualiza con `objetivo[i]` y no con el carácter calculado?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el acumulador se actualiza con `objetivo[i]` y no con el carácter calculado?</summary>
+
+Porque el acumulador después de cada vuelta es exactamente `objetivo[i]`, que es lo que la siguiente vuelta necesita.
+
+</details>
 
 ## Paso 6 — Confirmar en `gdb` y parchear
 
@@ -223,7 +248,12 @@ Correcto: bienvenido
 
 El `je` de `main` en `0x401217` salta a «Incorrecto» cuando `valida` devuelve 0. Convertido en dos `nop`, la ejecución sigue al mensaje de éxito. El offset en el fichero es `0x1217`, otra vez `dirección - 0x401000 + 0x1000`.
 
-**Checkpoint.** ¿Qué instrucción de `main` se parchea y qué byte cambia?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué instrucción de `main` se parchea y qué byte cambia?</summary>
+
+El `je` de `0x401217`; `74 11` se convierte en `90 90`.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -236,15 +266,6 @@ Con eso, `crackme3` se resuelve sin `strings`, sin `strcmp` y sin ejecutar el pr
 1. Cambia la clave de `crackme3.c` por `reversing` (9 letras), recalcula la tabla con un script y compila.
 2. Cambia el multiplicador de 7 a 3 y resuelve el reto sin mirar el fuente.
 3. Parchea `crackme3` en el bucle para que acepte cualquier cadena de longitud 9 y explica por qué funciona.
-
-## Respuestas a los checkpoints
-
-1. Porque la clave no está guardada: solo la tabla de acumuladores, que no es la clave.
-2. Nueve caracteres; sale de `sizeof objetivo`, la tabla de 9 bytes.
-3. `shl eax,0x3` y `sub eax,edx`: `8x - x = 7x`.
-4. En `0x402008`, nueve bytes.
-5. Porque el acumulador después de cada vuelta es exactamente `objetivo[i]`, que es lo que la siguiente vuelta necesita.
-6. El `je` de `0x401217`; `74 11` se convierte en `90 90`.
 
 ## Para profundizar
 

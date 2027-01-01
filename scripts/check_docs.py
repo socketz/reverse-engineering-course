@@ -26,7 +26,7 @@ FORBIDDEN = [
     "en el módulo", "como vimos", "en resumen", "es importante destacar",
     "cabe mencionar", "a continuación veremos", "proporciona una visión general",
 ]
-REQUIRED = ("## Ejercicios", "## Respuestas a los checkpoints", "## Para profundizar", "## Fuentes")
+REQUIRED = ("## Ejercicios", "## Para profundizar", "## Fuentes")
 
 
 def sentences(text: str) -> int:
@@ -115,8 +115,10 @@ def check(path: Path) -> list[str]:
             errs.append(f"paso {n}: falta la salida en bloque ```text")
         if "**Qué deberías ver.**" not in block:
             errs.append(f"paso {n}: falta «**Qué deberías ver.**»")
-        if "**Checkpoint.**" not in block:
-            errs.append(f"paso {n}: falta «**Checkpoint.**»")
+        if '<details class="checkpoint">' not in block:
+            errs.append(f"paso {n}: falta el checkpoint desplegable")
+        if "**Checkpoint.**" in text:
+            errs.append("queda algún «**Checkpoint.**» sin convertir")
 
     in_code = False
     for par in re.split(r"\n\s*\n", text):

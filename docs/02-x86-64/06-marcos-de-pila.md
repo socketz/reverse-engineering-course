@@ -62,7 +62,12 @@ No hay `sub rsp`. La función es **hoja** (no llama a nadie) y usa la red zone: 
 
 `push rbp` guarda el marco del llamador y `mov rbp,rsp` fija la referencia: a partir de aquí, todo se direcciona respecto a `rbp`, positivo hacia arriba (argumentos y retorno) y negativo hacia abajo (locales).
 
-**Checkpoint.** Si la función llamara a `printf`, ¿podría seguir usando la red zone?
+<details class="checkpoint">
+<summary>Checkpoint: Si la función llamara a `printf`, ¿podría seguir usando la red zone?</summary>
+
+No: la llamada empujaría la dirección de retorno sobre esos bytes y los destruiría. Tendría que reservar con `sub rsp`.
+
+</details>
 
 ## Paso 2 — Los seis argumentos se derraman
 
@@ -87,7 +92,12 @@ Con `-O0`, el compilador trata cada argumento como una variable más y lo guarda
 
 Fíjate en el orden: `rdi` acaba en `[rbp-0x28]`, `rsi` en `[rbp-0x30]`, y así hasta `r9` en `[rbp-0x50]`. Las locales empiezan en `[rbp-0x8]`, por encima de los argumentos derramados.
 
-**Checkpoint.** ¿Por qué `[rbp-0x8]` es la primera local y no `[rbp-0x4]`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `[rbp-0x8]` es la primera local y no `[rbp-0x4]`?</summary>
+
+Porque cada local es un `long` de 8 bytes; las locales se empaquetan desde `rbp-0x8` hacia abajo en bloques de 8.
+
+</details>
 
 ## Paso 3 — Los argumentos 7 y 8 están arriba
 
@@ -109,7 +119,12 @@ objdump -d -M intel ./frame | grep -A2 "40116f"
 
 La regla general: `[rbp+8]` es la vuelta, `[rbp+0x10]` el séptimo argumento, `[rbp+0x18]` el octavo, y así sucesivamente.
 
-**Checkpoint.** ¿Cuál es el desplazamiento del noveno argumento?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuál es el desplazamiento del noveno argumento?</summary>
+
+`[rbp+0x20]`.
+
+</details>
 
 ## Paso 4 — Ver el marco en `gdb`
 
@@ -134,7 +149,12 @@ El breakpoint cae en la primera instrucción, antes del prólogo, así que `rbp`
 
 `info frame` lo confirma con nombres: `Saved registers: rbp at …, rip at …`.
 
-**Checkpoint.** ¿Por qué la dirección de vuelta está en `[rbp+8]` y no en `[rbp+16]`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué la dirección de vuelta está en `[rbp+8]` y no en `[rbp+16]`?</summary>
+
+Porque el `call` empuja la dirección de retorno justo después del `rbp` guardado, y cada hueco es de 8 bytes.
+
+</details>
 
 ## Paso 5 — El epílogo
 
@@ -155,7 +175,12 @@ objdump -d -M intel ./frame | sed -n '/<con_locales>:/,/^$/p' | tail -3
 
 Cuando sí hay reserva, el compilador usa `leave` (equivalente a `mov rsp,rbp; pop rbp`) o `add rsp,N` seguido de `pop`. Las tres formas hacen lo mismo: dejar `rsp` y `rbp` como estaban.
 
-**Checkpoint.** ¿Qué dos cosas debe restaurar un epílogo para que el `ret` funcione?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos cosas debe restaurar un epílogo para que el `ret` funcione?</summary>
+
+`rsp` y `rbp`: sin ellos, `ret` leería una dirección equivocada.
+
+</details>
 
 ## Paso 6 — El mapa completo
 
@@ -201,7 +226,12 @@ rbp ->  |  rbp anterior    |  [rbp]
         dirección baja
 ```
 
-**Checkpoint.** En el volcado, ¿qué dirección ocupa el octavo argumento y por qué está por encima de la de retorno?
+<details class="checkpoint">
+<summary>Checkpoint: En el volcado, ¿qué dirección ocupa el octavo argumento y por qué está por encima de la de retorno?</summary>
+
+En `[rbp+0x30]`: los argumentos más allá del sexto se pasan en la pila del llamador, por encima de la dirección de retorno.
+
+</details>
 
 Ese dibujo es el que hay que tener en la cabeza al leer un listado: todo lo que está por encima de `rbp` lo puso el llamador; todo lo que está por debajo, la función.
 
@@ -226,14 +256,6 @@ Por último, el orden de las locales es arbitrario pero estable: el compilador l
 1. Añade una llamada a `printf` dentro de `con_locales` y comprueba que aparece `sub rsp`.
 2. Cambia las locales a `int` y explica por qué los desplazamientos cambian de 8 en 8 a 4 en 4.
 3. Escribe una función con doce argumentos y localiza el duodécimo en el marco.
-
-## Respuestas a los checkpoints
-
-1. No: la llamada empujaría la dirección de retorno sobre esos bytes y los destruiría. Tendría que reservar con `sub rsp`.
-2. Porque cada local es un `long` de 8 bytes; las locales se empaquetan desde `rbp-0x8` hacia abajo en bloques de 8.
-3. `[rbp+0x20]`.
-4. Porque el `call` empuja la dirección de retorno justo después del `rbp` guardado, y cada hueco es de 8 bytes.
-5. `rsp` y `rbp`: sin ellos, `ret` leería una dirección equivocada.
 
 ## Para profundizar
 

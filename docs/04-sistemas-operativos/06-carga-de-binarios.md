@@ -65,7 +65,12 @@ ldd ./calc
 
 Ese `ld-linux` es quien hace el trabajo: el ejecutable tiene un `PT_INTERP` que apunta a él, y el kernel lo arranca primero. Por eso `ldd` puede ejecutarse sobre un binario que no es de este sistema y fallar; y por eso un ejecutable puede ser independiente de la versión de libc pero no del cargador.
 
-**Checkpoint.** ¿Qué diferencia hay entre el `NEEDED` y lo que resuelve `ldd`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué diferencia hay entre el `NEEDED` y lo que resuelve `ldd`?</summary>
+
+`NEEDED` es el nombre que pide el binario; `ldd` es lo que ese nombre resuelve en el sistema concreto.
+
+</details>
 
 ## Paso 2 — La búsqueda de la biblioteca
 
@@ -89,7 +94,12 @@ El cargador busca `libc.so.6` en el caché `/etc/ld.so.cache`, que genera `ldcon
 
 Después llama a los constructores de cada biblioteca (`calling init`) en orden de dependencias y por fin al programa. Ahí se ejecutan los `__attribute__((constructor))` y las asignaciones estáticas de C++.
 
-**Checkpoint.** ¿Qué comando genera `/etc/ld.so.cache` y cuándo hace falta ejecutarlo?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué comando genera `/etc/ld.so.cache` y cuándo hace falta ejecutarlo?</summary>
+
+`ldconfig`; hace falta ejecutarlo tras añadir una librería a los directorios de `ld.so.conf`.
+
+</details>
 
 ## Paso 3 — El enlazado de símbolos
 
@@ -111,7 +121,12 @@ Noventa y cuatro enlaces en un programa de quince líneas: cada símbolo externo
 
 En un binario normal este enlace es **perezoso**: no se resuelve hasta la primera llamada, y por eso el primer `printf` es más lento. Con `LD_BIND_NOW=1` se resuelven todos al arrancar. Eso es exactamente lo que se vio al leer la GOT: al principio apunta a la PLT y se reescribe cuando se resuelve.
 
-**Checkpoint.** ¿Por qué el primer `printf` tarda más que el segundo?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el primer `printf` tarda más que el segundo?</summary>
+
+Porque la primera llamada pasa por la PLT y resuelve el símbolo; las siguientes van directamente a la dirección ya guardada en la GOT.
+
+</details>
 
 ## Paso 4 — Interceptar con `LD_PRELOAD`
 
@@ -132,7 +147,12 @@ La suya. `LD_PRELOAD` carga la biblioteca antes que las demás, y el cargador re
 
 Sin `RTLD_NEXT`, un hook que llame a `atoi` se llamaría a sí mismo para siempre: la recursión infinita que termina en desborde de pila. Ese es el primer error al escribir una interposición.
 
-**Checkpoint.** ¿Qué pasaría si `hook.so` no llamara a `dlsym(RTLD_NEXT, "atoi")`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué pasaría si `hook.so` no llamara a `dlsym(RTLD_NEXT, "atoi")`?</summary>
+
+Entraría en recursión: `atoi` llamaría a `atoi` (él mismo) hasta desbordar la pila.
+
+</details>
 
 ## Paso 5 — Lo que no se intercepta
 
@@ -153,7 +173,12 @@ No aparece. El `write` de `printf` es una llamada **interna** de libc: dentro de
 
 Es una limitación de diseño, no un fallo: el cargador solo interpone en las referencias que un objeto hace a otro. Para ver todo lo que entra o sale de un proceso, la herramienta es `strace`, no `LD_PRELOAD`.
 
-**Checkpoint.** ¿Por qué una llamada interna de libc no se interpone aunque haya un símbolo con el mismo nombre?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué una llamada interna de libc no se interpone aunque haya un símbolo con el mismo nombre?</summary>
+
+Porque la llamada se resolvió en tiempo de enlace contra la propia biblioteca, sin pasar por la tabla de símbolos externos.
+
+</details>
 
 ## Paso 6 — RELRO y enlazado inmediato
 
@@ -176,7 +201,12 @@ GNU_RELRO      0x0000000000002df8 0x0000000000403df8 0x0000000000403df8
 
 Para el análisis, un binario con RELRO total y `BIND_NOW` no admite la técnica clásica de reescribir la GOT para redirigir una llamada. Un binario con RELRO parcial sí, y esa es una de las cosas que un exploit mira.
 
-**Checkpoint.** ¿Qué diferencia hay entre RELRO parcial y total?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué diferencia hay entre RELRO parcial y total?</summary>
+
+La parcial protege solo la parte de datos de la GOT antes de que se resuelvan todas; la total la protege entera desde el arranque.
+
+</details>
 
 ## El equivalente en Windows
 
@@ -195,15 +225,6 @@ La interposición solo funciona en fronteras: las llamadas internas de libc no p
 1. Escribe un hook que intercepte `malloc` e imprima el tamaño pedido, y ejecútalo con `./calc 5`.
 2. Compila `calc` con `-Wl,-z,now` y comprueba con `readelf -d` que aparece `BIND_NOW`.
 3. Ejecuta `LD_DEBUG=libs true` y cuenta cuántas bibliotecas se cargan en un binario mínimo.
-
-## Respuestas a los checkpoints
-
-1. `NEEDED` es el nombre que pide el binario; `ldd` es lo que ese nombre resuelve en el sistema concreto.
-2. `ldconfig`; hace falta ejecutarlo tras añadir una librería a los directorios de `ld.so.conf`.
-3. Porque la primera llamada pasa por la PLT y resuelve el símbolo; las siguientes van directamente a la dirección ya guardada en la GOT.
-4. Entraría en recursión: `atoi` llamaría a `atoi` (él mismo) hasta desbordar la pila.
-5. Porque la llamada se resolvió en tiempo de enlace contra la propia biblioteca, sin pasar por la tabla de símbolos externos.
-6. La parcial protege solo la parte de datos de la GOT antes de que se resuelvan todas; la total la protege entera desde el arranque.
 
 ## Para profundizar
 

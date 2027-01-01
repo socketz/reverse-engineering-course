@@ -57,8 +57,12 @@ Y de paso marca dos cosas que no debería: el proceso `memfd` (que sí es sospec
 
 Ese `cp` es la evasión más barata que existe: no requiere privilegios, no toca el binario y funciona contra cualquier lista blanca basada en nombres. Por eso un detector serio nunca usa el nombre como identidad.
 
-**Checkpoint.** ¿Por qué el detector por nombre no ve `/workspace/tmp/bash`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el detector por nombre no ve `/workspace/tmp/bash`?</summary>
 
+Porque su nombre base es `bash`, que está en la lista blanca de nombres.
+
+</details>
 ## Paso 2 — La detección por ruta y por hash
 
 ```bash
@@ -86,8 +90,12 @@ La lección es que el nombre no es identidad. La ruta es mejor que el nombre, y 
 
 Ese `detector_hash.py` tiene el mismo problema de fondo que la lista de nombres, pero a otro nivel: si el atacante recompila el binario con un cambio mínimo, el hash cambia y vuelve a ser desconocido. La lista de hashes es una lista de lo conocido, no una prueba de legitimidad.
 
-**Checkpoint.** ¿Por qué el hash es mejor identidad que la ruta?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el hash es mejor identidad que la ruta?</summary>
 
+Porque el contenido no cambia al copiar; el hash identifica el binario, no su ubicación.
+
+</details>
 ## Paso 3 — Ejecutar desde memoria con `memfd`
 
 ```bash
@@ -111,8 +119,12 @@ El monitor user-mode lo ve como proceso (está en `/proc`), pero no puede hashea
 
 Ese `memfd_create` está disponible en Linux desde la versión 3.17 y lo usan también los navegadores y los runtimes para cargar código sin fichero. En un anti-cheat, ver `/memfd:` en la ruta de un proceso es una señal fuerte, aunque no siempre sea maliciosa.
 
-**Checkpoint.** ¿Qué muestra el monitor para un proceso ejecutado desde `memfd`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué muestra el monitor para un proceso ejecutado desde `memfd`?</summary>
 
+`imagen` `/memfd:oculto (deleted)` y `sha256: null`.
+
+</details>
 ## Paso 4 — El silencio del monitor
 
 ```bash
@@ -138,8 +150,12 @@ Por eso el heartbeat no es opcional: sin él, un atacante que mata el monitor no
 
 Ese `silencio=2.2s` es la única evidencia: no hay evento de «monitor muerto», hay ausencia de eventos. Por eso el servidor necesita saber cuándo esperaba el siguiente latido y comparar con la hora actual.
 
-**Checkpoint.** ¿Cómo se detecta que el monitor ha sido silenciado?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cómo se detecta que el monitor ha sido silenciado?</summary>
 
+Por el tiempo de silencio desde el último latido: si supera el umbral, `timeout`.
+
+</details>
 ## Paso 5 — Lo que no se puede demostrar aquí
 
 ```bash
@@ -161,8 +177,12 @@ Lo que sí se ha demostrado aquí: renombrar evade un detector por nombre, `memf
 
 Esa lista de pendientes es también la lista de lo que un atacante con kernel puede hacer y un monitor user-mode no puede ver: ocultar procesos, interceptar syscalls, parchear la memoria de otro proceso. Contra eso solo funciona la defensa en profundidad: servidor, integridad y correlación.
 
-**Checkpoint.** ¿Qué tres evasiones se han demostrado y cuáles quedan como concepto?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué tres evasiones se han demostrado y cuáles quedan como concepto?</summary>
 
+Demostradas: renombrar, `memfd` y silenciar el monitor. Como concepto: unhooking, rootkits, BYOVD y parcheo en memoria.
+
+</details>
 ## Paso 6 — La tabla de evasión y detección
 
 ```bash
@@ -187,8 +207,12 @@ parchear memoria   -> integridad en memoria (concepto)
 
 Cada evasión tiene su contramedida, y cada contramedida tiene su coste: el hash cuesta calcularlo, el heartbeat cuesta mantener una conexión, la integridad en memoria cuesta leer `/proc/<pid>/mem` y comparar.
 
-**Checkpoint.** ¿Qué contramedida corresponde a cada una de las tres evasiones demostradas?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué contramedida corresponde a cada una de las tres evasiones demostradas?</summary>
 
+Renombrar → hash; `memfd` → `(deleted)` y hash nulo; silencio → heartbeat y timeout.
+
+</details>
 ## Lo que acabas de aprender
 
 El nombre no es identidad: un `cp` evade un detector por nombre. La ruta es mejor, y el hash es mejor que la ruta. Un binario ejecutado desde `memfd` no tiene fichero que hashear, y el monitor lo marca por `(deleted)` y por hash nulo. Y si el monitor se silencia, el heartbeat lo detecta por timeout.
@@ -206,15 +230,6 @@ Cada corrección tiene un coste: hashear todos los procesos cada segundo es caro
 1. Copia `objetivo` a `/workspace/tmp/python3` y comprueba que el detector por nombre tampoco lo ve.
 2. Añade a `detector.py` una regla R5 que marque cualquier ruta que empiece por `/memfd:`.
 3. Cambia el umbral de silencio a 1 s y comprueba en qué momento salta el timeout.
-
-## Respuestas a los checkpoints
-
-1. Porque su nombre base es `bash`, que está en la lista blanca de nombres.
-2. Porque el contenido no cambia al copiar; el hash identifica el binario, no su ubicación.
-3. `imagen` `/memfd:oculto (deleted)` y `sha256: null`.
-4. Por el tiempo de silencio desde el último latido: si supera el umbral, `timeout`.
-5. Demostradas: renombrar, `memfd` y silenciar el monitor. Como concepto: unhooking, rootkits, BYOVD y parcheo en memoria.
-6. Renombrar → hash; `memfd` → `(deleted)` y hash nulo; silencio → heartbeat y timeout.
 
 ## Para profundizar
 

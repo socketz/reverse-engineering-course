@@ -65,7 +65,12 @@ Hay dos saltos porque hay dos caminos, y el compilador ha invertido la condició
 
 El `jle` es un salto **con signo**. Si los valores fueran `unsigned`, aparecería `jbe`.
 
-**Checkpoint.** ¿Por qué hay un `jmp` incondicional en `40113b` si el `if` ya tiene su salto?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué hay un `jmp` incondicional en `40113b` si el `if` ya tiene su salto?</summary>
+
+Porque el bloque del `return a` termina y debe saltar por encima del `return b`; sin él, ejecutaría los dos.
+
+</details>
 
 ## Paso 2 — Qué bandera decide el salto
 
@@ -90,7 +95,12 @@ Antes de `cmp`, ZF estaba a 1 (residuo de la comparación anterior de `argc`). D
 
 `jle` salta si `ZF=1` **o** `SF≠OF`. Aquí `SF=1` y `OF=0`, así que la condición se cumple y salta al `return b`. La instrucción no sabe nada de `a` ni de `b`: solo mira bits.
 
-**Checkpoint.** Si `a` y `b` fueran `unsigned`, ¿qué bandera cambiaría de significado y por qué `jle` dejaría de ser correcto?
+<details class="checkpoint">
+<summary>Checkpoint: Si `a` y `b` fueran `unsigned`, ¿qué bandera cambiaría de significado y por qué `jle` dejaría de ser correcto?</summary>
+
+CF deja de significar «préstamo» y pasa a ser el acarreo de una resta sin signo; `jle` usa SF y OF, que no describen la comparación sin signo.
+
+</details>
 
 ## Paso 3 — Un `for` es un salto al final
 
@@ -125,7 +135,12 @@ La estructura es la de un `while`: primero salta a la condición, y solo entra a
 
 Ese `jmp` de la primera línea parece redundante, pero no lo es: sin él, el cuerpo se ejecutaría al menos una vez, como un `do-while`. El compilador con `-O0` no reordena nada.
 
-**Checkpoint.** Si `n` vale 0, ¿cuántas veces se ejecuta el `add` de `40115c`?
+<details class="checkpoint">
+<summary>Checkpoint: Si `n` vale 0, ¿cuántas veces se ejecuta el `add` de `40115c`?</summary>
+
+Ninguna: el `jmp` inicial lleva a la condición antes de entrar al cuerpo.
+
+</details>
 
 ## Paso 4 — `switch` con valores constantes: cadena de comparaciones
 
@@ -154,7 +169,12 @@ objdump -d -M intel ./control | sed -n '/<clasificar>:/,/^$/p' | head -12
 
 Cada caso se comprueba dos veces: una con `je`, otra con `jg` para descartar los mayores. Es el patrón que genera `-O0` y el que hay que reconocer cuando se ve una función con veinte comparaciones seguidas.
 
-**Checkpoint.** ¿Por qué el compilador compara dos veces el mismo valor (`cmp ...,0x3` seguido de `je` y de `jg`)?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el compilador compara dos veces el mismo valor (`cmp ...,0x3` seguido de `je` y de `jg`)?</summary>
+
+Porque `-O0` genera la comprobación de igualdad y, sin optimizar, no reutiliza las banderas para la de orden.
+
+</details>
 
 ## Paso 5 — `switch` con tabla de saltos
 
@@ -194,7 +214,12 @@ objdump -s -j .rodata ./control_o2 | head -5
 
 `0x00401230`, `0x00401240`, `0x00401250`… son direcciones de código, no datos. Cada ocho bytes, una entrada. El `mov edi,edi` que las precede no hace nada útil salvo **cero-extender** el índice y que el cálculo de la dirección sea correcto.
 
-**Checkpoint.** ¿Por qué la tabla empieza en `0x402008` y no en `0x402000`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué la tabla empieza en `0x402008` y no en `0x402000`?</summary>
+
+Porque hay ocho bytes de relleno antes de la primera entrada; el índice 0 debe apuntar a la entrada 0, y la base real es `0x402008`.
+
+</details>
 
 ## Paso 6 — `call` guarda la vuelta, `ret` la recupera
 
@@ -213,7 +238,12 @@ gdb -q -batch ./calc -ex "b suma" -ex "run 5" -ex bt
 
 `0x4011e7` es la instrucción **siguiente** al `call suma` en `main`. La ha puesto allí el propio `call`, que empuja la dirección de retorno antes de saltar; `ret` la saca de la pila y salta a ella. Por eso una pila corrupta permite cambiar el flujo: si se sobrescribe esa dirección, `ret` vuelve a donde diga el atacante.
 
-**Checkpoint.** Si `suma` hiciera `pop` de un valor sin `push` previo, ¿qué dirección usaría el `ret`?
+<details class="checkpoint">
+<summary>Checkpoint: Si `suma` hiciera `pop` de un valor sin `push` previo, ¿qué dirección usaría el `ret`?</summary>
+
+La que hubiera en la cima en ese momento, que no sería la de vuelta: el programa saltaría a una dirección arbitraria.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -226,15 +256,6 @@ Un `switch` puede resolverse con comparaciones encadenadas o con una tabla de di
 1. Escribe un `switch` de tres casos y compílalo con `-O0` y `-O2`. ¿En qué momento aparece la tabla?
 2. Cambia `max` para que use `unsigned` y localiza el salto que cambia de `jle` a `jbe`.
 3. Provoca un `switch` con casos no consecutivos (0, 10, 100) y explica por qué el compilador vuelve a la cadena de comparaciones.
-
-## Respuestas a los checkpoints
-
-1. Porque el bloque del `return a` termina y debe saltar por encima del `return b`; sin él, ejecutaría los dos.
-2. CF deja de significar «préstamo» y pasa a ser el acarreo de una resta sin signo; `jle` usa SF y OF, que no describen la comparación sin signo.
-3. Ninguna: el `jmp` inicial lleva a la condición antes de entrar al cuerpo.
-4. Porque `-O0` genera la comprobación de igualdad y, sin optimizar, no reutiliza las banderas para la de orden.
-5. Porque hay ocho bytes de relleno antes de la primera entrada; el índice 0 debe apuntar a la entrada 0, y la base real es `0x402008`.
-6. La que hubiera en la cima en ese momento, que no sería la de vuelta: el programa saltaría a una dirección arbitraria.
 
 ## Para profundizar
 

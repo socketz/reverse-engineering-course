@@ -59,7 +59,12 @@ ELF Header:
 
 `Type: EXEC` significa direcciones fijas (sin PIE). El `Entry point` es la primera instrucción que ejecuta el cargador, y corresponde a `_start`, no a `main`: la libc arranca primero y llama a `main` después.
 
-**Checkpoint.** Si el binario fuera PIE, ¿qué valor esperarías en `Type` y qué cambiaría en el punto de entrada?
+<details class="checkpoint">
+<summary>Checkpoint: Si el binario fuera PIE, ¿qué valor esperarías en `Type` y qué cambiaría en el punto de entrada?</summary>
+
+`Type: DYN` (shared object) y un punto de entrada relativo, que el cargador suma a la base elegida.
+
+</details>
 
 ## Paso 2 — Secciones frente a segmentos
 
@@ -83,7 +88,12 @@ readelf -SW calc | grep -E "\.plt|\.got|\.text|\.rodata|\.data|\.bss"
 
 Cada sección tiene dirección, tamaño y permisos (`AX` ejecutable, `WA` escribible). Pero el cargador no las mapea una a una: mapea **segmentos**, que agrupan secciones con los mismos permisos. `readelf -l` los muestra. Las secciones son para el enlazador y para las herramientas; los segmentos, para el cargador.
 
-**Checkpoint.** ¿Por qué `.rodata` y `.text` pueden acabar en segmentos distintos aunque ambas sean de solo lectura?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `.rodata` y `.text` pueden acabar en segmentos distintos aunque ambas sean de solo lectura?</summary>
+
+Porque los permisos se agrupan por página: `.text` es ejecutable y `.rodata` no, así que van en segmentos distintos aunque ambas sean de solo lectura.
+
+</details>
 
 ## Paso 3 — Relocaciones: lo que hay que arreglar al cargar
 
@@ -107,7 +117,12 @@ Tres `JUMP_SLOT`: huecos de 8 bytes en `0x404000`, `0x404008` y `0x404010` que e
 
 El nombre `R_X86_64_JUMP_SLOT` es literal: una ranura para un salto. El enlazador no sabe dónde estará `printf`; solo sabe que hay un hueco que hay que rellenar.
 
-**Checkpoint.** ¿Cuántos huecos necesita un binario que llama a cinco funciones de libc?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos huecos necesita un binario que llama a cinco funciones de libc?</summary>
+
+Cinco, uno por símbolo importado; más las entradas propias de la GOT.
+
+</details>
 
 ## Paso 4 — La PLT: el trampolín
 
@@ -146,7 +161,12 @@ objdump -s -j .got.plt ./calc
 
 `0x00401036`, `0x00401046` y `0x00401056`: los `push` de cada trampolín. La GOT empieza apuntando al código que la rellenará.
 
-**Checkpoint.** ¿Qué dirección contiene la GOT de `printf` después de la primera llamada?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dirección contiene la GOT de `printf` después de la primera llamada?</summary>
+
+La dirección real de `printf` en `libc.so.6`, escrita por el resolutor.
+
+</details>
 
 ## Paso 5 — Ver el *lazy binding*
 
@@ -169,7 +189,12 @@ Se puede desactivar con `LD_BIND_NOW=1` o con el flag de enlazado `-z now`; en e
 
 > **Aviso — la GOT escribible es un objetivo.** Si la GOT está en una página escribible y un fallo permite escribir en ella, cambiar una entrada convierte la siguiente llamada a `printf` en un salto a código arbitrario. Se detecta con `readelf -l` buscando un segmento `GNU_RELRO` y comprobando `BIND_NOW`. Se mitiga con `-z now -z relro`.
 
-**Checkpoint.** ¿Qué diferencia hay entre `-z lazy` y `-z now` en el momento en que se escribe la GOT?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué diferencia hay entre `-z lazy` y `-z now` en el momento en que se escribe la GOT?</summary>
+
+Con `-z lazy` se escribe en la primera llamada; con `-z now` se escribe al arrancar, antes de `main`.
+
+</details>
 
 ## Paso 6 — La IAT: el mismo problema en Windows
 
@@ -208,7 +233,12 @@ La diferencia está en **cuándo** y **cómo** se rellena. Windows no usa *lazy 
 
 Las dos tablas resuelven el mismo problema: llamar a código cuya dirección no se conoce al compilar. Y las dos son objetivos clásicos de explotación, por la misma razón: si se puede escribir en ellas, se puede redirigir una llamada legítima a código propio sin tocar el ejecutable original.
 
-**Checkpoint.** ¿Por qué en Windows no hace falta un `push` de índice antes de resolver, como en la PLT?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué en Windows no hace falta un `push` de índice antes de resolver, como en la PLT?</summary>
+
+Porque el cargador conoce todas las direcciones al arrancar y las escribe en la IAT; no hace falta resolver en la primera llamada.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -221,15 +251,6 @@ Ese mecanismo explica por qué `printf` aparece como `printf@plt` en un listado,
 1. Compila `calc` con `-z now -z relro` y comprueba con `readelf -l` que aparece `GNU_RELRO`.
 2. Localiza en `objdump -d` el `call` a `printf@plt` y anota las tres instrucciones que ejecuta la primera vez.
 3. En `args.exe`, busca la entrada de `VirtualProtect` en la IAT y explica por qué un malware la importaría.
-
-## Respuestas a los checkpoints
-
-1. `Type: DYN` (shared object) y un punto de entrada relativo, que el cargador suma a la base elegida.
-2. Porque los permisos se agrupan por página: `.text` es ejecutable y `.rodata` no, así que van en segmentos distintos aunque ambas sean de solo lectura.
-3. Cinco, uno por símbolo importado; más las entradas propias de la GOT.
-4. La dirección real de `printf` en `libc.so.6`, escrita por el resolutor.
-5. Con `-z lazy` se escribe en la primera llamada; con `-z now` se escribe al arrancar, antes de `main`.
-6. Porque el cargador conoce todas las direcciones al arrancar y las escribe en la IAT; no hace falta resolver en la primera llamada.
 
 ## Para profundizar
 

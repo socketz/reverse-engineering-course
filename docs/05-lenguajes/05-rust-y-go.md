@@ -65,7 +65,12 @@ Rust pesa 11 MB porque se compiló con `-g` y lleva DWARF completo; sin `-g` baj
 
 Para el análisis, un binario de Go se reconoce por ser estático y grande para lo que hace; uno de Rust, por ser PIE dinámico y por sus secciones de depuración. Las dos señales son orientativas y conviene confirmarlas con los símbolos antes de dar el lenguaje por cierto. Ninguno de los dos es una prueba definitiva: hay Rust estático y Go dinámico con `CGO_ENABLED=1`, y los símbolos mandan sobre el tamaño.
 
-**Checkpoint.** ¿Por qué `go_demo` es estático y `rust_demo` no?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `go_demo` es estático y `rust_demo` no?</summary>
+
+Porque Go enlaza su runtime, el planificador y el GC dentro del ejecutable; Rust usa la libc del sistema.
+
+</details>
 
 ## Paso 2 — Símbolos de Rust
 
@@ -88,7 +93,12 @@ El nombre sigue el esquema Itanium (`_ZN...E`) con el módulo `rust_demo`, el ti
 
 `nm -C` deshace el mangling y muestra `rust_demo::Punto::suma`. En un binario de Rust real se ven además `core::`, `alloc::` y `std::` por todas partes: son las bibliotecas estándar, compiladas dentro del ejecutable. Que aparezcan nombres como `core::panicking::panic` es una señal de Rust, y también lo es la cadena `panicked at` en `.rodata`.
 
-**Checkpoint.** ¿Qué aporta el hash `17h...` al nombre de una función Rust?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué aporta el hash `17h...` al nombre de una función Rust?</summary>
+
+Un hash de la firma y del crate que evita colisiones entre versiones.
+
+</details>
 
 ## Paso 3 — Símbolos de Go
 
@@ -113,7 +123,12 @@ nm go_demo | grep -m3 "main\.main"
 
 Go también incluye la ruta del paquete: si el módulo se llama `example.com/calc`, las funciones aparecen como `example.com/calc.Punto.Suma`. Eso da información sobre el origen del binario que Rust no da (Rust solo da el nombre del crate).
 
-**Checkpoint.** ¿Por qué `Punto.Suma` no aparece en `go tool nm`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `Punto.Suma` no aparece en `go tool nm`?</summary>
+
+Porque el compilador la inlineó en `main`; no hay símbolo propio.
+
+</details>
 
 ## Paso 4 — Las secciones de Go
 
@@ -144,7 +159,12 @@ go_demo: go1.24.4
 
 Esa información es oro para el análisis: dice con qué versión de Go se compiló, si se usó CGO, qué módulos y versiones se enlazaron y con qué banderas. En un binario de malware escrito en Go, `go version -m` suele dar la versión exacta y a veces el módulo de origen.
 
-**Checkpoint.** ¿Qué información guarda `.go.buildinfo`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué información guarda `.go.buildinfo`?</summary>
+
+La versión de Go y las opciones de compilación (y los módulos enlazados).
+
+</details>
 
 ## Paso 5 — El prólogo de Go
 
@@ -169,7 +189,12 @@ Las dos primeras instrucciones son la comprobación de pila: comparan `SP` con u
 
 Después viene el prólogo normal (`PUSHQ BP`, `MOVQ SP, BP`, `SUBQ $0x48, SP`). `go tool objdump` muestra la línea de fuente de cada instrucción, lo que hace el listado mucho más legible que `objdump`. La sintaxis es Plan 9: el orden de operandos es origen, destino, y los registros se escriben `AX`, `SP`, `R14`.
 
-**Checkpoint.** ¿Qué hace `CMPQ SP, 0x10(R14)` y por qué solo aparece en Go?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué hace `CMPQ SP, 0x10(R14)` y por qué solo aparece en Go?</summary>
+
+Compara la pila actual con el límite de la goroutine y salta a `runtime.morestack` si no hay sitio; solo existe en Go porque sus pilas crecen.
+
+</details>
 
 ## Paso 6 — Las huellas de Rust en el código
 
@@ -203,7 +228,12 @@ thread '' panicked at :
 
 Para el revés, un binario de Rust compilado en release pierde las comprobaciones pero conserva los nombres de pánico y, si no se hizo `strip`, los símbolos. Con `strip` los símbolos desaparecen, pero `.gopclntab` de Go **no** se elimina con `strip` porque el runtime lo necesita: por eso un binario de Go sin símbolos sigue mostrando nombres de funciones en las trazas.
 
-**Checkpoint.** ¿Qué información de Rust sobrevive a un `strip`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué información de Rust sobrevive a un `strip`?</summary>
+
+Las cadenas de pánico y los nombres de fichero fuente en `.rodata`; los símbolos y el DWARF desaparecen.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -216,15 +246,6 @@ Reconocer el lenguaje antes de analizar ahorra tiempo: en Go se buscan `.gopclnt
 1. Compila `rust_demo.rs` con `-O` y compara el tamaño y las secciones `.debug_*`.
 2. Compila `go_demo.go` con `-ldflags="-s -w"` y comprueba si `go tool nm` sigue mostrando nombres.
 3. Busca en `rust_demo` la cadena `rust_demo.rs` y explica por qué está.
-
-## Respuestas a los checkpoints
-
-1. Porque Go enlaza su runtime, el planificador y el GC dentro del ejecutable; Rust usa la libc del sistema.
-2. Un hash de la firma y del crate que evita colisiones entre versiones.
-3. Porque el compilador la inlineó en `main`; no hay símbolo propio.
-4. La versión de Go y las opciones de compilación (y los módulos enlazados).
-5. Compara la pila actual con el límite de la goroutine y salta a `runtime.morestack` si no hay sitio; solo existe en Go porque sus pilas crecen.
-6. Las cadenas de pánico y los nombres de fichero fuente en `.rodata`; los símbolos y el DWARF desaparecen.
 
 ## Para profundizar
 

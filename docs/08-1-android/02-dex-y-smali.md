@@ -86,8 +86,12 @@ Ese `<clinit>` es lo primero que se ejecuta al tocar la clase: si hay que parar 
 
 Ese `.source` es una comodidad del compilador: no cambia el bytecode, pero da el nombre del fichero original. En un APK ofuscado suele ser un nombre como `a.java` o directamente desaparece; en uno sin ofuscar, da una pista del proyecto.
 
-**Checkpoint.** ¿Qué directiva indica el fichero Java del que salió la clase?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué directiva indica el fichero Java del que salió la clase?</summary>
 
+`.source`.
+
+</details>
 ## Paso 2 — Registros `v` y parámetros `p`
 
 ```bash
@@ -124,8 +128,12 @@ sed -n '/acumula/,/end method/p' build/out/smali/calc/Suma.smali
 
 El bucle: `const/4 v0, 0x0` y `const/4 v1, 0x0` ponen a cero el acumulador y el índice; `if-ge v1, p0, :cond_0` sale si `v1 >= n`; `add-int v0, v0, v1` suma; `add-int/lit8 v1, v1, 0x1` incrementa; `goto :goto_0` vuelve. Al salir, `return v0` devuelve la suma.
 
-**Checkpoint.** ¿Qué registro es `p0` en un método estático con `.locals 2`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué registro es `p0` en un método estático con `.locals 2`?</summary>
 
+`v2`: con dos locales y un parámetro, `p0` es el tercer registro.
+
+</details>
 ## Paso 3 — El mismo bucle en `dexdump`
 
 ```bash
@@ -153,8 +161,12 @@ dexdump -d build/classes.dex | sed -n '/acumula/,/return v0/p' | head -16
 
 Ese listado es el que se usa cuando hay que verificar que un smali corresponde al DEX, o cuando el smali no está disponible.
 
-**Checkpoint.** ¿Cuántas unidades de 16 bits ocupa `acumula` y cuántos registros usa?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántas unidades de 16 bits ocupa `acumula` y cuántos registros usa?</summary>
 
+Diez unidades de 16 bits y tres registros.
+
+</details>
 ## Paso 4 — Llamadas: `invoke-static` y `move-result`
 
 ```bash
@@ -203,8 +215,12 @@ dexdump -d build/classes.dex | sed -n '/prueba/,/return v2/p' | head -14
 
 `if-eq v0, v1, :cond_0` salta si son iguales; si no, `const/4 v2, 0x1` y `return v2` devuelven 1. Es el mismo patrón de comparación de 07/01, con la diferencia de que aquí la llamada a `sumaNativo` va al `.so` y la llamada a `suma` se queda en el DEX.
 
-**Checkpoint.** ¿Qué instrucción recoge el valor devuelto por `invoke-static`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué instrucción recoge el valor devuelto por `invoke-static`?</summary>
 
+`move-result`.
+
+</details>
 ## Paso 5 — `apktool` frente a `baksmali`
 
 ```bash
@@ -232,8 +248,12 @@ El código es el mismo; cambian los nombres de las etiquetas (`:goto_2` frente a
 
 Para leer da igual; para reconstruir con `apktool b` conviene usar la salida de `apktool`, porque es la que espera su parser.
 
-**Checkpoint.** ¿Qué diferencia hay entre `.registers` y `.locals`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué diferencia hay entre `.registers` y `.locals`?</summary>
 
+`.registers` cuenta todos los registros del marco; `.locals` solo los locales (los parámetros van aparte).
+
+</details>
 ## Paso 6 — De smali a la lógica
 
 ```bash
@@ -258,8 +278,12 @@ En una app real ese mapa es el primer entregable: una lista de métodos `native`
 
 Ese mapa se hace con un `grep` y se anota en la ficha del reto: qué métodos son `native`, qué bibliotecas carga la app y qué comparaciones hay. Es el equivalente a la tabla de reconstrucción de 06/06, pero en Android.
 
-**Checkpoint.** ¿Qué método de la clase depende del código nativo y cuál no?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué método de la clase depende del código nativo y cuál no?</summary>
 
+`prueba` depende de `sumaNativo` (nativo); `acumula` y `suma` son DEX puro.
+
+</details>
 ## Lo que acabas de aprender
 
 El smali es un ensamblador de registros: `.locals` o `.registers` declaran el marco, `p0`–`pN` son los parámetros, `v0`–`vN` las locales, las etiquetas marcan destinos de salto y `invoke-*` llama con `move-result` para recoger el valor. `dexdump -d` muestra el mismo código con offsets y unidades de 16 bits; `baksmali` y `apktool` dan el mismo smali con etiquetas distintas.
@@ -271,15 +295,6 @@ Con eso se lee cualquier método de un APK: el bucle, la comparación, la llamad
 1. Añade a `acumula` un `if-le` que devuelva 0 si el parámetro es negativo y compruébalo con `dexdump`.
 2. Cambia `prueba` para que devuelva la diferencia entre `sumaNativo` y `suma` en vez de 1 o 0.
 3. Desensambla con `baksmali` y compara los nombres de etiquetas con los de `apktool`.
-
-## Respuestas a los checkpoints
-
-1. `.source`.
-2. `v2`: con dos locales y un parámetro, `p0` es el tercer registro.
-3. Diez unidades de 16 bits y tres registros.
-4. `move-result`.
-5. `.registers` cuenta todos los registros del marco; `.locals` solo los locales (los parámetros van aparte).
-6. `prueba` depende de `sumaNativo` (nativo); `acumula` y `suma` son DEX puro.
 
 ## Para profundizar
 

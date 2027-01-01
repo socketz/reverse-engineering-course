@@ -76,8 +76,12 @@ Ese patrón —`invoke-virtual`, `move-result`, `const`, `if-ne`— es el mismo 
 
 Ese `.locals 6` dice que el método usa seis registros locales (`v0`–`v5`) y que el parámetro `p0` es el séptimo, `v6`. Por eso `dexdump` muestra `invoke-virtual {v6}` donde el smali dice `{p0}`: son el mismo registro con dos nombres.
 
-**Checkpoint.** ¿Qué método de `String` se llama y qué registro recoge el resultado?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué método de `String` se llama y qué registro recoge el resultado?</summary>
 
+`String.length()`; el resultado se recoge en `v0`.
+
+</details>
 ## Paso 2 — El bucle, instrucción a instrucción
 
 ```bash
@@ -119,8 +123,12 @@ Seis pasos por vuelta: `charAt(i)` carga el carácter en `v3`; `mul-int/lit8 v2,
 
 Eso es exactamente `acc = (acc * 13 + c) & 0xff` comparado con `OBJ[i]`. La tabla está en el campo estático `OBJ`, que se inicializa en `<clinit>` con `fill-array-data`.
 
-**Checkpoint.** ¿Qué instrucción trunca el acumulador a 8 bits?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué instrucción trunca el acumulador a 8 bits?</summary>
 
+`and-int/lit16 v2, v2, 0xff`.
+
+</details>
 ## Paso 3 — La tabla en `<clinit>`
 
 ```bash
@@ -144,8 +152,12 @@ Los seis bytes son la tabla de acumuladores, no la clave. Con la fórmula del pa
 
 La tabla también se puede ver con `dexdump` en el bloque de datos, pero el smali la muestra ya en forma de enteros, que es más cómodo.
 
-**Checkpoint.** ¿Qué instrucción rellena el array con los valores de `:array_0`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué instrucción rellena el array con los valores de `:array_0`?</summary>
 
+`fill-array-data`.
+
+</details>
 ## Paso 4 — Resolver la clave
 
 ```bash
@@ -174,8 +186,12 @@ En un dispositivo real, `adb install` del APK firmado y una llamada a `valida("p
 
 Ese detalle de que `acc` se actualice con el valor de la tabla es el mismo que en 07/02: si se actualizara con el carácter calculado, el segundo carácter saldría mal. La lectura del smali tiene que ser literal: `aget v4, v4, v1` carga la tabla, y lo que se compara es `v2` con `v4`.
 
-**Checkpoint.** ¿Por qué la clave tiene seis caracteres?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué la clave tiene seis caracteres?</summary>
 
+Porque la tabla tiene seis elementos y la longitud se comprueba contra 6.
+
+</details>
 ## Paso 5 — Parchear el `if-ne`
 
 ```bash
@@ -203,8 +219,12 @@ Sin la comparación, el bucle nunca sale por la rama falsa: acumula los seis car
 
 Ese parche es de una sola línea en smali: es exactamente la ventaja de trabajar con el proyecto desmontado en vez de con bytes sueltos del DEX.
 
-**Checkpoint.** ¿Qué instrucción se elimina y qué efecto tiene sobre el retorno de `valida`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué instrucción se elimina y qué efecto tiene sobre el retorno de `valida`?</summary>
 
+`if-ne v2, v4, :cond_1`; sin ella, el bucle termina y devuelve `true`.
+
+</details>
 ## Paso 6 — Verificar el parche
 
 ```bash
@@ -231,8 +251,12 @@ Ese ciclo completo —desmontar, cambiar, reconstruir y verificar— es exactame
 
 Ese `grep -c` es la prueba: si el DEX reconstruido no tuviera el cambio, el contador daría uno y habría que revisar si `apktool b` usó el directorio correcto o si el fichero `smali` editado era otro.
 
-**Checkpoint.** ¿Por qué se desmonta el APK parcheado en vez de fiarse del smali editado?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué se desmonta el APK parcheado en vez de fiarse del smali editado?</summary>
 
+Porque el smali editado no es el APK: hay que comprobar que el DEX reconstruido contiene el cambio.
+
+</details>
 ## Lo que acabas de aprender
 
 Un reto en APK se lee igual que uno en C: buscar la función que valida, leer la comprobación, localizar la tabla y despejar la fórmula. La diferencia es el ensamblador: registros `v`/`p`, `invoke-virtual` con `move-result`, `if-ne` con etiquetas y `fill-array-data` para las tablas. El parcheo se hace en smali y se reconstruye con `apktool b --use-aapt2`.
@@ -244,15 +268,6 @@ Sin dispositivo, la verificación es estática: `dexdump` antes y después del p
 1. Cambia la tabla a una clave de seis caracteres distinta y resuelve el reto con el mismo método.
 2. Añade una comprobación de que el primer carácter es una letra y mira cómo cambia `valida`.
 3. Parchea `valida` para que devuelva `true` sin bucle y compruébalo con `dexdump`.
-
-## Respuestas a los checkpoints
-
-1. `String.length()`; el resultado se recoge en `v0`.
-2. `and-int/lit16 v2, v2, 0xff`.
-3. `fill-array-data`.
-4. Porque la tabla tiene seis elementos y la longitud se comprueba contra 6.
-5. `if-ne v2, v4, :cond_1`; sin ella, el bucle termina y devuelve `true`.
-6. Porque el smali editado no es el APK: hay que comprobar que el DEX reconstruido contiene el cambio.
 
 ## Para profundizar
 

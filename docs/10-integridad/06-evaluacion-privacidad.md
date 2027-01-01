@@ -53,8 +53,12 @@ Un conjunto real tendría cientos de casos por categoría y se mantendría como 
 
 Ese `HASHES and "223fe..."` del primer caso es un resto de edición: la expresión evalúa a la cadena porque `HASHES` es un conjunto no vacío. Funciona, pero es fea; en un conjunto real se pondría el hash directamente.
 
-**Checkpoint.** ¿Cuántos casos hay y cuántos son legítimos?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos casos hay y cuántos son legítimos?</summary>
 
+Siete casos; tres legítimos.
+
+</details>
 ## Paso 2 — Aplicar las reglas
 
 ```bash
@@ -85,8 +89,12 @@ Ese `R1` para `/memfd:oculto (deleted)` es correcto pero impreciso: el proceso n
 
 Ese `R5` es la regla más nueva y la que más falsos positivos genera, porque cualquier binario legítimo que no esté en la lista de hashes la dispara. Por eso se añade al final: solo se evalúa si las anteriores no han saltado.
 
-**Checkpoint.** ¿Qué caso es el falso positivo y qué regla lo marca?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué caso es el falso positivo y qué regla lo marca?</summary>
 
+`/usr/bin/head`, marcado por R5 (hash desconocido).
+
+</details>
 ## Paso 3 — Cobertura y falsos positivos
 
 ```bash
@@ -111,8 +119,12 @@ Las dos métricas se miran juntas. Subir la cobertura a costa de los falsos posi
 
 Ese 0,33 se calcula sobre los legítimos: `fp / (fp + tn)`. Si se calculara sobre el total de casos, daría 1/7 = 0,14, que parece mejor pero no responde a la pregunta «¿cuántos jugadores legítimos recibirían una alerta?».
 
-**Checkpoint.** ¿Qué significa cobertura 1,00 y FP 0,33?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué significa cobertura 1,00 y FP 0,33?</summary>
 
+Todos los maliciosos detectados y uno de cada tres legítimos marcado.
+
+</details>
 ## Paso 4 — Corregir el falso positivo
 
 ```bash
@@ -142,8 +154,12 @@ Esa corrección es la misma que se hace en producción: cada falso positivo se i
 
 Ese riesgo de «living off the land» es real: si la lista blanca incluye `bash`, un atacante puede usar `bash` para ejecutar código. Por eso la lista blanca no es suficiente y se combina con reglas de comportamiento (qué hace el proceso, con qué argumentos, desde qué padre).
 
-**Checkpoint.** ¿Cómo se corrige el falso positivo y qué riesgo tiene esa corrección?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cómo se corrige el falso positivo y qué riesgo tiene esa corrección?</summary>
 
+Añadiendo el hash de `head` a la lista; el riesgo es que un atacante use binarios legítimos.
+
+</details>
 ## Paso 5 — El presupuesto de privacidad
 
 ```bash
@@ -176,8 +192,12 @@ Ese presupuesto se documenta antes de recoger datos, no después: qué se recoge
 
 Ese riesgo se puede mitigar con pseudonimización: guardar un hash del usuario en lugar del nombre, y separar la tabla de correspondencia. También con agregación: en vez de eventos individuales, contadores por hora. Cada técnica tiene un coste en capacidad de investigación.
 
-**Checkpoint.** ¿Qué campo tiene mayor riesgo y por qué?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué campo tiene mayor riesgo y por qué?</summary>
 
+El `usuario`, porque identifica a una persona.
+
+</details>
 ## Paso 6 — Decidir: expulsar, revisar o no actuar
 
 ```bash
@@ -208,8 +228,12 @@ La proporcionalidad es parte del diseño mismo: expulsar por un falso positivo d
 
 Esa escala de acciones se define antes de tener alertas, no caso por caso: qué evidencia basta para revisar, cuál para expulsar y cuál para no actuar. Sin esa escala, cada alerta se decide por intuición y el sistema se vuelve inconsistente.
 
-**Checkpoint.** ¿Por qué R4 no justifica expulsar y salud 999 sí?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué R4 no justifica expulsar y salud 999 sí?</summary>
 
+Porque R4 es un falso positivo probable y salud 999 es una prueba directa de manipulación.
+
+</details>
 ## Lo que acabas de aprender
 
 Un detector se evalúa con un conjunto etiquetado: cobertura y tasa de falsos positivos. El falso positivo de `head` venía de una lista de hashes incompleta y se corrigió añadiendo el hash. La privacidad es un presupuesto: cada campo tiene un riesgo y una retención.
@@ -227,15 +251,6 @@ El falso positivo se corrige investigando el caso y añadiendo lo que falta a la
 1. Añade un caso legítimo con un binario nuevo y mira cómo sube el FP.
 2. Calcula la cobertura si se elimina la regla R1.
 3. Escribe un presupuesto de privacidad para tres campos y justifica la retención.
-
-## Respuestas a los checkpoints
-
-1. Siete casos; tres legítimos.
-2. `/usr/bin/head`, marcado por R5 (hash desconocido).
-3. Todos los maliciosos detectados y uno de cada tres legítimos marcado.
-4. Añadiendo el hash de `head` a la lista; el riesgo es que un atacante use binarios legítimos.
-5. El `usuario`, porque identifica a una persona.
-6. Porque R4 es un falso positivo probable y salud 999 es una prueba directa de manipulación.
 
 ## Para profundizar
 

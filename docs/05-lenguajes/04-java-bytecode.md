@@ -67,7 +67,12 @@ javap -v Perro | grep -E "minor version|major version"
 
 Después de la versión viene la tabla de constantes, luego los flags de la clase, la clase base, las interfaces, los campos y los métodos. `javap -v` muestra todo eso en orden.
 
-**Checkpoint.** ¿Qué significa `major version: 65`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué significa `major version: 65`?</summary>
+
+Que el `.class` fue compilado para Java 21 (versión mayor 65).
+
+</details>
 
 ## Paso 2 — El bytecode de un método
 
@@ -113,7 +118,12 @@ javap -c -p Perro | sed -n '/Perro();/,/return/p'
 
 `aload_0` carga `this` y `invokespecial` llama al constructor de la clase base, `Animal`. `invokespecial` es la llamada no virtual: se usa para constructores, métodos privados y `super`.
 
-**Checkpoint.** ¿Qué hace `ldc` y qué recibe como operando?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué hace `ldc` y qué recibe como operando?</summary>
+
+Carga una constante de la tabla de constantes en la pila de operandos; el operando es el índice de la entrada.
+
+</details>
 
 ## Paso 3 — La tabla de constantes
 
@@ -143,7 +153,12 @@ La tabla tiene entradas de varios tipos y cada una se referencia por su número 
 
 Esa tabla es el equivalente exacto de la tabla de símbolos de un ELF y de la de metadatos de un assembly .NET: nombres de clases, métodos, campos y cadenas, todos referenciados por índice. En un `.class` ofuscado los nombres son `a`, `b`, pero la estructura sigue ahí.
 
-**Checkpoint.** ¿Por qué `strings Perro.class` encuentra `perro` si el bytecode solo tiene `ldc #7`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `strings Perro.class` encuentra `perro` si el bytecode solo tiene `ldc #7`?</summary>
+
+Porque la cadena está en la tabla de constantes como `Utf8` y `strings` la lee del fichero.
+
+</details>
 
 ## Paso 4 — `main`: objetos y llamadas virtuales
 
@@ -175,7 +190,12 @@ javap -c -p JavaDemo | sed -n '/public static void main/,/return/p'
 
 La línea 22 es la interesante: `invokedynamic` con `makeConcatWithConstants`. Desde Java 9, la concatenación de cadenas no se compila a `StringBuilder` sino a una llamada dinámica que el runtime resuelve una vez y luego reutiliza. En un `.class` moderno, ver `invokedynamic` donde se esperaba `StringBuilder` es lo normal, no una señal de ofuscación.
 
-**Checkpoint.** ¿Qué diferencia hay entre `invokespecial` e `invokevirtual`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué diferencia hay entre `invokespecial` e `invokevirtual`?</summary>
+
+`invokespecial` llama sin despacho virtual (constructores, privados, `super`); `invokevirtual` despacha según la clase real del objeto.
+
+</details>
 
 ## Paso 5 — Los cuatro `invoke`
 
@@ -202,7 +222,12 @@ javap -c -p Perro | grep -oE "invoke(virtual|special|static|dynamic)" | sort | u
 
 Para el análisis, la diferencia importa: `invokevirtual` puede acabar en cualquier implementación de la jerarquía, mientras `invokespecial` va a la clase que se indica. Un hook o un cambio de comportamiento en una app suele buscar los `invokevirtual` de métodos clave.
 
-**Checkpoint.** ¿Qué instrucción se usa para llamar a un método estático?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué instrucción se usa para llamar a un método estático?</summary>
+
+`invokestatic`.
+
+</details>
 
 ## Paso 6 — De JVM a Dalvik
 
@@ -238,7 +263,12 @@ Las herramientas también cambian: `javap` para `.class`, `dexdump` y `baksmali`
 
 En un APK real, el `dex` puede tener varios ficheros (`classes2.dex`, `classes3.dex`) cuando la app supera el límite de métodos, y las clases pueden estar ofuscadas con nombres de una letra. La estructura de constantes y de métodos sigue siendo la misma que aquí.
 
-**Checkpoint.** ¿Qué diferencia hay entre el bytecode JVM y el `dex` en cuanto a máquina?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué diferencia hay entre el bytecode JVM y el `dex` en cuanto a máquina?</summary>
+
+La JVM es una máquina de pila; Dalvik es una máquina de registros.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -251,15 +281,6 @@ Android usa `dex`, una máquina de registros, con las mismas ideas pero otras in
 1. Añade un método estático `crear()` que devuelva un `Perro` y localiza el `invokestatic`.
 2. Cambia la concatenación a `new StringBuilder().append(...)` y comprueba que desaparece el `invokedynamic`.
 3. Compila con `javac --release 8` y compara la versión mayor del `.class` y la forma de concatenar.
-
-## Respuestas a los checkpoints
-
-1. Que el `.class` fue compilado para Java 21 (versión mayor 65).
-2. Carga una constante de la tabla de constantes en la pila de operandos; el operando es el índice de la entrada.
-3. Porque la cadena está en la tabla de constantes como `Utf8` y `strings` la lee del fichero.
-4. `invokespecial` llama sin despacho virtual (constructores, privados, `super`); `invokevirtual` despacha según la clase real del objeto.
-5. `invokestatic`.
-6. La JVM es una máquina de pila; Dalvik es una máquina de registros.
 
 ## Para profundizar
 

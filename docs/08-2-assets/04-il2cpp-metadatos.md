@@ -47,8 +47,12 @@ Ese traslado de nombres es lo que hace que un juego IL2CPP se parezca tanto a un
 
 Ese cambio de modelo de ejecución tiene una consecuencia práctica inmediata: las herramientas que funcionaban con Mono (decompiladores de DLL, `monodis`) no sirven con IL2CPP, porque no hay IL que leer. Lo que hay es código nativo compilado y un fichero de metadatos aparte.
 
-**Checkpoint.** ¿En qué fichero están los nombres en un juego IL2CPP?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿En qué fichero están los nombres en un juego IL2CPP?</summary>
 
+En `global-metadata.dat`.
+
+</details>
 ## Paso 2 — La magia
 
 ```bash
@@ -69,8 +73,12 @@ Esa magia es lo primero que se busca al abrir un fichero de assets desconocido: 
 
 Esa magia aparece también en los ficheros de metadatos de juegos comerciales, y por eso es un indicador que se busca con `grep -l` o con un editor hexadecimal al inventariar un directorio de assets.
 
-**Checkpoint.** ¿Qué bytes tiene la magia en el fichero y a qué valor corresponde?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué bytes tiene la magia en el fichero y a qué valor corresponde?</summary>
 
+`af 1b b1 fa`, que corresponde a `0xFAB11BAF`.
+
+</details>
 ## Paso 3 — La cabecera del laboratorio
 
 ```bash
@@ -96,8 +104,12 @@ En un `global-metadata.dat` real la cabecera es mucho mayor: decenas de campos c
 
 Ese formato de longitud más bytes es exactamente el mismo que usa Unreal para sus `FString` y el que usan casi todos los contenedores binarios conocidos de este módulo del curso de reversing libre y gratuito escrito en castellano: leer una cadena es leer su longitud y luego copiar esos bytes. El parser de laboratorio lo hace con `struct.unpack_from` y comprueba que la longitud declarada no se sale del fichero.
 
-**Checkpoint.** ¿Cuántas cadenas declara la cabecera y en qué offset empieza la tabla?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántas cadenas declara la cabecera y en qué offset empieza la tabla?</summary>
 
+Cinco cadenas; la tabla empieza en el offset 16.
+
+</details>
 ## Paso 4 — Qué se recupera con los metadatos
 
 ```bash
@@ -125,8 +137,12 @@ Con esa correspondencia en la mano, `libil2cpp.so` deja de ser código anónimo:
 
 Ese trabajo de unir nombre y dirección es justo el que hacen las herramientas libres de la comunidad, y es también el mismo que se puede hacer a mano en un build propio: buscar el índice del método en los metadatos, luego su dirección en la tabla de registro y poner un breakpoint allí.
 
-**Checkpoint.** ¿Qué dos tablas, además de los nombres, hacen falta para unir nombre y dirección?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos tablas, además de los nombres, hacen falta para unir nombre y dirección?</summary>
 
+La tabla de definiciones de métodos y la de registro de código.
+
+</details>
 ## Paso 5 — Código sin nombres, demostrado con `nm`
 
 ```bash
@@ -149,8 +165,12 @@ La diferencia es que en un binario ELF los nombres se pueden recuperar a veces p
 
 Ese experimento con `calc` es sin duda la mejor forma de explicar IL2CPP sin Unity: el binario funciona sin nombres, y el analista es el que pierde contexto. Los metadatos son el fichero que devuelve ese contexto.
 
-**Checkpoint.** ¿Por qué un binario sin símbolos se ejecuta igual?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué un binario sin símbolos se ejecuta igual?</summary>
 
+Porque los nombres solo los usan el enlazador y el analista, no la ejecución.
+
+</details>
 ## Paso 6 — Ética y límites
 
 ```bash
@@ -171,8 +191,12 @@ Y aquí no hay `libil2cpp.so` real: no hay Unity instalado. Lo que se practica e
 
 Esa limitación se dice en voz alta: este módulo enseña a leer la cabecera y a entender la correspondencia, no a volcar un juego. Quien tenga un build propio con IL2CPP puede continuar con las herramientas de la comunidad sobre su propio fichero.
 
-**Checkpoint.** ¿Qué parte de IL2CPP se puede practicar en este contenedor y cuál no?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué parte de IL2CPP se puede practicar en este contenedor y cuál no?</summary>
 
+Se puede practicar la lectura de cabecera y cadenas; no el volcado completo, porque no hay `libil2cpp.so` real.
+
+</details>
 ## Lo que acabas de aprender
 
 IL2CPP convierte C# en C++ nativo y separa los nombres en `global-metadata.dat`, que empieza por `0xFAB11BAF`. Los metadatos dan nombres, pero para obtener direcciones hacen falta las tablas de definiciones de métodos y de registro de código. Sin nombres, el binario es código anónimo que se ejecuta igual.
@@ -190,15 +214,6 @@ El ejercicio de truncar a 20 bytes se corrige con la comprobación `p + 4 > len(
 1. Añade una cadena a `hacer_metadata.py` y comprueba que el parser la lista.
 2. Cambia la magia por otro valor y mira el mensaje del parser.
 3. Trunca el fichero a 20 bytes y explica qué comprobación lo detecta.
-
-## Respuestas a los checkpoints
-
-1. En `global-metadata.dat`.
-2. `af 1b b1 fa`, que corresponde a `0xFAB11BAF`.
-3. Cinco cadenas; la tabla empieza en el offset 16.
-4. La tabla de definiciones de métodos y la de registro de código.
-5. Porque los nombres solo los usan el enlazador y el analista, no la ejecución.
-6. Se puede practicar la lectura de cabecera y cadenas; no el volcado completo, porque no hay `libil2cpp.so` real.
 
 ## Para profundizar
 

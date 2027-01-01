@@ -51,8 +51,12 @@ Ese esquema es el mismo que usa un EDR o un anti-cheat de servidor: un evento po
 
 Ese evento mínimo es deliberadamente pequeño: si se añaden campos, hay que justificar cada uno por su utilidad para la detección y por su coste en privacidad. La regla es la misma que en cualquier sistema de telemetría: recoger lo mínimo que permita decidir.
 
-**Checkpoint.** ¿Qué campos lleva el evento mínimo y para qué sirve cada uno?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué campos lleva el evento mínimo y para qué sirve cada uno?</summary>
 
+Tiempo, tipo, PID, PPID, imagen, nombre y hash; sirven para saber qué se ejecutó, desde dónde y si es el esperado.
+
+</details>
 ## Paso 2 — El latido con secuencia
 
 ```bash
@@ -78,8 +82,12 @@ Esa secuencia es lo que permite distinguir un latido nuevo de uno repetido: si e
 
 Ese `ts` en segundos con decimales es una marca de tiempo local; en un sistema real se usa UTC en ISO 8601 para que no haya ambigüedad entre zonas horarias. El `seq` es lo que da orden: sin él, dos latidos con el mismo `ts` serían indistinguibles.
 
-**Checkpoint.** ¿Para qué sirve el campo `seq` en el latido?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Para qué sirve el campo `seq` en el latido?</summary>
 
+Para distinguir un latido nuevo de uno repetido.
+
+</details>
 ## Paso 3 — El servidor valida la secuencia
 
 ```bash
@@ -105,8 +113,12 @@ Ese `silencio` se calcula con la marca de tiempo del último latido recibido, no
 
 Ese `ACK seq=1` es también exactamente lo que permitiría al emisor reintentar si no lo recibe a tiempo: un latido sin ACK se reenvía con la misma secuencia, y el servidor lo trata como replay si ya lo había visto. Así se tolera una pérdida sin duplicar eventos.
 
-**Checkpoint.** ¿Qué dos cosas confirma el servidor con cada latido?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué dos cosas confirma el servidor con cada latido?</summary>
 
+Que el latido es nuevo y cuánto hace que no llega nada.
+
+</details>
 ## Paso 4 — Replay y hueco
 
 ```bash
@@ -141,8 +153,12 @@ Ese `HUECO` es una alerta, no un rechazo: el servidor acepta el 6 porque es nuev
 
 Ese par de líneas —`REPLAY rechazado` y `HUECO`— es exactamente lo que se busca en un análisis forense de telemetría real de un cliente concreto y determinado de la red local del laboratorio actual de pruebas reales: una secuencia repetida indica captura y reenvío; una saltada indica pérdida o supresión. Las dos juntas apuntan a manipulación deliberada.
 
-**Checkpoint.** ¿Qué diferencia hay entre un replay y un hueco?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué diferencia hay entre un replay y un hueco?</summary>
 
+El replay repite una secuencia ya vista; el hueco salta una secuencia que no llegó.
+
+</details>
 ## Paso 5 — El timeout
 
 ```bash
@@ -164,8 +180,12 @@ Esa es la idea central del heartbeat: la ausencia de señal es también una señ
 
 Ese umbral de 1 s es una decisión de diseño: demasiado bajo da falsos positivos por latencia; demasiado alto deja tiempo al atacante para actuar. Se elige con datos de latencia real y se ajusta por región.
 
-**Checkpoint.** ¿Por qué el silencio es una señal de manipulación?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué el silencio es una señal de manipulación?</summary>
 
+Porque el servidor espera latidos y deja de recibirlos: la ausencia indica cliente caído o silenciado.
+
+</details>
 ## Paso 6 — El pipeline completo
 
 ```bash
@@ -193,8 +213,12 @@ La retención es la etapa que más se olvida: guardar todos los eventos de todos
 
 Esa etapa de retención se diseña con la ley en la mano: qué datos se guardan, durante cuánto tiempo, con qué finalidad y quién puede consultarlos. Un anti-cheat que guarda todo durante meses acumula un riesgo que no compensa la detección que aporta.
 
-**Checkpoint.** ¿Qué hace la etapa de retención y por qué importa?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué hace la etapa de retención y por qué importa?</summary>
 
+Guardar lo mínimo necesario con base legal; sin ella el detector acumula datos personales.
+
+</details>
 ## Lo que acabas de aprender
 
 La telemetría mínima es un evento JSON con tiempo, tipo, proceso, ruta y hash. El heartbeat añade una secuencia creciente que permite detectar replays y huecos, y un tiempo de silencio que permite detectar timeouts. La ausencia de señal es una señal.
@@ -212,15 +236,6 @@ El replay se corrige con la comparación `s <= ultimo`; el hueco, con `s != ulti
 1. Añade al emisor un campo `sesion` y comprueba que el servidor lo ignora sin romperse.
 2. Cambia el umbral de silencio a 0,5 s y mira cuándo salta el timeout.
 3. Emite un `seq` 0 y comprueba cómo lo trata el servidor.
-
-## Respuestas a los checkpoints
-
-1. Tiempo, tipo, PID, PPID, imagen, nombre y hash; sirven para saber qué se ejecutó, desde dónde y si es el esperado.
-2. Para distinguir un latido nuevo de uno repetido.
-3. Que el latido es nuevo y cuánto hace que no llega nada.
-4. El replay repite una secuencia ya vista; el hueco salta una secuencia que no llegó.
-5. Porque el servidor espera latidos y deja de recibirlos: la ausencia indica cliente caído o silenciado.
-6. Guardar lo mínimo necesario con base legal; sin ella el detector acumula datos personales.
 
 ## Para profundizar
 

@@ -70,8 +70,12 @@ La carpeta `lib/` es la que decide el siguiente paso: si hay un `.so` grande, la
 
 En un APK real esa lista es mucho más larga: `classes2.dex`, `classes3.dex`, `res/` con recursos, `assets/` con modelos o bases de datos, `META-INF/` con la firma. El orden en que se miran es siempre el mismo: primero el manifiesto, después el DEX y por último las bibliotecas nativas, porque el manifiesto dice qué hace la app y las otras dos, cómo lo hace.
 
-**Checkpoint.** ¿Por qué `AndroidManifest.xml` no se lee con `cat`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Por qué `AndroidManifest.xml` no se lee con `cat`?</summary>
 
+Porque es XML compilado (AXML) y los bytes no son texto; hay que decodificarlo con `aapt2` o `apktool`.
+
+</details>
 ## Paso 2 — Identidad y manifiesto con `aapt2`
 
 ```bash
@@ -97,8 +101,12 @@ El hash identifica el APK; `badging` da lo esencial del manifiesto en una línea
 
 `aapt2` no ejecuta nada y no necesita el SDK de Android completo para funcionar: forma parte de los build-tools de Debian y sirve perfectamente para un triaje rápido y sin instalar nada más en el sistema operativo.
 
-**Checkpoint.** ¿Qué actividad se abre al arrancar el APK y qué SDK mínimo declara?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué actividad se abre al arrancar el APK y qué SDK mínimo declara?</summary>
 
+`com.example.suma.MainActivity`; SDK mínimo 24.
+
+</details>
 ## Paso 3 — El manifiesto binario en detalle
 
 ```bash
@@ -125,8 +133,12 @@ N: android=http://schemas.android.com/apk/res/android (line=2)
 
 Para el análisis, ahí se buscan los permisos, los servicios y receptores exportados, `android:debuggable` y `android:allowBackup`. En este APK no hay ninguno de esos atributos: es un manifiesto mínimo.
 
-**Checkpoint.** ¿Qué son los números entre paréntesis en los atributos del manifiesto?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué son los números entre paréntesis en los atributos del manifiesto?</summary>
 
+Los identificadores de recurso de Android (ID del atributo en `android.R.attr`).
+
+</details>
 ## Paso 4 — `apktool`: el APK desmontado
 
 ```bash
@@ -166,8 +178,12 @@ sdkInfo:
 
 Ese es el punto de partida para leer o modificar una app: se trabaja sobre `build/out` y al final se reconstruye con `apktool b`.
 
-**Checkpoint.** ¿Qué carpeta de `apktool` contiene el bytecode en forma de ensamblador?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué carpeta de `apktool` contiene el bytecode en forma de ensamblador?</summary>
 
+`smali/`.
+
+</details>
 ## Paso 5 — El DEX
 
 ```bash
@@ -192,8 +208,12 @@ Aquí el DEX no esconde nada: no hay ofuscación y los nombres son los del fuent
 
 Ese `-d` es importante: sin él, `dexdump` muestra solo la estructura de las clases; con él, añade el bytecode con las instrucciones y los registros, que es lo que se lee para entender qué hace un método.
 
-**Checkpoint.** ¿Cuántos métodos tiene la clase `calc.Suma` y cuáles son?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos métodos tiene la clase `calc.Suma` y cuáles son?</summary>
 
+Cuatro: `<clinit>`, `main`, `suma` y `sumaNativo`.
+
+</details>
 ## Paso 6 — El nativo
 
 ```bash
@@ -218,8 +238,12 @@ Ese es el puente que se estudia en 08.1/04 y en 03/07: el `native` del smali y e
 
 Ese símbolo es también la respuesta a «¿dónde está la lógica?»: si el método `native` existe en el DEX y el símbolo `Java_*` en el `.so`, la implementación está en el `.so`; si el símbolo no existe, la biblioteca puede estar registrando sus métodos con `JNINativeMethod` y `RegisterNatives`, y hay que buscar `JNI_OnLoad`.
 
-**Checkpoint.** ¿Qué nombre espera JNI para un método `sumaNativo` de la clase `calc.Suma`?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué nombre espera JNI para un método `sumaNativo` de la clase `calc.Suma`?</summary>
 
+`Java_calc_Suma_sumaNativo`.
+
+</details>
 ## Lo que acabas de aprender
 
 Un APK se abre en cuatro pasos: `unzip -l` para ver capas, `aapt2` para el manifiesto y los SDK, `apktool` para trabajarlo como proyecto legible y `dexdump`/`nm` para el DEX y el nativo. El manifiesto dice qué actividad arranca y qué permisos pide; el DEX dice qué clases hay en Java; el `.so` dice qué funciones nativas existen y a qué método JNI corresponden.
@@ -231,15 +255,6 @@ Con eso, el siguiente paso en una app desconocida es decidir qué capa leer prim
 1. Extrae el APK con `unzip -d build/extraido build/app.apk` y compara el manifiesto con el de `apktool`.
 2. Añade un segundo método `native` en `Suma.smali` y comprueba cómo cambia `dexdump`.
 3. Ejecuta `unzip -v build/app.apk` y mira qué ficheros están comprimidos y cuáles no.
-
-## Respuestas a los checkpoints
-
-1. Porque es XML compilado (AXML) y los bytes no son texto; hay que decodificarlo con `aapt2` o `apktool`.
-2. `com.example.suma.MainActivity`; SDK mínimo 24.
-3. Los identificadores de recurso de Android (ID del atributo en `android.R.attr`).
-4. `smali/`.
-5. Cuatro: `<clinit>`, `main`, `suma` y `sumaNativo`.
-6. `Java_calc_Suma_sumaNativo`.
 
 ## Para profundizar
 

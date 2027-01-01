@@ -64,8 +64,12 @@ El atributo está en `<application>` y referencia `@xml/network_security_config`
 
 En un APK real, si este atributo no está, se aplica la configuración por defecto de Android; si está, conviene abrirlo: es donde se ve si la app acepta certificados de usuario (lo que permite interceptar con un proxy) o si los rechaza.
 
-**Checkpoint.** ¿En qué elemento del manifiesto está el atributo y a qué recurso apunta?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿En qué elemento del manifiesto está el atributo y a qué recurso apunta?</summary>
 
+En `<application>`, apunta a `@xml/network_security_config`.
+
+</details>
 ## Paso 2 — El `pin-set`
 
 ```bash
@@ -94,8 +98,12 @@ Ese mecanismo es lo que impide interceptar el tráfico con un proxy aunque se in
 
 La fecha `expiration` no es decorativa: si el pin caduca y el servidor cambia de clave, la app deja de conectar. Por eso los equipos ponen dos o tres pines (clave actual y de reserva) y una fecha lejana. En el análisis, un `pin-set` con un solo pin y fecha corta es una pista de configuración descuidada.
 
-**Checkpoint.** ¿Qué hashea el pin: el certificado o la clave pública?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué hashea el pin: el certificado o la clave pública?</summary>
 
+La clave pública (SPKI), no el certificado.
+
+</details>
 ## Paso 3 — Los indicadores en el DEX
 
 ```bash
@@ -116,8 +124,12 @@ Tres cadenas que son indicadores típicos: la ruta de `su`, el nombre del servid
 
 Que aparezcan esas cadenas no prueba en absoluto que la app haga la comprobación: hay que leer el código que las usa. Pero es el primer filtro: si no están, probablemente no hay anti-root; si están, se busca el método que las referencia.
 
-**Checkpoint.** ¿Qué tres indicadores aparecen en el DEX y qué tipo de comprobación sugiere cada uno?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué tres indicadores aparecen en el DEX y qué tipo de comprobación sugiere cada uno?</summary>
 
+La ruta de `su` (root), el nombre de Frida (instrumentación) y una propiedad de depuración.
+
+</details>
 ## Paso 4 — La comprobación en smali
 
 ```bash
@@ -150,8 +162,12 @@ Ese patrón —cargar una cadena y llamar a algo— es lo que se busca con `grep
 
 Ese método es también un recordatorio de que `strings` no basta: las cadenas aparecen aunque la comprobación no exista. El paso siguiente siempre es leer quién las referencia, con `grep` en smali o con `axt` en el DEX si se tiene una herramienta que lo soporte.
 
-**Checkpoint.** ¿Qué devuelve `compruebaEntorno()` y por qué no es una comprobación real?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué devuelve `compruebaEntorno()` y por qué no es una comprobación real?</summary>
 
+Devuelve `0`; no lee el sistema ni ejecuta nada, solo carga las cadenas.
+
+</details>
 ## Paso 5 — Lo que dice el manifiesto sobre depuración
 
 ```bash
@@ -176,8 +192,12 @@ En un APK de pruebas, `android:debuggable="true"` es una señal clara de que se 
 
 Un APK que no declara `networkSecurityConfig` usa la configuración por defecto, que en Android moderno rechaza certificados de usuario.
 
-**Checkpoint.** ¿Qué significa que `debuggable` no aparezca en el manifiesto?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué significa que `debuggable` no aparezca en el manifiesto?</summary>
 
+Que no se pide explícitamente; el valor efectivo depende de la versión y del build.
+
+</details>
 ## Paso 6 — Lo que no se puede verificar aquí
 
 ```bash
@@ -200,8 +220,12 @@ La lista de indicadores que se busca en un APK real es: `su`, `magisk`, `busybox
 
 Esa división es la misma que en las páginas de 04 sobre `/proc` y `ptrace`: hay cosas que se ven desde el propio fichero y otras que solo se ven ejecutando el proceso. Un informe honesto dice cuál de las dos se ha hecho.
 
-**Checkpoint.** ¿Qué se puede verificar estáticamente y qué necesita un dispositivo?**
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué se puede verificar estáticamente y qué necesita un dispositivo?</summary>
 
+Estático: manifiesto, recursos, cadenas y smali. Dinámico: detección de root, Frida, pinning en ejecución.
+
+</details>
 ## Lo que acabas de aprender
 
 Las protecciones de una app están repartidas: el manifiesto declara la configuración de red y la depuración, el recurso de pinning fija qué claves se aceptan, y el código contiene las comprobaciones de entorno con sus indicadores. `aapt2`, `apktool` y `strings` las encuentran; leer el código que las usa dice qué hacen.
@@ -213,15 +237,6 @@ Lo que no se puede hacer sin un dispositivo o emulador es comprobar el comportam
 1. Añade al `pin-set` un segundo `pin` y comprueba que `aapt2 dump xmltree` lo muestra.
 2. Cambia `compruebaEntorno` para que devuelva `1` si encuentra `su` en una ruta y compruébalo con `dexdump`.
 3. Busca en `build/out/smali` todas las apariciones de `const-string` y anota las que son rutas o propiedades.
-
-## Respuestas a los checkpoints
-
-1. En `<application>`, apunta a `@xml/network_security_config`.
-2. La clave pública (SPKI), no el certificado.
-3. La ruta de `su` (root), el nombre de Frida (instrumentación) y una propiedad de depuración.
-4. Devuelve `0`; no lee el sistema ni ejecuta nada, solo carga las cadenas.
-5. Que no se pide explícitamente; el valor efectivo depende de la versión y del build.
-6. Estático: manifiesto, recursos, cadenas y smali. Dinámico: detección de root, Frida, pinning en ejecución.
 
 ## Para profundizar
 

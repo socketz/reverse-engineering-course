@@ -64,7 +64,12 @@ Dos `cmp` y dos `jl` **al mismo destino**: si falla cualquiera de las dos condic
 
 El `>=` se ha convertido en `jl` (menor que) porque el compilador invierte la condición: prefiere saltar cuando **no** se cumple. Y `a` se recarga de la pila antes de cada comparación porque `-O0` no la mantiene en un registro.
 
-**Checkpoint.** ¿Qué diferencia habría en el listado si la condición fuera `||` en lugar de `&&`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué diferencia habría en el listado si la condición fuera `||` en lugar de `&&`?</summary>
+
+Los saltos irían al bloque del `return` en vez de al `else`: un `||` salta cuando **sí** se cumple la condición.
+
+</details>
 
 ## Paso 2 — Un `else if` es otro bloque
 
@@ -89,7 +94,12 @@ En `401148`, que es el destino del salto anterior. Cada rama devuelve su valor e
 
 Ese salto al final es la razón por la que una función con varios `return` tiene varios `jmp` a la misma dirección: el compilador unifica la salida.
 
-**Checkpoint.** ¿Cuántos `jmp` al epílogo tiene `max3` y por qué?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuántos `jmp` al epílogo tiene `max3` y por qué?</summary>
+
+Dos: uno por cada rama que devuelve un valor distinto del último.
+
+</details>
 
 ## Paso 3 — Un bucle sobre un array
 
@@ -120,7 +130,12 @@ El cuerpo calcula `p + i*4` en dos pasos: `lea rdx,[rax*4]` y `add rax,rdx`. Con
 
 El `cdqe` convierte el índice de 32 a 64 bits conservando el signo, porque `i` es `int` y la aritmética de punteros es de 64.
 
-**Checkpoint.** Si `p` fuera `long *`, ¿qué cambiaría en el `lea`?
+<details class="checkpoint">
+<summary>Checkpoint: Si `p` fuera `long *`, ¿qué cambiaría en el `lea`?</summary>
+
+La escala sería 8, porque cada `long` ocupa 8 bytes.
+
+</details>
 
 ## Paso 4 — Una `struct` es un desplazamiento
 
@@ -148,7 +163,12 @@ objdump -d -M intel ./patterns | sed -n '/<suma_punto>:/,/^$/p'
 
 Si el segundo campo fuera un `long`, el desplazamiento sería `0x8` por la alineación, y la struct ocuparía 16 bytes en lugar de 8. Eso se comprueba con `sizeof` y con `pahole`, y explica por qué reordenar campos ahorra memoria.
 
-**Checkpoint.** ¿Cuál sería el desplazamiento de `y` si `x` fuera `char` y `y` fuera `int`?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Cuál sería el desplazamiento de `y` si `x` fuera `char` y `y` fuera `int`?</summary>
+
+`0x4`: el `char` ocupa 1 byte y el `int` se alinea a 4, así que hay 3 bytes de relleno.
+
+</details>
 
 ## Paso 5 — Un puntero a función es un `call` indirecto
 
@@ -171,7 +191,12 @@ objdump -d -M intel ./patterns | sed -n '/<aplica>:/,/^$/p' | tail -8
 
 `call rcx`: la dirección está en un registro, no en el propio opcode. Es la misma instrucción que usa un exploit para saltar a un payload o un anti-cheat para interceptar una función. Y explica por qué una entrada de la PLT/GOT es, literalmente, un puntero que se llama así.
 
-**Checkpoint.** ¿Qué diferencia hay entre `call 401146 <suma>` y `call rcx` en cuanto a cuándo se conoce el destino?
+<details class="checkpoint">
+<summary>Checkpoint: ¿Qué diferencia hay entre `call 401146 <suma>` y `call rcx` en cuanto a cuándo se conoce el destino?</summary>
+
+`call 401146` conoce el destino al compilar; `call rcx` lo resuelve en ejecución.
+
+</details>
 
 ## Paso 6 — Qué queda con `-O2`
 
@@ -207,7 +232,12 @@ Hay una consecuencia práctica en el análisis: en un binario optimizado la lóg
 
 El compilador no cambia la semántica, pero sí la forma. Dos compiladores distintos pueden generar secuencias diferentes para el mismo `if`: uno con salto, otro sin él. Si el objetivo es entender el programa, da igual; si es comparar dos versiones de un binario, obliga a mirar el grafo de flujo y no las instrucciones sueltas.
 
-**Checkpoint.** Si un binario optimizado no tiene `cmp` seguido de `jcc`, ¿cómo se reconoce una decisión?
+<details class="checkpoint">
+<summary>Checkpoint: Si un binario optimizado no tiene `cmp` seguido de `jcc`, ¿cómo se reconoce una decisión?</summary>
+
+Por los `cmov`, por los `setcc` o por el cálculo aritmético directo sin ramas.
+
+</details>
 
 ## Lo que acabas de aprender
 
@@ -222,15 +252,6 @@ Queda una construcción que no se ha tocado: las excepciones de C++. No generan 
 1. Reconstruye en C una función con tres `return` y dos `cmp` a partir de su listado.
 2. Cambia `Punto` a `{ char c; int x; int y; }` y calcula los tres desplazamientos antes de compilar.
 3. Escribe una tabla de función `int (*ops[3])(int,int)` y localiza el `call` indirecto con escala.
-
-## Respuestas a los checkpoints
-
-1. Los saltos irían al bloque del `return` en vez de al `else`: un `||` salta cuando **sí** se cumple la condición.
-2. Dos: uno por cada rama que devuelve un valor distinto del último.
-3. La escala sería 8, porque cada `long` ocupa 8 bytes.
-4. `0x4`: el `char` ocupa 1 byte y el `int` se alinea a 4, así que hay 3 bytes de relleno.
-5. `call 401146` conoce el destino al compilar; `call rcx` lo resuelve en ejecución.
-6. Por los `cmov`, por los `setcc` o por el cálculo aritmético directo sin ramas.
 
 ## Para profundizar
 
