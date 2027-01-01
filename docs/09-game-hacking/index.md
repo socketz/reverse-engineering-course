@@ -10,7 +10,7 @@ Aquí se cruza la técnica con el contrato. Entender cómo se manipula el estado
 - [02 · Estado en memoria](02-estado-en-memoria.md) — **disponible**: gdb, `/proc/<pid>/mem` y candidatos.
 - [03 · Trainer](03-trainer-lectura-escritura.md) — **disponible**: `fork`, `maps`, `mem` y escritura.
 - [04 · Detecciones](04-detecciones.md) — **disponible**: integridad, rango y servidor.
-- 05 · Ejercicios — en redacción.
+- [05 · Ejercicios](05-ejercicios.md) — **disponible**: cinco cuentas sobre el trainer.
 
 ## Objetivos
 
