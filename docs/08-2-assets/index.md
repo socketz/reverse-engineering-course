@@ -7,7 +7,7 @@ El código dice **cómo** funciona un juego; los assets dicen **qué** contiene:
 ## Páginas del módulo
 
 - [01 · Arquitectura de un motor](01-arquitectura-de-motor.md) — **disponible**: código, datos y contenedores.
-- 02 · Unity y AssetBundle — en redacción.
+- [02 · Unity y AssetBundle](02-unity-assetbundle.md) — **disponible**: cabecera, bloques y extracción.
 - 03 · Unreal `.pak` — en redacción.
 - 04 · IL2CPP y metadatos — en redacción.
 - 05 · Assets como superficie de ataque — en redacción.
