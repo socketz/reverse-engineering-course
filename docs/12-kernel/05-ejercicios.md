@@ -84,7 +84,7 @@ Esa cadena no se adivina: sale del Makefile del kernel y cambia con la configura
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué pasa si el módulo se compila sin `modversions` y el kernel lo tiene?</summary>
 
-Que el kernel rechaza la carga: la cadena &amp;amp;lt;code&amp;amp;gt;vermagic&amp;amp;lt;/code&amp;amp;gt; no coincide.
+Que el kernel rechaza la carga: la cadena &amp;amp;amp;lt;code&amp;amp;amp;gt;vermagic&amp;amp;amp;lt;/code&amp;amp;amp;gt; no coincide.
 
 </details>
 
@@ -113,7 +113,7 @@ Ese número se calcula en el análisis para convertir un IOCTL desconocido en un
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cómo se comprueba que un `CTL_CODE` calculado a mano es el del binario?</summary>
 
-Buscando el &amp;amp;lt;code&amp;amp;gt;cmp&amp;amp;lt;/code&amp;amp;gt; con esa constante en el desensamblado del despachador.
+Buscando el &amp;amp;amp;lt;code&amp;amp;amp;gt;cmp&amp;amp;amp;lt;/code&amp;amp;amp;gt; con esa constante en el desensamblado del despachador.
 
 </details>
 
@@ -141,7 +141,7 @@ Esa comparación se puede automatizar en un script que lea `/proc/modules` y el 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué dos cifras se comparan y qué significa que no coincidan?</summary>
 
-85 en &amp;amp;lt;code&amp;amp;gt;/proc/modules&amp;amp;lt;/code&amp;amp;gt; y 86 en &amp;amp;lt;code&amp;amp;gt;/sys/module/*/sections&amp;amp;lt;/code&amp;amp;gt;; falta un módulo en la lista de &amp;amp;lt;code&amp;amp;gt;/proc&amp;amp;lt;/code&amp;amp;gt;, que es la vista que se manipula.
+85 en &amp;amp;amp;lt;code&amp;amp;amp;gt;/proc/modules&amp;amp;amp;lt;/code&amp;amp;amp;gt; y 86 en &amp;amp;amp;lt;code&amp;amp;amp;gt;/sys/module/*/sections&amp;amp;amp;lt;/code&amp;amp;amp;gt;; falta un módulo en la lista de &amp;amp;amp;lt;code&amp;amp;amp;gt;/proc&amp;amp;amp;lt;/code&amp;amp;amp;gt;, que es la vista que se manipula.
 
 </details>
 

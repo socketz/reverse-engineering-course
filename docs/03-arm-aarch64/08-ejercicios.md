@@ -118,7 +118,7 @@ Esa es la razón de que el compilador reserve `0x40` bytes en `sum9`: los ocho p
 <details class="checkpoint">
 <summary>Checkpoint: ¿En qué offset del marco de `sum9` está el noveno argumento después del prólogo?</summary>
 
-En &amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;gt;[sp, #64]&amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+En &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;[sp, #64]&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
 
 </details>
 

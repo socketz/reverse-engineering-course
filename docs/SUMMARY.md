@@ -128,6 +128,7 @@
   * [02 · RISC-V](13-malware-diffing/02-riscv.md)
   * [03 · Malware estático](13-malware-diffing/03-malware-estatico.md)
   * [04 · Ejecución simbólica](13-malware-diffing/04-automatizacion.md)
+  * [05 · Ejercicios del módulo 13](13-malware-diffing/05-ejercicios.md)
 * [T0 · Taller T0](taller-t0/index.md)
 * [Capstone](capstone/index.md)
 ## Laboratorio

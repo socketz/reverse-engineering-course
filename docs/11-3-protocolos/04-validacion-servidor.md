@@ -185,7 +185,7 @@ Ese `seq` es un contador por sesión que el servidor exige creciente; un número
 <details class="checkpoint">
 <summary>Checkpoint: ¿Qué permite un ataque de reenvío y qué campo lo evita?</summary>
 
-Los ataques de reenvío; el campo &amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;gt;seq&amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;gt; (más un identificador de sesión).
+Los ataques de reenvío; el campo &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;seq&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; (más un identificador de sesión).
 
 </details>
 ## Paso 6 — El límite de la defensa

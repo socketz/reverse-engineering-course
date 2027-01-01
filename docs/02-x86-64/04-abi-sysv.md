@@ -71,7 +71,7 @@ Ese orden no es casual ni configurable: es parte de la ABI **System V AMD64**, l
 <details class="checkpoint">
 <summary>Checkpoint: Si una función recibe un `int` como tercer argumento, ¿en qué registro llega y con qué ancho se escribe?</summary>
 
-En &amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;gt;edx&amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;gt;, con 32 bits; el valor se escribe en la mitad baja del registro.
+En &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;edx&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;, con 32 bits; el valor se escribe en la mitad baja del registro.
 
 </details>
 
@@ -104,7 +104,7 @@ El orden inverso es obligatorio: si se empujaran al revés, el séptimo y el oct
 <details class="checkpoint">
 <summary>Checkpoint: Dentro de `sum8`, ¿cuál es la dirección del octavo argumento respecto a `rbp`?</summary>
 
-En &amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;gt;[rbp+24]&amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;gt;: el séptimo en &amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;gt;[rbp+16]&amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;gt; y el octavo 8 bytes más arriba.
+En &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;[rbp+24]&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;: el séptimo en &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;[rbp+16]&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; y el octavo 8 bytes más arriba.
 
 </details>
 
@@ -137,7 +137,7 @@ Ese `sub rsp,8` no reserva ninguna variable: **solo realinea**. La regla existe 
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué el `sub rsp,8` aparece después de los `push` y no antes?</summary>
 
-Porque los &amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;gt;push&amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;gt; cambian la alineación; el ajuste se calcula al final, cuando ya se sabe cuántos registros se han preservado.
+Porque los &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;push&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; cambian la alineación; el ajuste se calcula al final, cuando ya se sabe cuántos registros se han preservado.
 
 </details>
 
@@ -199,7 +199,7 @@ El reparto es: `rbx`, `rbp`, `r12`–`r15` los preserva quien llama (callee-save
 <details class="checkpoint">
 <summary>Checkpoint: Si guardas un contador en `r10` y llamas a `printf`, ¿qué le pasa al contador?</summary>
 
-Se pierde: &amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;gt;r10&amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;gt; es caller-saved y &amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;gt;printf&amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;gt; puede usarlo libremente.
+Se pierde: &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;r10&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; es caller-saved y &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;printf&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; puede usarlo libremente.
 
 </details>
 
@@ -223,7 +223,7 @@ No hay `mov rax, ...` final porque el `add` ya dejó el valor en `rax`. El llama
 <details class="checkpoint">
 <summary>Checkpoint: ¿Dónde buscarías el valor de retorno de una función que devuelve una `struct` de 32 bytes?</summary>
 
-En la memoria reservada por el llamador, cuya dirección se pasa como argumento oculto en &amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;gt;rdi&amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+En la memoria reservada por el llamador, cuya dirección se pasa como argumento oculto en &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;rdi&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
 
 </details>
 

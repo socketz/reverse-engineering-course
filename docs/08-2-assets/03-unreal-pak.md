@@ -81,7 +81,7 @@ Ese orden de validaciones —magia, rangos, hash, entradas— va de lo más bara
 <details class="checkpoint">
 <summary>Checkpoint: ¿Por qué se valida la magia antes que el SHA-1?</summary>
 
-Porque es lo más barato y descarta ficheros que no son &amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;gt;.pak&amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;gt;.
+Porque es lo más barato y descarta ficheros que no son &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.pak&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;.
 
 </details>
 ## Paso 3 — El SHA-1 del índice
@@ -139,7 +139,7 @@ Ese recorrido de entradas es el que se usa para inventariar un `.pak`: rutas, ta
 <details class="checkpoint">
 <summary>Checkpoint: ¿Cómo se comprueba que una entrada no se sale del cuerpo?</summary>
 
-Comprobando que &amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;gt;offset + size&amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;gt; no supera el offset del índice.
+Comprobando que &amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt;offset + size&amp;amp;amp;amp;amp;amp;amp;amp;amp;lt;/code&amp;amp;amp;amp;amp;amp;amp;amp;amp;gt; no supera el offset del índice.
 
 </details>
 ## Paso 5 — Extraer una entrada
