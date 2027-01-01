@@ -7,7 +7,7 @@ Aquí se cruza la técnica con el contrato. Entender cómo se manipula el estado
 ## Páginas del módulo
 
 - [01 · La frontera](01-frontera-legal.md) — **disponible**: modding, cheating e investigación; laboratorio.
-- 02 · Estado en memoria — en redacción.
+- [02 · Estado en memoria](02-estado-en-memoria.md) — **disponible**: gdb, `/proc/<pid>/mem` y candidatos.
 - 03 · Trainer — en redacción.
 - 04 · Detecciones — en redacción.
 - 05 · Ejercicios — en redacción.
