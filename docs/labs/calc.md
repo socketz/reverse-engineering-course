@@ -40,6 +40,7 @@ Todos los ficheros del laboratorio están en el sitio, uno a uno:
 - [hook.c](../assets/codigo/hook.c), [hook_write.c](../assets/codigo/hook_write.c) — interposición con `LD_PRELOAD`
 - [obs.c](../assets/codigo/obs.c) — proceso observable: ficheros, tubería, socket y `mmap`
 - [protections.sh](../assets/codigo/protections.sh) — resumen de PIE, NX, canario, Fortify y RELRO
+- [arm_args.c](../assets/codigo/arm_args.c) — argumentos en ARM64 (seis y nueve parámetros)
 
 Si prefieres el repositorio completo: https://github.com/socketz/reverse-engineering-course (carpeta `labs/`).
 

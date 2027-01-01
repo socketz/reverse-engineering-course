@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -O0 -g -no-pie -fno-pie -Wall
 
-all: calc probe calc_long insn control args frame patterns ejercicios maps stack stack_canary heap heap_overflow proc exec zombie threads vmem raw int80 ptrace_detect boundary hook.so hook_write.so obs calc_pie calc_execstack calc_canary calc_fort calc_pie calc_execstack calc_canary calc_fort
+all: calc calc_arm arm_args probe calc_long insn control args frame patterns ejercicios maps stack stack_canary heap heap_overflow proc exec zombie threads vmem raw int80 ptrace_detect boundary hook.so hook_write.so obs calc_pie calc_execstack calc_canary calc_fort calc_pie calc_execstack calc_canary calc_fort
 
 calc: calc.c
 	$(CC) $(CFLAGS) calc.c -o calc
@@ -105,5 +105,11 @@ calc_canary: calc.c
 calc_fort: calc.c
 	$(CC) -O2 -g -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fPIE -pie calc.c -o calc_fort
 
+calc_arm: calc.c
+	aarch64-linux-gnu-gcc -O0 -g -no-pie calc.c -o calc_arm -static
+
+arm_args: arm_args.c
+	aarch64-linux-gnu-gcc -O0 -g -Wall arm_args.c -o arm_args -static
+
 clean:
-	rm -f calc probe calc_long insn control control_o2 args args_o2 frame patterns patterns_o2 ejercicios maps maps_pie stack stack_canary heap heap_overflow proc exec zombie threads threads_tsan vmem raw int80 ptrace_detect boundary hook.so hook_write.so obs calc_pie calc_execstack calc_canary calc_fort calc_pie calc_execstack calc_canary calc_fort obs hook.so hook_write.so obs calc_pie calc_execstack calc_canary calc_fort calc_pie calc_execstack calc_canary calc_fort conv32 conv_win.exe conv_this.exe
+	rm -f calc calc_arm arm_args probe calc_long insn control control_o2 args args_o2 frame patterns patterns_o2 ejercicios maps maps_pie stack stack_canary heap heap_overflow proc exec zombie threads threads_tsan vmem raw int80 ptrace_detect boundary hook.so hook_write.so obs calc_pie calc_execstack calc_canary calc_fort calc_pie calc_execstack calc_canary calc_fort obs hook.so hook_write.so obs calc_pie calc_execstack calc_canary calc_fort calc_pie calc_execstack calc_canary calc_fort conv32 conv_win.exe conv_this.exe

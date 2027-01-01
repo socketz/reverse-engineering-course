@@ -62,6 +62,9 @@ labs/calc/calc_pie
 labs/calc/calc_execstack
 labs/calc/calc_canary
 labs/calc/calc_fort
+labs/calc/calc_arm
+labs/calc/calc_arm_dyn
+labs/calc/arm_args
 labs/calc/conv32
 labs/calc/conv_win.exe
 labs/calc/conv_this.exe
