@@ -4,6 +4,14 @@
 
 Un binario empaquetado no es un binario imposible: es un binario con una capa delante. La diferencia entre rendirse y resolverlo está en saber qué capa es, dónde termina y qué deja detrás.
 
+## Páginas del módulo
+
+- [01 · Taxonomía y huellas](01-taxonomia-y-huellas.md) — **disponible**: cadenas, entropía y secciones.
+- 02 · Un packer casero — en redacción.
+- 03 · Desempaquetar — en redacción.
+- 04 · Ofuscación de código — en redacción.
+- 05 · Ejercicios — en redacción.
+
 ## Objetivos
 
 1. Distinguir empaquetado, ofuscación y cifrado por sus huellas.

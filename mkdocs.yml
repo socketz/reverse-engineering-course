@@ -169,6 +169,11 @@ nav:
           - "07 · Ejercicios del módulo 10": 10-integridad/07-ejercicios.md
       - "11.1 · Ofuscación y packers":
           - "Portada": 11-1-ofuscacion/index.md
+          - "01 · Taxonomía y huellas": 11-1-ofuscacion/01-taxonomia-y-huellas.md
+          - "02 · Un packer casero": 11-1-ofuscacion/02-packer-casero.md
+          - "03 · Desempaquetar": 11-1-ofuscacion/03-desempaquetar.md
+          - "04 · Ofuscación de código": 11-1-ofuscacion/04-ofuscacion-de-codigo.md
+          - "05 · Ejercicios del módulo 11.1": 11-1-ofuscacion/05-ejercicios.md
       - "11.2 · Criptografía aplicada al reversing":
           - "Portada": 11-2-criptografia/index.md
       - "11.3 · Protocolos, netcode y canales encubiertos":

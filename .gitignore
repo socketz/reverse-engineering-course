@@ -116,3 +116,6 @@ labs/gamehack/trainer
 labs/integridad/seccomp
 labs/integridad/win_demo.exe
 labs/integridad/memfd_evade
+labs/packers/packer
+labs/packers/victima
+labs/packers/payload.h
