@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -O0 -g -no-pie -fno-pie -Wall
 
-all: calc probe calc_long insn control args frame patterns ejercicios maps stack stack_canary heap heap_overflow proc exec zombie threads vmem raw int80 ptrace_detect boundary hook.so hook_write.so obs
+all: calc probe calc_long insn control args frame patterns ejercicios maps stack stack_canary heap heap_overflow proc exec zombie threads vmem raw int80 ptrace_detect boundary hook.so hook_write.so obs calc_pie calc_execstack calc_canary calc_fort calc_pie calc_execstack calc_canary calc_fort
 
 calc: calc.c
 	$(CC) $(CFLAGS) calc.c -o calc
@@ -93,5 +93,17 @@ hook_write.so: hook_write.c
 obs: obs.c
 	$(CC) $(CFLAGS) obs.c -o obs
 
+calc_pie: calc.c
+	$(CC) $(CFLAGS) -fPIE -pie calc.c -o calc_pie
+
+calc_execstack: calc.c
+	$(CC) $(CFLAGS) -z execstack calc.c -o calc_execstack
+
+calc_canary: calc.c
+	$(CC) $(CFLAGS) -fstack-protector-all calc.c -o calc_canary
+
+calc_fort: calc.c
+	$(CC) -O2 -g -D_FORTIFY_SOURCE=2 -fstack-protector-strong -fPIE -pie calc.c -o calc_fort
+
 clean:
-	rm -f calc probe calc_long insn control control_o2 args args_o2 frame patterns patterns_o2 ejercicios maps maps_pie stack stack_canary heap heap_overflow proc exec zombie threads threads_tsan vmem raw int80 ptrace_detect boundary hook.so hook_write.so obs obs hook.so hook_write.so obs conv32 conv_win.exe conv_this.exe
+	rm -f calc probe calc_long insn control control_o2 args args_o2 frame patterns patterns_o2 ejercicios maps maps_pie stack stack_canary heap heap_overflow proc exec zombie threads threads_tsan vmem raw int80 ptrace_detect boundary hook.so hook_write.so obs calc_pie calc_execstack calc_canary calc_fort calc_pie calc_execstack calc_canary calc_fort obs hook.so hook_write.so obs calc_pie calc_execstack calc_canary calc_fort calc_pie calc_execstack calc_canary calc_fort conv32 conv_win.exe conv_this.exe
