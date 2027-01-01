@@ -33,7 +33,7 @@
   * [02 · ARM64](03-arm-aarch64/02-instrucciones.md)
   * [03 · ARM64](03-arm-aarch64/03-cargas-y-almacenamientos.md)
   * [04 · ARM64](03-arm-aarch64/04-marcos-de-pila.md)
-  * [05 · AAPCS64 en detalle](03-arm-aarch64/05-aapcs64.md)
+  * [05 · ARM64](03-arm-aarch64/05-aapcs64.md)
   * [06 · A32, Thumb y A64](03-arm-aarch64/06-a32-y-thumb.md)
   * [07 · ARM en Android](03-arm-aarch64/07-android.md)
   * [08 · Ejercicios](03-arm-aarch64/08-ejercicios.md)
