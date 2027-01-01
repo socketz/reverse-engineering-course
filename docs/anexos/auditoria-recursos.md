@@ -6,7 +6,7 @@
 
 ## Tabla de auditoría
 
-> Política aplicada: `politica-de-traduccion.md`. El contenido del curso es **castellano** y se publica bajo **CC BY-SA 4.0**; todo lo que no sea compatible con esa licencia queda como enlace y resumen original.
+> Política aplicada: `politica-de-traduccion.md`. El contenido del curso es **castellano** y se publica bajo **CC BY-NC-SA 4.0** (código bajo MIT); todo lo que no sea compatible con esa licencia queda como enlace y resumen original.
 
 | ID | Recurso | Enlace verificado | Estado | Idioma | Tipo | Licencia | Nivel | Duración (est.) | ¿Traducir? | ¿Copiar? | Módulo | Observaciones |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -17,7 +17,7 @@
 | R05 | Anti-cheat desde cero | https://github.com/AlSch092/UltimateAntiCheat | Verificado (HTTP 200, 660★, C++, activo) | EN | Código + documentación de un anti-cheat user-mode | **AGPL-3.0** | Avanzado | 20–30 h | Sí (AGPL lo permite) | **No** en este repo (MIT/CC BY-SA incompatible con AGPL para código derivado) | 08, 09 | Solo enlace y resumen original. Es un AC real: no debe desplegarse contra juegos en producción ni usarse para probar cheats ajenos. |
 | R06 | Ensamblador x86 (pedido: "OpenStax x86 assembly") | — | **NO EXISTE / roto**: OpenStax no publica un libro de ensamblador x86 | — | — | — | — | — | — | — | — | **Sustituido** por R06-bis. |
 | R06-bis | Jorgensen, *x86-64 Assembly Language Programming with Ubuntu* | https://eng.libretexts.org/Bookshelves/Computer_Science/Programming_Languages/x86-64_Assembly_Language_Programming_with_Ubuntu_(Jorgensen) | Verificado (HTTP 200) | EN | Libro abierto (LibreTexts) | **CC BY-NC-SA 4.0** (metadatos `license:ccbyncsa` y enlace a creativecommons.org/licenses/by-nc-sa/4.0/ en la portada, comprobado 11/12/2026) | Principiante → intermedio | 60–80 h | **Sí**, con atribución a Ed Jorgensen y ShareAlike | Sí, NC | 02 | Traducible: compatible con la licencia del curso (BY-NC-SA). Última actualización de la fuente: 1/8/2021. |
-| R07 | Curso x86_64 Assembly (GitHub) | https://github.com/0xAX/asm | Verificado (HTTP 200, 3,7k★, libro "Introduction to Assembly") | EN | Libro/curso en repo | **CC BY-NC-SA 4.0** (`LICENSE` confirmado) | Principiante → intermedio | 30–40 h | **Sí**, con atribución y ShareAlike (repo NC) | Sí, NC | 02 | **Incompatibilidad**: nuestro repo es CC BY-SA 4.0 (permite uso comercial). No se traduce ni se copia: solo enlace y resumen propio. |
+| R07 | Curso x86_64 Assembly (GitHub) | https://github.com/0xAX/asm | Verificado (HTTP 200, 3,7k★, libro "Introduction to Assembly") | EN | Libro/curso en repo | **CC BY-NC-SA 4.0** (`LICENSE` confirmado) | Principiante → intermedio | 30–40 h | **Sí**, con atribución y ShareAlike (misma familia NC) | Sí, con atribución | 02 | **Compatible**: mismo NC y misma cláusula ShareAlike; se traduce con bloque de procedencia y se cita el capítulo. |
 | R08 | Assembly Language Programming with ARM (freeCodeCamp) | URL original **404**. Correcta: https://www.freecodecamp.org/news/learn-assembly-language-programming-with-arm/ | Verificado con URL corregida | EN | Artículo + vídeo (2 h) | **PENDIENTE DE VERIFICAR** (freeCodeCamp publica bajo CC BY-SA en su mayoría; confirmar en la ficha del artículo) | Principiante | 4–6 h | Pendiente de licencia | Pendiente de licencia | 03 | El enlace de la tabla estaba roto. |
 | R09 | Cisco NetAcad — Operating Systems Basics | https://www.netacad.com/courses/os-it/ndg-os-basics?courseLang=en-US | Verificado (requiere cuenta gratuita) | EN (hay versión ES en el catálogo) | Curso online | **Propietaria**, acceso gratuito con cuenta | Principiante | 20–30 h | **No** | **No** | 04 | Solo enlace. Cisco no autoriza traducción ni reproducción. |
 | R10 | Stallings, *Operating Systems: Internals and Design Principles* | URL original **404**. Correcta: https://archive.org/details/operatingsystems0007stal | Verificado (préstamo digital controlado) | EN | Libro | **Copyright propietario** (Pearson); acceso por préstamo | Intermedio | 30–40 h (lectura selectiva) | **No** | **No** | 04 | Solo referencia de capítulos concretos (procesos, hilos, memoria virtual). |
@@ -50,7 +50,7 @@
 - **R14** JavaRush: freemium y ahora en ruso.
 
 ### Recursos que NO deben traducirse ni copiarse
-- **R07** (CC BY-NC-SA: incompatible con la licencia del repo), **R09**, **R10**, **R12**, **R14**, **R16**, **R17**: propietarios o sin licencia declarada.
+- **R09**, **R10**, **R12**, **R14**, **R16**, **R17**: propietarios o sin licencia declarada (no se traducen).
 - **R05** (AGPL-3.0): se puede leer y resumir, pero su código no puede entrar en un repo MIT.
 - **R02** (BSD-3 non-commercial): apto para uso educativo no comercial, con atribución.
 
@@ -139,6 +139,6 @@ Verificados el 9 de diciembre de 2026.
 
 Que el curso sea gratuito y lo vaya a hacer una persona por su cuenta **no cambia la compatibilidad de licencias**. Lo que importa es la licencia de la obra resultante:
 
-- Si el contenido del repo es **CC BY-SA 4.0** (permite uso comercial), **no puede incorporar** material **NC** (NoComercial) traducido o adaptado: al relicenciarse como BY-SA se permitiría un uso que el NC prohíbe.
-- Por tanto, R07 (0xAX/asm, CC BY-NC-SA) y R02 (ghidra-101, BSD-3 no comercial) se usan **solo como enlace y resumen original**, no traducidos.
-- Alternativa si se quisiera traducir literalmente: publicar el contenido bajo **CC BY-NC-SA 4.0** (y el código bajo MIT, que es compatible con uso no comercial). Se gana acceso a material NC; se pierde la posibilidad de reutilización comercial por terceros. Es una decisión de una línea en `LICENSE`, reversible solo hacia delante.
+- El contenido del repo está publicado bajo **CC BY-NC-SA 4.0** y el código bajo **MIT**. Con esa licencia sí se puede traducir y adaptar material **NC** (NoComercial): R07 (0xAX/asm, CC BY-NC-SA 4.0) es compatible y se traduce con atribución.
+- Lo que **no** se puede incorporar es material **SA sin NC** (CC BY-SA 4.0, como Wikipedia): su ShareAlike exige quedarse en BY-SA, y este repositorio añade NC. Esos recursos se citan y se parafrasean, sin traducir ni copiar.
+- La decisión de licencia es una línea en `LICENSE` y solo se puede endurecer (de BY-SA a BY-NC-SA), nunca volver atrás sin borrar las adaptaciones NC ya publicadas.

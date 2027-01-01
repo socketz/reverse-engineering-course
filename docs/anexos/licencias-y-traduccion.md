@@ -6,7 +6,7 @@
 
 Traducir es **crear una obra derivada**, y eso es un derecho exclusivo del autor. Una licencia CC no te da "acceso al texto": te da permiso bajo condiciones. Si la condición es **NoComercial (NC)**, la traducción puede existir, pero **hereda el NC**.
 
-El choque con este repositorio no es la traducción: es que **CC BY-SA 4.0 permite a cualquiera usar el material comercialmente**. Meter dentro una adaptación NC sería conceder un permiso que el autor original no dio. Por eso no se puede.
+El choque, cuando lo hay, no es la traducción: es que **CC BY-SA 4.0 sin NC permite a cualquiera usar el material comercialmente**. Como este repositorio es BY-NC-SA, una adaptación de un recurso BY-SA tendría que seguir siendo BY-SA y aquí no puede: por eso esos recursos se citan y se parafrasean, sin traducir ni copiar.
 
 ## 2. Qué permite cada licencia, en la práctica
 
