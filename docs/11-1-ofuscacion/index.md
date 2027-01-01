@@ -10,7 +10,7 @@ Un binario empaquetado no es un binario imposible: es un binario con una capa de
 - [02 · Un packer casero](02-packer-casero.md) — **disponible**: `memfd`, `fexecve` y verificación.
 - [03 · Desempaquetar](03-desempaquetar.md) — **disponible**: volcado de `memfd` y verificación.
 - [04 · Ofuscación de código](04-ofuscacion-de-codigo.md) — **disponible**: flattening, predicados y basura.
-- 05 · Ejercicios — en redacción.
+- [05 · Ejercicios](05-ejercicios.md) — **disponible**: cinco cuentas sobre el empaquetado.
 
 ## Objetivos
 
