@@ -58,3 +58,13 @@ Ritmo recomendado: **17–18 h por semana**, 21 semanas de núcleo. Menos de 10 
 ## Navegación
 
 El sitio se publica con **MkDocs Material** y también se puede leer en **GitBook**. La navegación es la misma: núcleo numerado, pistas y anexos. El índice está en `docs/SUMMARY.md` y en el `nav` de `mkdocs.yml`; un script comprueba que no se desincronicen.
+
+## Cómo funcionan los checkpoints
+
+Cada paso de una página de concepto termina con un **checkpoint**: una pregunta que se responde antes de seguir. En el texto es un bloque desplegable; la respuesta está oculta debajo.
+
+En **GitHub Pages** el bloque lleva tres botones: *Comprobar* (abre la respuesta), *Lo tenía bien* y *No lo tenía*. El estado de cada checkpoint se guarda en el navegador (`localStorage`) y aparece un marcador abajo a la derecha con el progreso de la página. No hay cuentas ni servidor: si cambias de navegador, el progreso empieza de cero.
+
+En **GitBook** el bloque es un *Expandable* nativo: se abre con el mismo click. GitBook no ejecuta JavaScript propio, así que allí no hay botones ni marcador; los checkpoints se marcan a mano.
+
+La propuesta para evaluar los checkpoints de forma interactiva en GitBook está en desarrollo: un cuestionario propio alojado en GitHub Pages que se incrusta o se enlaza desde cada módulo y guarda el progreso en el mismo navegador.
