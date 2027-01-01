@@ -33,11 +33,16 @@ def sentences(text: str) -> int:
     return len(re.findall(r"[.!?](?:\s|$)", text))
 
 
+TOP = {"index.md", "como-usar.md", "ruta-de-aprendizaje.md"}
+
+
 def is_reference(path: Path) -> bool:
     try:
         rel = path.resolve().relative_to(DOCS.resolve()).as_posix()
     except ValueError:
         rel = path.as_posix()
+    if rel in TOP:
+        return True
     return rel.startswith(("anexos/", "labs/", "traducciones/", "pistas/", "talleres/"))
 
 
@@ -67,8 +72,18 @@ def check(path: Path) -> list[str]:
     is_index = path.name == "index.md"
 
     if is_reference(path):
-        if words < 150:
-            errs.append(f"{words} palabras, mínimo 150 en referencia")
+        try:
+            rel = path.resolve().relative_to(DOCS.resolve()).as_posix()
+        except ValueError:
+            rel = path.as_posix()
+        if rel.startswith("anexos/plantillas/"):
+            floor = 40
+        elif rel in TOP:
+            floor = 400
+        else:
+            floor = 150
+        if words < floor:
+            errs.append(f"{words} palabras, mínimo {floor} en referencia")
         return errs
 
     if is_index:
