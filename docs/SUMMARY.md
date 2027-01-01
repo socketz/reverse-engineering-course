@@ -12,6 +12,7 @@
   * [01 · El laboratorio](00-nivelacion/01-laboratorio-dos-vm.md)
   * [02 · Toolchain](00-nivelacion/02-toolchain-verificar.md)
   * [03 · Permiso, licencia y custodia](00-nivelacion/03-permiso-licencia-custodia.md)
+  * [04 · Ejercicios del módulo 00](00-nivelacion/04-ejercicios.md)
 * [01 · Fundamentos comunes de binarios](01-binarios/index.md)
   * [01 · El mapa de memoria de un proceso](01-binarios/01-memoria.md)
   * [02 · Tipos, alineación y endianness](01-binarios/02-tipos-y-endianness.md)
