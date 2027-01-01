@@ -18,7 +18,7 @@ El curso se escribe por fases publicables: cada una deja el sitio coherente y ve
 | F2 | Módulo 02: datos, control, ABI SysV, ABI Win64 | 3 | Hecho |
 | F3 | Módulo 02: marcos de pila, C→asm, 32 bits, ejercicios | 4 | Hecho |
 | F4 | Talleres T1–T4 (YARA/Sigma, Ghidra, informe, payloads) | 7 | Hecho |
-| F5 | Módulo 01: memoria, tipos, stack, heap, ELF, PE, compilación | 8 | Pendiente |
+| F5 | Módulo 01: memoria, tipos, stack, heap, ELF, PE, compilación | 8 | En curso (5 de 8) |
 | F6 | Módulo 04: procesos, hilos, memoria virtual, syscalls, kernel, carga, observabilidad, protecciones | 8 | Pendiente |
 | F7 | Módulo 00: laboratorio, shell, legalidad, método | 4 | Pendiente |
 | F8 | Módulos 06 y 07: herramientas y reversing guiado | 14 | Pendiente |
@@ -26,6 +26,7 @@ El curso se escribe por fases publicables: cada una deja el sitio coherente y ve
 | F10 | Módulos 08.1, 08.2, 09, 10 | 23 | Pendiente |
 | F11 | Módulos 11.1–11.3, 12, 13 | 28 | Pendiente |
 | F12 | Capstone, pistas, anexos, glosario, QA final | 15 | Pendiente |
+| F13 | Mejoras del repositorio (CI, enlaces, redirecciones, plantillas) | — | En curso |
 
 ## Orden y dependencias
 
@@ -47,3 +48,17 @@ Cada página cuesta entre 3 y 6 horas reales: escribir, ejecutar los comandos, p
 2. `python3 scripts/check_nav.py`
 3. `git push` y comprobar el run de Actions.
 4. Leer una página en frío y seguirla solo con los comandos.
+
+## Mejoras del repositorio
+
+| Mejora | Estado | Nota |
+|---|---|---|
+| `check_docs.py` en el workflow | Hecho | Falla el build si una página no cumple el contrato editorial |
+| `mkdocs build --strict` | Hecho | Convierte avisos en errores |
+| Comprobador de enlaces externos | Hecho | `scripts/check_links.py`; workflow semanal `links.yml` |
+| Fecha de revisión y versión de herramientas por página | Pendiente | Añadir al pie de cada página |
+| Redirecciones reales en lugar de stubs | Pendiente | Requiere `mkdocs-redirects`; valorar en la próxima versión |
+| `CONTRIBUTING.md` y plantillas de issue | Pendiente | — |
+| Cabecera MIT en los `.c` y `.s` del laboratorio | Pendiente | El código ya está bajo MIT en `LICENSE-CODE` |
+| Unificar anexos de licencias y temario | Pendiente | Fase 12 |
+| Verificar la importación en GitBook tras la nueva jerarquía | Pendiente | El `SUMMARY.md` anidado es válido; falta verlo renderizado |
