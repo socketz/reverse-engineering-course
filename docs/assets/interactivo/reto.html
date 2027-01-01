@@ -138,7 +138,7 @@ function pintar() {
     return;
   }
   var it = lista[idx].item, pg = lista[idx].pagina;
-  $("meta").innerHTML = "Página " + (idx + 1) + " de " + lista.length + " · <a target=\"_blank\" rel=\"noopener\" href=\"" + BASE + pg.ruta + "\">" + pg.titulo + "</a>"
+  $("meta").innerHTML = "Página " + (idx + 1) + " de " + lista.length + " · <a target=\"_blank\" rel=\"noopener\" href=\"" + BASE + pg.ruta.slice(1) + "\">" + pg.titulo + "</a>"
     + (prog[it.id] === "ok" ? " · dominado" : prog[it.id] === "no" ? " · a repasar" : "");
   $("pregunta").textContent = it.pregunta;
 }
